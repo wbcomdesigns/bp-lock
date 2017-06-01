@@ -32,7 +32,9 @@ $registerurl = wp_registration_url();
 	</p>
 
     <a href="<?php echo $loginurl;?>" target="_blank"><?php _e( 'Login', LOCKBP_PLUGIN_TEXT_DOMAIN )?></a>
-    <a href="<?php echo $registerurl;?>" target="_blank"><?php _e( 'Register', LOCKBP_PLUGIN_TEXT_DOMAIN )?></a>
+    <?php if ( get_option( 'users_can_register' ) ) {?>
+    	<a href="<?php echo $registerurl;?>" target="_blank"><?php _e( 'Register', LOCKBP_PLUGIN_TEXT_DOMAIN )?></a>
+    <?php }?>
   </div>
 
 </div>

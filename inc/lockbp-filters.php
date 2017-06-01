@@ -8,7 +8,7 @@ if (!class_exists('Lock_BP_Hooks')) {
      * Constructor
      */
     public function __construct() {
-      add_filter('template_include', array($this, 'lockbp_page_template'));
+      add_filter('page_template', array($this, 'lockbp_page_template'));
       add_filter('archive_template', array($this, 'lockbp_cpt_template'));
       add_filter('single_template', array($this, 'lockbp_cpt_single_template'));
     }
@@ -16,7 +16,8 @@ if (!class_exists('Lock_BP_Hooks')) {
     /**
      * Actions performed to show the lock template for wp pages
      */
-    public function lockbp_page_template($template) { //echo $template; die;
+    public function lockbp_page_template($template) {
+      //echo $template; die;
       global $post, $bp;
       $page_id = $post->ID;
       $bp_pages = get_option('bp-pages');
@@ -30,14 +31,15 @@ if (!class_exists('Lock_BP_Hooks')) {
             $template = $lock_bp_template;
           }
         }
-      } else {
-        //Lock WP Pages
-        if (isset($lockbp_settings['locked_pages']) && in_array($post->ID, $lockbp_settings['locked_pages']) && !is_user_logged_in()) {
-          if (file_exists($lock_bp_template)) {
-            $template = $lock_bp_template;
-          }
+      }
+      
+      //Lock WP Pages
+      if (isset($lockbp_settings['locked_pages']) && in_array($post->ID, $lockbp_settings['locked_pages']) && !is_user_logged_in()) {
+        if (file_exists($lock_bp_template)) {
+          $template = $lock_bp_template;
         }
       }
+      
       return $template;
     }
 
