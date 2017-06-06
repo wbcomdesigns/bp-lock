@@ -5,16 +5,25 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 //Save admin settings
 if (isset($_POST['lockbp_settings_save']) && wp_verify_nonce($_POST['save_admin_settings_nonce'], 'lockbp')) {
   //Lock BP Components
-  $bp_components_to_lock = filter_var_array($_POST['lockbp_bp_component'], FILTER_SANITIZE_STRING);
-  $lockbp_settings['locked_bp_components'] = $bp_components_to_lock;
+  if(!empty($_POST['lockbp_bp_component'])){
+      $bp_components_to_lock = filter_var_array($_POST['lockbp_bp_component'], FILTER_SANITIZE_STRING);
+      $lockbp_settings['locked_bp_components'] = $bp_components_to_lock;
+  }
+  
 
   //Lock CPTs
-  $cpts_to_lock = filter_var_array($_POST['lockbp_cpt'], FILTER_SANITIZE_STRING);
-  $lockbp_settings['locked_cpts'] = $cpts_to_lock;
+  if(!empty($_POST['lockbp_cpt'])){
+      $cpts_to_lock = filter_var_array($_POST['lockbp_cpt'], FILTER_SANITIZE_STRING);
+      $lockbp_settings['locked_cpts'] = $cpts_to_lock;
+  }
+  
 
   //Locking WP Pages
-  $pages_to_lock = filter_var_array($_POST['lockbp_wp_pages'], FILTER_SANITIZE_STRING);
-  $lockbp_settings['locked_pages'] = $pages_to_lock;
+  if(!empty($_POST['lockbp_wp_pages'])){
+      $pages_to_lock = filter_var_array($_POST['lockbp_wp_pages'], FILTER_SANITIZE_STRING);
+      $lockbp_settings['locked_pages'] = $pages_to_lock;
+  }
+  
 
   //Save the locking content
   $lock_content = array(
