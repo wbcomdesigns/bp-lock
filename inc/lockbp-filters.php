@@ -14,15 +14,14 @@ if (!class_exists('Lock_BP_Hooks')) {
       add_filter('single_template', array($this, 'lockbp_cpt_single_template'));
 
       /* change bp component page template */
-      add_filter( 'bp_located_template', array($this,'bp_example_load_template_filter'), 10, 2 );
+      add_filter( 'bp_located_template', array($this,'lockbp_component_template_filter'), 10, 2 );
     }
 
     /**
     * Actions performed to show the lock template for BP component pages
     */
-    public function bp_example_load_template_filter( $found_template, $templates ) {
+    public function lockbp_component_template_filter( $found_template, $templates ) {
       global $post, $bp;
-      $bp_pages             = get_option('bp-pages');
       $lockbp_settings      = get_option('lockbp_settings');
       $filtered_templates   = array();
       $filtered_templates[] = LOCKBP_PLUGIN_PATH .'inc/templates/lockbp-lock.php';
@@ -32,7 +31,7 @@ if (!class_exists('Lock_BP_Hooks')) {
             $found_template = $filtered_templates[0];
         }
       }
-      return apply_filters( 'bp_example_load_template_filter', $found_template );
+      return apply_filters( 'lockbp_component_template_filter', $found_template );
     }
 
     /**
