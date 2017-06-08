@@ -28,7 +28,7 @@ if (isset($_POST['lockbp_settings_save']) && wp_verify_nonce($_POST['save_admin_
   //Save the locking content
   $lock_content = array(
       'type' => sanitize_text_field($_POST['lockbp_display_items']),
-      'content' => $_POST['lockbp_display']
+      'content' => sanitize_text_field($_POST['lockbp_display'])
   );
   $lockbp_settings['locked_content'] = $lock_content;
   //Update the save
