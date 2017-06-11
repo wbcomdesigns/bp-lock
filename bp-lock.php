@@ -3,7 +3,7 @@
  * Plugin Name: WordPress Lock for BuddyPress
  * Plugin URI: https://wbcomdesigns.com/contact/
  * Description: This plugin allows site administrator to lock certain pages for non-loggedin users.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Wbcom Designs
  * Author URI: http://wbcomdesigns.com
  * License: GPLv2+
