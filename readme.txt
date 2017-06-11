@@ -1,9 +1,9 @@
-=== WordPress Lock for My BuddyPress ===
+=== WordPress Lock for BuddyPress ===
 Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/donate/
 Tags: buddypress, lock, lock pages, lock bp components
 Requires at least: 3.0.1
-Tested up to: 4.7.2
+Tested up to: 4.8.0
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -25,7 +25,7 @@ No, This plugin does not require any special plugin.
 
 = Where Do I Ask for support? =
 
-Please visit [wbcomdesigns] (http://wbcomdesigns.com/) for any query related to plugin and Buddypress.
+Please visit [wbcomdesigns] (http://wbcomdesigns.com/contact) for any query related to plugin and Buddypress.
 
 == Screenshots ==
 
