@@ -95,7 +95,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 
       <!-- BUDDYPRESS COMPONENTS -->
       <div id="lockbp-bp-components" class="lockbp-item">
-        <p class="lockbp-bp-components-title"><?php _e( 'BP Components', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+        <p class="lockbp-bp-components-title"><?php _e( 'Please select BuddyPress Components which you would like to lock:', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php if( LOCKBP_BP_ACTIVE ) {?>
           <select name="lockbp_bp_component[]" multiple>
             <?php foreach ($bp_components as $slug => $bp_component) {?>
@@ -103,13 +103,13 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
             <?php }?>
           </select>
         <?php } else {?>
-          <p class="lockbp-bp-not-found"><?php _e( 'BuddyPress is either not installed or not active!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+          <p class="lockbp-bp-not-found"><?php _e( 'Please activate BuddyPress plugin first!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php }?>
       </div>
 
       <!-- CUSTOM POST TYPES -->
       <div id="lockbp-cpt" class="lockbp-item">
-        <p class="lockbp-wp-cpt-title"><?php _e( 'Custom Post Types', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+        <p class="lockbp-wp-cpt-title"><?php _e( 'Please select Custom Post Types which you would like to lock :', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php if (!empty($cpts)) {?>
           <select name="lockbp_cpt[]" multiple>
             <?php foreach ($cpts as $slug => $cpt) {?>
@@ -117,15 +117,15 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
             <?php }?>
           </select>
         <?php } else {?>
-          <p class="lockbp-cpt-not-found"><?php _e( 'No Registered Custom Post Types!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+          <p class="lockbp-cpt-not-found"><?php _e( 'You do not have any custom post types registered!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php }?>
       </div>
 
       <!-- WORDPRESS PAGES -->
       <div id="lockbp-wp-pages" class="lockbp-item">
-        <p class="lockbp-wp-pages-title"><?php _e( 'WP Pages', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+        <p class="lockbp-wp-pages-title"><?php _e( 'Please select Pages which you would like to lock', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php if (LOCKBP_BP_ACTIVE) {?>
-          <p class="lockbp-wp-pages-notice"><?php _e( '( Please Note: BP Pages Will Not List Here. )', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+          <p class="lockbp-wp-pages-notice"><?php _e( '( Regular WordPress pages will be listed here except BuddyPress )', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php }?>
         <div class="clear"></div>
         <?php if (!empty($wp_pages)) {?>
@@ -135,7 +135,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
             <?php }?>
           </select>
         <?php } else {?>
-          <p class="lockbp-page-not-found"><?php _e( 'No WP Page Found!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+          <p class="lockbp-page-not-found"><?php _e( 'No WP page found!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
         <?php }?>
       </div>
     </div>
@@ -151,7 +151,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
         </select>
       </div>
       <div class="lockbp-display-panel" style="<?php echo $style; ?>">
-        <textarea name="lockbp_display" rows="4" placeholder="<?php _e( 'Enter What You Wish To Have Displayed...', LOCKBP_PLUGIN_TEXT_DOMAIN );?>"><?php if (isset($lockbp_settings['locked_content'])) echo $lockbp_settings['locked_content']['content']; ?></textarea>
+        <textarea name="lockbp_display" rows="4" placeholder="<?php _e( 'Please enter your message which you would like to diplay logout users', LOCKBP_PLUGIN_TEXT_DOMAIN );?>"><?php if (isset($lockbp_settings['locked_content'])) echo $lockbp_settings['locked_content']['content']; ?></textarea>
       </div>
     </div>
 
