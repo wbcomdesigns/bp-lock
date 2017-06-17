@@ -28,11 +28,11 @@
 	font-size: 16px;
 }
 
-.lockbp-display-panel > textarea{
-	width: 50%;
+.lockbp-elements > textarea{
+	width: 40%;
 }
-.lockbp-display-items > select{
-	width: 50%;
+.lockbp-elements > select{
+	width: 40%;
 }
 .lockbp-item{
 	border: 1px solid #000;
@@ -78,4 +78,7 @@
 }
 .clear{
 	clear: both;
+}
+.lockbp-description{
+	font-weight: 100;
 }

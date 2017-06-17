@@ -8,10 +8,6 @@ $loginurl = wp_login_url();
 $registerurl = wp_registration_url();
 ?>
 
-<style>
-	
-</style>
-
 <div id="myNav" class="overlay">
 
   <!-- Button to close the overlay navigation -->
