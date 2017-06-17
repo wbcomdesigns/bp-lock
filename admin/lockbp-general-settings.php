@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 //Save admin settings
-if (isset($_POST['lockbp_settings_save']) && wp_verify_nonce($_POST['save_admin_settings_nonce'], 'lockbp')) {
+if (isset($_POST['lockbp-general-settings-submit']) && wp_verify_nonce($_POST['lockbp_settings_save_nonce'], 'lockbp')) {
 	//Lock BP Components
 	if(!empty($_POST['lockbp_bp_component'])){
 		$bp_components_to_lock = filter_var_array($_POST['lockbp_bp_component'], FILTER_SANITIZE_STRING);
@@ -163,6 +163,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 				</tr>
 			</tbody>
 		</table>
+		<?php wp_nonce_field( 'lockbp', 'lockbp_settings_save_nonce'); ?>
 		<p class="submit"><input type="submit" name="lockbp-general-settings-submit" class="button button-primary" value="<?php _e("Save Changes","bp-fitness"); ?>"></p>
 	</div>
 </div>
