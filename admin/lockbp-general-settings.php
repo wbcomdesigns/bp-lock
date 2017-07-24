@@ -83,7 +83,6 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 				<tr>
 					<th scope="row">
 						<label for="bp-components"><?php _e( 'BuddyPress Components', LOCKBP_PLUGIN_TEXT_DOMAIN );?></label>
-						<p class="lockbp-description"><?php _e( 'Please select BuddyPress Components which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 					</th>
 					<td>
 						<?php if( LOCKBP_BP_ACTIVE ) {?>
@@ -94,6 +93,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 									<?php }?>
 								</select>
 							</div>
+							<p class="description"><?php _e( 'Please select BuddyPress Components which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php } else {?>
 								<p class="lockbp-bp-not-found"><?php _e( 'Please activate BuddyPress plugin first!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php }?>
@@ -104,7 +104,6 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 				<tr>
 					<th scope="row">
 						<label for="cpts"><?php _e( 'Custom Post Types', LOCKBP_PLUGIN_TEXT_DOMAIN );?></label>
-						<p class="lockbp-description"><?php _e( 'Please select Custom Post Types which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 					</th>
 					<td>
 						<?php if (!empty($cpts)) {?>
@@ -115,6 +114,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 									<?php }?>
 								</select>
 							</div>
+							<p class="description"><?php _e( 'Please select Custom Post Types which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php } else {?>
 							<p class="lockbp-cpt-not-found"><?php _e( 'You do not have any custom post types registered!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php }?>
@@ -125,7 +125,6 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 				<tr>
 					<th scope="row">
 						<label for="wp-pages"><?php _e( 'Pages', LOCKBP_PLUGIN_TEXT_DOMAIN );?></label>
-						<p class="lockbp-description"><?php _e( 'Please select Pages which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 					</th>
 					<td>
 						<?php if (!empty($wp_pages)) {?>
@@ -136,6 +135,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 									<?php }?>
 								</select>
 							</div>
+							<p class="description"><?php _e( 'Please select Pages which you would like to lock.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php } else {?>
 							<p class="lockbp-page-not-found"><?php _e( 'No WP page found!', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 						<?php }?>
@@ -146,7 +146,7 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 				<tr>
 					<th scope="row">
 						<label for="wp-pages"><?php _e( 'Locked Template', LOCKBP_PLUGIN_TEXT_DOMAIN );?></label>
-						<p class="lockbp-description"><?php _e( 'What Should Be Displayed.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+	
 					</th>
 					<td>
 						<div class="lockbp-elements">
@@ -156,9 +156,10 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 								<option value="message" <?php if (isset($lockbp_settings['locked_content']) && $lockbp_settings['locked_content']['type'] == 'message') echo 'selected="selected"'; ?>><?php _e( 'Message', LOCKBP_PLUGIN_TEXT_DOMAIN );?></option>
 							</select>
 						</div>
-						<div class="lockbp-elements" style="<?php echo $style; ?>">
+						<div class="lockbp-elements lockbp-display-panel" style="<?php echo $style; ?>">
 							<textarea name="lockbp_display" rows="4" placeholder="<?php _e( 'Please enter your message which you would like to diplay logout users', LOCKBP_PLUGIN_TEXT_DOMAIN );?>"><?php if (isset($lockbp_settings['locked_content'])) echo $lockbp_settings['locked_content']['content']; ?></textarea>
 						</div>
+						<p class="description"><?php _e( 'What Should Be Displayed.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
 					</td>
 				</tr>
 			</tbody>
