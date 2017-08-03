@@ -48,6 +48,10 @@ if (!class_exists('Lock_BP_Hooks')) {
           $template = $lock_bp_template;
         }
       }
+
+      if( $post->ID == get_option( 'lockbp_preview_pgid', true ) ) {
+        $template = LOCKBP_PLUGIN_PATH . 'inc/templates/lockbp-lock.php';
+      }
       return $template;
     }
 

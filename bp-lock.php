@@ -34,3 +34,21 @@ function lockbp_admin_page_link($links) {
 	$page_link = array('<a href="'.admin_url('admin.php?page=lock-my-bp').'">'.__( 'Settings', LOCKBP_PLUGIN_TEXT_DOMAIN ).'</a>');
 	return array_merge($links, $page_link);
 }
+
+register_activation_hook( __FILE__, 'lockbp_plugin_activate' );
+function lockbp_plugin_activate() {
+	if( function_exists( 'get_page_by_title' ) ) {
+		/******************** DASHBOARD PAGE ********************/
+		$page_title = 'Lock BP Preview';
+		$page = get_page_by_title( $page_title );
+		if( empty( $page ) ) {
+			$args = array(
+				'post_type' => 'page',
+				'post_title' => $page_title,
+				'post_status' => 'publish'
+			);
+			$pg_id = wp_insert_post( $args );
+			update_option( 'lockbp_preview_pgid', $pg_id );
+		}
+	}
+}

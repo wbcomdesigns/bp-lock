@@ -29,7 +29,7 @@ $registerurl = wp_registration_url();
 			if( shortcode_exists( $shortcode ) ) {
 				echo do_shortcode( "$locked_content" );
 			} else {
-				_e( 'The shortcode does not exist. May be, the plugin or theme that defines the shortcode <b><u>'.$locked_content.'</u></b> is inactive.', LOCKBP_PLUGIN_TEXT_DOMAIN );
+				_e( 'The shortcode does not exist. May be, the plugin or theme that defines the shortcode <b>'.$locked_content.'</b> is inactive.', LOCKBP_PLUGIN_TEXT_DOMAIN );
 			}
 		}
 		?>

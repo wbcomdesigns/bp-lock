@@ -32,10 +32,10 @@
 }
 
 .lockbp-elements > textarea{
-	width: 40%;
+	width: 100%;
 }
 .lockbp-elements > select{
-	width: 40%;
+	width: 100%;
 }
 .lockbp-item{
 	border: 1px solid #000;
@@ -60,15 +60,12 @@
 	color: red;
 }
 #lockbp-cpt > select{
-	width: 50%;
 	height: 150px;
 }
 #lockbp-wp-pages > select{
-	width: 50%;
 	height: 150px;
 }
 #lockbp-bp-components > select{
-	width: 50%;
 	height: 150px;
 }
 .lockbp-wp-pages-notice{
@@ -81,6 +78,32 @@
 }
 .clear{
 	clear: both;
+}
+
+.lockbp-settings-preview {
+	width: 49%;
+	float: right;
+}
+.lockbp-settings {
+	width: 49%;
+	float: left;
+	border-right: 2px solid;
+}
+.lockbp-general-settings-container {
+	width: 100%;
+	overflow: hidden;
+}
+.lockbp-preview-iframe{
+	width: 100%;
+	height: 675px;
+}
+.lockbp-no-preview-available{
+	margin: 5px 0px 25px 50%;
+	background: #fff;
+	border-left: 4px solid #fff;
+	border-left-color: #dc3232;
+	box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+	padding: 1px 12px;
 }
 
 /** SUPPORT PANEL **/

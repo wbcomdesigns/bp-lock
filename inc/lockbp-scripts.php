@@ -14,11 +14,14 @@ if ( !class_exists( 'Lock_BP_Scripts_Styles' ) ) {
 
           //Actions performed for enqueuing scripts and styles for front end.
           public function lockbp_custom_variables() {
+               global $post;
                if( !is_user_logged_in() ){
                     wp_enqueue_style('lockbp-css-front', LOCKBP_PLUGIN_URL . 'assets/public/css/lockbp-front.css');
                     wp_enqueue_script('lockbp-js-front', LOCKBP_PLUGIN_URL . 'assets/public/js/lockbp-front.js', array('jquery'));
                     
-               }  
+               } else if( $post->ID == get_option( 'lockbp_preview_pgid', true ) ) {
+                    wp_enqueue_style('lockbp-preview-css', LOCKBP_PLUGIN_URL . 'assets/public/css/lockbp-preview.css');
+               }
           }
 
           //Actions performed for enqueuing scripts and styles for admin panel.
