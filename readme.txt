@@ -14,7 +14,7 @@ This plugin allows site owner to lock the different components on the site for n
  
 == Installation ==
  
-1. Upload the entire `wp-bp-lock` folder to the /wp-content/plugins/ directory.
+1. Upload the entire `lock-my-bp` folder to the /wp-content/plugins/ directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
  
 == Frequently Asked Questions ==
