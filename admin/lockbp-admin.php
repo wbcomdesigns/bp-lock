@@ -24,8 +24,8 @@ if( !class_exists( 'lockbp_AdminPage' ) ) {
 		function lockbp_admin_settings_page() {
 			$tab = isset($_GET['tab']) ? $_GET['tab'] : 'lock-my-bp';?>
 			<div class="wrap">
-				<h2><?php _e('WordPress Locking', LOCKBP_PLUGIN_TEXT_DOMAIN); ?></h2>
-				<p><?php _e('This plugin will allow you to lock down several pages and buddypress components (if active).', LOCKBP_PLUGIN_TEXT_DOMAIN); ?></p>
+				<h2><?php _e('BuddyPress Privacy', LOCKBP_PLUGIN_TEXT_DOMAIN); ?></h2>
+				<p><?php _e('This plugin will allow you to lock down several WordPress Pages and <strong>BuddyPress Components</strong> (if active).', LOCKBP_PLUGIN_TEXT_DOMAIN); ?></p>
 				<?php $this->lockbp_plugin_settings_tabs(); ?>
 				<form action="" method="POST" id="<?php echo $tab;?>-settings-form">
 				<?php do_settings_sections( $tab );?>

@@ -1,27 +1,42 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 ?>
-<div class="wrap">
-	<div id="icon-tools" class="icon32"></div>
-	<div class="bpfit-support-area">
-		<div class="welcome-panel-content">
+<div class="lockbp-adming-setting">
+	<div class="lockbp-tab-header">
+		<h3><?php _e( 'Have some questions?', LOCKBP_PLUGIN_TEXT_DOMAIN );?></h3>
+	</div>
 
-			<!-- <h2><?php //_e("Here is a video tutorial to get you started:",LOCKBP_PLUGIN_TEXT_DOMAIN); ?></h2><br/>
-
-			<div class="bpfit-video-container">
-				<div class="bpfit-videoWrapper">
-					<iframe width="672" height="378" src="https://www.youtube.com/embed/j57HMjVM7Is" frameborder="0" allowfullscreen></iframe>
+	<div class="lockbp-admin-settings-block">
+		<div id="lockbp-settings-tbl">
+			<div class="lockbp-admin-row">
+				<div>
+					<button class="lockbp-accordion"><?php _e( 'Plugin Working?', LOCKBP_PLUGIN_TEXT_DOMAIN );?></button>
+					<div class="panel">
+						<p><?php _e( 'This plugin allows the site administrator to secure some components of <strong>WordPress</strong> and <strong>BuddyPress (if enabled)</strong>.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+						<p><?php _e( 'You can lockdown WordPress <strong>Pages</strong>, any <strong>Custom Post Type</strong> and any BuddyPress Component and can have some content displayed like if you want to show any shortcode content or any simple message.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+					</div>
 				</div>
-			</div> -->
+			</div>
 
-			<h3><?php _e("Need help?", LOCKBP_PLUGIN_TEXT_DOMAIN); ?></h3>
+			<div class="lockbp-admin-row">
+				<div>
+					<button class="lockbp-accordion"><?php _e( 'Any plugin dependency?', LOCKBP_PLUGIN_TEXT_DOMAIN );?></button>
+					<div class="panel">
+						<p><?php _e( 'This plugin <strong>does not require</strong> any specific plugin. Although this plugin supports BuddyPress.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+					</div>
+				</div>
+			</div>
 
-			<ul>
-				<li><a href="https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/" target="_blank"><?php _e("Frequently Asked Questions",LOCKBP_PLUGIN_TEXT_DOMAIN); ?></a></li>
-				<li><a href="https://wordpress.org/plugins/lock-my-bp/" target="_blank"><?php _e("Current Version &amp; Release Notes",LOCKBP_PLUGIN_TEXT_DOMAIN); ?></a></li>
-				<!-- <li><a href="" target="_blank"><?php //_e("How to Update",LOCKBP_PLUGIN_TEXT_DOMAIN); ?></a></li> -->
-			</ul>
-
+			<div class="lockbp-admin-row">
+				<div>
+					<button class="lockbp-accordion"><?php _e( 'How to go for any custom development?', LOCKBP_PLUGIN_TEXT_DOMAIN );?></button>
+					<div class="panel">
+						<p><?php _e( 'If you need additional help you can contact us for <a href="https://wbcomdesigns.com/contact/" target="_blank" title="Custom Development by Wbcom Designs">Custom Development</a>.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
