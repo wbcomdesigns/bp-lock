@@ -52,3 +52,12 @@ function lockbp_plugin_activate() {
 		}
 	}
 }
+
+//Load plugin textdomain ( @since 1.0.0 )
+add_action( 'init', 'lockbp_load_textdomain' );
+function lockbp_load_textdomain() {
+	$domain = LOCKBP_PLUGIN_TEXT_DOMAIN;
+	$locale = apply_filters( 'plugin_locale', get_locale(), $domain );
+	load_textdomain( $domain, 'languages/'.$domain.'-' . $locale . '.mo' );
+	load_plugin_textdomain( $domain, false, plugin_basename( dirname(__FILE__) ) . '/languages' );
+}

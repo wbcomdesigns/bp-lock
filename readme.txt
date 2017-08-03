@@ -30,9 +30,9 @@ Please visit [wbcomdesigns] (http://wbcomdesigns.com/contact) for any query rela
 == Screenshots ==
 
 The screenshots are present in the root of the plugin folder.
-1. screenshot-1 - is the plugin listing page.
-2. screenshot-2 - is the page for non-login members.
-3. screenshot-3 - is the admin settings screen.
+1. screenshot-1 - is the page for non-login members.
+2. screenshot-2 - is the admin settings screen.
+3. screenshot-3 - is the admin settings screen - showing the locked content preview.
 
 == Changelog ==
 = 1.0.0 =
