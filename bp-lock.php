@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WordPress Lock for BuddyPress
+ * Plugin Name: BuddyPress Privacy
  * Plugin URI: https://wbcomdesigns.com/contact/
  * Description: This plugin allows site administrator to lock certain pages for non-loggedin users.
  * Version: 1.0.1
@@ -8,15 +8,15 @@
  * Author URI: http://wbcomdesigns.com
  * License: GPLv2+
  * Text Domain: lock-my-bp
- **/
+ */
 
 defined('ABSPATH') || exit; // Exit if accessed directly
 
 //Constants used in the plugin
-define('LOCKBP_PLUGIN_PATH', plugin_dir_path(__FILE__));
-define('LOCKBP_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('LOCKBP_PLUGIN_TEXT_DOMAIN', 'lock-my-bp');
-define('LOCKBP_BP_ACTIVE', in_array('buddypress/bp-loader.php', get_option('active_plugins')));
+define( 'LOCKBP_PLUGIN_PATH', plugin_dir_path(__FILE__) );
+define( 'LOCKBP_PLUGIN_URL', plugin_dir_url(__FILE__) );
+define( 'LOCKBP_PLUGIN_TEXT_DOMAIN', 'lock-my-bp' );
+define( 'LOCKBP_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
 
 //Include needed files
 $include_files = array(

@@ -24,10 +24,14 @@ if (isset($_POST['lockbp-general-settings-submit']) && wp_verify_nonce($_POST['l
 	//Save the locking content
 	$lock_content = array(
 		'type' => sanitize_text_field($_POST['lockbp_display_items']),
-		'content' => sanitize_text_field($_POST['lockbp_display'])
+		'content' => stripslashes( sanitize_text_field( $_POST[ 'lockbp_display' ] ) )
 	);
 	$lockbp_settings['locked_content'] = $lock_content;
 	//Update the save
+
+	// echo '<pre>'; print_r( $lockbp_settings ); die("here");
+
+
 	update_option('lockbp_settings', $lockbp_settings);
 
 	//Save Success Message
@@ -75,7 +79,7 @@ $style = '';
 if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 ?>
 <div class="wrap">
-	<h3><?php _e("General Settings", "bp-fitness"); ?></h3>
+	<h3><?php _e( "General Settings", LOCKBP_PLUGIN_TEXT_DOMAIN ); ?></h3>
 	<div class="lockbp-general-settings-container">
 		<table class="form-table">
 			<tbody>
@@ -165,6 +169,6 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 			</tbody>
 		</table>
 		<?php wp_nonce_field( 'lockbp', 'lockbp_settings_save_nonce'); ?>
-		<p class="submit"><input type="submit" name="lockbp-general-settings-submit" class="button button-primary" value="<?php _e("Save Changes","bp-fitness"); ?>"></p>
+		<p class="submit"><input type="submit" name="lockbp-general-settings-submit" class="button button-primary" value="<?php _e( 'Save Changes', LOCKBP_PLUGIN_TEXT_DOMAIN ); ?>"></p>
 	</div>
 </div>
