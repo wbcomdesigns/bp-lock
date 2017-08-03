@@ -16,10 +16,23 @@ $registerurl = wp_registration_url();
 		<?php }?>
 
 		<!-- echo the shortcodde -->
-		<?php if( isset( $lockbp_settings['locked_content'] ) && $lockbp_settings['locked_content']['type'] == 'shortcode' ) {?>
-			<?php $locked_content = $lockbp_settings['locked_content']['content'];?>
-			<?php echo do_shortcode( "$locked_content" );?>
-		<?php }?>
+		<?php
+		if( isset( $lockbp_settings['locked_content'] ) && $lockbp_settings['locked_content']['type'] == 'shortcode' ) {
+			$locked_content = $lockbp_settings['locked_content']['content'];
+			
+			$shortcode = rtrim( ltrim( $locked_content, '[' ), ']' );
+			if( strpos( $shortcode, ' ' ) !== false ) {
+				$shortcode = explode( ' ', $shortcode )[0];
+			}
+			
+			
+			if( shortcode_exists( $shortcode ) ) {
+				echo do_shortcode( "$locked_content" );
+			} else {
+				_e( 'The shortcode does not exist. May be, the plugin or theme that defines the shortcode <b><u>'.$locked_content.'</u></b> is inactive.', LOCKBP_PLUGIN_TEXT_DOMAIN );
+			}
+		}
+		?>
 	</p>
 
 	<div class="lockbp-locked-actions">

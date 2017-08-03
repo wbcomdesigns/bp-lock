@@ -31,6 +31,6 @@ foreach ($include_files  as $include_file) {
 //Settings link for this plugin
 add_filter('plugin_action_links_'.plugin_basename(__FILE__), 'lockbp_admin_page_link');
 function lockbp_admin_page_link($links) {
-	$page_link = array('<a href="'.admin_url('admin.php?page=lock-my-bp').'">'.__( 'Lock', LOCKBP_PLUGIN_TEXT_DOMAIN ).'</a>');
+	$page_link = array('<a href="'.admin_url('admin.php?page=lock-my-bp').'">'.__( 'Settings', LOCKBP_PLUGIN_TEXT_DOMAIN ).'</a>');
 	return array_merge($links, $page_link);
 }
