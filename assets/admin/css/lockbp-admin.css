@@ -185,3 +185,23 @@ button.lockbp-accordion.active::after {
 .lockbp-preview-text{
 	color: red !important;
 }
+
+/*** Media Query for admin settings page "General Tab" ***/
+
+@media only screen and (max-width: 767px){
+	.lockbp-settings{
+		border-right: 0;
+		clear: both;
+		width: 100%;
+	}
+	
+	.lockbp-settings-preview{
+		clear: both;
+		width: 100%;
+	}
+
+	.lockbp-settings .form-table th, .lockbp-settings .form-table td{
+		padding-left: 10px;
+    }		
+	
+}
