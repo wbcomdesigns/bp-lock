@@ -22,15 +22,13 @@ if (!class_exists('Lock_BP_Hooks')) {
     */
     public function lockbp_component_template_filter( $found_template, $templates ) {
       global $post, $bp;
-      // echo '<pre>';  bp_get_displayed_user_nav(); print_r( $bp ); die;
+
       if( !is_user_logged_in() ) {
         
         $lockbp_settings      = get_option('lockbp_settings');
         $locked_bp_components = !empty( $lockbp_settings['locked_bp_components'] ) ? $lockbp_settings['locked_bp_components'] : array();
         $filtered_templates   = array();
         $filtered_templates[] = LOCKBP_PLUGIN_PATH .'inc/templates/lockbp-lock.php';
-        
-        // echo '<pre>'; print_r( $bp ); die;
         
         if( LOCKBP_BP_ACTIVE && !empty( $locked_bp_components ) ) {
 
@@ -44,7 +42,7 @@ if (!class_exists('Lock_BP_Hooks')) {
               'settings'
           );
           if( ( in_array( 'profile', $locked_bp_components ) || in_array( 'members', $locked_bp_components ) ) && in_array( $bp->current_component, $default_profile_menu_items ) ) {
-              die("1"); $found_template = $filtered_templates[0];
+              $found_template = $filtered_templates[0];
           } else if( in_array( $bp->current_component, $locked_bp_components ) ) {
               $found_template = $filtered_templates[0];
           }

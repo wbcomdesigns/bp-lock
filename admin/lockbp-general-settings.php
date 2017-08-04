@@ -48,7 +48,7 @@ if (isset($_POST['lockbp-general-settings-submit']) && wp_verify_nonce($_POST['l
 $bp_components = array(
 	'members' => 'Members',
 	'groups' => 'Groups',
-	'activity' => 'Site Wide Activity',
+	'activity' => 'Activity',
 	'profile' => 'Profile',
 );
 //All WP Pages
