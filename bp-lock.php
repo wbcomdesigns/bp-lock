@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BuddyPress Privacy
  * Plugin URI: https://wbcomdesigns.com/contact/
- * Description: This plugin allows site administrator to lock certain pages for non-loggedin users.
+ * Description: This plugin allows site administrator to lock certain WordPress and BuddyPress components for non-loggedin users.
  * Version: 1.0.1
  * Author: Wbcom Designs
  * Author URI: http://wbcomdesigns.com
