@@ -48,10 +48,8 @@ if (isset($_POST['lockbp-general-settings-submit']) && wp_verify_nonce($_POST['l
 $bp_components = array(
 	'members' => 'Members',
 	'groups' => 'Groups',
-	'activity' => 'Activity',
+	'activity' => 'Site Wide Activity',
 	'profile' => 'Profile',
-	'friends' => 'Friends',
-	'notifications' => 'Notifications'
 );
 //All WP Pages
 $pages = get_pages();
@@ -177,7 +175,15 @@ if (!isset($lockbp_settings['locked_content'])) $style = "display: none;";
 		<?php if ( isset( $lockbp_settings[ 'locked_content' ] ) ) {?>
 			<div class="lockbp-settings-preview">
 				<h3><?php _e( 'Locked Page Preview', LOCKBP_PLUGIN_TEXT_DOMAIN );?></h3>
-				<iframe src="<?php echo get_permalink( get_option( 'lockbp_preview_pgid', true ) );?>" class="lockbp-preview-iframe"></iframe>
+				<p class="description lockbp-preview-text"><?php _e( 'The preview is non-clickable.', LOCKBP_PLUGIN_TEXT_DOMAIN );?></p>
+				<div class="lockbp-locked-content-preview">
+					<?php
+					$lock_bp_template = LOCKBP_PLUGIN_PATH . 'inc/templates/lockbp-lock-preview.php';
+					if( file_exists( $lock_bp_template ) ) {
+						include_once $lock_bp_template;
+					}
+					?>
+				</div>
 			</div>
 		<?php } else {?>
 			<div class="lockbp-no-preview-available">
