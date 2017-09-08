@@ -1,45 +1,46 @@
-=== WordPress Lock for BuddyPress ===
+=== BuddyPress Lock ===
 Contributors: wbcomdesigns
-Donate link: https://wbcomdesigns.com/donate/
-Tags: buddypress, lock, lock pages, lock bp components
+Donate link: https://wbcomdesigns.com/contact/
+Tags: buddypress, lock, privacy
 Requires at least: 3.0.1
-Tested up to: 4.8.0
-Stable tag: 1.0.2
+Tested up to: 3.4
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
+This plugin creates a locking panel for admin users where they can lock certain parts of their wordpress site for loggedout users.
+
 == Description ==
- 
-This plugin allows site owner to lock the different components on the site for non-logged in users such as the various bp components, the custom post types, the wp pages. The site owner can allow pages to be visible for non-loggedin users, else a locked message will be displayed on the page.
- 
+
+This plugin basically allows the administrator to lock the certain parts of their site. The categories allows to lock include, BuddyPress Components, WordPress Pages, Custom Post Types. You can set the locked content which will be displayed on the locked page.
+The user will need to login / register to view the locked content.
+
+The login form that appears on the locked content page appears by a shortcode: [bplock_login_form]
+If you need additional help you can contact us for [Custom Development](https://wbcomdesigns.com/contact/).
+
 == Installation ==
- 
-1. Upload the entire `lock-my-bp` folder to the /wp-content/plugins/ directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
- 
+
+1. Upload `bp-lock` to the `/wp-content/plugins/` directory
+2. Activate the plugin through the 'Plugins' menu in WordPress
+
 == Frequently Asked Questions ==
 
-= Does This plugin requires BuddyPress =
+= What other plugin does it require? =
 
-No, This plugin does not require any special plugin.
-
-= Where Do I Ask for support? =
-
-Please visit [wbcomdesigns] (http://wbcomdesigns.com/contact) for any query related to plugin and Buddypress.
+This plugin requires no plugin. Although it supports BuddyPress features to be locked.
 
 == Screenshots ==
 
-The screenshots are present in the root of the plugin folder.
-1. screenshot-1 - is the page for non-login members.
-2. screenshot-2 - is the admin settings screen.
-3. screenshot-3 - is the admin settings screen - showing the locked content preview.
+1. This screen shot shows the plugin general settings and corresponds to screenshot-1.(png|jpg|jpeg|gif).
+2. This screen shot shows the locked content and corresponds to screenshot-2.(png|jpg|jpeg|gif).
 
 == Changelog ==
+
 = 1.0.0 =
 * first version.
 
 = 1.0.1 =
 * Updated Labels.
 
-= 1.0.2 =
-Changed UI
+= 1.0.0 =
+* Changed admin settings UI and a login/register form on the locked content template.

@@ -1,45 +1,108 @@
 <?php
+
 /**
- * Plugin Name: BuddyPress Privacy
- * Plugin URI: https://wbcomdesigns.com/contact/
- * Description: This plugin allows site administrator to lock certain WordPress and BuddyPress components for non-loggedin users.
- * Version: 1.0.1
- * Author: Wbcom Designs
- * Author URI: http://wbcomdesigns.com
- * License: GPLv2+
- * Text Domain: lock-my-bp
+ * The plugin bootstrap file
+ *
+ * This file is read by WordPress to generate the plugin information in the plugin
+ * admin area. This file also includes all of the dependencies used by the plugin,
+ * registers the activation and deactivation functions, and defines a function
+ * that starts the plugin.
+ *
+ * @link              http://www.wbcomdesigns.com
+ * @since             1.0.0
+ * @package           Bp_Lock
+ *
+ * @wordpress-plugin
+ * Plugin Name:       BuddyPress Lock
+ * Plugin URI:        http://www.wbcomdesigns.com
+ * Description:       This plugin allows site administrator to lock certain WordPress and BuddyPress components for non-loggedin users.
+ * Version:           1.0.1
+ * Author:            Wbcom Designs
+ * Author URI:        http://www.wbcomdesigns.com
+ * License:           GPL-2.0+
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain:       bp-lock
+ * Domain Path:       /languages
  */
 
-defined('ABSPATH') || exit; // Exit if accessed directly
-
-//Constants used in the plugin
-define( 'LOCKBP_PLUGIN_PATH', plugin_dir_path(__FILE__) );
-define( 'LOCKBP_PLUGIN_URL', plugin_dir_url(__FILE__) );
-define( 'LOCKBP_PLUGIN_TEXT_DOMAIN', 'lock-my-bp' );
-define( 'LOCKBP_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
-
-//Include needed files
-$include_files = array(
-	'admin/lockbp-admin.php',
-	'inc/lockbp-scripts.php',
-	'inc/lockbp-filters.php'
-);
-foreach ($include_files  as $include_file) {
-	include $include_file;
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+	die;
 }
 
-//Settings link for this plugin
-add_filter('plugin_action_links_'.plugin_basename(__FILE__), 'lockbp_admin_page_link');
-function lockbp_admin_page_link($links) {
-	$page_link = array('<a href="'.admin_url('admin.php?page=lock-my-bp').'">'.__( 'Settings', LOCKBP_PLUGIN_TEXT_DOMAIN ).'</a>');
-	return array_merge($links, $page_link);
+define( 'BPLOCK_PLUGIN_VERSION', '1.0.1' );
+
+if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
+	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path(__FILE__) );
 }
 
-//Load plugin textdomain ( @since 1.0.0 )
-add_action( 'init', 'lockbp_load_textdomain' );
-function lockbp_load_textdomain() {
-	$domain = LOCKBP_PLUGIN_TEXT_DOMAIN;
-	$locale = apply_filters( 'plugin_locale', get_locale(), $domain );
-	load_textdomain( $domain, 'languages/'.$domain.'-' . $locale . '.mo' );
-	load_plugin_textdomain( $domain, false, plugin_basename( dirname(__FILE__) ) . '/languages' );
+if ( ! defined( 'BPLOCK_TEXT_DOMAIN' ) ) {
+	define( 'BPLOCK_TEXT_DOMAIN', 'bp-lock' );
+}
+
+if ( ! defined( 'BPLOCK_PLUGIN_URL' ) ) {
+	define( 'BPLOCK_PLUGIN_URL', plugin_dir_url(__FILE__) );
+}
+
+if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
+	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
+}
+
+/**
+ * The code that runs during plugin activation.
+ * This action is documented in includes/class-bp-lock-activator.php
+ */
+function activate_bp_lock() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock-activator.php';
+	Bp_Lock_Activator::activate();
+}
+
+/**
+ * The code that runs during plugin deactivation.
+ * This action is documented in includes/class-bp-lock-deactivator.php
+ */
+function deactivate_bp_lock() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock-deactivator.php';
+	Bp_Lock_Deactivator::deactivate();
+}
+
+register_activation_hook( __FILE__, 'activate_bp_lock' );
+register_deactivation_hook( __FILE__, 'deactivate_bp_lock' );
+
+/**
+ * Begins execution of the plugin.
+ *
+ * Since everything within the plugin is registered via hooks,
+ * then kicking off the plugin from this point in the file does
+ * not affect the page life cycle.
+ *
+ * @since    1.0.0
+ */
+function run_bp_lock() {
+	/**
+	 * The core plugin class that is used to define internationalization,
+	 * admin-specific hooks, and public-facing site hooks.
+	 */
+	require plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock.php';
+	$plugin = new Bp_Lock();
+	$plugin->run();
+
+}
+
+
+/**
+ * Actions performed on hook: plugins loaded.
+ */
+add_action( 'plugins_loaded', 'bplock_plugin_init' );
+function bplock_plugin_init() {
+	run_bp_lock();
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bplock_plugin_links' );
+}
+
+function bplock_plugin_links( $links ) {
+	$bplock_links = array(
+		'<a href="' . admin_url( 'options-general.php?page=bp-lock' ) . '">' . __( 'Settings', BPLOCK_TEXT_DOMAIN ) . '</a>',
+		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . __( 'Go for any custom development.', BPLOCK_TEXT_DOMAIN ) . '">' . __( 'Support', BPLOCK_TEXT_DOMAIN ) . '</a>'
+	);
+	return array_merge( $links, $bplock_links );
 }
