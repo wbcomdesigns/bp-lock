@@ -6,6 +6,9 @@ $bp_components = array(
 	'groups'	=> __( 'Groups', BPLOCK_TEXT_DOMAIN ),
 	'activity'	=> __( 'Site Wide Activity', BPLOCK_TEXT_DOMAIN )
 );
+if( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
+	$bp_components['blogs'] = __( 'Blogs (Sites)', BPLOCK_TEXT_DOMAIN );
+}
 ?>
 <form action="" method="POST">
 	<div class="wrap">

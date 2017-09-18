@@ -13,7 +13,18 @@ $locked_content			= $bplock->locked_content;
 			<table class="form-table">
 				<tbody>
 					<!-- LOCK BP COMPONENTS, IF BP ACTIVE -->
-					<?php if( BPLOCK_IS_BP_ACTIVE ) {?>
+					<?php if( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {?>
+						<tr>
+							<th scope="row"><label for="bplock-bp-components"><?php _e( 'Lock BuddyPress Components', BPLOCK_TEXT_DOMAIN );?></label></th>
+							<td>
+								<label class="switch">
+									<input type="checkbox" id="bplock-bp-components" name="bplock-bp-components" <?php echo $lock_bp_components;?>>
+									<span class="slider round"></span>
+								</label>
+								<p class="description"><?php _e( 'Switch this on, if you want to lock BuddyPress Components.', BPLOCK_TEXT_DOMAIN );?></p>
+							</td>
+						</tr>
+					<?php } elseif( BPLOCK_IS_BP_ACTIVE ) {?>
 						<tr>
 							<th scope="row"><label for="bplock-bp-components"><?php _e( 'Lock BuddyPress Components', BPLOCK_TEXT_DOMAIN );?></label></th>
 							<td>

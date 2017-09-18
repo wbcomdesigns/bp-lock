@@ -284,9 +284,12 @@ class Bp_Lock_Admin {
 	 * CPT Tab
 	 */
 	public function bplock_cpt_settings() {
-		$this->plugin_settings_tabs[ 'custom-post-types' ] = __( 'Custom Post Types', BPLOCK_TEXT_DOMAIN );
-		register_setting( 'custom-post-types', 'custom-post-types' );
-		add_settings_section( 'custom-post-types-section', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
+		global $bplock;
+		if( $bplock->lock_cpt == 'yes' ) {
+			$this->plugin_settings_tabs[ 'custom-post-types' ] = __( 'Custom Post Types', BPLOCK_TEXT_DOMAIN );
+			register_setting( 'custom-post-types', 'custom-post-types' );
+			add_settings_section( 'custom-post-types-section', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
+		}
 	}
 
 	/**
@@ -302,9 +305,12 @@ class Bp_Lock_Admin {
 	 * WP Pages Tab
 	 */
 	public function bplock_wp_pages_settings() {
-		$this->plugin_settings_tabs[ 'pages' ] = __( 'Pages', BPLOCK_TEXT_DOMAIN );
-		register_setting( 'pages', 'pages' );
-		add_settings_section( 'pages-section', ' ', array( &$this, 'bplock_wp_pages_settings_content' ), 'pages' );
+		global $bplock;
+		if( $bplock->lock_wp_pages == 'yes' ) {
+			$this->plugin_settings_tabs[ 'pages' ] = __( 'Pages', BPLOCK_TEXT_DOMAIN );
+			register_setting( 'pages', 'pages' );
+			add_settings_section( 'pages-section', ' ', array( &$this, 'bplock_wp_pages_settings_content' ), 'pages' );
+		}
 	}
 
 	/**

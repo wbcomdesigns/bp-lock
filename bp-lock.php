@@ -48,6 +48,26 @@ if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
 	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
 }
 
+if ( !defined( 'BP_ENABLE_MULTIBLOG' ) ) {
+	define( 'BP_ENABLE_MULTIBLOG', false );
+}
+if ( !defined( 'BP_ROOT_BLOG' ) ) {
+	define( 'BP_ROOT_BLOG', 1 );
+}
+
+if ( ! defined( 'BPLOCK_IS_MULTISITE' ) ) {
+	define( 'BPLOCK_IS_MULTISITE', is_multisite() );
+}
+
+if ( BPLOCK_IS_MULTISITE ) {
+	// Makes sure the plugin is defined before trying to use it
+	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+		require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
+	}
+}
+if ( ! defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) ) {
+	define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network('buddypress/bp-loader.php') );
+}
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-bp-lock-activator.php

@@ -188,7 +188,7 @@ class Bp_Lock {
 		$this->loader->add_filter( 'page_template', $plugin_public, 'bplock_lock_pages' );
 		$this->loader->add_filter( 'archive_template', $plugin_public, 'bplock_lock_cpts' );
 		$this->loader->add_filter( 'single_template', $plugin_public, 'bplock_lock_cpt_single' );
-		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 10, 2 );
+		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 999, 2 );
 		$this->loader->add_shortcode( 'bplock_login_form', $plugin_public, 'bplock_login_form_template' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_register', $plugin_public, 'bplock_register' );
