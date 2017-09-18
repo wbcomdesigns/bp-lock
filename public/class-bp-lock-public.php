@@ -60,8 +60,10 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_styles() {
-		if( basename( get_page_template() ) == 'bplock-locked-content-template.php' ) {
-			wp_enqueue_style( $this->plugin_name.'-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/fontawesome.min.css' );
+		$bp_template = basename( apply_filters( 'bp_located_template', $template, $filtered_templates ) );
+		$pg_template = basename( get_page_template() );
+		if( $pg_template == 'bplock-locked-content-template.php' || $bp_template == 'bplock-locked-content-template.php' ) {
+			wp_enqueue_style( $this->plugin_name.'-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/font-awesome.min.css' );
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-public.css' );
 		}
 
@@ -73,7 +75,9 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_scripts() {
-		if( basename( get_page_template() ) == 'bplock-locked-content-template.php' ) {
+		$bp_template = basename( apply_filters( 'bp_located_template', $template, $filtered_templates ) );
+		$pg_template = basename( get_page_template() );
+		if( $pg_template == 'bplock-locked-content-template.php' || $bp_template == 'bplock-locked-content-template.php' ) {
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-public.js', array( 'jquery' ) );
 			wp_localize_script(
 				$this->plugin_name,
