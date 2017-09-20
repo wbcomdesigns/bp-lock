@@ -8,14 +8,13 @@ Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-This plugin creates a locking panel for admin users where they can lock certain parts of their wordpress site for loggedout users.
+BuddyPress Lock allows the site owner to lock the different BuddyPress components on the site for non-logged in users and it also gives options to lockdown custom post-type, pages also.
 
 == Description ==
 
-This plugin basically allows the administrator to lock the certain parts of their site. The categories allows to lock include, BuddyPress Components, WordPress Pages, Custom Post Types. You can set the locked content which will be displayed on the locked page.
+BuddyPress Lock basically allows the administrator to lock the certain parts of their site. It help to create private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content which will be displayed on the locked page.
 The user will need to login / register to view the locked content.
 
-The login form that appears on the locked content page appears by a shortcode: [bplock_login_form]
 If you need additional help you can contact us for [Custom Development](https://wbcomdesigns.com/contact/).
 
 == Installation ==
@@ -31,8 +30,11 @@ This plugin requires no plugin. Although it supports BuddyPress features to be l
 
 == Screenshots ==
 
-1. This screen shot shows the plugin general settings and corresponds to screenshot-1.(png|jpg|jpeg|gif).
-2. This screen shot shows the locked content and corresponds to screenshot-2.(png|jpg|jpeg|gif).
+1. This screen shot shows the plugin general settings to screenshot-1.(png|jpg|jpeg|gif).
+2. This screen shot shows the BuddyPress Component options to screenshot-2.(png|jpg|jpeg|gif).
+3. This screen shot shows the Custom Post Type options to screenshot-3.(png|jpg|jpeg|gif).
+4. This screen shot shows the pages List options to screenshot-4.(png|jpg|jpeg|gif).
+5. This screen shot shows the locked pages layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
 
