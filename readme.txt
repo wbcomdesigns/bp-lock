@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: buddypress, lock, privacy
 Requires at least: 3.0.1
-Tested up to: 3.4
-Stable tag: 1.0.0
+Tested up to: 4.8.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,5 +42,10 @@ This plugin requires no plugin. Although it supports BuddyPress features to be l
 = 1.0.1 =
 * Updated Labels.
 
-= 1.0.0 =
+= 1.0.2 =
 * Changed admin settings UI and a login/register form on the locked content template.
+
+= 1.0.3 =
+* Plugin code structure changed
+* Added Multisite support
+* Lock Template file update
