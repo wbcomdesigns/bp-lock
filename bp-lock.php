@@ -64,10 +64,12 @@ if ( BPLOCK_IS_MULTISITE ) {
 	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
 		require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
 	}
+
+	if ( ! defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) ) {
+		define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network('buddypress/bp-loader.php') );
+	}
 }
-if ( ! defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) ) {
-	define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network('buddypress/bp-loader.php') );
-}
+
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-bp-lock-activator.php
