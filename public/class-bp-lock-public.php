@@ -60,6 +60,8 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_styles() {
+		$template = '';
+		$filtered_templates = array();
 		$bp_template = basename( apply_filters( 'bp_located_template', $template, $filtered_templates ) );
 		$pg_template = basename( get_page_template() );
 		if( $pg_template == 'bplock-locked-content-template.php' || $bp_template == 'bplock-locked-content-template.php' ) {
@@ -75,6 +77,8 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_scripts() {
+		$template = '';
+		$filtered_templates = array();
 		$bp_template = basename( apply_filters( 'bp_located_template', $template, $filtered_templates ) );
 		$pg_template = basename( get_page_template() );
 		if( $pg_template == 'bplock-locked-content-template.php' || $bp_template == 'bplock-locked-content-template.php' ) {
