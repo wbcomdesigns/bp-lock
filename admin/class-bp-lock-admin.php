@@ -79,7 +79,6 @@ class Bp_Lock_Admin {
 		if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
 			$this->bplock_save_bp_components_settings();
 		}
-
 	}
 
 	/**

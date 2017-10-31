@@ -124,11 +124,11 @@ class Bp_Lock_Globals {
 	private function setup_plugin_global() {
 		global $bplock;
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
+		
 		$this->lock_bp_components = 'no';
-		if( !empty( $bplock_general_settings['lock_bp_components'] ) ) {
+		if( !empty( $bplock_general_settings['lock_bp_components'] ) && BPLOCK_IS_BP_ACTIVE ) {
 			$this->lock_bp_components = $bplock_general_settings['lock_bp_components'];
 		}
-
 		$this->lock_wp_pages = 'no';
 		if( !empty( $bplock_general_settings['lock_wp_pages'] ) ) {
 			$this->lock_wp_pages = $bplock_general_settings['lock_wp_pages'];

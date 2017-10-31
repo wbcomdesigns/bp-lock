@@ -12,7 +12,7 @@ foreach( $pages as $page ) {
 }
 foreach( $wp_pages as $pgid => $pg_title ) {
 	if( $bp_pages && in_array( $pgid, $bp_pages ) ) {
-		unset( $wp_pages[$pgid] );
+//		unset( $wp_pages[$pgid] );
 	}
 }
 ?>

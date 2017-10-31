@@ -79,7 +79,6 @@ class Bp_Lock {
 		$this->define_admin_hooks();
 		$this->define_globals();
 		$this->define_public_hooks();
-
 	}
 
 	/**
@@ -129,7 +128,6 @@ class Bp_Lock {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-bp-lock-public.php';
 
 		$this->loader = new Bp_Lock_Loader();
-
 	}
 
 	/**
@@ -146,7 +144,6 @@ class Bp_Lock {
 		$plugin_i18n = new Bp_Lock_i18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -169,7 +166,6 @@ class Bp_Lock {
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_cpt_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_wp_pages_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_support' );
-
 	}
 
 	/**
@@ -182,17 +178,16 @@ class Bp_Lock {
 	private function define_public_hooks() {
 
 		$plugin_public = new Bp_Lock_Public( $this->get_plugin_name(), $this->get_version() );
-
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_scripts' );
-		$this->loader->add_filter( 'page_template', $plugin_public, 'bplock_lock_pages' );
-		$this->loader->add_filter( 'archive_template', $plugin_public, 'bplock_lock_cpts' );
-		$this->loader->add_filter( 'single_template', $plugin_public, 'bplock_lock_cpt_single' );
+		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages' );
+		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_cpts' );
+		$this->loader->add_filter( 'single_template', $plugin_public, 'bplock_lock_cpt_single', 999 );
 		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 999, 2 );
 		$this->loader->add_shortcode( 'bplock_login_form', $plugin_public, 'bplock_login_form_template' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_register', $plugin_public, 'bplock_register' );
-		
+		$this->loader->add_filter( 'pre_get_posts', $plugin_public, 'bplock_exclude_search' );
 	}
 
 	/**
