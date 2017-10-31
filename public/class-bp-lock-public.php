@@ -136,7 +136,7 @@ class Bp_Lock_Public {
 				}
 			}
 		}
-
+		$new_cpts = array();
 		if ( !empty( $match_cpt ) && !empty( $cpts ) ) {
 			foreach ( $cpts as $key => $cpt ) {
 				if ( !in_array( $cpt, $match_cpt ) ) {
