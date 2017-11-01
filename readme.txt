@@ -1,83 +1,79 @@
-=== BuddyPress Check-ins ===
+=== BuddyPress Lock ===
 Contributors: wbcomdesigns
-Donate link: https://wbcomdesigns.com/donate/
-Tags: buddypress, check-ins , BuddyPress Location, update check-ins, location
-Requires at least: 3.0.1
-Tested up to: 4.8.2
-Stable tag: 1.0.5
+Donate link: https://wbcomdesigns.com/contact/
+Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
+Requires at least: 4.0
+Tested up to: 4.8.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
+BuddyPress Lock allows the site owner to lock the different BuddyPress components on the site for non-logged in users and it also gives options to lockdown custom post-type, pages also.
+
 == Description ==
 
-This plugin allows BuddyPress members to check-in while doing post update, just like other social sites, you can add places where you visited.
+BuddyPress Lock basically allows the administrator to lock the certain parts of their site. It help to create private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content which will be displayed on the locked page.
+The user will need to login / register to view the locked content.
 
-Google Place API key is required for it, You can create your key from [Google Place Web Service Documentation](https://developers.google.com/places/web-service/) link.
-
-This plugin also provides to select place types for your members, like if you are foodies you can select food-related place type and your members will able to post food-related places on your website activity stream. In the same way, you can select autocomplete box if you want to automatically fill up the location by google map API on member activity page.Both the options will show you a google map on frontend if you type and select a location either in autocomplete box or in place types list. Also, the plugin provides an x-profile field to set location at BuddyPress profile page.
-
-It will also show a google map for all the activity posts that has a location. If you need additional help you can contact us for [Wbcom Designs](https://wbcomdesigns.com/hire-us/).
+If you need additional help you can contact [Wbcom Designs](https://wbcomdesigns.com/contact/).
 
 == Installation ==
 
-1. Upload the entire bp-check-in folder to the /wp-content/plugins/ directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
+1. Upload `bp-lock` to the `/wp-content/plugins/` directory
+2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Frequently Asked Questions ==
 
-= Does This plugin requires BuddyPress? =
+= Is this plugin requires another plugin? =
+This plugin does not require any specific plugin. Although this plugin supports BuddyPress, if active.
 
-Yes, It needs you to have BuddyPress installed and activated.
+= What does this plugin work? =
+This plugin allows the site administrator to secure components of BuddyPress (if active), WordPress pages, custom post types from non-logged-in users. You can lockdown WordPress Pages, any Custom Post Type and any BuddyPress Component and can have some content displayed like if you want to show any shortcode content or any simple message.
 
-= What is the use of API Key option provided in general settings section? =
+= Why BuddyPress components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate? =
+These setting tabs will be displayed after enable Lock option in general tab in plugin setting page.
 
-With the help of Google Places API Key, a user can check-in with places autocomplete while updating post in BuddyPress and list checked in a location in google map.
+= If user locked BuddyPress 'groups' component, what will be happen? =
+If the user will lock BuddyPress 'groups' component, then groups page will not display groups list and restrict access on the single group page too and show content which will be set by admin in Locked Content.
 
-= How can we add a place when updating post? =
+= If user locked BuddyPress 'members' component, what will be happen? =
+If the user will lock BuddyPress 'members' component, then groups page will not display members list and restrict access on the single member page too and show content which will be set by admin in 'Locked Content'.
 
-Just go to your profile section where you can update post, if you have checked place types option in check in setting where you can see a map marker icon clicking on which you can add your checked-in place but if you have checked autocomplete option then there you can see an auto-complete text box where you can type and select any location or place. After selection of any place, you can see a google map below it.
+= In any archive page locked page content will display or not? =
+No, archive page will not be displayed any content of the locked page.
 
-= Where can I see all check-ins activity? =
+= When we search anything related to locked component and page, it's content will be displayed or not? =
+No, it's content will not be displayed in search content if related page or component already blocked.
 
-Check-ins filter option is provided in BuddyPress filter drop-down option to list all check-ins activity.
-
-= Where can I see favorite locations? =
-
-All favorite locations are listed under Check-ins tab at BuddyPress profile page.
-
-= How to set location at profile page? =
-
-The plugin provides x-profile location field to set location at BuddyPress edit profile page.
-
-= How to go for any custom development? =
-
-If you need additional help you can contact us for <a href="https://wbcomdesigns.com/contact/" target="_blank" title="Wbcom Designs">Wbcom Designs</a>.
-
-
+= Can we access single page of locked custom post type? =
+We can't access single page of locked custom post type.
 
 == Screenshots ==
-1. screenshot-1 - shows the general settings in the plugin.
-2. screenshot-2 - shows the support section in the plugin.
-3. screenshot-3 - shows the front end panel, to check-ins by autocomplete.
-4. screenshot-4 - shows the posted activity update using check-ins by autocomplete.
-5. screenshot-5 - shows the front end panel, to check-ins by place types.
-6. screenshot-6 - shows the member profile, showing favorite locations.
-7. screenshot-7 - shows the edit profile page, to set location using the x-profile field.
-8. screenshot-8 - shows the profile page, showing location set by x-profile field.
+
+1. This screenshot shows the plugin general settings to screenshot-1.(png|jpg|jpeg|gif).
+2. This screenshot shows the BuddyPress Component options setting to screenshot-2.(png|jpg|jpeg|gif).
+3. This screenshot shows the Custom Post Type options setting to screenshot-3.(png|jpg|jpeg|gif).
+4. This screenshot shows the pages List options setting to screenshot-4.(png|jpg|jpeg|gif).
+5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
-= 1.0.0 =
-* Initial release.
-= 1.0.1 =
-Improved documentation and default Place type selection option
-= 1.0.2 =
-Fixed Map Linking in activity for specific location
+
+= 1.0.4 =
+* Fix - Lock custom post type.
+* Enhancement - Locked page not be display in archive.
+* Enhancement - Locked component and page will not be display in searched content.
+* Enhancement - Lock component single page if the component is blocked.
+
 = 1.0.3 =
-Location selection fixes
-= 1.0.4 = 
-Dual File Fixes
-= 1.0.5 =
-A New option autocomplete is added in check-ins plugin setting. Now you can check either autocomplete or place types options. 
-If you check autocomplete, a autocomplete text box will be shown at the top of the page under textarea on member activity page where you can type and select any location from the list.
-Now all activity posts which have any place or location a google map will be shown below them to point that particular place.
-A new x-profile location field is added at BuddyPress profile page from where a user can set location.
+* Plugin code structure changed
+* Added Multisite support
+* Lock Template file update
+
+= 1.0.2 =
+* Changed admin settings UI and a login/register form on the locked content template.
+
+= 1.0.1 =
+* Updated Labels.
+
+= 1.0.0 =
+* first version.
