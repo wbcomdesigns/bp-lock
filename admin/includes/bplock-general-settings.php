@@ -63,11 +63,11 @@ $locked_content			= $bplock->locked_content;
 
 					<!-- DISPLAY CONTENT -->
 					<tr>
-						<th scope="row"><label for="bplock-display-content"><?php _e( 'Locked Content', BPLOCK_TEXT_DOMAIN );?></label></th>
+						<th scope="row"><label for="bplock-display-content"><?php _e( 'Custom restriction message', BPLOCK_TEXT_DOMAIN );?></label></th>
 						<td>
 							<?php $options = array( 'textarea_rows' => 5 );?>
 							<?php wp_editor( $locked_content, 'bplock-locked-content', $options );?>
-							<p class="description"><?php _e( 'This content will be displayed on the locked page.', BPLOCK_TEXT_DOMAIN );?></p>
+							<p class="description"><?php _e( 'Above message will be displayed on the protected pages.', BPLOCK_TEXT_DOMAIN );?></p>
 						</td>
 					</tr>
 					
