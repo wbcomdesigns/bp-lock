@@ -46,7 +46,7 @@ msgid "General"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:267
-msgid "BP Components"
+msgid "BuddyPress components"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:288 admin/includes/bplock-cpt-settings.php:16
@@ -191,7 +191,7 @@ msgstr ""
 
 #: admin/includes/bplock-support.php:31
 msgid ""
-"Why BP Components setting tab, Custom Post Type setting tab and Page setting "
+"Why BuddyPress components setting tab, Custom Post Type setting tab and Page setting "
 "tab not displayed in plugin settings after plugin activate?"
 msgstr ""
 

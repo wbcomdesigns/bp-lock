@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 			<div class="bplock-admin-row">
 				<div>
-					<button class="bplock-accordion"><?php _e( 'Why BP Components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate?', BPLOCK_TEXT_DOMAIN );?></button>
+					<button class="bplock-accordion"><?php _e( 'Why BuddyPress Components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate?', BPLOCK_TEXT_DOMAIN );?></button>
 					<div class="panel">
 						<p><?php _e( 'These setting tabs will be displayed after enable Lock option in general tab in plugin setting page.', BPLOCK_TEXT_DOMAIN );?></p>
 					</div>
@@ -88,9 +88,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 			<div class="bplock-admin-row">
 				<div>
-					<button class="bplock-accordion"><?php _e( 'Where do I ask for support?', BPLOCK_TEXT_DOMAIN );?></button>
+					<button class="bplock-accordion"><?php _e( 'How to contact support?', BPLOCK_TEXT_DOMAIN );?></button>
 					<div class="panel">
-						<p><?php _e( 'Please visit ', BPLOCK_TEXT_DOMAIN ); ?><a href="http://wbcomdesigns.com/contact" rel="nofollow" target="_blank"><?php _e( 'Wbcom Designs ', BPLOCK_TEXT_DOMAIN ); ?></a><?php _e( 'for any query related to plugin and BuddyPress. ', BPLOCK_TEXT_DOMAIN ); ?></p>
+						<p><?php _e( 'Please submit details at ', BPLOCK_TEXT_DOMAIN ); ?><a href="http://wbcomdesigns.com/contact" rel="nofollow" target="_blank"><?php _e( 'Wbcom Designs', BPLOCK_TEXT_DOMAIN ); ?></a> <?php _e( 'for any query related to the plugin and BuddyPress. ', BPLOCK_TEXT_DOMAIN ); ?></p>
 					</div>
 				</div>
 			</div>

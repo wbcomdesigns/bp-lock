@@ -1,7 +1,7 @@
 === BuddyPress Lock ===
 Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
-Tags: buddypress, lock, privacy
+Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
 Tested up to: 4.8.3
 Stable tag: 1.0.4
@@ -15,7 +15,7 @@ BuddyPress Lock allows the site owner to lock the different BuddyPress component
 BuddyPress Lock basically allows the administrator to lock the certain parts of their site. It help to create private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content which will be displayed on the locked page.
 The user will need to login / register to view the locked content.
 
-If you need additional help you can contact us for [Custom Development](https://wbcomdesigns.com/contact/).
+If you need additional help you can contact [Wbcom Designs](https://wbcomdesigns.com/contact/).
 
 == Installation ==
 
@@ -30,7 +30,7 @@ This plugin does not require any specific plugin. Although this plugin supports 
 = What does this plugin work? =
 This plugin allows the site administrator to secure components of BuddyPress (if active), WordPress pages, custom post types from non-logged-in users. You can lockdown WordPress Pages, any Custom Post Type and any BuddyPress Component and can have some content displayed like if you want to show any shortcode content or any simple message.
 
-= Why BP Components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate? =
+= Why BuddyPress components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate? =
 These setting tabs will be displayed after enable Lock option in general tab in plugin setting page.
 
 = If user locked BuddyPress 'groups' component, what will be happen? =
@@ -77,7 +77,3 @@ We can't access single page of locked custom post type.
 
 = 1.0.0 =
 * first version.
-
-
-
-

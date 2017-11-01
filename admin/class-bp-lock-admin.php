@@ -51,7 +51,7 @@ class Bp_Lock_Admin {
 
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
-		
+
 		/**
 		 * Save General Settings
 		 */
@@ -183,7 +183,7 @@ class Bp_Lock_Admin {
 	}
 
 	/**
-	 * Actions performed to save bp components settings of the plugin
+	 * Actions performed to save BuddyPress components settings of the plugin
 	 */
 	public function bplock_save_bp_components_settings() {
 		$locked_bp_components = array();
@@ -218,12 +218,12 @@ class Bp_Lock_Admin {
 				<div class="bplock-extra-actions">
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php _e( 'Email Support', BPLOCK_TEXT_DOMAIN )?></button>
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php _e( 'User Manual', BPLOCK_TEXT_DOMAIN )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php _e( 'Rate Us on WordPress.org', BPLOCK_TEXT_DOMAIN )?></button>
+					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php _e( 'Please rate the plugin on WordPress.org', BPLOCK_TEXT_DOMAIN )?></button>
 				</div>
 			</div>
 			<?php $this->bplock_plugin_settings_tabs();?>
 			<?php do_settings_sections( $tab );?>
-		</div> 
+		</div>
 		<?php
 	}
 
@@ -259,19 +259,19 @@ class Bp_Lock_Admin {
 	}
 
 	/**
-	 * BP Components Tab
+	 * BuddyPress Components Tab
 	 */
 	public function bplock_bp_components_settings() {
 		global $bplock;
 		if( $bplock->lock_bp_components == 'yes' ) {
-			$this->plugin_settings_tabs[ 'bp-components' ] = __( 'BP Components', BPLOCK_TEXT_DOMAIN );
+			$this->plugin_settings_tabs[ 'bp-components' ] = __( 'BuddyPress Components', BPLOCK_TEXT_DOMAIN );
 			register_setting( 'bp-components', 'bp-components' );
 			add_settings_section( 'bp-components-section', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
 		}
 	}
 
 	/**
-	 * BP Components Tab Content
+	 * BuddyPress Components Tab Content
 	 */
 	public function bplock_bp_components_settings_content() {
 		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php' ) ) {

@@ -23,7 +23,7 @@ $cpts	 = get_post_types( $args, 'objects' );
 									<?php } ?>
 								<?php } ?>
 							</select>
-							<p class="description"><?php _e( 'Select the custom post types that you wish to get locked for loggedout users.', BPLOCK_TEXT_DOMAIN ); ?></p>
+							<p class="description"><?php _e( 'Select the custom post types that you wish to restrict access for logged out users.', BPLOCK_TEXT_DOMAIN ); ?></p>
 						</td>
 					</tr>
 				</tbody>

@@ -12,7 +12,7 @@ $locked_content			= $bplock->locked_content;
 		<div class='bplock-general-settings-container'>
 			<table class="form-table">
 				<tbody>
-					<!-- LOCK BP COMPONENTS, IF BP ACTIVE -->
+					<!-- LOCK BuddyPress COMPONENTS, IF BP ACTIVE -->
 					<?php if( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {?>
 						<tr>
 							<th scope="row"><label for="bplock-bp-components"><?php _e( 'Lock BuddyPress Components', BPLOCK_TEXT_DOMAIN );?></label></th>
@@ -21,7 +21,7 @@ $locked_content			= $bplock->locked_content;
 									<input type="checkbox" id="bplock-bp-components" name="bplock-bp-components" <?php echo $lock_bp_components;?>>
 									<span class="slider round"></span>
 								</label>
-								<p class="description"><?php _e( 'Switch this on, if you want to lock BuddyPress Components.', BPLOCK_TEXT_DOMAIN );?></p>
+								<p class="description"><?php _e( 'Switch above option on, if you want to restrict access for BuddyPress Components.', BPLOCK_TEXT_DOMAIN );?></p>
 							</td>
 						</tr>
 					<?php } elseif( BPLOCK_IS_BP_ACTIVE ) {?>
@@ -32,7 +32,7 @@ $locked_content			= $bplock->locked_content;
 									<input type="checkbox" id="bplock-bp-components" name="bplock-bp-components" <?php echo $lock_bp_components;?>>
 									<span class="slider round"></span>
 								</label>
-								<p class="description"><?php _e( 'Switch this on, if you want to lock BuddyPress Components.', BPLOCK_TEXT_DOMAIN );?></p>
+								<p class="description"><?php _e( 'Switch above option on, if you want to to restrict access BuddyPress Components.', BPLOCK_TEXT_DOMAIN );?></p>
 							</td>
 						</tr>
 					<?php }?>
@@ -45,7 +45,7 @@ $locked_content			= $bplock->locked_content;
 								<input type="checkbox" id="bplock-custom-post-types" name="bplock-custom-post-types" <?php echo $lock_cpt;?>>
 								<span class="slider round"></span>
 							</label>
-							<p class="description"><?php _e( 'Switch this on, if you want to lock Custom Post Types.', BPLOCK_TEXT_DOMAIN );?></p>
+							<p class="description"><?php _e( 'Switch above option on, if you want to restrict access for Custom Post Types.', BPLOCK_TEXT_DOMAIN );?></p>
 						</td>
 					</tr>
 
@@ -57,7 +57,7 @@ $locked_content			= $bplock->locked_content;
 								<input type="checkbox" id="bplock-pages" name="bplock-pages" <?php echo $lock_wp_pages;?>>
 								<span class="slider round"></span>
 							</label>
-							<p class="description"><?php _e( 'Switch this on, if you want to lock WordPress Pages.', BPLOCK_TEXT_DOMAIN );?></p>
+							<p class="description"><?php _e( 'Switch above option on, if you want to restrict access for WordPress Pages.', BPLOCK_TEXT_DOMAIN );?></p>
 						</td>
 					</tr>
 

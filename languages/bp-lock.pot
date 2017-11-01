@@ -1,20 +1,25 @@
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: BuddyPress Lock 1.0.4\n"
-"POT-Creation-Date: 2017-10-31 12:38+0530\n"
-"PO-Revision-Date: 2017-10-31 12:38+0530\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: BuddyPress Lock\n"
+"POT-Creation-Date: 2017-11-01 23:02+0530\n"
+"PO-Revision-Date: 2017-11-01 23:02+0530\n"
 "Last-Translator: \n"
-"Language-Team: wbcomdesigns\n"
-"Language: en_US\n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.0.1\n"
 "X-Poedit-Basepath: ..\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bp-lock.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_x;_e\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: admin/class-bp-lock-admin.php:146 admin/class-bp-lock-admin.php:163
 #: admin/class-bp-lock-admin.php:180 admin/class-bp-lock-admin.php:197
@@ -25,6 +30,7 @@ msgstr ""
 msgid "BuddyPress Lock Settings"
 msgstr ""
 
+#. Plugin Name of the plugin/theme
 #: admin/class-bp-lock-admin.php:206 admin/class-bp-lock-admin.php:217
 msgid "BuddyPress Lock"
 msgstr ""
@@ -38,7 +44,7 @@ msgid "User Manual"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:221
-msgid "Rate Us on WordPress.org"
+msgid "Please rate the plugin on WordPress.org"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:247
@@ -46,7 +52,8 @@ msgid "General"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:267
-msgid "BP Components"
+#: admin/includes/bplock-bp-components-settings.php:23
+msgid "BuddyPress Components"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:288 admin/includes/bplock-cpt-settings.php:16
@@ -81,19 +88,15 @@ msgstr ""
 msgid "BuddyPress Components Settings"
 msgstr ""
 
-#: admin/includes/bplock-bp-components-settings.php:23
-msgid "BuddyPress Components"
-msgstr ""
-
 #: admin/includes/bplock-bp-components-settings.php:33
 msgid ""
-"Select the buddypress components that you wish to get locked for loggedout "
-"users."
+"Select the buddypress components that you wish to restrict access for logged "
+"out users."
 msgstr ""
 
 #: admin/includes/bplock-bp-components-settings.php:40
 #: admin/includes/bplock-cpt-settings.php:33
-#: admin/includes/bplock-general-settings.php:78
+#: admin/includes/bplock-general-settings.php:82
 #: admin/includes/bplock-pages-settings.php:44
 msgid "Save Changes"
 msgstr ""
@@ -104,7 +107,8 @@ msgstr ""
 
 #: admin/includes/bplock-cpt-settings.php:26
 msgid ""
-"Select the custom post types that you wish to get locked for loggedout users."
+"Select the custom post types that you wish to restrict access for logged out "
+"users."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:11
@@ -117,8 +121,15 @@ msgid "Lock BuddyPress Components"
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:24
+msgid ""
+"Switch above option on, if you want to restrict access for BuddyPress "
+"Components."
+msgstr ""
+
 #: admin/includes/bplock-general-settings.php:35
-msgid "Switch this on, if you want to lock BuddyPress Components."
+msgid ""
+"Switch above option on, if you want to to restrict access BuddyPress "
+"Components."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:42
@@ -126,7 +137,8 @@ msgid "Lock Custom Post Types"
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:48
-msgid "Switch this on, if you want to lock Custom Post Types."
+msgid ""
+"Switch above option on, if you want to restrict access for Custom Post Types."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:54
@@ -134,15 +146,23 @@ msgid "Lock Pages"
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:60
-msgid "Switch this on, if you want to lock WordPress Pages."
+msgid ""
+"Switch above option on, if you want to restrict access for WordPress Pages."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:66
-msgid "Locked Content"
+msgid "Custom restriction message"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:70
-msgid "This content will be displayed on the locked page."
+#: admin/includes/bplock-general-settings.php:71
+#: public/class-bp-lock-public.php:223
+msgid ""
+"Hey Member! Thanks for checking this page out -- however, it’s restricted to "
+"logged members only. If you’d like to access it, please login to the website."
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:74
+msgid "Above message will be displayed on the protected pages."
 msgstr ""
 
 #: admin/includes/bplock-pages-settings.php:21
@@ -191,8 +211,8 @@ msgstr ""
 
 #: admin/includes/bplock-support.php:31
 msgid ""
-"Why BP Components setting tab, Custom Post Type setting tab and Page setting "
-"tab not displayed in plugin settings after plugin activate?"
+"Why BuddyPress Components setting tab, Custom Post Type setting tab and Page "
+"setting tab not displayed in plugin settings after plugin activate?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:33
@@ -252,19 +272,20 @@ msgid ""
 msgstr ""
 
 #: admin/includes/bplock-support.php:91
-msgid "Where do I ask for support?"
+msgid "How to contact support?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:93
-msgid "Please visit "
+msgid "Please submit details at "
+msgstr ""
+
+#. Author of the plugin/theme
+#: admin/includes/bplock-support.php:93
+msgid "Wbcom Designs"
 msgstr ""
 
 #: admin/includes/bplock-support.php:93
-msgid "Wbcom Designs "
-msgstr ""
-
-#: admin/includes/bplock-support.php:93
-msgid "for any query related to plugin and BuddyPress. "
+msgid "for any query related to the plugin and BuddyPress. "
 msgstr ""
 
 #: bp-lock.php:126
@@ -275,31 +296,32 @@ msgstr ""
 msgid "Go for any custom development."
 msgstr ""
 
-#: public/class-bp-lock-public.php:226
+#: public/class-bp-lock-public.php:230
 #: public/templates/bplock-login-form.php:14
 #: public/templates/bplock-register-form.php:16
 msgid "Login"
 msgstr ""
 
-#: public/class-bp-lock-public.php:227
+#: public/class-bp-lock-public.php:231
+#: public/templates/bplock-login-form.php:15
 #: public/templates/bplock-register-form.php:15
 msgid "Register"
 msgstr ""
 
-#: public/class-bp-lock-public.php:271
+#: public/class-bp-lock-public.php:275
 msgid "Login successful! Redirecting..."
 msgstr ""
 
-#: public/class-bp-lock-public.php:294
+#: public/class-bp-lock-public.php:298
 msgid "User account already exists with the requested email!"
 msgstr ""
 
-#: public/class-bp-lock-public.php:309
+#: public/class-bp-lock-public.php:313
 msgid "User registered! Logging in..."
 msgstr ""
 
 #: public/templates/bplock-locked-content-template.php:5
-msgid "Locked!"
+msgid "Logged in members only!"
 msgstr ""
 
 #: public/templates/bplock-login-form.php:9
@@ -316,6 +338,15 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
+#: public/templates/bplock-login-form.php:15
+msgid "New to this site?"
+msgstr ""
+
+#: public/templates/bplock-login-form.php:15
+#: public/templates/bplock-register-form.php:16
+msgid "here!"
+msgstr ""
+
 #: public/templates/bplock-register-form.php:12
 msgid "Email"
 msgstr ""
@@ -324,6 +355,13 @@ msgstr ""
 msgid "Already a member?"
 msgstr ""
 
-#: public/templates/bplock-register-form.php:16
-msgid "here!"
+#. Plugin URI of the plugin/theme
+#. Author URI of the plugin/theme
+msgid "http://www.wbcomdesigns.com"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"This plugin allows site administrator to lock certain <strong>WordPress</"
+"strong> and <strong>BuddyPress Components</strong> for non-loggedin users."
 msgstr ""

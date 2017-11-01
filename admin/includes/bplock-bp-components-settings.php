@@ -18,7 +18,7 @@ if ( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
 		<div class='bplock-bp-components-settings-container'>
 			<table class="form-table">
 				<tbody>
-					<!-- BP COMPONENTS LIST -->
+					<!-- BuddyPress COMPONENTS LIST -->
 					<tr>
 						<th scope="row"><label for="bplock-bp-components-list"><?php _e( 'BuddyPress Components', BPLOCK_TEXT_DOMAIN ); ?></label></th>
 						<td>
@@ -30,7 +30,7 @@ if ( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
 									<?php } ?>
 								<?php } ?>
 							</select>
-							<p class="description"><?php _e( 'Select the buddypress components that you wish to get locked for loggedout users.', BPLOCK_TEXT_DOMAIN ); ?></p>
+							<p class="description"><?php _e( 'Select the buddypress components that you wish to restrict access for logged out users.', BPLOCK_TEXT_DOMAIN ); ?></p>
 						</td>
 					</tr>
 				</tbody>

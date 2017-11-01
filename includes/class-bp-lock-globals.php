@@ -32,7 +32,7 @@ class Bp_Lock_Globals {
 	public $version;
 
 	/**
-	 * The variable holds whether to lock bp components or not.
+	 * The variable holds whether to lock BuddyPress components or not.
 	 *
 	 * @since    1.0.0
 	 * @access   public
@@ -86,7 +86,7 @@ class Bp_Lock_Globals {
 	public $locked_pages;
 
 	/**
-	 * The variable holds the array of locked bp components.
+	 * The variable holds the array of locked BuddyPress components.
 	 *
 	 * @since    1.0.0
 	 * @access   public
@@ -124,7 +124,7 @@ class Bp_Lock_Globals {
 	private function setup_plugin_global() {
 		global $bplock;
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
-		
+
 		$this->lock_bp_components = 'no';
 		if( !empty( $bplock_general_settings['lock_bp_components'] ) && BPLOCK_IS_BP_ACTIVE ) {
 			$this->lock_bp_components = $bplock_general_settings['lock_bp_components'];
