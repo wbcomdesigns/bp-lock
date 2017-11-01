@@ -12,5 +12,5 @@
 	<p><input type="text" placeholder="<?php _e( 'Username', BPLOCK_TEXT_DOMAIN );?>" id="bplock-login-username"></p>
 	<p><input type="password" placeholder="<?php _e( 'Password', BPLOCK_TEXT_DOMAIN );?>" id="bplock-login-password"></p>
 	<p><button id="bplock-login-btn"><?php _e( 'Login', BPLOCK_TEXT_DOMAIN );?></button>
-	<p>New to this site? <a href="javascript:void(0);" id="bplock-user-register">Register</a> here!</p>
+	<p><?php _e( 'New to this site?', BPLOCK_TEXT_DOMAIN ); ?> <a href="javascript:void(0);" id="bplock-user-register"><?php _e( 'Register', BPLOCK_TEXT_DOMAIN ); ?></a> <?php _e( 'here!', BPLOCK_TEXT_DOMAIN ); ?></p>
 </div>

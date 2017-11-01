@@ -66,11 +66,15 @@ $locked_content			= $bplock->locked_content;
 						<th scope="row"><label for="bplock-display-content"><?php _e( 'Custom restriction message', BPLOCK_TEXT_DOMAIN );?></label></th>
 						<td>
 							<?php $options = array( 'textarea_rows' => 5 );?>
-							<?php wp_editor( $locked_content, 'bplock-locked-content', $options );?>
+							<?php
+							if ( empty( $locked_content ) ) {
+			            $locked_content = apply_filters( 'bploc_default_locked_message', __( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', BPLOCK_TEXT_DOMAIN ) );
+			        }
+							wp_editor( $locked_content, 'bplock-locked-content', $options );?>
 							<p class="description"><?php _e( 'Above message will be displayed on the protected pages.', BPLOCK_TEXT_DOMAIN );?></p>
 						</td>
 					</tr>
-					
+
 				</tbody>
 			</table>
 			<p class="submit">
