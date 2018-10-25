@@ -218,7 +218,7 @@ class Bp_Lock_Admin {
 				<div class="bplock-extra-actions">
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php esc_html_e( 'Email Support', 'bp-lock' )?></button>
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php esc_html_e( 'User Manual', 'bp-lock' )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php esc_html_e( 'Please rate the plugin on WordPress.org', 'bp-lock' )?></button>ee
+					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php esc_html_e( 'Please rate the plugin on WordPress.org', 'bp-lock' )?></button>
 				</div>
 			</div>
 			<?php $this->bplock_plugin_settings_tabs();?>
