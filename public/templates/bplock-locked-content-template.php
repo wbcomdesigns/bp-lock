@@ -2,7 +2,7 @@
 if( !defined( 'ABSPATH' ) ) exit; //Exit if accessed directly
 global $post;
 get_header();
-$pg_title = __( 'Logged in members only!', BPLOCK_TEXT_DOMAIN );
+$pg_title = __( 'Logged in members only!', 'bp-lock' );
 ?>
 <div class="wrap">
 <div id="primary" class="content-area">

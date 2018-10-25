@@ -123,8 +123,8 @@ function bplock_plugin_init() {
 
 function bplock_plugin_links( $links ) {
 	$bplock_links = array(
-		'<a href="' . admin_url( 'options-general.php?page=bp-lock' ) . '">' . __( 'Settings', BPLOCK_TEXT_DOMAIN ) . '</a>',
-		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . __( 'Go for any custom development.', BPLOCK_TEXT_DOMAIN ) . '">' . __( 'Support', BPLOCK_TEXT_DOMAIN ) . '</a>'
+		'<a href="' . admin_url( 'options-general.php?page=bp-lock' ) . '">' . esc_html__( 'Settings', BPLOCK_TEXT_DOMAIN ) . '</a>',
+		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', BPLOCK_TEXT_DOMAIN ) . '">' . esc_html__( 'Support', BPLOCK_TEXT_DOMAIN ) . '</a>'
 	);
 	return array_merge( $links, $bplock_links );
 }

@@ -12,7 +12,7 @@
 /**
  * The public-facing functionality of the plugin.
  *
- * Defines the plugin name, version, and two examples hooks for how to
+ * Defines the plugin namev, version, and two examples hooks for how to
  * enqueue the public-facing stylesheet and JavaScript.
  *
  * @package    Bp_Lock
@@ -220,15 +220,15 @@ class Bp_Lock_Public {
 		global $bplock;
         $locked_content = $bplock->locked_content;
         if ( empty( $locked_content ) ) {
-            $locked_content = apply_filters( 'bploc_default_locked_message', __( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', BPLOCK_TEXT_DOMAIN ) );
+            $locked_content = apply_filters( 'bploc_default_locked_message', esc_html__( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', 'bp-lock' ) );
         }
 				?>
         <div class="bplock-content"></div>
         <p class="bplock-locked-message"><?php echo $locked_content; ?></p>
 		<div class="bplock-login-form-container">
 			<ul class="bplock-login-shortcode-tabs">
-				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php _e( 'Login', BPLOCK_TEXT_DOMAIN ); ?></li>
-				<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php _e( 'Register', BPLOCK_TEXT_DOMAIN ); ?></li>
+				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php esc_html_e( 'Login', 'bp-lock' ); ?></li>
+				<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php esc_html_e( 'Register', 'bp-lock' ); ?></li>
 			</ul>
 			<div id="tab-login" class="tab-content current">
 				<?php
@@ -272,7 +272,7 @@ class Bp_Lock_Public {
 				$msg			 = $user->get_error_message();
 			} else {
 				$login_success	 = 'yes';
-				$msg			 = __( 'Login successful! Redirecting...', BPLOCK_TEXT_DOMAIN );
+				$msg			 = esc_html__( 'Login successful! Redirecting...', 'bp-lock' );
 			}
 			$response = array(
 				'message'		 => apply_filters( 'bplock_login_success_message', $msg ),
@@ -295,7 +295,7 @@ class Bp_Lock_Public {
 
 			if ( !empty( $user ) ) {
 				$register_success	 = 'no';
-				$msg				 = apply_filters( 'bplock_register_user_already_exists_message', __( 'User account already exists with the requested email!', BPLOCK_TEXT_DOMAIN ) );
+				$msg				 = apply_filters( 'bplock_register_user_already_exists_message', esc_html__( 'User account already exists with the requested email!', 'bp-lock' ) );
 			} else {
 				$user_id		 = wp_create_user( $username, $password, $email );
 				$credentials	 = array(
@@ -310,7 +310,7 @@ class Bp_Lock_Public {
 					$msg				 = $loggedin_user->get_error_message();
 				} else {
 					$register_success	 = 'yes';
-					$msg				 = apply_filters( 'bplock_register_success_message', __( 'User registered! Logging in...', BPLOCK_TEXT_DOMAIN ) );
+					$msg				 = apply_filters( 'bplock_register_success_message', esc_html__( 'User registered! Logging in...', 'bp-lock' ) );
 				}
 			}
 			$response = array(

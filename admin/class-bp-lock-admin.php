@@ -143,13 +143,13 @@ class Bp_Lock_Admin {
 
 		update_option( 'bplock_general_settings', $bplock_general_settings );
 		$success_msg = "<div class='notice updated' id='message'>";
-		$success_msg .= "<p>".__( 'Settings Saved.', BPLOCK_TEXT_DOMAIN )."</p>";
+		$success_msg .= "<p>".esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
 	}
 
 	/**
-	 * Actions performed to save cpt settings of the plugin
+	 * Actions performed to save cpt settings of the plugin.
 	 */
 	public function bplock_save_cpt_settings() {
 		$locked_cpts = array();
@@ -160,7 +160,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings['locked_cpts'] = $locked_cpts;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
 		$success_msg = "<div class='notice updated' id='message'>";
-		$success_msg .= "<p>".__( 'Settings Saved.', BPLOCK_TEXT_DOMAIN )."</p>";
+		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
 	}
@@ -177,7 +177,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings['locked_pages'] = $locked_pages;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
 		$success_msg = "<div class='notice updated' id='message'>";
-		$success_msg .= "<p>".__( 'Settings Saved.', BPLOCK_TEXT_DOMAIN )."</p>";
+		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
 	}
@@ -194,7 +194,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings['locked_bp_components'] = $locked_bp_components;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
 		$success_msg = "<div class='notice updated' id='message'>";
-		$success_msg .= "<p>".__( 'Settings Saved.', BPLOCK_TEXT_DOMAIN )."</p>";
+		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
 	}
@@ -203,7 +203,7 @@ class Bp_Lock_Admin {
 	 * Actions performed to add an admin options page
 	 */
 	public function bplock_add_options_page() {
-		add_options_page( __( 'BuddyPress Lock Settings', BPLOCK_TEXT_DOMAIN ), __( 'BuddyPress Lock', BPLOCK_TEXT_DOMAIN ), 'manage_options', $this->plugin_name, array( $this, 'bplock_options_page_content' ) );
+		add_options_page( esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BuddyPress Lock', 'bp-lock' ), 'manage_options', $this->plugin_name, array( $this, 'bplock_options_page_content' ) );
 	}
 
 	/**
@@ -214,11 +214,11 @@ class Bp_Lock_Admin {
 		?>
 		<div class="wrap">
 			<div class="bplock-header">
-				<h2 class="bplock-plugin-heading"><?php _e( 'BuddyPress Lock', BPLOCK_TEXT_DOMAIN );?></h2>
+				<h2 class="bplock-plugin-heading"><?php esc_html_e( 'BuddyPress Lock', 'bp-lock' );?></h2>
 				<div class="bplock-extra-actions">
-					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php _e( 'Email Support', BPLOCK_TEXT_DOMAIN )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php _e( 'User Manual', BPLOCK_TEXT_DOMAIN )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php _e( 'Please rate the plugin on WordPress.org', BPLOCK_TEXT_DOMAIN )?></button>
+					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php esc_html_e( 'Email Support', 'bp-lock' )?></button>
+					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php esc_html_e( 'User Manual', 'bp-lock' )?></button>
+					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php esc_html_e( 'Please rate the plugin on WordPress.org', 'bp-lock' )?></button>ee
 				</div>
 			</div>
 			<?php $this->bplock_plugin_settings_tabs();?>
@@ -244,7 +244,7 @@ class Bp_Lock_Admin {
 	 * General Tab
 	 */
 	public function bplock_general_settings() {
-		$this->plugin_settings_tabs[ $this->plugin_name ] = __( 'General', BPLOCK_TEXT_DOMAIN );
+		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
 		register_setting( $this->plugin_name, $this->plugin_name );
 		add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
@@ -264,7 +264,7 @@ class Bp_Lock_Admin {
 	public function bplock_bp_components_settings() {
 		global $bplock;
 		if( $bplock->lock_bp_components == 'yes' ) {
-			$this->plugin_settings_tabs[ 'bp-components' ] = __( 'BuddyPress Components', BPLOCK_TEXT_DOMAIN );
+			$this->plugin_settings_tabs[ 'bp-components' ] = esc_html__( 'BuddyPress Components', 'bp-lock' );
 			register_setting( 'bp-components', 'bp-components' );
 			add_settings_section( 'bp-components-section', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
 		}
@@ -285,7 +285,7 @@ class Bp_Lock_Admin {
 	public function bplock_cpt_settings() {
 		global $bplock;
 		if( $bplock->lock_cpt == 'yes' ) {
-			$this->plugin_settings_tabs[ 'custom-post-types' ] = __( 'Custom Post Types', BPLOCK_TEXT_DOMAIN );
+			$this->plugin_settings_tabs[ 'custom-post-types' ] = esc_html__( 'Custom Post Types', 'bp-lock' );
 			register_setting( 'custom-post-types', 'custom-post-types' );
 			add_settings_section( 'custom-post-types-section', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
 		}
@@ -306,7 +306,7 @@ class Bp_Lock_Admin {
 	public function bplock_wp_pages_settings() {
 		global $bplock;
 		if( $bplock->lock_wp_pages == 'yes' ) {
-			$this->plugin_settings_tabs[ 'pages' ] = __( 'Pages', BPLOCK_TEXT_DOMAIN );
+			$this->plugin_settings_tabs[ 'pages' ] = esc_html__( 'Pages', 'bp-lock' );
 			register_setting( 'pages', 'pages' );
 			add_settings_section( 'pages-section', ' ', array( &$this, 'bplock_wp_pages_settings_content' ), 'pages' );
 		}
@@ -325,7 +325,7 @@ class Bp_Lock_Admin {
 	 * Support Tab
 	 */
 	public function bplock_support() {
-		$this->plugin_settings_tabs[ 'bp-lock-support' ] = __( 'Support', BPLOCK_TEXT_DOMAIN );
+		$this->plugin_settings_tabs[ 'bp-lock-support' ] = esc_html__( 'Support', 'bp-lock' );
 		register_setting( 'bp-lock-support', 'bp-lock-support' );
 		add_settings_section( 'bp-lock-support-section', ' ', array( &$this, 'bplock_support_content' ), 'bp-lock-support' );
 	}

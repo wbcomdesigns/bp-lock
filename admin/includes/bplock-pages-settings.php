@@ -18,13 +18,13 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 ?>
 <form action="" method="POST">
 	<div class="wrap">
-		<h3><?php _e( 'Pages Lock Settings', BPLOCK_TEXT_DOMAIN ); ?></h3>
+		<h3><?php esc_html_e( 'Pages Lock Settings', 'bp-lock' ); ?></h3>
 		<div class='bplock-pages-settings-container'>
 			<table class="form-table">
 				<tbody>
 					<!-- PAGES LIST -->
 					<tr>
-						<th scope="row"><label for="bplock-pages-list"><?php _e( 'WordPress Pages', BPLOCK_TEXT_DOMAIN );?></label></th>
+						<th scope="row"><label for="bplock-pages-list"><?php esc_html_e( 'WordPress Pages', 'bp-lock' );?></label></th>
 						<td>
 							<select id="bplock-pages-list" name="bplock-pages-list[]" multiple>
 								<?php if ( !empty( $wp_pages ) ) {?>
@@ -34,14 +34,14 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 									<?php }?>
 								<?php }?>
 							</select>
-							<p class="description"><?php _e( 'Select the wordpress pages that you wish to get locked for loggedout users.', BPLOCK_TEXT_DOMAIN );?></p>
+							<p class="description"><?php esc_html_e( 'Select the wordpress pages that you wish to get locked for loggedout users.', 'bp-lock' );?></p>
 						</td>
 					</tr>
 				</tbody>
 			</table>
 			<p class="submit">
 				<?php wp_nonce_field( 'bplock-pages', 'bplock-pages-settings-nonce'); ?>
-				<input type="submit" name="bplock-pages-settings-submit" class="button button-primary" value="<?php _e('Save Changes', BPLOCK_TEXT_DOMAIN); ?>">
+				<input type="submit" name="bplock-pages-settings-submit" class="button button-primary" value="<?php esc_html_e('Save Changes', 'bp-lock'); ?>">
 			</p>
 		</div>
 	</div>

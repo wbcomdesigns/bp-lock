@@ -6,11 +6,11 @@
 		<i class="fa fa-times-circle"></i>
 	</div>
 	<div class="isa_info bplock-message" id="bplock-login-details-empty">
-		<i class="fa fa-info-circle"></i><?php _e( 'Either of the detail is empty!', BPLOCK_TEXT_DOMAIN );?>
+		<i class="fa fa-info-circle"></i><?php _e( 'Either of the detail is empty!', 'bp-lock' );?>
 	</div>
 
-	<p><input type="text" placeholder="<?php _e( 'Username', BPLOCK_TEXT_DOMAIN );?>" id="bplock-login-username"></p>
-	<p><input type="password" placeholder="<?php _e( 'Password', BPLOCK_TEXT_DOMAIN );?>" id="bplock-login-password"></p>
-	<p><button id="bplock-login-btn"><?php _e( 'Login', BPLOCK_TEXT_DOMAIN );?></button>
-	<p><?php _e( 'New to this site?', BPLOCK_TEXT_DOMAIN ); ?> <a href="javascript:void(0);" id="bplock-user-register"><?php _e( 'Register', BPLOCK_TEXT_DOMAIN ); ?></a> <?php _e( 'here!', BPLOCK_TEXT_DOMAIN ); ?></p>
+	<p><input type="text" placeholder="<?php _e( 'Username', 'bp-lock' );?>" id="bplock-login-username"></p>
+	<p><input type="password" placeholder="<?php _e( 'Password', 'bp-lock' );?>" id="bplock-login-password"></p>
+	<p><button id="bplock-login-btn"><?php _e( 'Login', 'bp-lock' );?></button>
+	<p><?php _e( 'New to this site?', 'bp-lock' ); ?> <a href="javascript:void(0);" id="bplock-user-register"><?php _e( 'Register', 'bp-lock' ); ?></a> <?php _e( 'here!', 'bp-lock' ); ?></p>
 </div>
