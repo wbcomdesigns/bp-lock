@@ -16,7 +16,7 @@
  * Plugin Name:       BuddyPress Lock
  * Plugin URI:        http://www.wbcomdesigns.com
  * Description:       This plugin allows site administrator to lock certain <strong>WordPress</strong> and <strong>BuddyPress Components</strong> for non-loggedin users.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Author:            Wbcom Designs
  * Author URI:        http://www.wbcomdesigns.com
  * License:           GPL-2.0+
@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'BPLOCK_PLUGIN_VERSION', '1.0.3' );
+define( 'BPLOCK_PLUGIN_VERSION', '1.0.5' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path(__FILE__) );
@@ -123,8 +123,8 @@ function bplock_plugin_init() {
 
 function bplock_plugin_links( $links ) {
 	$bplock_links = array(
-		'<a href="' . admin_url( 'options-general.php?page=bp-lock' ) . '">' . esc_html__( 'Settings', BPLOCK_TEXT_DOMAIN ) . '</a>',
-		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', BPLOCK_TEXT_DOMAIN ) . '">' . esc_html__( 'Support', BPLOCK_TEXT_DOMAIN ) . '</a>'
+		'<a href="' . admin_url( 'options-general.php?page=bp-lock' ) . '">' . esc_html__( 'Settings', 'bp-lock' ) . '</a>',
+		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', 'bp-lock' ) . '">' . esc_html__( 'Support', 'bp-lock' ) . '</a>'
 	);
 	return array_merge( $links, $bplock_links );
 }
