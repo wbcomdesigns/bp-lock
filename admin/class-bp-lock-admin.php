@@ -52,33 +52,6 @@ class Bp_Lock_Admin {
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
 
-		/**
-		 * Save General Settings
-		 */
-		if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {
-			$this->bplock_save_general_settings();
-		}
-
-		/**
-		 * Save Custom Post Types Settings
-		 */
-		if( isset( $_POST['bplock-cpt-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-cpt-settings-nonce'], 'bplock-cpt' ) ) {
-			$this->bplock_save_cpt_settings();
-		}
-
-		/**
-		 * Save Pages Settings
-		 */
-		if( isset( $_POST['bplock-pages-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-pages-settings-nonce'], 'bplock-pages' ) ) {
-			$this->bplock_save_pages_settings();
-		}
-
-		/**
-		 * Save BuddyPress Components Settings
-		 */
-		if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
-			$this->bplock_save_bp_components_settings();
-		}
 	}
 
 	/**
@@ -142,7 +115,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings['locked_content'] = stripslashes( wp_filter_post_kses( $_POST['bplock-locked-content'] ) );
 
 		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg = "<div class='notice updated' id='message'>";
+		$success_msg = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= "<p>".esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
@@ -159,7 +132,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 		$bplock_general_settings['locked_cpts'] = $locked_cpts;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg = "<div class='notice updated' id='message'>";
+		$success_msg = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
@@ -176,7 +149,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 		$bplock_general_settings['locked_pages'] = $locked_pages;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg = "<div class='notice updated' id='message'>";
+		$success_msg = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
@@ -193,7 +166,7 @@ class Bp_Lock_Admin {
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 		$bplock_general_settings['locked_bp_components'] = $locked_bp_components;
 		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg = "<div class='notice updated' id='message'>";
+		$success_msg = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= "<p>". esc_html__( 'Settings Saved.', 'bp-lock' )."</p>";
 		$success_msg .= "</div>";
 		echo $success_msg;
@@ -214,15 +187,43 @@ class Bp_Lock_Admin {
 		?>
 		<div class="wrap">
 			<div class="bplock-header">
-				<h2 class="bplock-plugin-heading"><?php esc_html_e( 'BuddyPress Lock', 'bp-lock' );?></h2>
 				<div class="bplock-extra-actions">
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php esc_html_e( 'Email Support', 'bp-lock' )?></button>
 					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php esc_html_e( 'User Manual', 'bp-lock' )?></button>
 					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php esc_html_e( 'Please rate the plugin on WordPress.org', 'bp-lock' )?></button>
 				</div>
-			</div>
-			<?php $this->bplock_plugin_settings_tabs();?>
-			<?php do_settings_sections( $tab );?>
+				<h1 class="bplock-plugin-heading"><?php esc_html_e( 'BuddyPress Lock', 'bp-lock' );?></h1>
+			<?php	
+			/**
+			 * Save General Settings
+			 */
+			if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {
+				$this->bplock_save_general_settings();
+			}
+
+			/**
+			 * Save Custom Post Types Settings
+			 */
+			if( isset( $_POST['bplock-cpt-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-cpt-settings-nonce'], 'bplock-cpt' ) ) {
+				$this->bplock_save_cpt_settings();
+			}
+
+			/**
+			 * Save Pages Settings
+			 */
+			if( isset( $_POST['bplock-pages-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-pages-settings-nonce'], 'bplock-pages' ) ) {
+				$this->bplock_save_pages_settings();
+			}
+
+			/**
+			 * Save BuddyPress Components Settings
+			 */
+			if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
+				$this->bplock_save_bp_components_settings();
+			}	
+			echo '</div>';
+			$this->bplock_plugin_settings_tabs();
+			do_settings_sections( $tab ); ?>
 		</div>
 		<?php
 	}
