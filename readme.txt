@@ -60,7 +60,7 @@ We can't access single page of locked custom post type.
 
 = 1.0.5 =
 * Fix - Page lock issue.
-* Enhancement - Compatiblity with BuddyPress 3.2.0
+* Enhancement - Compatibility with BuddyPress 3.2.0
 
 = 1.0.4 =
 * Fix - Lock custom post type.
