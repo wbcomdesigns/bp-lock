@@ -88,8 +88,10 @@ class Bp_Lock_Public {
 		if ( !empty( $bplock->locked_pages ) ) {
 			foreach ( $bplock->locked_pages as $pid ) {
 				$slug = get_post_field( 'post_name', $pid );
-				if ( strpos( $current_url, $slug ) !== FALSE ) {
-					$match = true;
+				if( $slug ){
+					if ( strpos( $current_url, $slug ) !== FALSE ) {
+						$match = true;
+					}
 				}
 			}
 		}
