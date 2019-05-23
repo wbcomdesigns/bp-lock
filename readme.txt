@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 4.9.8
-Stable tag: 1.0.5
+Tested up to: 5.2.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,9 +58,11 @@ We can't access single page of locked custom post type.
 
 == Changelog ==
 
-= 1.0.5 =
+= 1.1.0 =
+* Enhancement - Added setting to use custom login registration form using shortcode.
+* Enhancement - Changed admin UI.
+* Enhancement - Compatibility with BuddyPress 4.3.0
 * Fix - Page lock issue.
-* Enhancement - Compatibility with BuddyPress 3.2.0
 
 = 1.0.4 =
 * Fix - Lock custom post type.

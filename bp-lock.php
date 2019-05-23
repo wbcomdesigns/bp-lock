@@ -16,7 +16,7 @@
  * Plugin Name:       BuddyPress Lock
  * Plugin URI:        http://www.wbcomdesigns.com
  * Description:       This plugin allows site administrator to lock certain <strong>WordPress</strong> and <strong>BuddyPress Components</strong> for non-loggedin users.
- * Version:           1.0.5
+ * Version:           1.1.0
  * Author:            Wbcom Designs
  * Author URI:        http://www.wbcomdesigns.com
  * License:           GPL-2.0+
@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'BPLOCK_PLUGIN_VERSION', '1.0.5' );
+define( 'BPLOCK_PLUGIN_VERSION', '1.1.0' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path(__FILE__) );
