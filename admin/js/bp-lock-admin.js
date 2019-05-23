@@ -1,6 +1,5 @@
 jQuery(document).ready(function($) {
 	'use strict';
-
 	/** 
 	 * Support Tab JS
 	 */
@@ -35,4 +34,13 @@ jQuery(document).ready(function($) {
 		placeholder		: "Select buddypress components",
 		plugins			: ['remove_button']
 	});
+
+	$('.lr-form').click(function(){
+		var option = $(this).data('id');
+		if( option == 'custom_form' ){
+			$('.custom_form').show();
+		}else{
+			$('.custom_form').hide();
+		}
+ 	});
 });

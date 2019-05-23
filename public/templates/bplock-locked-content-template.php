@@ -1,23 +1,36 @@
 <?php 
 if( !defined( 'ABSPATH' ) ) exit; //Exit if accessed directly
-global $post;
+global $post,$bplock;
 get_header();
 $pg_title = __( 'Logged in members only!', 'bp-lock' );
+
+$lr_form = ( isset($bplock->lr_form) )?$bplock->lr_form:'plugin_form';
+$custom_form_content = ( isset($bplock->custom_form_content) )?$bplock->custom_form_content:'';
 ?>
 <div class="wrap">
 <div id="primary" class="content-area">
 	<main id="main" class="site-main" role="main">
 		<article id="post-<?php echo $post->ID;?>" class="post-<?php echo $post->ID;?> page type-page status-publish hentry">
-			<header class="entry-header">
-				<h1 class="entry-title"><?php echo apply_filters( 'bplock_locked_template_pg_title', $pg_title );?></h1>
-			</header><!-- .entry-header -->
-			<div class="entry-content">
-				<?php
-				do_action( 'bplock_before_login_form' );
-				echo do_shortcode( '[bplock_login_form]' );
-				do_action( 'bplock_after_login_form' );
-				?>
-			</div><!-- .entry-content -->
+				<header class="entry-header">
+					<h1 class="entry-title"><?php echo apply_filters( 'bplock_locked_template_pg_title', $pg_title );?></h1>
+				</header><!-- .entry-header -->
+				<div class="entry-content">
+					<?php
+						do_action( 'bplock_before_login_form' );
+						$locked_content = $bplock->locked_content;
+				        if ( empty( $locked_content ) ) {
+				            $locked_content = apply_filters( 'bploc_default_locked_message', esc_html__( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', 'bp-lock' ) );
+				        } ?>
+				        <div class="bplock-content"></div>
+				        <p class="bplock-locked-message"><?php echo $locked_content; ?></p><?php
+							if( $lr_form == 'plugin_form' ){ 
+								echo do_shortcode( '[bplock_login_form]' );
+							}else{
+								echo do_shortcode($custom_form_content);
+							}
+						do_action( 'bplock_after_login_form' );
+					?>
+				</div><!-- .entry-content -->
 		</article><!-- #post-## -->
 	</main><!-- .site-main -->
 </div>

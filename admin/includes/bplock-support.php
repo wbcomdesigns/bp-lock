@@ -1,6 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 ?>
+<div class="wbcom-tab-content">
 <div class="bplock-adming-setting">
 	<div class="bplock-tab-header"><h3><?php _e( 'Have some questions?', 'bp-lock' );?></h3></div>
 		<div class="bplock-admin-settings-block">
@@ -96,4 +97,5 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 			</div>
 		</div>
 	</div>
+</div>
 </div>

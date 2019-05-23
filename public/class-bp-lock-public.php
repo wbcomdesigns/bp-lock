@@ -220,13 +220,7 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_login_form_template() {
 		global $bplock;
-        $locked_content = $bplock->locked_content;
-        if ( empty( $locked_content ) ) {
-            $locked_content = apply_filters( 'bploc_default_locked_message', esc_html__( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', 'bp-lock' ) );
-        }
-				?>
-        <div class="bplock-content"></div>
-        <p class="bplock-locked-message"><?php echo $locked_content; ?></p>
+        ?>
 		<div class="bplock-login-form-container">
 			<ul class="bplock-login-shortcode-tabs">
 				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php esc_html_e( 'Login', 'bp-lock' ); ?></li>

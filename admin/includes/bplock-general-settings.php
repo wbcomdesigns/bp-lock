@@ -5,7 +5,14 @@ $lock_bp_components 	= ( $bplock->lock_bp_components == 'yes' ) ? 'checked' : ''
 $lock_wp_pages 			= ( $bplock->lock_wp_pages == 'yes' ) ? 'checked' : '';
 $lock_cpt 				= ( $bplock->lock_cpt == 'yes' ) ? 'checked' : '';
 $locked_content			= $bplock->locked_content;
+
+$lr_form = ( isset($bplock->lr_form) )?$bplock->lr_form:'plugin_form';
+
+$cfc_style = ( $lr_form == 'plugin_form' )?'display:none;':'';
+
+$custom_form_content = ( isset($bplock->custom_form_content) )?$bplock->custom_form_content:'';
 ?>
+<div class="wbcom-tab-content">
 <form action="" method="POST">
 	<div class="wrap">
 		<h3><?php esc_html_e( 'General Settings', 'bp-lock' ); ?></h3>
@@ -61,6 +68,25 @@ $locked_content			= $bplock->locked_content;
 						</td>
 					</tr>
 
+					<!-- Login/Registration form -->
+					<tr>
+						<th scope="row"><label for="bplock-pages"><?php esc_html_e( 'Login Registration Form', 'bp-lock' );?></label></th>
+						<td>
+							<input id="plugin_form" type="radio" class="lr-form" data-id="plugin_form" name="lr-form" value="plugin_form" <?php echo checked( 'plugin_form', $lr_form ); ?>>
+							<label for="plugin_form"><?php esc_html_e( 'Use plugin login/registration form', 'bp-lock' );?></label>
+							<input id="custom_form" type="radio" class="lr-form" data-id="custom_form" name="lr-form" value="custom_form" <?php echo checked( 'custom_form', $lr_form ); ?>>
+							<label for="custom_form"><?php esc_html_e( 'Custom Form', 'bp-lock' );?></label>
+						</td>
+					</tr>
+
+					<!-- Custom form textarea -->
+					<tr class="custom_form" style="<?php echo $cfc_style; ?>">
+						<th scope="row"><label for="bplock-txtarea"><?php esc_html_e( 'Custom form content', 'bp-lock' );?></label></th>
+						<td>
+							<textarea id="custom_form_content" name="custom_form_content" rows="4" cols="50"><?php echo $custom_form_content; ?></textarea>
+						</td>
+					</tr>
+
 					<!-- DISPLAY CONTENT -->
 					<tr>
 						<th scope="row"><label for="bplock-display-content"><?php esc_html_e( 'Custom restriction message', 'bp-lock' );?></label></th>
@@ -84,3 +110,4 @@ $locked_content			= $bplock->locked_content;
 		</div>
 	</div>
 </form>
+</div>

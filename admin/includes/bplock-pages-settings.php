@@ -16,6 +16,7 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 	}
 }
 ?>
+<div class="wbcom-tab-content">
 <form action="" method="POST">
 	<div class="wrap">
 		<h3><?php esc_html_e( 'Pages Lock Settings', 'bp-lock' ); ?></h3>
@@ -46,3 +47,4 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 		</div>
 	</div>
 </form>
+</div>

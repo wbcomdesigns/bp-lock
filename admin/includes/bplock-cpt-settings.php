@@ -5,6 +5,7 @@ global $bplock;
 $args	 = array( 'public' => true, '_builtin' => false, 'exclude_from_search' => false );
 $cpts	 = get_post_types( $args, 'objects' );
 ?>
+<div class="wbcom-tab-content">
 <form action="" method="POST">
 	<div class="wrap">
 		<h3><?php esc_html_e( 'Custom Post Types Lock Settings', 'bp-lock' ); ?></h3>
@@ -35,3 +36,4 @@ $cpts	 = get_post_types( $args, 'objects' );
 		</div>
 	</div>
 </form>
+</div>

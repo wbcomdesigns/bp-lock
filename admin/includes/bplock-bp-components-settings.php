@@ -12,6 +12,7 @@ if ( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
 	$bp_components[ 'blogs' ] = esc_html__( 'Blogs (Sites)', 'bp-lock' );
 }
 ?>
+<div class="wbcom-tab-content">
 <form action="" method="POST">
 	<div class="wrap">
 		<h3><?php esc_html_e( 'BuddyPress Components Settings', 'bp-lock' ); ?></h3>
@@ -42,3 +43,4 @@ if ( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
 		</div>
 	</div>
 </form>
+</div>

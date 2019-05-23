@@ -159,6 +159,16 @@ class Bp_Lock_Globals {
 			$this->locked_bp_components = $bplock_general_settings['locked_bp_components'];
 		}
 
+		$this->lr_form = array();
+		if( !empty( $bplock_general_settings['lr_form'] ) ) {
+			$this->lr_form = $bplock_general_settings['lr_form'];
+		}
+
+		$this->custom_form_content = array();
+		if( !empty( $bplock_general_settings['custom_form_content'] ) ) {
+			$this->custom_form_content = $bplock_general_settings['custom_form_content'];
+		}
+
 		$locked_content_file_path = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-locked-content-template.php';
 		$this->locked_content_template = apply_filters( 'bplock_locked_content_template', $locked_content_file_path );
 	}

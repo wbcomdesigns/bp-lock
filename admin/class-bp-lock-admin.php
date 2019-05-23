@@ -108,11 +108,25 @@ class Bp_Lock_Admin {
 		if( isset( $_POST['bplock-pages'] ) ) {
 			$lock_wp_pages = 'yes';
 		}
+
+		$lr_form = 'plugin_form';
+		if( isset( $_POST['lr-form'] ) ) {
+			$lr_form = $_POST['lr-form'];
+		}
+
+		$custom_form_content = '';
+		if( isset( $_POST['custom_form_content'] ) ) {
+			$custom_form_content = $_POST['custom_form_content'];
+		}
+
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 		$bplock_general_settings['lock_bp_components'] = $lock_bp_components;
 		$bplock_general_settings['lock_cpt'] = $lock_cpt;
 		$bplock_general_settings['lock_wp_pages'] = $lock_wp_pages;
 		$bplock_general_settings['locked_content'] = stripslashes( wp_filter_post_kses( $_POST['bplock-locked-content'] ) );
+
+		$bplock_general_settings['lr_form'] = $lr_form;
+		$bplock_general_settings['custom_form_content'] = $custom_form_content;
 
 		update_option( 'bplock_general_settings', $bplock_general_settings );
 		$success_msg = "<div class='notice updated is-dismissible' id='message'>";
@@ -176,7 +190,14 @@ class Bp_Lock_Admin {
 	 * Actions performed to add an admin options page
 	 */
 	public function bplock_add_options_page() {
-		add_options_page( esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BuddyPress Lock', 'bp-lock' ), 'manage_options', $this->plugin_name, array( $this, 'bplock_options_page_content' ) );
+		//add_options_page( esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BuddyPress Lock', 'bp-lock' ), 'manage_options', $this->plugin_name, array( $this, 'bplock_options_page_content' ) );
+
+
+		if ( empty ( $GLOBALS['admin_page_hooks']['wbcomplugins'] ) ) {
+			add_menu_page( esc_html__( 'WB Plugins', 'bp-lock' ), esc_html__( 'WB Plugins', 'bp-lock' ), 'manage_options', 'wbcomplugins', array( $this, 'bplock_options_page_content' ), 'dashicons-lightbulb', 59 );
+			add_submenu_page( 'wbcomplugins', esc_html__( 'General', 'bp-lock' ), esc_html__( 'General', 'bp-lock' ), 'manage_options', 'wbcomplugins' );
+		}
+		add_submenu_page( 'wbcomplugins', esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BP Lock', 'bp-lock' ), 'manage_options', 'bp-lock', array( $this, 'bplock_options_page_content' ) );	
 	}
 
 	/**
@@ -186,13 +207,13 @@ class Bp_Lock_Admin {
 		$tab = isset( $_GET[ 'tab' ] ) ? $_GET[ 'tab' ] : $this->plugin_name;
 		?>
 		<div class="wrap">
-			<div class="bplock-header">
-				<div class="bplock-extra-actions">
-					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/contact/', '_blank');"><i class="fa fa-envelope" aria-hidden="true"></i> <?php esc_html_e( 'Email Support', 'bp-lock' )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wbcomdesigns.com/helpdesk/article-categories/wordpress-lock-for-buddypress/', '_blank');"><i class="fa fa-file" aria-hidden="true"></i> <?php esc_html_e( 'User Manual', 'bp-lock' )?></button>
-					<button class="button button-secondary" onclick="window.open('https://wordpress.org/support/plugin/lock-my-bp/reviews/', '_blank');"><i class="fa fa-star" aria-hidden="true"></i> <?php esc_html_e( 'Please rate the plugin on WordPress.org', 'bp-lock' )?></button>
-				</div>
-				<h1 class="bplock-plugin-heading"><?php esc_html_e( 'BuddyPress Lock', 'bp-lock' );?></h1>
+			<div class="blpro-header">
+				<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
+				<h1 class="wbcom-plugin-heading">
+					<?php esc_html_e( 'BuddyPress Lock Settings', 'bp-lock' ); ?>
+				</h1>
+			</div>
+			<div class="wbcom-admin-settings-page">
 			<?php	
 			/**
 			 * Save General Settings
@@ -221,9 +242,10 @@ class Bp_Lock_Admin {
 			if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
 				$this->bplock_save_bp_components_settings();
 			}	
-			echo '</div>';
+			//echo '</div>';
 			$this->bplock_plugin_settings_tabs();
 			do_settings_sections( $tab ); ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -233,12 +255,12 @@ class Bp_Lock_Admin {
 	 */
 	public function bplock_plugin_settings_tabs() {
 		$current_tab = isset( $_GET[ 'tab' ] ) ? $_GET[ 'tab' ] : $this->plugin_name;
-		echo '<h2 class="nav-tab-wrapper">';
+		echo '<div class="wbcom-tabs-section"><h2 class="nav-tab-wrapper">';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
 			$active = $current_tab == $tab_key ? 'nav-tab-active' : '';
 			echo '<a class="nav-tab ' . $active . '" href="?page=' . $this->plugin_name . '&tab=' . $tab_key . '">' . $tab_caption . '</a>';
 		}
-		echo '</h2>';
+		echo '</h2></div>';
 	}
 
 	/**
