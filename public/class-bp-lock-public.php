@@ -83,10 +83,18 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_lock_pages( $template ) {
 		global $post, $bplock, $wp;
+
+		$general_settings = get_option( 'bplock_general_settings', true );
+		
+		if( !isset( $general_settings['bplock-pages'] ) ){
+			return $template;
+		}
+		$locked_pages = get_option( 'bplock-pages', true );
+
 		$current_url = home_url( $wp->request );
 		$match		 = false;
-		if ( !empty( $bplock->locked_pages ) ) {
-			foreach ( $bplock->locked_pages as $pid ) {
+		if ( is_array( $locked_pages ) ) {
+			foreach ( $locked_pages as $pid ) {
 				$slug = get_post_field( 'post_name', $pid );
 				if( $slug ){
 					if ( strpos( $current_url, $slug ) !== FALSE ) {
@@ -95,7 +103,7 @@ class Bp_Lock_Public {
 				}
 			}
 		}
-		if ( !is_user_logged_in() && $bplock->lock_wp_pages == 'yes' && !empty( $bplock->locked_pages ) && !empty( $post ) && in_array( $post->ID, $bplock->locked_pages ) || !is_user_logged_in() && $bplock->lock_wp_pages == 'yes' && !empty( $bplock->locked_pages ) && $match ) {
+		if ( !is_user_logged_in() &&  is_array( $locked_pages ) && !empty( $post ) && in_array( $post->ID, $locked_pages ) || !is_user_logged_in()  && is_array( $locked_pages ) && $match ) {
 			if ( file_exists( $bplock->locked_content_template ) ) {
 				$template = $bplock->locked_content_template;
 			}
@@ -105,9 +113,16 @@ class Bp_Lock_Public {
 
 	public function bplock_exclude_search( $query ) {
 		global $bplock, $bp, $wp;
+
+		$general_settings = get_option( 'bplock_general_settings', true );
+
+		$locked_bp_components = get_option( 'bp-components', true );
+		$locked_pages = get_option( 'bplock-pages', true );
+		$locked_cpts = get_option( 'custom-post-types', true );
+
 		$match = array();
-		if ( !is_user_logged_in() && !empty( $bplock->locked_bp_components ) && $bplock->lock_bp_components == 'yes' ) {
-			foreach ( $bplock->locked_bp_components as $bpc ) {
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-bp-components'] ) && is_array( $locked_bp_components ) ) {
+			foreach ( $locked_bp_components as $bpc ) {
 				$pid = get_page_by_path( $bpc );
 				if ( $pid ) {
 					$match[] = $pid->ID;
@@ -115,8 +130,8 @@ class Bp_Lock_Public {
 			}
 		}
 
-		if ( !is_user_logged_in() && $bplock->lock_wp_pages == 'yes' && !empty( $bplock->locked_pages ) ) {
-			foreach ( $bplock->locked_pages as $pid ) {
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-pages'] ) && is_array( $locked_pages ) ) {
+			foreach ( $locked_pages as $pid ) {
 				if ( $pid ) {
 					if ( !in_array( $pid, $match ) ) {
 						$match[] = $pid;
@@ -126,13 +141,13 @@ class Bp_Lock_Public {
 		}
 		$match_cpt	 = array();
 		$cpts		 = array();
-		if ( !is_user_logged_in() && $bplock->lock_cpt == 'yes' && !empty( $bplock->locked_cpts ) ) {
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-custom-post-types'] ) && is_array( $locked_cpts ) ) {
 			$args	 = array( 'public' => true, '_builtin' => false, 'exclude_from_search' => false );
 			$cpts	 = get_post_types( $args, 'name' );
 			if ( !empty( $cpts ) ) {
 				$cpts = array_keys( $cpts );
 			}
-			foreach ( $bplock->locked_cpts as $cpt ) {
+			foreach ( $locked_cpts as $cpt ) {
 				if ( $cpt ) {
 					$match_cpt[] = $cpt;
 				}
@@ -165,7 +180,11 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_lock_cpts( $template ) {
 		global $post, $bplock;
-		if ( !is_user_logged_in() && $bplock->lock_cpt == 'yes' && !empty( $bplock->locked_cpts ) && !empty( $post ) && in_array( $post->post_type, $bplock->locked_cpts ) ) {
+
+		$general_settings = get_option( 'bplock_general_settings', true );
+		$locked_cpts = get_option( 'custom-post-types', true );
+
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-custom-post-types'] ) && is_array( $locked_cpts ) && !empty( $post ) && in_array( $post->post_type, $locked_cpts ) ) {
 			if ( file_exists( $bplock->locked_content_template ) ) {
 				$template = $bplock->locked_content_template;
 			}
@@ -181,7 +200,10 @@ class Bp_Lock_Public {
 	public function bplock_lock_cpt_single( $template ) {
 		global $post, $bplock;
 
-		if ( !is_user_logged_in() && $bplock->lock_cpt == 'yes' && !empty( $bplock->locked_cpts ) && !empty( $post ) && in_array( $post->post_type, $bplock->locked_cpts ) ) {
+		$general_settings = get_option( 'bplock_general_settings', true );
+		$locked_cpts = get_option( 'custom-post-types', true );
+
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-custom-post-types'] ) && is_array( $locked_cpts ) && !empty( $post ) && in_array( $post->post_type, $locked_cpts ) ) {
 			if ( file_exists( $bplock->locked_content_template ) ) {
 				$template = $bplock->locked_content_template;
 			}
@@ -196,16 +218,20 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_lock_bp_components( $found_template, $templates ) {
 		global $bplock, $bp, $wp;
+
+		$general_settings = get_option( 'bplock_general_settings', true );
+		$locked_bp_components = get_option( 'bp-components', true );
+
 		$current_url = home_url( $wp->request );
 		$match		 = false;
-		if ( !empty( $bplock->locked_bp_components ) && $bplock->lock_bp_components == 'yes' ) {
-			foreach ( $bplock->locked_bp_components as $url ) {
+		if ( is_array( $locked_bp_components ) && isset( $general_settings['bplock-bp-components'] ) ) {
+			foreach ( $locked_bp_components as $url ) {
 				if ( strpos( $current_url, $url ) !== FALSE ) {
 					$match = true;
 				}
 			}
 		}
-		if ( !is_user_logged_in() && $bplock->lock_bp_components == 'yes' && !empty( $bplock->locked_bp_components ) && in_array( $bp->current_component, $bplock->locked_bp_components ) || !is_user_logged_in() && $bplock->lock_bp_components == 'yes' && !empty( $bplock->locked_bp_components ) && $match ) {
+		if ( !is_user_logged_in() && isset( $general_settings['bplock-bp-components'] ) && is_array( $locked_bp_components ) && in_array( $bp->current_component, $locked_bp_components ) || !is_user_logged_in() && isset( $general_settings['bplock-bp-components'] ) && is_array( $locked_bp_components ) && $match ) {
 			if ( file_exists( $bplock->locked_content_template ) ) {
 				$found_template = $bplock->locked_content_template;
 			}

@@ -15,9 +15,15 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 //		unset( $wp_pages[$pgid] );
 	}
 }
+
+$locked_pages = get_option( 'bplock-pages', true );
 ?>
 <div class="wbcom-tab-content">
-<form action="" method="POST">
+<form action="options.php" method="POST">
+	<?php
+		settings_fields( 'bplock-pages' );
+		do_settings_sections( 'bplock-pages' );
+	?>
 	<div class="wrap">
 		<h3><?php esc_html_e( 'Pages Lock Settings', 'bp-lock' ); ?></h3>
 		<div class='bplock-pages-settings-container'>
@@ -27,10 +33,10 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 					<tr>
 						<th scope="row"><label for="bplock-pages-list"><?php esc_html_e( 'WordPress Pages', 'bp-lock' );?></label></th>
 						<td>
-							<select id="bplock-pages-list" name="bplock-pages-list[]" multiple>
+							<select id="bplock-pages-list" name="bplock-pages[]" multiple>
 								<?php if ( !empty( $wp_pages ) ) {?>
 									<?php foreach ( $wp_pages as $pgid => $wp_page ) {?>
-										<?php $selected = ( !empty( $bplock->locked_pages ) && in_array( $pgid, $bplock->locked_pages ) ) ? 'selected': '';?>
+										<?php $selected = ( is_array( $locked_pages ) && in_array( $pgid, $locked_pages ) ) ? 'selected': '';?>
 										<option value="<?php echo $pgid;?>" <?php echo $selected;?>><?php echo $wp_page; ?></option>
 									<?php }?>
 								<?php }?>
@@ -40,10 +46,11 @@ foreach( $wp_pages as $pgid => $pg_title ) {
 					</tr>
 				</tbody>
 			</table>
-			<p class="submit">
-				<?php wp_nonce_field( 'bplock-pages', 'bplock-pages-settings-nonce'); ?>
-				<input type="submit" name="bplock-pages-settings-submit" class="button button-primary" value="<?php esc_html_e('Save Changes', 'bp-lock'); ?>">
-			</p>
+			<?php submit_button(); ?>
+			<!-- <p class="submit"> -->
+				<?php //wp_nonce_field( 'bplock-pages', 'bplock-pages-settings-nonce'); ?>
+				<!-- <input type="submit" name="bplock-pages-settings-submit" class="button button-primary" value="<?php //esc_html_e('Save Changes', 'bp-lock'); ?>"> -->
+			<!-- </p> -->
 		</div>
 	</div>
 </form>

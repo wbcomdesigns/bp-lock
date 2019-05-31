@@ -268,8 +268,9 @@ class Bp_Lock_Admin {
 	 */
 	public function bplock_general_settings() {
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
-		register_setting( $this->plugin_name, $this->plugin_name );
-		add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
+		//register_setting( $this->plugin_name, $this->plugin_name );
+		//add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
+		add_settings_section( 'bplock_general_settings', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
 
 	/**
@@ -285,11 +286,12 @@ class Bp_Lock_Admin {
 	 * BuddyPress Components Tab
 	 */
 	public function bplock_bp_components_settings() {
-		global $bplock;
-		if( $bplock->lock_bp_components == 'yes' ) {
+		//global $bplock;
+		$general_settings = get_option( 'bplock_general_settings', true );
+		if( isset( $general_settings['bplock-bp-components'] ) ) {
 			$this->plugin_settings_tabs[ 'bp-components' ] = esc_html__( 'BuddyPress Components', 'bp-lock' );
 			register_setting( 'bp-components', 'bp-components' );
-			add_settings_section( 'bp-components-section', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
+			add_settings_section( 'bp-components', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
 		}
 	}
 
@@ -306,11 +308,11 @@ class Bp_Lock_Admin {
 	 * CPT Tab
 	 */
 	public function bplock_cpt_settings() {
-		global $bplock;
-		if( $bplock->lock_cpt == 'yes' ) {
+		$general_settings = get_option( 'bplock_general_settings', true );
+		if( isset( $general_settings['bplock-custom-post-types'] ) ) {
 			$this->plugin_settings_tabs[ 'custom-post-types' ] = esc_html__( 'Custom Post Types', 'bp-lock' );
 			register_setting( 'custom-post-types', 'custom-post-types' );
-			add_settings_section( 'custom-post-types-section', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
+			add_settings_section( 'custom-post-types', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
 		}
 	}
 
@@ -327,11 +329,13 @@ class Bp_Lock_Admin {
 	 * WP Pages Tab
 	 */
 	public function bplock_wp_pages_settings() {
-		global $bplock;
-		if( $bplock->lock_wp_pages == 'yes' ) {
+		//global $bplock;
+		$general_settings = get_option( 'bplock_general_settings', true );
+
+		if( isset( $general_settings['bplock-pages'] ) ) {
 			$this->plugin_settings_tabs[ 'pages' ] = esc_html__( 'Pages', 'bp-lock' );
-			register_setting( 'pages', 'pages' );
-			add_settings_section( 'pages-section', ' ', array( &$this, 'bplock_wp_pages_settings_content' ), 'pages' );
+			register_setting( 'bplock-pages', 'bplock-pages' );
+			add_settings_section( 'bplock-pages', ' ', array( &$this, 'bplock_wp_pages_settings_content' ), 'pages' );
 		}
 	}
 
@@ -360,5 +364,9 @@ class Bp_Lock_Admin {
 		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-support.php' ) ) {
 			require_once( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-support.php' );
 		}
+	}
+
+	public function bplock_register_settings_function() {
+		register_setting( 'bplock_general_settings', 'bplock_general_settings' );
 	}
 }

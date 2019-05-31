@@ -4,8 +4,12 @@ global $post,$bplock;
 get_header();
 $pg_title = __( 'Logged in members only!', 'bp-lock' );
 
-$lr_form = ( isset($bplock->lr_form) )?$bplock->lr_form:'plugin_form';
-$custom_form_content = ( isset($bplock->custom_form_content) )?$bplock->custom_form_content:'';
+$general_settings = get_option( 'bplock_general_settings', true );
+
+
+
+$lr_form = ( isset( $general_settings['lr-form'] ) )?$general_settings['lr-form']:'plugin_form';
+$custom_form_content = ( isset( $general_settings['custom_form_content'] ) )?$general_settings['custom_form_content']:'';
 ?>
 <div class="wrap">
 <div id="primary" class="content-area">
@@ -17,7 +21,7 @@ $custom_form_content = ( isset($bplock->custom_form_content) )?$bplock->custom_f
 				<div class="entry-content">
 					<?php
 						do_action( 'bplock_before_login_form' );
-						$locked_content = $bplock->locked_content;
+						$locked_content = ( isset( $general_settings['locked_content'] ) )?$general_settings['locked_content']:'';
 				        if ( empty( $locked_content ) ) {
 				            $locked_content = apply_filters( 'bploc_default_locked_message', esc_html__( 'Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website.', 'bp-lock' ) );
 				        } ?>

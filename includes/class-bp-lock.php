@@ -163,6 +163,8 @@ class Bp_Lock {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'bplock_enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'bplock_enqueue_scripts' );
 
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_register_settings_function' );
+
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_bp_components_settings' );
