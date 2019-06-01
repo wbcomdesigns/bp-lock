@@ -178,29 +178,29 @@ class Bp_Lock_Globals {
 
 		$general_settings = get_option( 'bplock_general_settings', true );
 
-		$bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
-		if( !$bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
-			$general_settings['bplock-bp-components'] = $this->lock_bp_components;
-			$general_settings['bplock-pages'] = $this->lock_wp_pages;
-			$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
-			$general_settings['locked_content'] = $this->locked_content;
-			$general_settings['lr-form'] = 'plugin_form';
-			update_option( 'bplock_general_settings', $general_settings );
+		// $bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
+		// if( !$bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
+		// 	$general_settings['bplock-bp-components'] = $this->lock_bp_components;
+		// 	$general_settings['bplock-pages'] = $this->lock_wp_pages;
+		// 	$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
+		// 	$general_settings['locked_content'] = $this->locked_content;
+		// 	$general_settings['lr-form'] = 'plugin_form';
+		// 	update_option( 'bplock_general_settings', $general_settings );
 			
-			$locked_bp_components = get_option( 'bp-components', true );
-			$locked_bp_components = $this->locked_bp_components;
-			update_option( 'bp-components', $locked_bp_components );
+		// 	$locked_bp_components = get_option( 'bp-components', true );
+		// 	$locked_bp_components = $this->locked_bp_components;
+		// 	update_option( 'bp-components', $locked_bp_components );
 
-			$locked_cpts = get_option( 'custom-post-types', true );
-			$locked_cpts = $this->locked_cpts;
-			update_option( 'custom-post-types', $locked_cpts );
+		// 	$locked_cpts = get_option( 'custom-post-types', true );
+		// 	$locked_cpts = $this->locked_cpts;
+		// 	update_option( 'custom-post-types', $locked_cpts );
 
-			$locked_pages = get_option( 'bplock-pages', true );
-			$locked_pages = $this->locked_pages;
-			update_option( 'custom-post-types', $locked_pages );
+		// 	$locked_pages = get_option( 'bplock-pages', true );
+		// 	$locked_pages = $this->locked_pages;
+		// 	update_option( 'custom-post-types', $locked_pages );
 
-			update_option( 'bplock_gen_globals_copied', 'copied' );
-		}
+		// 	update_option( 'bplock_gen_globals_copied', 'copied' );
+		// }
 
 		$plugin_default = get_option( 'bplock-default-set' );
 		if( !$plugin_default && $plugin_default != 'bplock-default' ){
