@@ -204,7 +204,7 @@ class Bp_Lock_Globals {
 
 		$plugin_default = get_option( 'bplock-default-set' );
 		if( !$plugin_default && $plugin_default != 'bplock-default' ){
-			if( !isset( $general_settings['bplock-bp-components'] ) ){
+			//if( !isset( $general_settings['bplock-bp-components'] ) ){
 				$general_settings['bplock-bp-components'] = 'on';
 				update_option( 'bplock_general_settings', $general_settings );
 				update_option( 'bplock-default-set', 'bplock-default' );
@@ -215,7 +215,7 @@ class Bp_Lock_Globals {
 					'2'	 => 'activity'
 				);
 				update_option( 'bp-components', $locked_bp_components );
-			}
+			//}
 		}
 	}
 }
