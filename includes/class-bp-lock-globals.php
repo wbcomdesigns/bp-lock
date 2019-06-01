@@ -175,10 +175,11 @@ class Bp_Lock_Globals {
 	}
 
 	public function copy_plugin_globals_to_option() {
-		
+
+		$general_settings = get_option( 'bplock_general_settings', true );
+
 		$bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
 		if( !$bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
-			$general_settings = get_option( 'bplock_general_settings', true );
 			$general_settings['bplock-bp-components'] = $this->lock_bp_components;
 			$general_settings['bplock-pages'] = $this->lock_wp_pages;
 			$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
@@ -199,6 +200,22 @@ class Bp_Lock_Globals {
 			update_option( 'custom-post-types', $locked_pages );
 
 			update_option( 'bplock_gen_globals_copied', 'copied' );
+		}
+
+		$plugin_default = get_option( 'bplock-default-set' );
+		if( !$plugin_default && $plugin_default != 'bplock-default' ){
+			if( !isset( $general_settings['bplock-bp-components'] ) ){
+				$general_settings['bplock-bp-components'] = 'on';
+				update_option( 'bplock_general_settings', $general_settings );
+				update_option( 'bplock-default-set', 'bplock-default' );
+
+				$locked_bp_components = array(
+					'0'	 => 'members',
+					'1'	 => 'groups',
+					'2'	 => 'activity'
+				);
+				update_option( 'bp-components', $locked_bp_components );
+			}
 		}
 	}
 }
