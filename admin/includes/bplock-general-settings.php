@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 $general_settings = get_option( 'bplock_general_settings', true );
 
-print_r( $general_settings );
+//print_r( $general_settings );
 
 $lock_bp_components 	= ( isset($general_settings['bplock-bp-components'] ) && $general_settings['bplock-bp-components'] == 'on' ) ? 'checked' : '';
 
