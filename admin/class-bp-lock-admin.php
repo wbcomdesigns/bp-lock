@@ -218,30 +218,30 @@ class Bp_Lock_Admin {
 			/**
 			 * Save General Settings
 			 */
-			if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {
-				$this->bplock_save_general_settings();
-			}
+			// if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {
+			// 	$this->bplock_save_general_settings();
+			// }
 
 			/**
 			 * Save Custom Post Types Settings
 			 */
-			if( isset( $_POST['bplock-cpt-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-cpt-settings-nonce'], 'bplock-cpt' ) ) {
-				$this->bplock_save_cpt_settings();
-			}
+			// if( isset( $_POST['bplock-cpt-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-cpt-settings-nonce'], 'bplock-cpt' ) ) {
+			// 	$this->bplock_save_cpt_settings();
+			// }
 
 			/**
 			 * Save Pages Settings
 			 */
-			if( isset( $_POST['bplock-pages-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-pages-settings-nonce'], 'bplock-pages' ) ) {
-				$this->bplock_save_pages_settings();
-			}
+			// if( isset( $_POST['bplock-pages-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-pages-settings-nonce'], 'bplock-pages' ) ) {
+			// 	$this->bplock_save_pages_settings();
+			// }
 
 			/**
 			 * Save BuddyPress Components Settings
 			 */
-			if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
-				$this->bplock_save_bp_components_settings();
-			}	
+			// if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
+			// 	$this->bplock_save_bp_components_settings();
+			// }	
 			//echo '</div>';
 			$this->bplock_plugin_settings_tabs();
 			do_settings_sections( $tab ); ?>
