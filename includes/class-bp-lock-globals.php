@@ -176,7 +176,7 @@ class Bp_Lock_Globals {
 
 	public function copy_plugin_globals_to_option() {
 
-		$general_settings = get_option( 'bplock_general_settings', true );
+		$general_settings = get_option( 'bplock_general_settings' );
 
 		// $bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
 		// if( !$bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
