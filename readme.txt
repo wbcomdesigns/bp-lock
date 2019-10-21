@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 5.2.1
-Stable tag: 1.1.1
+Tested up to: 5.2.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,11 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+
+= 1.2.0 =
+* Fix - Add condition for display registration form according to 'Anyone can register' option. (#23)
+* Fix - Registration form input email style. (#26)
+* Enhancement - Added select/unselect all option in page list admin settings. (#8)
 
 = 1.1.1 =
 * Fix - Admin settings saving glitch.
