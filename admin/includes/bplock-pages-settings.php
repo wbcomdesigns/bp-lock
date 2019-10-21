@@ -33,6 +33,10 @@ $locked_pages = get_option( 'bplock-pages', true );
 					<tr>
 						<th scope="row"><label for="bplock-pages-list"><?php esc_html_e( 'WordPress Pages', 'bp-lock' );?></label></th>
 						<td>
+							<p class="wcpq-selection-tags">
+								<a href="javascript:void(0);" id="bplock-select-all"><?php esc_html_e( 'Select All', 'bp-lock' ); ?></a> /
+								<a href="javascript:void(0);" id="bplock-unselect-all"><?php esc_html_e( 'Unselect All', 'bp-lock' ); ?></a>
+							</p>
 							<select id="bplock-pages-list" name="bplock-pages[]" multiple>
 								<?php if ( !empty( $wp_pages ) ) {?>
 									<?php foreach ( $wp_pages as $pgid => $wp_page ) {?>

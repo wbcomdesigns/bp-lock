@@ -25,10 +25,13 @@ jQuery(document).ready(function($) {
 		plugins			: ['remove_button']
 	});
 
-	$('#bplock-pages-list').selectize({
+	var wp_pages = $('#bplock-pages-list').selectize({
 		placeholder		: "Select pages",
 		plugins			: ['remove_button']
 	});
+	if ( wp_pages[0] ) {
+		var wp_pages_selectize = wp_pages[0].selectize;
+	}
 
 	$('#bplock-bp-components-list').selectize({
 		placeholder		: "Select buddypress components",
@@ -43,4 +46,16 @@ jQuery(document).ready(function($) {
 			$('.custom_form').hide();
 		}
  	});
+
+	$( document ).on( 'click', '#bplock-select-all', function(){
+			var pt_names   = [], i;
+			var pt_options = wp_pages_selectize.options;
+			for ( i in pt_options ) {
+				pt_names.push( pt_options[i]['value'] );
+			}
+			wp_pages_selectize.setValue( pt_names );
+	});
+	$( document ).on( 'click', '#bplock-unselect-all', function(){
+			wp_pages_selectize.setValue( [] );
+	});
 });
