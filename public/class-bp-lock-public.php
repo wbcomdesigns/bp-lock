@@ -250,7 +250,10 @@ class Bp_Lock_Public {
 		<div class="bplock-login-form-container">
 			<ul class="bplock-login-shortcode-tabs">
 				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php esc_html_e( 'Login', 'bp-lock' ); ?></li>
-				<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php esc_html_e( 'Register', 'bp-lock' ); ?></li>
+				<?php $users_can_register = get_option( 'users_can_register' ); ?>
+				<?php if( $users_can_register ) { ?>
+					<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php esc_html_e( 'Register', 'bp-lock' ); ?></li>
+				<?php } ?>
 			</ul>
 			<div id="tab-login" class="tab-content current">
 				<?php
