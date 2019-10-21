@@ -8,6 +8,10 @@
 .bplock-login-form-container input, .bplock-login-form-container button{
 	width: 50%;
 }
+.bplock-register-form-container input {
+	width: 50%!important;
+	margin-bottom: 0!important;
+}
 ul.bplock-login-shortcode-tabs{
 	margin: 0px;
 	padding: 0px;
