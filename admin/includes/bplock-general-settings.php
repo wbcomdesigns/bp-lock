@@ -60,16 +60,16 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 					<?php } ?>
 
 					<!-- LOCK CUSTOM POST TYPES -->
-					<tr>
-						<th scope="row"><label for="bplock-custom-post-types"><?php esc_html_e( 'Lock Custom Post Types', 'bp-lock' ); ?></label></th>
+					<!-- <tr>
+						<th scope="row"><label for="bplock-custom-post-types"><?php // esc_html_e( 'Lock Custom Post Types', 'bp-lock' ); ?></label></th>
 						<td>
 							<label class="switch">
 								<input type="checkbox" id="bplock-custom-post-types" name="bplock_general_settings[bplock-custom-post-types]" <?php echo $lock_cpt; ?>>
 								<span class="slider round"></span>
 							</label>
-							<p class="description"><?php esc_html_e( 'Switch above option on, if you want to restrict access for Custom Post Types.', 'bp-lock' ); ?></p>
+							<p class="description"><?php // esc_html_e( 'Switch above option on, if you want to restrict access for Custom Post Types.', 'bp-lock' ); ?></p>
 						</td>
-					</tr>
+					</tr> -->
 
 					<!-- LOCK PAGES -->
 					<tr>
