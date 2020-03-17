@@ -273,8 +273,7 @@ if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 					<div class="bp-lock-notice-content">
 						<h3><?php echo esc_html__( 'Are you enjoying BuddyPress Lock?', 'bp-lock' ); ?></h3>
 						<p>
-							<?php /* translators: 1. Name, 2. Time */ ?>
-							<?php printf( esc_html__( 'You have been using %1$s for %2$s now! Mind leaving a quick review and let me know know what you think of the plugin? I\'d really appreciate it!', 'bp-lock' ), esc_html( $this->name ), esc_html( $time ) ); ?>
+							<?php printf( esc_html__( 'We hope you\'re enjoying %1$s! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'bp-lock' ), esc_html( $this->name ) ); ?>
 						</p>
 					</div>
 					<div class="bp-lock-install-now">
