@@ -130,6 +130,9 @@ class Bp_Lock {
 		/* Enqueue wbcom plugin folder file. */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/wbcom/wbcom-admin-settings.php';
 
+		/* Include bp-lock feedback class */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-bp-lock-feedback.php';
+
 		$this->loader = new Bp_Lock_Loader();
 	}
 
@@ -168,7 +171,7 @@ class Bp_Lock {
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_bp_components_settings' );
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_cpt_settings' );
+		// $this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_cpt_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_wp_pages_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_support' );
 	}
