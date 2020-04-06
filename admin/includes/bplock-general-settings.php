@@ -99,7 +99,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<th scope="row"><label for="bplock-txtarea"><?php esc_html_e( 'Custom form content', 'bp-lock' ); ?></label></th>
 						<td>
 							<input type="text" id="custom_form_content" name="bplock_general_settings[custom_form_content]" value="<?php echo $custom_form_content; ?>">
-							<p class="description"><?php echo __( 'Please insert a login/registration form shortcode.' ); ?></p>
+							<p class="description"><?php echo __( 'Please insert a login/registration form shortcode.', 'bp-lock' ); ?></p>
 						</td>
 					</tr>
 
