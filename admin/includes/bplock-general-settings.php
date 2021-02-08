@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 // global $bplock;
@@ -40,7 +40,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 							<th scope="row"><label for="bplock-bp-components"><?php esc_html_e( 'Lock BuddyPress Components', 'bp-lock' ); ?></label></th>
 							<td>
 								<label class="switch">
-									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo $lock_bp_components; ?>>
+									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo esc_html( $lock_bp_components ); ?>>
 									<span class="slider round"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Switch above option on, if you want to restrict access for BuddyPress Components.', 'bp-lock' ); ?></p>
@@ -51,7 +51,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 							<th scope="row"><label for="bplock-bp-components"><?php esc_html_e( 'Lock BuddyPress Components', 'bp-lock' ); ?></label></th>
 							<td>
 								<label class="switch">
-									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo $lock_bp_components; ?>>
+									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo esc_html( $lock_bp_components ); ?>>
 									<span class="slider round"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Switch above option on, if you want to to restrict access BuddyPress Components.', 'bp-lock' ); ?></p>
@@ -64,7 +64,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<th scope="row"><label for="bplock-custom-post-types"><?php // esc_html_e( 'Lock Custom Post Types', 'bp-lock' ); ?></label></th>
 						<td>
 							<label class="switch">
-								<input type="checkbox" id="bplock-custom-post-types" name="bplock_general_settings[bplock-custom-post-types]" <?php echo $lock_cpt; ?>>
+								<input type="checkbox" id="bplock-custom-post-types" name="bplock_general_settings[bplock-custom-post-types]" <?php // echo $lock_cpt; ?>>
 								<span class="slider round"></span>
 							</label>
 							<p class="description"><?php // esc_html_e( 'Switch above option on, if you want to restrict access for Custom Post Types.', 'bp-lock' ); ?></p>
@@ -76,7 +76,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<th scope="row"><label for="bplock-pages"><?php esc_html_e( 'Lock Pages', 'bp-lock' ); ?></label></th>
 						<td>
 							<label class="switch">
-								<input type="checkbox" id="bplock-pages" name="bplock_general_settings[bplock-pages]" <?php echo $lock_wp_pages; ?>>
+								<input type="checkbox" id="bplock-pages" name="bplock_general_settings[bplock-pages]" <?php echo esc_html( $lock_wp_pages ); ?>>
 								<span class="slider round"></span>
 							</label>
 							<p class="description"><?php esc_html_e( 'Switch above option on, if you want to restrict access for WordPress Pages.', 'bp-lock' ); ?></p>
@@ -95,11 +95,11 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 					</tr>
 
 					<!-- Custom form textarea -->
-					<tr class="custom_form" style="<?php echo $cfc_style; ?>">
+					<tr class="custom_form" style="<?php echo esc_attr( $cfc_style ); ?>">
 						<th scope="row"><label for="bplock-txtarea"><?php esc_html_e( 'Custom form content', 'bp-lock' ); ?></label></th>
 						<td>
-							<input type="text" id="custom_form_content" name="bplock_general_settings[custom_form_content]" value="<?php echo $custom_form_content; ?>">
-							<p class="description"><?php echo __( 'Please insert a login/registration form shortcode.', 'bp-lock' ); ?></p>
+							<input type="text" id="custom_form_content" name="bplock_general_settings[custom_form_content]" value="<?php echo esc_attr( $custom_form_content ); ?>">
+							<p class="description"><?php echo esc_html__( 'Please insert a login/registration form shortcode.', 'bp-lock' ); ?></p>
 						</td>
 					</tr>
 

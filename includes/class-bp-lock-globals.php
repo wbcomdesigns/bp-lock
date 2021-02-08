@@ -77,7 +77,7 @@ class Bp_Lock_Globals {
 	public $locked_cpts;
 
 	/**
-	 * The variable holds the array of locked wordpress pages.
+	 * The variable holds the array of locked WordPress pages.
 	 *
 	 * @since    1.0.0
 	 * @access   public
@@ -109,8 +109,8 @@ class Bp_Lock_Globals {
 	 * @since    1.0.0
 	 */
 	public function __construct( $plugin_name, $version ) {
-		$this->plugin_name	 = $plugin_name;
-		$this->version		 = $version;
+		$this->plugin_name = $plugin_name;
+		$this->version     = $version;
 		$this->setup_plugin_global();
 		$this->copy_plugin_globals_to_option();
 
@@ -127,50 +127,50 @@ class Bp_Lock_Globals {
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 
 		$this->lock_bp_components = 'no';
-		if( !empty( $bplock_general_settings['lock_bp_components'] ) && BPLOCK_IS_BP_ACTIVE ) {
+		if ( ! empty( $bplock_general_settings['lock_bp_components'] ) && BPLOCK_IS_BP_ACTIVE ) {
 			$this->lock_bp_components = $bplock_general_settings['lock_bp_components'];
 		}
 		$this->lock_wp_pages = 'no';
-		if( !empty( $bplock_general_settings['lock_wp_pages'] ) ) {
+		if ( ! empty( $bplock_general_settings['lock_wp_pages'] ) ) {
 			$this->lock_wp_pages = $bplock_general_settings['lock_wp_pages'];
 		}
 
 		$this->lock_cpt = 'no';
-		if( !empty( $bplock_general_settings['lock_cpt'] ) ) {
+		if ( ! empty( $bplock_general_settings['lock_cpt'] ) ) {
 			$this->lock_cpt = $bplock_general_settings['lock_cpt'];
 		}
 
 		$this->locked_content = '';
-		if( !empty( $bplock_general_settings['locked_content'] ) ) {
+		if ( ! empty( $bplock_general_settings['locked_content'] ) ) {
 			$this->locked_content = $bplock_general_settings['locked_content'];
 		}
 
 		$this->locked_cpts = array();
-		if( !empty( $bplock_general_settings['locked_cpts'] ) ) {
+		if ( ! empty( $bplock_general_settings['locked_cpts'] ) ) {
 			$this->locked_cpts = $bplock_general_settings['locked_cpts'];
 		}
 
 		$this->locked_pages = array();
-		if( !empty( $bplock_general_settings['locked_pages'] ) ) {
+		if ( ! empty( $bplock_general_settings['locked_pages'] ) ) {
 			$this->locked_pages = $bplock_general_settings['locked_pages'];
 		}
 
 		$this->locked_bp_components = array();
-		if( !empty( $bplock_general_settings['locked_bp_components'] ) ) {
+		if ( ! empty( $bplock_general_settings['locked_bp_components'] ) ) {
 			$this->locked_bp_components = $bplock_general_settings['locked_bp_components'];
 		}
 
 		$this->lr_form = array();
-		if( !empty( $bplock_general_settings['lr_form'] ) ) {
+		if ( ! empty( $bplock_general_settings['lr_form'] ) ) {
 			$this->lr_form = $bplock_general_settings['lr_form'];
 		}
 
 		$this->custom_form_content = array();
-		if( !empty( $bplock_general_settings['custom_form_content'] ) ) {
+		if ( ! empty( $bplock_general_settings['custom_form_content'] ) ) {
 			$this->custom_form_content = $bplock_general_settings['custom_form_content'];
 		}
 
-		$locked_content_file_path = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-locked-content-template.php';
+		$locked_content_file_path      = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-locked-content-template.php';
 		$this->locked_content_template = apply_filters( 'bplock_locked_content_template', $locked_content_file_path );
 	}
 
@@ -179,14 +179,14 @@ class Bp_Lock_Globals {
 		$general_settings = get_option( 'bplock_general_settings' );
 
 		$bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
-		if( !$bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
-			$general_settings['bplock-bp-components'] = $this->lock_bp_components;
-			$general_settings['bplock-pages'] = $this->lock_wp_pages;
+		if ( ! $bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
+			$general_settings['bplock-bp-components']     = $this->lock_bp_components;
+			$general_settings['bplock-pages']             = $this->lock_wp_pages;
 			$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
-			$general_settings['locked_content'] = $this->locked_content;
-			$general_settings['lr-form'] = 'plugin_form';
+			$general_settings['locked_content']           = $this->locked_content;
+			$general_settings['lr-form']                  = 'plugin_form';
 			update_option( 'bplock_general_settings', $general_settings );
-			
+
 			$locked_bp_components = get_option( 'bp-components', true );
 			$locked_bp_components = $this->locked_bp_components;
 			update_option( 'bp-components', $locked_bp_components );
@@ -203,19 +203,19 @@ class Bp_Lock_Globals {
 		}
 
 		$plugin_default = get_option( 'bplock-default-set' );
-		if( !$plugin_default && $plugin_default != 'bplock-default' ){
-			//if( !isset( $general_settings['bplock-bp-components'] ) ){
+		if ( ! $plugin_default && $plugin_default != 'bplock-default' ) {
+			// if( !isset( $general_settings['bplock-bp-components'] ) ){.
 				$general_settings['bplock-bp-components'] = 'on';
 				update_option( 'bplock_general_settings', $general_settings );
 				update_option( 'bplock-default-set', 'bplock-default' );
 
 				$locked_bp_components = array(
-					'0'	 => 'members',
-					'1'	 => 'groups',
-					'2'	 => 'activity'
+					'0' => 'members',
+					'1' => 'groups',
+					'2' => 'activity',
 				);
 				update_option( 'bp-components', $locked_bp_components );
-			//}
+				// }
 		}
 	}
 }

@@ -78,12 +78,13 @@ class Bp_Lock_Public {
 		);
 	}
 
-	/**
+
+	public function bplock_lock_pages( $template ) {
+		/**
 	 * Modify the template of the locked pages.
 	 *
 	 * @since    1.0.0
 	 */
-	public function bplock_lock_pages( $template ) {
 		global $post, $bplock, $wp;
 
 		$general_settings = get_option( 'bplock_general_settings', true );
@@ -379,7 +380,7 @@ class Bp_Lock_Public {
 
 		// Set default plugin templates path.
 		if ( ! $default_path ) :
-			$default_path = plugin_dir_path( __FILE__ ) . 'templates/'; // Path to the template folder
+			$default_path = plugin_dir_path( __FILE__ ) . 'templates/'; // Path to the template folder.
 		endif;
 
 		// Search template file in theme folder.
@@ -420,12 +421,13 @@ class Bp_Lock_Public {
 		endif;
 
 		$template_file = $this->bplock_locate_template( $template_name, $tempate_path, $default_path );
-
+// @codingStandardsIgnoreStart
 		if ( ! file_exists( $template_file ) ) :
+			
 			_doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', $template_file ), '1.0.0' );
 			return;
 		endif;
-
+// @codingStandardsIgnoreEnd
 		include $template_file;
 
 	}

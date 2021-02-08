@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -132,7 +131,7 @@ class Bp_Lock_Admin {
 		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
 		$success_msg .= '</div>';
-		echo $success_msg;
+		echo wp_kses_post( $success_msg );
 	}
 
 	/**
@@ -149,7 +148,7 @@ class Bp_Lock_Admin {
 		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
 		$success_msg .= '</div>';
-		echo $success_msg;
+		echo wp_kses_post( $success_msg );
 	}
 
 	/**
@@ -166,7 +165,7 @@ class Bp_Lock_Admin {
 		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
 		$success_msg .= '</div>';
-		echo $success_msg;
+		echo wp_kses_post( $success_msg );
 	}
 
 	/**
@@ -183,7 +182,7 @@ class Bp_Lock_Admin {
 		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
 		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
 		$success_msg .= '</div>';
-		echo $success_msg;
+		echo wp_kses_post( $success_msg );
 	}
 
 	/**
@@ -217,9 +216,9 @@ class Bp_Lock_Admin {
 			/**
 			 * Save General Settings
 			 */
-			// if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {
-			// $this->bplock_save_general_settings();
-			// }
+			// if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {.
+			// $this->bplock_save_general_settings();.
+			// }.
 
 			/**
 			 * Save Custom Post Types Settings
@@ -258,7 +257,7 @@ class Bp_Lock_Admin {
 		echo '<div class="wbcom-tabs-section"><h2 class="nav-tab-wrapper">';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
 			$active = $current_tab == $tab_key ? 'nav-tab-active' : '';
-			echo '<a class="nav-tab ' . $active . '" href="?page=' . $this->plugin_name . '&tab=' . $tab_key . '">' . $tab_caption . '</a>';
+			echo '<a class="nav-tab ' . esc_attr( $active ) . '" href="?page=' . esc_html( $this->plugin_name ) . '&tab=' . esc_html( $tab_key ) . '">' . esc_html( $tab_caption ) . '</a>';
 		}
 		echo '</h2></div>';
 	}

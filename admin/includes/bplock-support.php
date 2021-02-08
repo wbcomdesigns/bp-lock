@@ -1,11 +1,11 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 ?>
 <div class="wbcom-tab-content">
 <div class="bplock-adming-setting">
-	<div class="bplock-tab-header"><h3><?php _e( 'Have some questions?', 'bp-lock' ); ?></h3></div>
+	<div class="bplock-tab-header"><h3><?php esc_html_e( 'Have some questions?', 'bp-lock' ); ?></h3></div>
 		<div class="bplock-admin-settings-block">
 		<div id="bplock-settings-tbl">
 			<div class="bplock-admin-row">
@@ -79,7 +79,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div> -->
 			<div class="bplock-admin-row">
 				<div>
-					<button class="bplock-accordion"><?php _e( 'Can we override the template files?', 'bp-lock' ); ?></button>
+					<button class="bplock-accordion"><?php esc_html_e( 'Can we override the template files?', 'bp-lock' ); ?></button>
 					<div class="panel">
 						<p>
 							<?php esc_html_e( 'Yes, the path to override is theme or child-theme/bp-lock/thempale.php ', 'bp-lock' ); ?>
