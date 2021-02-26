@@ -1,4 +1,4 @@
-=== BuddyPress Lock ===
+=== Wbcom Designs - Private Community for BuddyPress ===
 Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
