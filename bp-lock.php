@@ -13,7 +13,7 @@
  * @package           Bp_Lock
  *
  * @wordpress-plugin
- * Plugin Name:       BuddyPress Lock
+ * Plugin Name:       Wbcom Designs - Private Community for BuddyPress
  * Plugin URI:        http://www.wbcomdesigns.com
  * Description:       This plugin allows site administrator to lock certain <strong>WordPress</strong> and <strong>BuddyPress Components</strong> for non-loggedin users.
  * Version:           1.3.0
@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'BPLOCK_PLUGIN_VERSION', '1.2.0' );
+define( 'BPLOCK_PLUGIN_VERSION', '1.5.0' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path(__FILE__) );
