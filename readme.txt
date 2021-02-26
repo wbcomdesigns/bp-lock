@@ -8,12 +8,12 @@ Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-BuddyPress Lock allows the site owner to lock the different BuddyPress components on the site for non-logged in users and it also gives options to lockdown custom post-type, pages also.
+BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
 
 == Description ==
 
-BuddyPress Lock basically allows the administrator to lock the certain parts of their site. It help to create private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content which will be displayed on the locked page.
-The user will need to login / register to view the locked content.
+BuddyPress Private Community allows the administrator to lock certain parts of their site. It helps create a private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content, which will be displayed on the locked page.
+The user will need to login/register to view the locked content.
 
 If you need additional help you can contact [Wbcom Designs](https://wbcomdesigns.com/contact/).
 
