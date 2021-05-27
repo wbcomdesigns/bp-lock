@@ -202,7 +202,7 @@ class Bp_Lock_Admin {
 	 * Actions performed to create a options page content
 	 */
 	public function bplock_options_page_content() {
-		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : $this->plugin_name;
+		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
 		?>
 		<div class="wrap">
 			<div class="blpro-header">
@@ -253,7 +253,7 @@ class Bp_Lock_Admin {
 	 * Actions performed to create tabs on the options page
 	 */
 	public function bplock_plugin_settings_tabs() {
-		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : $this->plugin_name;
+		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
 		echo '<div class="wbcom-tabs-section"><h2 class="nav-tab-wrapper">';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
 			$active = $current_tab == $tab_key ? 'nav-tab-active' : '';
@@ -266,12 +266,21 @@ class Bp_Lock_Admin {
 	 * General Tab
 	 */
 	public function bplock_general_settings() {
+		$this->plugin_settings_tabs[ 'welcome' ] = esc_html__( 'Welcome', 'bp-lock' );		
+		add_settings_section( 'bplock_welcome_settings', ' ', array( &$this, 'bplock_welcome_page_content' ), 'welcome' );
+		
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
 		// register_setting( $this->plugin_name, $this->plugin_name );
 		// add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 		add_settings_section( 'bplock_general_settings', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
-
+	
+	public function bplock_welcome_page_content() {
+		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php' ) ) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php';
+		}
+	}
+	
 	/**
 	 * General Tab Content
 	 */

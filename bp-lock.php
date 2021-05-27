@@ -162,3 +162,16 @@ function bplock_required_plugin_admin_notice()
         unset($_GET['activate']);
     }
 }
+
+/**
+ * redirect to plugin settings page after activated
+ */
+
+add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
+function bplock_activation_redirect_settings( $plugin ){
+
+	if( $plugin == plugin_basename( __FILE__ ) ) {
+		wp_redirect( admin_url( 'admin.php?page=bp-lock' ) ) ;
+		exit;
+	}
+}
