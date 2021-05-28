@@ -39,9 +39,9 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<tr>
 							<th scope="row"><label for="bplock-bp-components"><?php esc_html_e( 'Lock BuddyPress Components', 'bp-lock' ); ?></label></th>
 							<td>
-								<label class="switch">
+								<label class="wb-switch">
 									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo esc_html( $lock_bp_components ); ?>>
-									<span class="slider round"></span>
+									<span class="wb-slider wb-round"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Switch above option on, if you want to restrict access for BuddyPress Components.', 'bp-lock' ); ?></p>
 							</td>
@@ -50,9 +50,9 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<tr>
 							<th scope="row"><label for="bplock-bp-components"><?php esc_html_e( 'Lock BuddyPress Components', 'bp-lock' ); ?></label></th>
 							<td>
-								<label class="switch">
+								<label class="wb-switch">
 									<input type="checkbox" id="bplock-bp-components" name="bplock_general_settings[bplock-bp-components]" <?php echo esc_html( $lock_bp_components ); ?>>
-									<span class="slider round"></span>
+									<span class="wb-slider wb-round"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Switch above option on, if you want to to restrict access BuddyPress Components.', 'bp-lock' ); ?></p>
 							</td>
@@ -63,9 +63,9 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 					<!-- <tr>
 						<th scope="row"><label for="bplock-custom-post-types"><?php // esc_html_e( 'Lock Custom Post Types', 'bp-lock' ); ?></label></th>
 						<td>
-							<label class="switch">
+							<label class="wb-switch">
 								<input type="checkbox" id="bplock-custom-post-types" name="bplock_general_settings[bplock-custom-post-types]" <?php // echo $lock_cpt; ?>>
-								<span class="slider round"></span>
+								<span class="wb-slider wb-round"></span>
 							</label>
 							<p class="description"><?php // esc_html_e( 'Switch above option on, if you want to restrict access for Custom Post Types.', 'bp-lock' ); ?></p>
 						</td>
@@ -75,9 +75,9 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 					<tr>
 						<th scope="row"><label for="bplock-pages"><?php esc_html_e( 'Lock Pages', 'bp-lock' ); ?></label></th>
 						<td>
-							<label class="switch">
+							<label class="wb-switch">
 								<input type="checkbox" id="bplock-pages" name="bplock_general_settings[bplock-pages]" <?php echo esc_html( $lock_wp_pages ); ?>>
-								<span class="slider round"></span>
+								<span class="wb-slider wb-round"></span>
 							</label>
 							<p class="description"><?php esc_html_e( 'Switch above option on, if you want to restrict access for WordPress Pages.', 'bp-lock' ); ?></p>
 						</td>
