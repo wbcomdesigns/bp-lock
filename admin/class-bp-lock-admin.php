@@ -205,6 +205,8 @@ class Bp_Lock_Admin {
 		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';;
 		?>
 		<div class="wrap">
+                    <hr class="wp-header-end">
+                    <div class="wbcom-wrap">
 			<div class="blpro-header">
 				<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
 				<h1 class="wbcom-plugin-heading">
@@ -245,6 +247,7 @@ class Bp_Lock_Admin {
 			do_settings_sections( $tab );
 			?>
 			</div>
+                    </div>
 		</div>
 		<?php
 	}
@@ -254,12 +257,12 @@ class Bp_Lock_Admin {
 	 */
 	public function bplock_plugin_settings_tabs() {
 		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] :'welcome';;
-		echo '<div class="wbcom-tabs-section"><h2 class="nav-tab-wrapper">';
+		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html( 'Menu' ) . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
 			$active = $current_tab == $tab_key ? 'nav-tab-active' : '';
-			echo '<a class="nav-tab ' . esc_attr( $active ) . '" href="?page=' . esc_html( $this->plugin_name ) . '&tab=' . esc_html( $tab_key ) . '">' . esc_html( $tab_caption ) . '</a>';
+			echo '<li><a class="nav-tab ' . esc_attr( $active ) . '" href="?page=' . esc_html( $this->plugin_name ) . '&tab=' . esc_html( $tab_key ) . '">' . esc_html( $tab_caption ) . '</a></li>';
 		}
-		echo '</h2></div>';
+		echo '</div></ul></div>';
 	}
 
 	/**
