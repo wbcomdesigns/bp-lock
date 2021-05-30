@@ -19,9 +19,14 @@ $locked_content = ( isset( $general_settings['locked_content'] ) ) ? $general_se
 
 $lr_form = ( isset( $general_settings['lr-form'] ) ) ? $general_settings['lr-form'] : 'plugin_form';
 
-$cfc_style = ( $lr_form == 'plugin_form' ) ? 'display:none;' : '';
+$cfc_style = ( 'plugin_form' === $lr_form || 'page_redirect' === $lr_form ) ? 'display:none;' : '';
 
 $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $general_settings['custom_form_content'] : '';
+
+$pages = get_pages();
+foreach ( $pages as $page ) {
+	$wp_pages[ $page->ID ] = $page->post_title;
+}
 ?>
 <div class="wbcom-tab-content">
 <form action="options.php" method="POST">
@@ -86,12 +91,20 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 					<!-- Login/Registration form -->
 					<tr>
 						<th scope="row"><label for="bplock-pages"><?php esc_html_e( 'Login Registration Form', 'bp-lock' ); ?></label></th>
-						<td>
+						<!-- <td>
 							<input id="plugin_form" type="radio" class="lr-form" data-id="plugin_form" name="bplock_general_settings[lr-form]" value="plugin_form" <?php echo checked( 'plugin_form', $lr_form ); ?>>
 							<label for="plugin_form"><?php esc_html_e( 'Use plugin login/registration form', 'bp-lock' ); ?></label>
 							<input id="custom_form" type="radio" class="lr-form" data-id="custom_form" name="bplock_general_settings[lr-form]" value="custom_form" <?php echo checked( 'custom_form', $lr_form ); ?>>
 							<label for="custom_form"><?php esc_html_e( 'Custom Form', 'bp-lock' ); ?></label>
-						</td>
+						</td> -->
+						<td>
+						<input id="plugin_form" type="radio" class="lr-form" data-id="plugin_form" name="bplock_general_settings[lr-form]" value="plugin_form" <?php echo checked( 'plugin_form', $lr_form ); ?>>
+						<label for="plugin_form"><?php esc_html_e( "Use Plugin's Template", 'bp-lock' ); ?></label>
+						<input id="custom_form" type="radio" class="lr-form" data-id="custom_form" name="bplock_general_settings[lr-form]" value="custom_form" <?php echo checked( 'custom_form', $lr_form ); ?>>
+						<label for="custom_form"><?php esc_html_e( '3rd Party Plugin Shortcode', 'bp-lock' ); ?></label>
+						<input id="page_redirect" type="radio" class="lr-form" data-id="page_redirect" name="bplock_general_settings[lr-form]" value="page_redirect" <?php echo checked( 'page_redirect', $lr_form ); ?>>
+						<label for="page_redirect"><?php esc_html_e( 'Redirect to page', 'bp-lock' ); ?></label>
+					</td>
 					</tr>
 
 					<!-- Custom form textarea -->
@@ -103,8 +116,41 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						</td>
 					</tr>
 
+					<?php
+
+					if ( 'page_redirect' === $lr_form ) {
+						$style = '';
+					} else {
+						$style = 'display:none;';
+					}
+					?>
+
+						<tr id="logout_redirect_page" style="<?php echo esc_attr( $style ); ?>">
+							<th scope="row"><label for="blogname"><?php esc_html_e( 'Select Page to redirect', 'buddypress-private-community-pro' ); ?></label></th>
+							<td>
+								<select id="blpro-page-list" name="bplock_general_settings[logout_redirect_page]">
+									<?php if ( ! empty( $wp_pages ) ) { ?>
+										<?php foreach ( $wp_pages as $pgid => $wp_page ) { ?>
+											<?php $selected = ( ! empty( $general_settings['logout_redirect_page'] ) && $pgid == $general_settings['logout_redirect_page'] ) ? 'selected' : ''; ?>
+									<option value="<?php echo esc_attr( $pgid ); ?>" <?php echo esc_attr( $selected ); ?>><?php echo esc_html( $wp_page ); ?></option>
+									<?php } ?>
+									<?php } ?>
+								</select>
+							<p class="description" id="tagline-description"><?php esc_html_e( 'Select the pages you wish to redirect the restricted user roles. These pages will be locked for logged out users.', 'buddypress-private-community-pro' ); ?>
+							</p>
+							</td>
+						</tr>
+
 					<!-- DISPLAY CONTENT -->
-					<tr>
+
+					<?php
+					if ( 'page_redirect' === $lr_form ) {
+						$style = 'display:none;';
+					} else {
+						$style = '';
+					}
+					?>
+					<tr style="<?php echo esc_attr( $style ); ?>">
 						<th scope="row"><label for="bplock-display-content"><?php esc_html_e( 'Custom restriction message', 'bp-lock' ); ?></label></th>
 						<td>
 							<?php
