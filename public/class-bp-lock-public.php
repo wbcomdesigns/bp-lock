@@ -88,6 +88,7 @@ class Bp_Lock_Public {
 		global $post, $bplock, $wp;
 
 		$general_settings = get_option( 'bplock_general_settings', true );
+		$lr_form          = ( isset( $general_settings['lr-form'] ) ) ? $general_settings['lr-form'] : 'plugin_form';
 
 		if ( ! isset( $general_settings['bplock-pages'] ) ) {
 			return $template;
@@ -107,8 +108,22 @@ class Bp_Lock_Public {
 			}
 		}
 		if ( ! is_user_logged_in() && is_array( $locked_pages ) && ! empty( $post ) && in_array( $post->ID, $locked_pages ) || ! is_user_logged_in() && is_array( $locked_pages ) && $match ) {
-			if ( file_exists( $bplock->locked_content_template ) ) {
-				$template = $bplock->locked_content_template;
+
+			if ( 'page_redirect' === $lr_form ) {
+
+				$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
+				$redirepage_url = get_permalink( $redirepage );
+				if ( ! empty( $redirepage_url ) ) {
+					?>
+						<script>
+							window.location = '<?php echo esc_url( $redirepage_url ); ?>';
+						</script>
+					<?php
+				}
+			} else {
+				if ( file_exists( $bplock->locked_content_template ) ) {
+					$found_template = $bplock->locked_content_template;
+				}
 			}
 		}
 		return $template;
@@ -190,10 +205,25 @@ class Bp_Lock_Public {
 
 		$general_settings = get_option( 'bplock_general_settings', true );
 		$locked_cpts      = get_option( 'custom-post-types', true );
+		$lr_form          = ( isset( $general_settings['lr-form'] ) ) ? $general_settings['lr-form'] : 'plugin_form';
 
 		if ( ! is_user_logged_in() && isset( $general_settings['bplock-custom-post-types'] ) && is_array( $locked_cpts ) && ! empty( $post ) && in_array( $post->post_type, $locked_cpts ) ) {
-			if ( file_exists( $bplock->locked_content_template ) ) {
-				$template = $bplock->locked_content_template;
+
+			if ( 'page_redirect' === $lr_form ) {
+
+				$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
+				$redirepage_url = get_permalink( $redirepage );
+				if ( ! empty( $redirepage_url ) ) {
+					?>
+						<script>
+							window.location = '<?php echo esc_url( $redirepage_url ); ?>';
+						</script>
+					<?php
+				}
+			} else {
+				if ( file_exists( $bplock->locked_content_template ) ) {
+					$found_template = $bplock->locked_content_template;
+				}
 			}
 		}
 		return $template;
@@ -209,10 +239,25 @@ class Bp_Lock_Public {
 
 		$general_settings = get_option( 'bplock_general_settings', true );
 		$locked_cpts      = get_option( 'custom-post-types', true );
+		$lr_form          = ( isset( $general_settings['lr-form'] ) ) ? $general_settings['lr-form'] : 'plugin_form';
 
 		if ( ! is_user_logged_in() && isset( $general_settings['bplock-custom-post-types'] ) && is_array( $locked_cpts ) && ! empty( $post ) && in_array( $post->post_type, $locked_cpts ) ) {
-			if ( file_exists( $bplock->locked_content_template ) ) {
-				$template = $bplock->locked_content_template;
+
+			if ( 'page_redirect' === $lr_form ) {
+
+				$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
+				$redirepage_url = get_permalink( $redirepage );
+				if ( ! empty( $redirepage_url ) ) {
+					?>
+						<script>
+							window.location = '<?php echo esc_url( $redirepage_url ); ?>';
+						</script>
+					<?php
+				}
+			} else {
+				if ( file_exists( $bplock->locked_content_template ) ) {
+					$found_template = $bplock->locked_content_template;
+				}
 			}
 		}
 		return $template;
@@ -228,6 +273,7 @@ class Bp_Lock_Public {
 
 		$general_settings     = get_option( 'bplock_general_settings', true );
 		$locked_bp_components = get_option( 'bp-components', true );
+		$lr_form              = ( isset( $general_settings['lr-form'] ) ) ? $general_settings['lr-form'] : 'plugin_form';
 
 		$current_url = home_url( $wp->request );
 		$match       = false;
@@ -239,8 +285,22 @@ class Bp_Lock_Public {
 			}
 		}
 		if ( ! is_user_logged_in() && isset( $general_settings['bplock-bp-components'] ) && is_array( $locked_bp_components ) && in_array( $bp->current_component, $locked_bp_components ) || ! is_user_logged_in() && isset( $general_settings['bplock-bp-components'] ) && is_array( $locked_bp_components ) && $match ) {
-			if ( file_exists( $bplock->locked_content_template ) ) {
-				$found_template = $bplock->locked_content_template;
+
+			if ( 'page_redirect' === $lr_form ) {
+
+				$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
+				$redirepage_url = get_permalink( $redirepage );
+				if ( ! empty( $redirepage_url ) ) {
+					?>
+						<script>
+							window.location = '<?php echo esc_url( $redirepage_url ); ?>';
+						</script>
+					<?php
+				}
+			} else {
+				if ( file_exists( $bplock->locked_content_template ) ) {
+					$found_template = $bplock->locked_content_template;
+				}
 			}
 		}
 		return $found_template;
@@ -423,7 +483,7 @@ class Bp_Lock_Public {
 		$template_file = $this->bplock_locate_template( $template_name, $tempate_path, $default_path );
 // @codingStandardsIgnoreStart
 		if ( ! file_exists( $template_file ) ) :
-			
+
 			_doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', $template_file ), '1.0.0' );
 			return;
 		endif;

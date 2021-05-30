@@ -33,19 +33,8 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<?php
 						if ( 'plugin_form' === $lr_form ) {
 							echo do_shortcode( '[bplock_login_form]' );
-						} elseif ( 'custom_form_content' === $lr_form ) {
+						} else ( 'custom_form_content' === $lr_form ) {
 							echo do_shortcode( $custom_form_content );
-						} elseif ( 'page_redirect' === $lr_form ) {
-
-							$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
-							$redirepage_url = get_permalink( $redirepage );
-							if ( ! empty( $redirepage_url ) ) {
-								?>
-									<script>
-										window.location = '<?php echo esc_url( $redirepage_url ); ?>';
-									</script>
-								<?php
-							}
 						}
 						do_action( 'bplock_after_login_form' );
 						?>
