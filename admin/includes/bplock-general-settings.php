@@ -126,7 +126,7 @@ foreach ( $pages as $page ) {
 					?>
 
 						<tr id="logout_redirect_page" style="<?php echo esc_attr( $style ); ?>">
-							<th scope="row"><label for="blogname"><?php esc_html_e( 'Select Page to redirect', 'buddypress-private-community-pro' ); ?></label></th>
+							<th scope="row"><label for="blogname"><?php esc_html_e( 'Select Page to redirect', 'bp-lock' ); ?></label></th>
 							<td>
 								<select id="blpro-page-list" name="bplock_general_settings[logout_redirect_page]">
 									<?php if ( ! empty( $wp_pages ) ) { ?>
@@ -136,7 +136,7 @@ foreach ( $pages as $page ) {
 									<?php } ?>
 									<?php } ?>
 								</select>
-							<p class="description" id="tagline-description"><?php esc_html_e( 'Select the pages you wish to redirect the restricted user roles. These pages will be locked for logged out users.', 'buddypress-private-community-pro' ); ?>
+							<p class="description" id="tagline-description"><?php esc_html_e( 'Select the pages you wish to redirect the restricted user roles. These pages will be locked for logged out users.', 'bp-lock' ); ?>
 							</p>
 							</td>
 						</tr>
