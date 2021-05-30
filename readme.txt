@@ -86,6 +86,9 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.6.0 =
+* Enhancement - Added redirect option for log out user
+* Enhancement - Update backend switch UI
 
 = 1.5.0 =
 * Fix - PHPCS Fixes
