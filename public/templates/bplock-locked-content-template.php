@@ -33,8 +33,8 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						<?php
 						if ( 'plugin_form' === $lr_form ) {
 							echo do_shortcode( '[bplock_login_form]' );
-						} else ( 'custom_form_content' === $lr_form ) {
-							echo do_shortcode( $custom_form_content );
+						} elseif ( 'custom_form_content' !== $lr_form ) {
+							echo do_shortcode(  $custom_form_content);
 						}
 						do_action( 'bplock_after_login_form' );
 						?>

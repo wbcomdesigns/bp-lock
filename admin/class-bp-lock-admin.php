@@ -195,7 +195,7 @@ class Bp_Lock_Admin {
 			add_menu_page( esc_html__( 'WB Plugins', 'bp-lock' ), esc_html__( 'WB Plugins', 'bp-lock' ), 'manage_options', 'wbcomplugins', array( $this, 'bplock_options_page_content' ), 'dashicons-lightbulb', 59 );
 			add_submenu_page( 'wbcomplugins', esc_html__( 'General', 'bp-lock' ), esc_html__( 'General', 'bp-lock' ), 'manage_options', 'wbcomplugins' );
 		}
-		add_submenu_page( 'wbcomplugins', esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'Private Community', 'bp-lock' ), 'manage_options', 'bp-lock', array( $this, 'bplock_options_page_content' ) );
+		add_submenu_page( 'wbcomplugins', esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BP Private Community', 'bp-lock' ), 'manage_options', 'bp-lock', array( $this, 'bplock_options_page_content' ) );
 	}
 
 	/**
@@ -210,7 +210,7 @@ class Bp_Lock_Admin {
 			<div class="blpro-header">
 				<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
 				<h1 class="wbcom-plugin-heading">
-					<?php esc_html_e( 'Private Community Settings', 'bp-lock' ); ?>
+					<?php esc_html_e( 'BuddyPress Private Community Settings', 'bp-lock' ); ?>
 				</h1>
 			</div>
 			<div class="wbcom-admin-settings-page">
@@ -269,15 +269,15 @@ class Bp_Lock_Admin {
 	 * General Tab
 	 */
 	public function bplock_general_settings() {
-		$this->plugin_settings_tabs[ 'welcome' ] = esc_html__( 'Welcome', 'bp-lock' );		
+		$this->plugin_settings_tabs[ 'welcome' ] = esc_html__( 'Welcome', 'bp-lock' );
 		add_settings_section( 'bplock_welcome_settings', ' ', array( &$this, 'bplock_welcome_page_content' ), 'welcome' );
-		
+
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
 		// register_setting( $this->plugin_name, $this->plugin_name );
 		// add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 		add_settings_section( 'bplock_general_settings', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
-	
+
 	public function bplock_welcome_page_content() {
 		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php' ) ) {
 			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php';

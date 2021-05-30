@@ -46,7 +46,7 @@ msgid "Private Community"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:211
-msgid "Private Community Settings"
+msgid "BuddyPress Private Community Settings"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:291
