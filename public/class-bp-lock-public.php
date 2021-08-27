@@ -122,7 +122,7 @@ class Bp_Lock_Public {
 				}
 			} else {
 				if ( file_exists( $bplock->locked_content_template ) ) {
-					$found_template = $bplock->locked_content_template;
+					$template = $bplock->locked_content_template;
 				}
 			}
 		}
