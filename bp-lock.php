@@ -117,8 +117,10 @@ function run_bp_lock() {
  */
 add_action( 'plugins_loaded', 'bplock_plugin_init' );
 function bplock_plugin_init() {
-	run_bp_lock();
-	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bplock_plugin_links' );
+	if ( class_exists( 'Buddypress' ) ) {
+		run_bp_lock();
+		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bplock_plugin_links' );
+	}
 }
 
 function bplock_plugin_links( $links ) {
@@ -171,7 +173,7 @@ function bplock_required_plugin_admin_notice()
 add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 function bplock_activation_redirect_settings( $plugin ){
 
-	if( $plugin == plugin_basename( __FILE__ ) ) {
+	if( $plugin == plugin_basename( __FILE__ ) && class_exists( 'Buddypress' ) ) {
 		wp_redirect( admin_url( 'admin.php?page=bp-lock' ) ) ;
 		exit;
 	}
