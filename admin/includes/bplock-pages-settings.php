@@ -1,19 +1,29 @@
 <?php
+/**
+ * BuddyPress Lock Pages tab Setting  Content.
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/admin/includes
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 global $bplock;
-$pages    = get_pages();
+$pages    = get_pages(); //phpcs:ignore
 $bp_pages = '';
 $wp_pages = array();
 if ( BPLOCK_IS_BP_ACTIVE ) {
 	$bp_pages = get_option( 'bp-pages' );
 }
-foreach ( $pages as $page ) {
+foreach ( $pages as $page ) { //phpcs:ignore
 	$wp_pages[ $page->ID ] = $page->post_title;
 }
 foreach ( $wp_pages as $pgid => $pg_title ) {
-	if ( $bp_pages && in_array( $pgid, $bp_pages ) ) {
+	if ( $bp_pages && in_array( $pgid, $bp_pages ) ) { //phpcs:ignore
 		// unset( $wp_pages[$pgid] );
 	}
 }

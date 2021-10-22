@@ -1,3 +1,18 @@
+<?php
+/**
+ * BuddyPress Login form template.
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/public/templates
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+?>
 <div class="bplock-login-form-container">
 	<div class="isa_success  bplock-message" id="bplock-login-success">
 		<i class="fa fa-check"></i>

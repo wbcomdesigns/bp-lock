@@ -1,4 +1,19 @@
 <?php
+/**
+ * The global variable functionality of the plugin.
+ *
+ * Also maintains the unique identifier of this plugin as well as the current
+ * version of the plugin.
+ *
+ * @since      1.0.0
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/includes
+ * @author     Wbcom Designs <admin@wbcomdesigns.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * The global variable functionality of the plugin.
@@ -107,6 +122,9 @@ class Bp_Lock_Globals {
 	 * Define the global class constructor of the plugin.
 	 *
 	 * @since    1.0.0
+	 *
+	 * @param string $plugin_name Plugin Name.
+	 * @param int    $version Version of Plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
 		$this->plugin_name = $plugin_name;
@@ -174,12 +192,15 @@ class Bp_Lock_Globals {
 		$this->locked_content_template = apply_filters( 'bplock_locked_content_template', $locked_content_file_path );
 	}
 
+	/**
+	 * Update Global options
+	 */
 	public function copy_plugin_globals_to_option() {
 
 		$general_settings = get_option( 'bplock_general_settings' );
 
 		$bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
-		if ( ! $bplock_gen_globals_copied && $bplock_gen_globals_copied != 'copied' ) {
+		if ( ! $bplock_gen_globals_copied && 'copied' != $bplock_gen_globals_copied ) {
 			$general_settings['bplock-bp-components']     = $this->lock_bp_components;
 			$general_settings['bplock-pages']             = $this->lock_wp_pages;
 			$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
@@ -203,7 +224,7 @@ class Bp_Lock_Globals {
 		}
 
 		$plugin_default = get_option( 'bplock-default-set' );
-		if ( ! $plugin_default && $plugin_default != 'bplock-default' ) {
+		if ( ! $plugin_default && 'bplock-default' != $plugin_default ) {
 			// if( !isset( $general_settings['bplock-bp-components'] ) ){.
 				$general_settings['bplock-bp-components'] = 'on';
 				update_option( 'bplock_general_settings', $general_settings );

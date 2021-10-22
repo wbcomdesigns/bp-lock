@@ -1,4 +1,14 @@
 <?php
+/**
+ * BuddyPress Lock Components Settings.
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/admin/includes
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }

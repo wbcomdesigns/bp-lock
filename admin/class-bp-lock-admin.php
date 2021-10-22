@@ -202,11 +202,12 @@ class Bp_Lock_Admin {
 	 * Actions performed to create a options page content
 	 */
 	public function bplock_options_page_content() {
-		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';;
+		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
+
 		?>
 		<div class="wrap">
-                    <hr class="wp-header-end">
-                    <div class="wbcom-wrap">
+					<hr class="wp-header-end">
+					<div class="wbcom-wrap">
 			<div class="blpro-header">
 				<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
 				<h1 class="wbcom-plugin-heading">
@@ -247,7 +248,7 @@ class Bp_Lock_Admin {
 			do_settings_sections( $tab );
 			?>
 			</div>
-                    </div>
+					</div>
 		</div>
 		<?php
 	}
@@ -256,7 +257,8 @@ class Bp_Lock_Admin {
 	 * Actions performed to create tabs on the options page
 	 */
 	public function bplock_plugin_settings_tabs() {
-		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] :'welcome';;
+		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
+
 		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html( 'Menu' ) . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
 			$active = $current_tab == $tab_key ? 'nav-tab-active' : '';
@@ -269,7 +271,7 @@ class Bp_Lock_Admin {
 	 * General Tab
 	 */
 	public function bplock_general_settings() {
-		$this->plugin_settings_tabs[ 'welcome' ] = esc_html__( 'Welcome', 'bp-lock' );
+		$this->plugin_settings_tabs['welcome'] = esc_html__( 'Welcome', 'bp-lock' );
 		add_settings_section( 'bplock_welcome_settings', ' ', array( &$this, 'bplock_welcome_page_content' ), 'welcome' );
 
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );

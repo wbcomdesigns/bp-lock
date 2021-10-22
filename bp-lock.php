@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The plugin bootstrap file
  *
@@ -33,7 +32,7 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'BPLOCK_PLUGIN_VERSION', '1.6.0' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
-	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path(__FILE__) );
+	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 }
 
 if ( ! defined( 'BPLOCK_TEXT_DOMAIN' ) ) {
@@ -41,17 +40,17 @@ if ( ! defined( 'BPLOCK_TEXT_DOMAIN' ) ) {
 }
 
 if ( ! defined( 'BPLOCK_PLUGIN_URL' ) ) {
-	define( 'BPLOCK_PLUGIN_URL', plugin_dir_url(__FILE__) );
+	define( 'BPLOCK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 
 if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
 	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
 }
 
-if ( !defined( 'BP_ENABLE_MULTIBLOG' ) ) {
+if ( ! defined( 'BP_ENABLE_MULTIBLOG' ) ) {
 	define( 'BP_ENABLE_MULTIBLOG', false );
 }
-if ( !defined( 'BP_ROOT_BLOG' ) ) {
+if ( ! defined( 'BP_ROOT_BLOG' ) ) {
 	define( 'BP_ROOT_BLOG', 1 );
 }
 
@@ -60,13 +59,13 @@ if ( ! defined( 'BPLOCK_IS_MULTISITE' ) ) {
 }
 
 if ( BPLOCK_IS_MULTISITE ) {
-	// Makes sure the plugin is defined before trying to use it
+	// Makes sure the plugin is defined before trying to use it.
 	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
-		require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
+		require_once ABSPATH . '/wp-admin/includes/plugin.php';
 	}
 
 	if ( ! defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) ) {
-		define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network('buddypress/bp-loader.php') );
+		define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network( 'buddypress/bp-loader.php' ) );
 	}
 }
 
@@ -111,11 +110,9 @@ function run_bp_lock() {
 
 }
 
-
 /**
  * Actions performed on hook: plugins loaded.
  */
-add_action( 'plugins_loaded', 'bplock_plugin_init' );
 function bplock_plugin_init() {
 	if ( class_exists( 'Buddypress' ) ) {
 		run_bp_lock();
@@ -123,10 +120,17 @@ function bplock_plugin_init() {
 	}
 }
 
+add_action( 'plugins_loaded', 'bplock_plugin_init' );
+
+/**
+ * Actions performed on hook: plugins action links.
+ *
+ * @param array $links  Action Links.
+ */
 function bplock_plugin_links( $links ) {
 	$bplock_links = array(
 		'<a href="' . admin_url( 'admin.php?page=bp-lock' ) . '">' . esc_html__( 'Settings', 'bp-lock' ) . '</a>',
-		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', 'bp-lock' ) . '">' . esc_html__( 'Support', 'bp-lock' ) . '</a>'
+		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', 'bp-lock' ) . '">' . esc_html__( 'Support', 'bp-lock' ) . '</a>',
 	);
 	return array_merge( $links, $bplock_links );
 }
@@ -134,15 +138,12 @@ function bplock_plugin_links( $links ) {
 /**
  *  Check if buddypress activate.
  */
-function bplock_requires_buddypress()
-{
-
-    if ( !class_exists( 'Buddypress' ) ) {
-        deactivate_plugins( plugin_basename( __FILE__ ) );
-        //deactivate_plugins('buddypress-polls/buddypress-polls.php');
-        add_action( 'admin_notices', 'bplock_required_plugin_admin_notice' );
-        unset($_GET['activate']);
-    }
+function bplock_requires_buddypress() {
+	if ( ! class_exists( 'Buddypress' ) ) {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+		add_action( 'admin_notices', 'bplock_required_plugin_admin_notice' );
+		unset( $_GET['activate'] );
+	}
 }
 
 add_action( 'admin_init', 'bplock_requires_buddypress' );
@@ -152,29 +153,29 @@ add_action( 'admin_init', 'bplock_requires_buddypress' );
  * @author wbcomdesigns
  * @since  1.3.0
  */
-function bplock_required_plugin_admin_notice()
-{
-
-    $bpquotes_plugin          = esc_html__('BuddyPress Lock', 'bp-lock');
-    $bp_plugin                = esc_html__('BuddyPress', 'bp-lock');
-    echo '<div class="error"><p>';
-    echo sprintf(esc_html__('%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock'), '<strong>' . esc_html($bpquotes_plugin) . '</strong>', '<strong>' . esc_html($bp_plugin) . '</strong>');
-    echo '</p></div>';
-    if (isset($_GET['activate']) ) {
-        unset($_GET['activate']);
-    }
+function bplock_required_plugin_admin_notice() {
+	$bpquotes_plugin = esc_html__( 'BuddyPress Lock', 'bp-lock' );
+	$bp_plugin       = esc_html__( 'BuddyPress', 'bp-lock' );
+	echo '<div class="error"><p>';
+	/* translators: %1$s: BuddyPress Lock, %2$s: BuddyPress */
+	echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ), '<strong>' . esc_html( $bpquotes_plugin ) . '</strong>', '<strong>' . esc_html( $bp_plugin ) . '</strong>' );
+	echo '</p></div>';
+	if ( isset( $_GET['activate'] ) ) {
+		unset( $_GET['activate'] );
+	}
 }
 
 
 /**
- * redirect to plugin settings page after activated
+ * Redirect to plugin settings page after activated.
+ *
+ * @param string $plugin Path to the plugin file relative to the plugins directory.
  */
+function bplock_activation_redirect_settings( $plugin ) {
 
-add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
-function bplock_activation_redirect_settings( $plugin ){
-
-	if( $plugin == plugin_basename( __FILE__ ) && class_exists( 'Buddypress' ) ) {
-		wp_redirect( admin_url( 'admin.php?page=bp-lock' ) ) ;
+	if ( plugin_basename( __FILE__ ) === $plugin && class_exists( 'Buddypress' ) ) {
+		wp_redirect( admin_url( 'admin.php?page=bp-lock' ) );
 		exit;
 	}
-} 
+}
+add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );

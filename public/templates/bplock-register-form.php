@@ -1,3 +1,18 @@
+<?php
+/**
+ * BuddyPress Register form template.
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/public/templates
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+?>
 <div class="bplock-register-form-container">
 	<div class="isa_success  bplock-message" id="bplock-register-success">
 		<i class="fa fa-check"></i>

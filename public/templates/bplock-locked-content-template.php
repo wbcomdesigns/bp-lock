@@ -1,4 +1,14 @@
 <?php
+/**
+ * BuddyPress Locked Tempalate Content..
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/public/templates
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -34,7 +44,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						if ( 'plugin_form' === $lr_form ) {
 							echo do_shortcode( '[bplock_login_form]' );
 						} elseif ( 'custom_form_content' !== $lr_form ) {
-							echo do_shortcode(  $custom_form_content);
+							echo do_shortcode( $custom_form_content );
 						}
 						do_action( 'bplock_after_login_form' );
 						?>

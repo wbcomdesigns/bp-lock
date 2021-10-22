@@ -78,13 +78,15 @@ class Bp_Lock_Public {
 		);
 	}
 
-
-	public function bplock_lock_pages( $template ) {
-		/**
+	/**
 	 * Modify the template of the locked pages.
 	 *
 	 * @since    1.0.0
+	 *
+	 * @param string $template BuddyPress Templates.
 	 */
+	public function bplock_lock_pages( $template ) {
+
 		global $post, $bplock, $wp;
 
 		$general_settings = get_option( 'bplock_general_settings', true );
@@ -129,6 +131,11 @@ class Bp_Lock_Public {
 		return $template;
 	}
 
+	/**
+	 * Fires after the query variable object is created, but before the actual query is run.
+	 *
+	 * @param WP_Query $query instance (passed by reference).
+	 */
 	public function bplock_exclude_search( $query ) {
 		global $bplock, $bp, $wp;
 
@@ -199,6 +206,8 @@ class Bp_Lock_Public {
 	 * Modify the archive template of the locked custom post types.
 	 *
 	 * @since    1.0.0
+	 *
+	 * @param string $template BuddyPress Templates.
 	 */
 	public function bplock_lock_cpts( $template ) {
 		global $post, $bplock;
@@ -233,6 +242,8 @@ class Bp_Lock_Public {
 	 * Modify the single template of the locked custom post types.
 	 *
 	 * @since    1.0.0
+	 *
+	 * @param string $template BuddyPress Templates.
 	 */
 	public function bplock_lock_cpt_single( $template ) {
 		global $post, $bplock;
@@ -267,6 +278,9 @@ class Bp_Lock_Public {
 	 * Modify the single template of the locked custom post types.
 	 *
 	 * @since    1.0.0
+	 *
+	 * @param array  $found_template Array of templates to attempt to load.
+	 * @param string $templates Located template path.
 	 */
 	public function bplock_lock_bp_components( $found_template, $templates ) {
 		global $bplock, $bp, $wp;
@@ -348,8 +362,8 @@ class Bp_Lock_Public {
 	/**
 	 * AJAX server, to login the user
 	 */
-	function bplock_login() {
-		if ( isset( $_POST['action'] ) && $_POST['action'] == 'bplock_login' ) {
+	public function bplock_login() {
+		if ( isset( $_POST['action'] ) && 'bplock_login' == $_POST['action'] ) {
 			$username = sanitize_text_field( $_POST['username'] );
 			$password = sanitize_text_field( $_POST['password'] );
 
@@ -379,8 +393,8 @@ class Bp_Lock_Public {
 	/**
 	 * AJAX server, to register the user
 	 */
-	function bplock_register() {
-		if ( isset( $_POST['action'] ) && $_POST['action'] == 'bplock_register' ) {
+	public function bplock_register() {
+		if ( isset( $_POST['action'] ) && 'bplock_register' == $_POST['action'] ) {
 			$email    = sanitize_text_field( $_POST['email'] );
 			$username = sanitize_text_field( $_POST['username'] );
 			$password = sanitize_text_field( $_POST['password'] );
@@ -427,7 +441,7 @@ class Bp_Lock_Public {
 	 * @since 1.0.0
 	 *
 	 * @param   string $template_name          Template to load.
-	 * @param   string $string $template_path  Path to templates.
+	 * @param   string $template_path  Path to templates.
 	 * @param   string $default_path           Default path to template files.
 	 * @return  string                          Path to the template file.
 	 */
@@ -471,7 +485,7 @@ class Bp_Lock_Public {
 	 *
 	 * @param string $template_name          Template to load.
 	 * @param array  $args                   Args passed for the template file.
-	 * @param string $string $template_path  Path to templates.
+	 * @param string $tempate_path  Path to templates.
 	 * @param string $default_path           Default path to template files.
 	 */
 	public function bplock_get_template( $template_name, $args = array(), $tempate_path = '', $default_path = '' ) {

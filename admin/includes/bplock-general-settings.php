@@ -1,19 +1,25 @@
 <?php
+/**
+ * BuddyPress Lock General tab Setting Content.
+ *
+ * @link       http://www.wbcomdesigns.com
+ * @since      1.0.0
+ *
+ * @package    Bp_Lock
+ * @subpackage Bp_Lock/admin/includes
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-// global $bplock;
-
 $general_settings = get_option( 'bplock_general_settings', true );
 
-// print_r( $general_settings );
+$lock_bp_components = ( isset( $general_settings['bplock-bp-components'] ) && 'on' == $general_settings['bplock-bp-components'] ) ? 'checked' : '';
 
-$lock_bp_components = ( isset( $general_settings['bplock-bp-components'] ) && $general_settings['bplock-bp-components'] == 'on' ) ? 'checked' : '';
+$lock_wp_pages = ( isset( $general_settings['bplock-pages'] ) && 'on' == $general_settings['bplock-pages'] ) ? 'checked' : '';
 
-$lock_wp_pages = ( isset( $general_settings['bplock-pages'] ) && $general_settings['bplock-pages'] == 'on' ) ? 'checked' : '';
-
-$lock_cpt = ( isset( $general_settings['bplock-custom-post-types'] ) && $general_settings['bplock-custom-post-types'] == 'on' ) ? 'checked' : '';
+$lock_cpt = ( isset( $general_settings['bplock-custom-post-types'] ) && 'on' == $general_settings['bplock-custom-post-types'] ) ? 'checked' : '';
 
 $locked_content = ( isset( $general_settings['locked_content'] ) ) ? $general_settings['locked_content'] : '';
 
@@ -23,8 +29,8 @@ $cfc_style = ( 'plugin_form' === $lr_form || 'page_redirect' === $lr_form ) ? 'd
 
 $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $general_settings['custom_form_content'] : '';
 
-$pages = get_pages();
-foreach ( $pages as $page ) {
+$pages = get_pages(); //phpcs:ignore
+foreach ( $pages as $page ) { //phpcs:ignore
 	$wp_pages[ $page->ID ] = $page->post_title;
 }
 ?>
@@ -63,18 +69,6 @@ foreach ( $pages as $page ) {
 							</td>
 						</tr>
 					<?php } ?>
-
-					<!-- LOCK CUSTOM POST TYPES -->
-					<!-- <tr>
-						<th scope="row"><label for="bplock-custom-post-types"><?php // esc_html_e( 'Lock Custom Post Types', 'bp-lock' ); ?></label></th>
-						<td>
-							<label class="wb-switch">
-								<input type="checkbox" id="bplock-custom-post-types" name="bplock_general_settings[bplock-custom-post-types]" <?php // echo $lock_cpt; ?>>
-								<span class="wb-slider wb-round"></span>
-							</label>
-							<p class="description"><?php // esc_html_e( 'Switch above option on, if you want to restrict access for Custom Post Types.', 'bp-lock' ); ?></p>
-						</td>
-					</tr> -->
 
 					<!-- LOCK PAGES -->
 					<tr>
