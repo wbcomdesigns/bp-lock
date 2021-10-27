@@ -1,7 +1,23 @@
-/**
- * All of the CSS for your public-facing functionality should be
- * included in this file.
- */
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Global
+--------------------------------------------------------------*/
+
+
+/*--------------------------------------------------------------
+# Global
+--------------------------------------------------------------*/
+body .bplock-login-form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.bplock-login-form-container .bplock-login-form-container {
+    margin: 0;
+    padding: 0;
+}
 
 .bplock-login-form-container {
     text-align: center;
@@ -9,11 +25,30 @@
 
 .bplock-login-form-container input,
 .bplock-login-form-container button {
-    width: 50%;
+    background: #fff;
+    position: relative;
+    vertical-align: top;
+    border: 2px solid #bdc3c7 !important;
+    display: inline-block;
+    color: #34495e;
+    outline: 0;
+    height: 42px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.bplock-login-form-container input:focus,
+.bplock-login-form-container button:focus {
+    border-color: #555 !important;
+}
+
+#bplock-login-btn,
+#bplock-register-btn {
+    line-height: normal;
 }
 
 .bplock-register-form-container input {
-    width: 50%!important;
     margin-bottom: 0!important;
 }
 
@@ -36,6 +71,7 @@ ul.bplock-login-shortcode-tabs li {
 ul.bplock-login-shortcode-tabs li.current {
     background: #ededed;
     color: #222;
+    border-bottom: 2px solid;
 }
 
 .bplock-login-form-container .tab-content {
