@@ -51,10 +51,6 @@ $locked_cpts = get_option( 'custom-post-types', true );
 				</tbody>
 			</table>
 			<?php submit_button(); ?>
-			<!-- <p class="submit"> -->
-				<?php // wp_nonce_field( 'bplock-cpt', 'bplock-cpt-settings-nonce' ); ?>
-				<!-- <input type="submit" name="bplock-cpt-settings-submit" class="button button-primary" value="<?php // esc_html_e( 'Save Changes', 'bp-lock' ); ?>"> -->
-			<!-- </p> -->
 		</div>
 	</div>
 </form>

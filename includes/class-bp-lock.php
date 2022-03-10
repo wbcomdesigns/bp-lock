@@ -170,7 +170,7 @@ class Bp_Lock {
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_bp_components_settings' );
-		// $this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_cpt_settings' );
+
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_wp_pages_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_support' );
 	}

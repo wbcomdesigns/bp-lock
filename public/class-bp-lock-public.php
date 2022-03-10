@@ -58,8 +58,8 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_styles() {
-		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/font-awesome.min.css' );
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-public.css' );
+		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/font-awesome.min.css', $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-public.css', $this->version, 'all' );
 	}
 
 	/**
@@ -68,12 +68,13 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_scripts() {
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-public.js', array( 'jquery' ) );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-public.js', array( 'jquery' ), $this->version, false );
 		wp_localize_script(
 			$this->plugin_name,
 			'bplock_public_js_object',
 			array(
 				'ajaxurl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'bp_lock_nonce' ),
 			)
 		);
 	}
@@ -363,13 +364,18 @@ class Bp_Lock_Public {
 	 * AJAX server, to login the user
 	 */
 	public function bplock_login() {
+		// Check for nonce security.
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'bp_lock_nonce' ) ) {
+			die( 'Busted!' );
+		}
 		if ( isset( $_POST['action'] ) && 'bplock_login' == $_POST['action'] ) {
-			$username = sanitize_text_field( $_POST['username'] );
-			$password = sanitize_text_field( $_POST['password'] );
+			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
+			$password = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
 
 			$credentials   = array(
-				'user_login'    => sanitize_text_field( $_POST['username'] ),
-				'user_password' => sanitize_text_field( $_POST['password'] ),
+				'user_login'    => isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '',
+				'user_password' => isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '',
 				'remember'      => true,
 			);
 			$secure_cookie = true;
@@ -394,10 +400,15 @@ class Bp_Lock_Public {
 	 * AJAX server, to register the user
 	 */
 	public function bplock_register() {
+		// Check for nonce security.
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'bp_lock_nonce' ) ) {
+			die( 'Busted!' );
+		}
 		if ( isset( $_POST['action'] ) && 'bplock_register' == $_POST['action'] ) {
-			$email    = sanitize_text_field( $_POST['email'] );
-			$username = sanitize_text_field( $_POST['username'] );
-			$password = sanitize_text_field( $_POST['password'] );
+			$email    = isset( $_POST['email'] ) ? sanitize_text_field( wp_unslash( $_POST['email'] ) ) : '';
+			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
+			$password = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
 			$user     = get_user_by( 'email', $email );
 
 			if ( ! empty( $user ) ) {

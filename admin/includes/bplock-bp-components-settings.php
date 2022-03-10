@@ -54,10 +54,6 @@ if ( BPLOCK_IS_MULTISITE && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
 				</tbody>
 			</table>
 			<?php submit_button(); ?>
-			<!-- <p class="submit"> -->
-				<?php // wp_nonce_field( 'bplock-bp-components', 'bplock-bp-components-settings-nonce' ); ?>
-				<!-- <input type="submit" name="bplock-bp-components-settings-submit" class="button button-primary" value="<?php // esc_html_e( 'Save Changes', 'bp-lock' ); ?>"> -->
-			<!-- </p> -->
 		</div>
 	</div>
 </form>

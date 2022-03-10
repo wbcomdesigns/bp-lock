@@ -60,9 +60,9 @@ class Bp_Lock_Admin {
 	 */
 	public function bplock_enqueue_styles() {
 		if ( stripos( $_SERVER['REQUEST_URI'], $this->plugin_name ) ) {
-			wp_enqueue_style( $this->plugin_name . '-font-awesome', plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css' );
-			wp_enqueue_style( $this->plugin_name . '-selectize-css', plugin_dir_url( __FILE__ ) . 'css/selectize.css' );
-			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-admin.css' );
+			wp_enqueue_style( $this->plugin_name . '-font-awesome', plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( $this->plugin_name . '-selectize-css', plugin_dir_url( __FILE__ ) . 'css/selectize.css', array(), $this->version, 'all' );
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-admin.css', array(), $this->version, 'all' );
 		}
 
 	}
@@ -74,8 +74,8 @@ class Bp_Lock_Admin {
 	 */
 	public function bplock_enqueue_scripts() {
 		if ( stripos( $_SERVER['REQUEST_URI'], $this->plugin_name ) ) {
-			wp_enqueue_script( $this->plugin_name . '-selectize', plugin_dir_url( __FILE__ ) . 'js/selectize.min.js', array( 'jquery' ) );
-			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-admin.js', array( 'jquery' ) );
+			wp_enqueue_script( $this->plugin_name . '-selectize', plugin_dir_url( __FILE__ ) . 'js/selectize.min.js', array( 'jquery' ), $this->version, false );
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-admin.js', array( 'jquery' ), $this->version, false );
 			wp_localize_script(
 				$this->plugin_name,
 				'bplock_admin_js_object',
@@ -88,108 +88,9 @@ class Bp_Lock_Admin {
 	}
 
 	/**
-	 * Actions performed to save general settings of the plugin
-	 */
-	public function bplock_save_general_settings() {
-		$bplock_general_settings = array();
-
-		$lock_bp_components = 'no';
-		if ( isset( $_POST['bplock-bp-components'] ) ) {
-			$lock_bp_components = 'yes';
-		}
-
-		$lock_cpt = 'no';
-		if ( isset( $_POST['bplock-custom-post-types'] ) ) {
-			$lock_cpt = 'yes';
-		}
-
-		$lock_wp_pages = 'no';
-		if ( isset( $_POST['bplock-pages'] ) ) {
-			$lock_wp_pages = 'yes';
-		}
-
-		$lr_form = 'plugin_form';
-		if ( isset( $_POST['lr-form'] ) ) {
-			$lr_form = $_POST['lr-form'];
-		}
-
-		$custom_form_content = '';
-		if ( isset( $_POST['custom_form_content'] ) ) {
-			$custom_form_content = $_POST['custom_form_content'];
-		}
-
-		$bplock_general_settings                       = get_option( 'bplock_general_settings' );
-		$bplock_general_settings['lock_bp_components'] = $lock_bp_components;
-		$bplock_general_settings['lock_cpt']           = $lock_cpt;
-		$bplock_general_settings['lock_wp_pages']      = $lock_wp_pages;
-		$bplock_general_settings['locked_content']     = stripslashes( wp_filter_post_kses( $_POST['bplock-locked-content'] ) );
-
-		$bplock_general_settings['lr_form']             = $lr_form;
-		$bplock_general_settings['custom_form_content'] = $custom_form_content;
-
-		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
-		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
-		$success_msg .= '</div>';
-		echo wp_kses_post( $success_msg );
-	}
-
-	/**
-	 * Actions performed to save cpt settings of the plugin.
-	 */
-	public function bplock_save_cpt_settings() {
-		$locked_cpts = array();
-		if ( isset( $_POST['bplock-cpt-list'] ) ) {
-			$locked_cpts = wp_unslash( $_POST['bplock-cpt-list'] );
-		}
-		$bplock_general_settings                = get_option( 'bplock_general_settings' );
-		$bplock_general_settings['locked_cpts'] = $locked_cpts;
-		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
-		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
-		$success_msg .= '</div>';
-		echo wp_kses_post( $success_msg );
-	}
-
-	/**
-	 * Actions performed to save wp pages settings of the plugin
-	 */
-	public function bplock_save_pages_settings() {
-		$locked_pages = array();
-		if ( isset( $_POST['bplock-pages-list'] ) ) {
-			$locked_pages = wp_unslash( $_POST['bplock-pages-list'] );
-		}
-		$bplock_general_settings                 = get_option( 'bplock_general_settings' );
-		$bplock_general_settings['locked_pages'] = $locked_pages;
-		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
-		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
-		$success_msg .= '</div>';
-		echo wp_kses_post( $success_msg );
-	}
-
-	/**
-	 * Actions performed to save BuddyPress components settings of the plugin
-	 */
-	public function bplock_save_bp_components_settings() {
-		$locked_bp_components = array();
-		if ( isset( $_POST['bplock-bp-components-list'] ) ) {
-			$locked_bp_components = wp_unslash( $_POST['bplock-bp-components-list'] );
-		}
-		$bplock_general_settings                         = get_option( 'bplock_general_settings' );
-		$bplock_general_settings['locked_bp_components'] = $locked_bp_components;
-		update_option( 'bplock_general_settings', $bplock_general_settings );
-		$success_msg  = "<div class='notice updated is-dismissible' id='message'>";
-		$success_msg .= '<p>' . esc_html__( 'Settings Saved.', 'bp-lock' ) . '</p>';
-		$success_msg .= '</div>';
-		echo wp_kses_post( $success_msg );
-	}
-
-	/**
 	 * Actions performed to add an admin options page
 	 */
 	public function bplock_add_options_page() {
-		// add_options_page( esc_html__( 'BuddyPress Lock Settings', 'bp-lock' ), esc_html__( 'BuddyPress Lock', 'bp-lock' ), 'manage_options', $this->plugin_name, array( $this, 'bplock_options_page_content' ) );
 
 		if ( empty( $GLOBALS['admin_page_hooks']['wbcomplugins'] ) ) {
 			add_menu_page( esc_html__( 'WB Plugins', 'bp-lock' ), esc_html__( 'WB Plugins', 'bp-lock' ), 'manage_options', 'wbcomplugins', array( $this, 'bplock_options_page_content' ), 'dashicons-lightbulb', 59 );
@@ -216,34 +117,6 @@ class Bp_Lock_Admin {
 			</div>
 			<div class="wbcom-admin-settings-page">
 			<?php
-			/**
-			 * Save General Settings
-			 */
-			// if( isset( $_POST['bplock-general-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-general-settings-nonce'], 'bplock-general' ) ) {.
-			// $this->bplock_save_general_settings();.
-			// }.
-
-			/**
-			 * Save Custom Post Types Settings
-			 */
-			// if( isset( $_POST['bplock-cpt-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-cpt-settings-nonce'], 'bplock-cpt' ) ) {
-			// $this->bplock_save_cpt_settings();
-			// }
-
-			/**
-			 * Save Pages Settings
-			 */
-			// if( isset( $_POST['bplock-pages-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-pages-settings-nonce'], 'bplock-pages' ) ) {
-			// $this->bplock_save_pages_settings();
-			// }
-
-			/**
-			 * Save BuddyPress Components Settings
-			 */
-			// if( isset( $_POST['bplock-bp-components-settings-submit'] ) && wp_verify_nonce( $_POST['bplock-bp-components-settings-nonce'], 'bplock-bp-components' ) ) {
-			// $this->bplock_save_bp_components_settings();
-			// }
-			// echo '</div>';
 			$this->bplock_plugin_settings_tabs();
 			do_settings_sections( $tab );
 			?>
@@ -268,18 +141,19 @@ class Bp_Lock_Admin {
 	}
 
 	/**
-	 * General Tab
+	 * Register General Setting.
 	 */
 	public function bplock_general_settings() {
 		$this->plugin_settings_tabs['welcome'] = esc_html__( 'Welcome', 'bp-lock' );
 		add_settings_section( 'bplock_welcome_settings', ' ', array( &$this, 'bplock_welcome_page_content' ), 'welcome' );
 
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
-		// register_setting( $this->plugin_name, $this->plugin_name );
-		// add_settings_section( $this->plugin_name.'-general-section', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 		add_settings_section( 'bplock_general_settings', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
 
+	/**
+	 * Welcom Tab Content.
+	 */
 	public function bplock_welcome_page_content() {
 		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php' ) ) {
 			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php';
@@ -298,7 +172,6 @@ class Bp_Lock_Admin {
 	 * BuddyPress Components Tab
 	 */
 	public function bplock_bp_components_settings() {
-		// global $bplock;
 		$general_settings = get_option( 'bplock_general_settings', true );
 		if ( isset( $general_settings['bplock-bp-components'] ) ) {
 			$this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
@@ -317,33 +190,10 @@ class Bp_Lock_Admin {
 	}
 
 	/**
-	 * CPT Tab
-	 */
-	// public function bplock_cpt_settings() {
-	// $general_settings = get_option( 'bplock_general_settings', true );
-	// if ( isset( $general_settings['bplock-custom-post-types'] ) ) {
-	// $this->plugin_settings_tabs['custom-post-types'] = esc_html__( 'Custom Post Types', 'bp-lock' );
-	// register_setting( 'custom-post-types', 'custom-post-types' );
-	// add_settings_section( 'custom-post-types', ' ', array( &$this, 'bplock_cpt_settings_content' ), 'custom-post-types' );
-	// }
-	// }
-
-	/**
-	 * CPT Tab Content
-	 */
-	// public function bplock_cpt_settings_content() {
-	// if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-cpt-settings.php' ) ) {
-	// require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-cpt-settings.php';
-	// }
-	// }
-
-	/**
 	 * WP Pages Tab
 	 */
 	public function bplock_wp_pages_settings() {
-		// global $bplock;
 		$general_settings = get_option( 'bplock_general_settings', true );
-
 		if ( isset( $general_settings['bplock-pages'] ) ) {
 			$this->plugin_settings_tabs['pages'] = esc_html__( 'Pages', 'bp-lock' );
 			register_setting( 'bplock-pages', 'bplock-pages' );
@@ -378,6 +228,9 @@ class Bp_Lock_Admin {
 		}
 	}
 
+	/**
+	 * Register General tab setting.
+	 */
 	public function bplock_register_settings_function() {
 		register_setting( 'bplock_general_settings', 'bplock_general_settings' );
 	}
