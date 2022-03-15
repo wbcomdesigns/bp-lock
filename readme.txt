@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 5.7.0
-Stable tag: 1.6.0
+Tested up to: 5.9.2
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,11 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.7.0 =
+* Fix - Fixed phpcs issues
+* Fix - Removed install plugin button from wrapper and phpcs fixes
+* Fix - (#39) Update login/register form UI for logged out mode
+
 = 1.6.0 =
 * Enhancement - Added redirect option for log out user
 * Enhancement - Update backend switch UI
