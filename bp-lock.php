@@ -142,7 +142,6 @@ function bplock_requires_buddypress() {
 	if ( ! class_exists( 'Buddypress' ) ) {
 		deactivate_plugins( plugin_basename( __FILE__ ) );
 		add_action( 'admin_notices', 'bplock_required_plugin_admin_notice' );
-		unset( $_GET['activate'] );
 	}
 }
 
@@ -160,9 +159,6 @@ function bplock_required_plugin_admin_notice() {
 	/* translators: %1$s: BuddyPress Lock, %2$s: BuddyPress */
 	echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ), '<strong>' . esc_html( $bpquotes_plugin ) . '</strong>', '<strong>' . esc_html( $bp_plugin ) . '</strong>' );
 	echo '</p></div>';
-	if ( isset( $_GET['activate'] ) ) {
-		unset( $_GET['activate'] );
-	}
 }
 
 

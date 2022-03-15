@@ -59,10 +59,10 @@ class Bp_Lock_Admin {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_styles() {
-		if ( stripos( $_SERVER['REQUEST_URI'], $this->plugin_name ) ) {
-			wp_enqueue_style( $this->plugin_name . '-font-awesome', plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css', array(), $this->version, 'all' );
-			wp_enqueue_style( $this->plugin_name . '-selectize-css', plugin_dir_url( __FILE__ ) . 'css/selectize.css', array(), $this->version, 'all' );
-			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-admin.css', array(), $this->version, 'all' );
+		if ( isset( $_SERVER['REQUEST_URI'] ) && stripos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $this->plugin_name ) ) {
+			wp_enqueue_style( $this->plugin_name . '-font-awesome', plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css' );
+			wp_enqueue_style( $this->plugin_name . '-selectize-css', plugin_dir_url( __FILE__ ) . 'css/selectize.css' );
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/bp-lock-admin.css' );
 		}
 
 	}
@@ -73,9 +73,9 @@ class Bp_Lock_Admin {
 	 * @since    1.0.0
 	 */
 	public function bplock_enqueue_scripts() {
-		if ( stripos( $_SERVER['REQUEST_URI'], $this->plugin_name ) ) {
-			wp_enqueue_script( $this->plugin_name . '-selectize', plugin_dir_url( __FILE__ ) . 'js/selectize.min.js', array( 'jquery' ), $this->version, false );
-			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-admin.js', array( 'jquery' ), $this->version, false );
+		if ( isset( $_SERVER['REQUEST_URI'] ) && stripos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $this->plugin_name ) ) {
+			wp_enqueue_script( $this->plugin_name . '-selectize', plugin_dir_url( __FILE__ ) . 'js/selectize.min.js', array( 'jquery' ) );
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/bp-lock-admin.js', array( 'jquery' ) );
 			wp_localize_script(
 				$this->plugin_name,
 				'bplock_admin_js_object',
@@ -91,7 +91,6 @@ class Bp_Lock_Admin {
 	 * Actions performed to add an admin options page
 	 */
 	public function bplock_add_options_page() {
-
 		if ( empty( $GLOBALS['admin_page_hooks']['wbcomplugins'] ) ) {
 			add_menu_page( esc_html__( 'WB Plugins', 'bp-lock' ), esc_html__( 'WB Plugins', 'bp-lock' ), 'manage_options', 'wbcomplugins', array( $this, 'bplock_options_page_content' ), 'dashicons-lightbulb', 59 );
 			add_submenu_page( 'wbcomplugins', esc_html__( 'General', 'bp-lock' ), esc_html__( 'General', 'bp-lock' ), 'manage_options', 'wbcomplugins' );
@@ -103,8 +102,7 @@ class Bp_Lock_Admin {
 	 * Actions performed to create a options page content
 	 */
 	public function bplock_options_page_content() {
-		$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
-
+		$tab = filter_input( INPUT_GET, 'tab' ) ? filter_input( INPUT_GET, 'tab' ) : 'welcome';
 		?>
 		<div class="wrap">
 					<hr class="wp-header-end">
@@ -121,7 +119,7 @@ class Bp_Lock_Admin {
 			do_settings_sections( $tab );
 			?>
 			</div>
-					</div>
+			</div>
 		</div>
 		<?php
 	}
@@ -130,7 +128,7 @@ class Bp_Lock_Admin {
 	 * Actions performed to create tabs on the options page
 	 */
 	public function bplock_plugin_settings_tabs() {
-		$current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'welcome';
+		$current_tab = filter_input( INPUT_GET, 'tab' ) ? filter_input( INPUT_GET, 'tab' ) : 'welcome';
 
 		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html( 'Menu' ) . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
 		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
@@ -146,7 +144,6 @@ class Bp_Lock_Admin {
 	public function bplock_general_settings() {
 		$this->plugin_settings_tabs['welcome'] = esc_html__( 'Welcome', 'bp-lock' );
 		add_settings_section( 'bplock_welcome_settings', ' ', array( &$this, 'bplock_welcome_page_content' ), 'welcome' );
-
 		$this->plugin_settings_tabs[ $this->plugin_name ] = esc_html__( 'General', 'bp-lock' );
 		add_settings_section( 'bplock_general_settings', ' ', array( &$this, 'bplock_general_settings_content' ), $this->plugin_name );
 	}
@@ -172,6 +169,7 @@ class Bp_Lock_Admin {
 	 * BuddyPress Components Tab
 	 */
 	public function bplock_bp_components_settings() {
+		// global $bplock;.
 		$general_settings = get_option( 'bplock_general_settings', true );
 		if ( isset( $general_settings['bplock-bp-components'] ) ) {
 			$this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
@@ -193,6 +191,7 @@ class Bp_Lock_Admin {
 	 * WP Pages Tab
 	 */
 	public function bplock_wp_pages_settings() {
+		// global $bplock;.
 		$general_settings = get_option( 'bplock_general_settings', true );
 		if ( isset( $general_settings['bplock-pages'] ) ) {
 			$this->plugin_settings_tabs['pages'] = esc_html__( 'Pages', 'bp-lock' );

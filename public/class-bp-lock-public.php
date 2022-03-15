@@ -364,18 +364,16 @@ class Bp_Lock_Public {
 	 * AJAX server, to login the user
 	 */
 	public function bplock_login() {
-		// Check for nonce security.
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'bp_lock_nonce' ) ) {
-			die( 'Busted!' );
+		if ( isset( $_POST['nonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bp_lock_nonce' ) ) {
+			exit();
 		}
 		if ( isset( $_POST['action'] ) && 'bplock_login' == $_POST['action'] ) {
-			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
-			$password = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
+			$username = ( isset( $_POST['username'] ) ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
+			$password = ( isset( $_POST['password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
 
 			$credentials   = array(
-				'user_login'    => isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '',
-				'user_password' => isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '',
+				'user_login'    => $username,
+				'user_password' => $password,
 				'remember'      => true,
 			);
 			$secure_cookie = true;
@@ -400,15 +398,13 @@ class Bp_Lock_Public {
 	 * AJAX server, to register the user
 	 */
 	public function bplock_register() {
-		// Check for nonce security.
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'bp_lock_nonce' ) ) {
-			die( 'Busted!' );
+		if ( isset( $_POST['nonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bp_lock_nonce' ) ) {
+			exit();
 		}
 		if ( isset( $_POST['action'] ) && 'bplock_register' == $_POST['action'] ) {
-			$email    = isset( $_POST['email'] ) ? sanitize_text_field( wp_unslash( $_POST['email'] ) ) : '';
-			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
-			$password = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
+			$email    = ( isset( $_POST['email'] ) ) ? sanitize_text_field( wp_unslash( $_POST['email'] ) ) : '';
+			$username = ( isset( $_POST['username'] ) ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
+			$password = ( isset( $_POST['password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
 			$user     = get_user_by( 'email', $email );
 
 			if ( ! empty( $user ) ) {
