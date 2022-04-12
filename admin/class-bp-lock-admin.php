@@ -168,24 +168,24 @@ class Bp_Lock_Admin {
 	/**
 	 * BuddyPress Components Tab
 	 */
-	public function bplock_bp_components_settings() {
-		// global $bplock;.
-		$general_settings = get_option( 'bplock_general_settings', true );
-		if ( isset( $general_settings['bplock-bp-components'] ) ) {
-			$this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
-			register_setting( 'bp-components', 'bp-components' );
-			add_settings_section( 'bp-components', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
-		}
-	}
+	// public function bplock_bp_components_settings() {
+	// 	// global $bplock;.
+	// 	$general_settings = get_option( 'bplock_general_settings', true );
+	// 	if ( isset( $general_settings['bplock-bp-components'] ) ) {
+	// 		$this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
+	// 		register_setting( 'bp-components', 'bp-components' );
+	// 		add_settings_section( 'bp-components', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
+	// 	}
+	// }
 
 	/**
 	 * BuddyPress Components Tab Content
 	 */
-	public function bplock_bp_components_settings_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php';
-		}
-	}
+	// public function bplock_bp_components_settings_content() {
+	// 	if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php' ) ) {
+	// 		require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php';
+	// 	}
+	// }
 
 	/**
 	 * WP Pages Tab
