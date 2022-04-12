@@ -41,7 +41,10 @@ foreach ( $pages as $page ) { //phpcs:ignore
 	do_settings_sections( 'bplock_general_settings' );
 	?>
 	<div class="wrap">
-		<h3><?php esc_html_e( 'General Settings', 'bp-lock' ); ?></h3>
+		<div class="wbcom-welcome-main-wrapper">
+		<div class="wbcom-welcome-head">
+			<h2 class="wbcom-welcome-title"><?php esc_html_e( 'General Settings', 'bp-lock' ); ?></h2>
+		</div>
 		<div class='bplock-general-settings-container'>
 			<table class="form-table">
 				<tbody>
@@ -165,8 +168,11 @@ foreach ( $pages as $page ) { //phpcs:ignore
 
 				</tbody>
 			</table>
-			<?php submit_button(); ?>
+			<div class="bplock-submit">
+				<?php submit_button(); ?>
+			</div>
 		</div>
 	</div>
+</div>
 </form>
 </div>

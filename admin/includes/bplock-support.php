@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wbcom-tab-content">
 <div class="bplock-adming-setting">
 	<div class="bplock-tab-header"><h3><?php esc_html_e( 'Have some questions?', 'bp-lock' ); ?></h3></div>
-		<div class="bplock-admin-settings-block">
+		<div class="lock-support bplock-admin-settings-block">
 		<div id="bplock-settings-tbl">
 			<div class="bplock-admin-row">
 				<div>
@@ -117,9 +117,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 				</div>
 			</div>
-			<div class="bplock-prmotion-row">
-				<p><?php esc_html_e( 'To get more functionality purchase the pro version. You can purchase pro version from', 'bp-lock' ); ?> <a href="https://wbcomdesigns.com/downloads/buddypress-private-community-pro/" target="_blank"><?php esc_html_e( 'Here', 'bp-lock' ); ?></a></p>
-		</div>
 	</div>
 </div>
+</div>
+<div class="bplock-prmotion-row">
+	<p><?php esc_html_e( 'To get more functionality purchase the pro version. You can purchase pro version from', 'bp-lock' ); ?> <a href="https://wbcomdesigns.com/downloads/buddypress-private-community-pro/" target="_blank"><?php esc_html_e( 'Here', 'bp-lock' ); ?></a></p>
 </div>

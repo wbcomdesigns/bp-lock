@@ -17,16 +17,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wbcom-tab-content">
 	<div class="wbcom-welcome-main-wrapper">
 		<div class="wbcom-welcome-head">
-			<h2 class="wbcom-welcome-title"><?php esc_html_e( 'Wbcom Designs - Private Community for BuddyPress', 'bp-lock' ); ?></h2>
-			<p class="wbcom-welcome-description"><?php esc_html_e( 'BuddyPress Lock basically allows the administrator to lock the certain parts of their site.', 'bp-lock' ); ?></p>
+			<h2 class="wbcom-welcome-title"><?php esc_html_e( 'Wbcom Designs - Private Community for BuddyPress', 'bp-lock' ); ?></h2>			
 		</div><!-- .wbcom-welcome-head -->
 
 		<div class="wbcom-welcome-content">
 			<div class="wbcom-video-link-wrapper">
 				<iframe src="https://player.vimeo.com/video/556942362" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+				
+				<div class="col-right">
+				<h2>BuddyPress Polls for Member Activities</h2>	
+				<p class="wbcom-welcome-description">
+					<?php esc_html_e( 'BuddyPress Lock basically allows the administrator to lock the certain parts of their site.', 'bp-lock' ); ?>
+				</p>
 				<p>
 					<a href="https://vimeo.com/556942362">Wbcom Designs &ndash; Private Community for BuddyPress</a> from <a href="https://vimeo.com/wbcom">Wbcom Designs</a> on <a href="https://vimeo.com">Vimeo</a>.
 				</p>
+				</div>
 			</div>
 
 			<div class="wbcom-welcome-support-info">

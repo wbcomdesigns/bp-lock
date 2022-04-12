@@ -37,7 +37,10 @@ $locked_pages = get_option( 'bplock-pages', true );
 		do_settings_sections( 'bplock-pages' );
 	?>
 	<div class="wrap">
-		<h3><?php esc_html_e( 'Pages Lock Settings', 'bp-lock' ); ?></h3>
+		<div class="wbcom-welcome-main-wrapper">
+		<div class="wbcom-welcome-head">
+			<h2 class="wbcom-welcome-title"><?php esc_html_e( 'Pages Lock Settings', 'bp-lock' ); ?></h2>			
+		</div><!-- .wbcom-welcome-head -->
 		<div class='bplock-pages-settings-container'>
 			<table class="form-table">
 				<tbody>
@@ -62,7 +65,9 @@ $locked_pages = get_option( 'bplock-pages', true );
 					</tr>
 				</tbody>
 			</table>
-			<?php submit_button(); ?>
+			<div class="bplock-submit">
+				<?php submit_button(); ?>
+			</div>
 		</div>
 	</div>
 </form>
