@@ -86,6 +86,10 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.7.1 =
+* Fix - Backend Options Improve UI
+* Fix - removed BP Components tab
+
 = 1.7.0 =
 * Fix - Fixed phpcs issues
 * Fix - Removed install plugin button from wrapper and phpcs fixes
