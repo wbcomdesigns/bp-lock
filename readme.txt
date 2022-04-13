@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 5.9.2
-Stable tag: 1.7.0
+Tested up to: 5.9.3
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
