@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<iframe src="https://player.vimeo.com/video/556942362" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 				
 				<div class="col-right">
-				<h2>BuddyPress Polls for Member Activities</h2>	
+				<h2><?php esc_html_e( 'Wbcom Designs BuddyPress Private Community ' );?></h2>	
 				<p class="wbcom-welcome-description">
 					<?php esc_html_e( 'BuddyPress Lock basically allows the administrator to lock the certain parts of their site.', 'bp-lock' ); ?>
 				</p>
