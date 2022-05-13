@@ -27,6 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<p><input type="email" placeholder="<?php esc_attr_e( 'Email', 'bp-lock' ); ?>" id="bplock-register-email"></p>
 	<p><input type="text" placeholder="<?php esc_attr_e( 'Username', 'bp-lock' ); ?>" id="bplock-register-username"></p>
 	<p><input type="password" placeholder="<?php esc_attr_e( 'Password', 'bp-lock' ); ?>" id="bplock-register-password"></p>
+	<?php do_action( 'bp_lock_after_register_form' ); ?>
 	<p><button id="bplock-register-btn"><?php esc_attr_e( 'Register', 'bp-lock' ); ?></button>
 	<p><?php esc_html_e( 'Already a member?', 'bp-lock' ); ?><a href="javascript:void(0);" id="bplock-user-login"><?php esc_html_e( 'Login', 'bp-lock' ); ?></a> <?php esc_html_e( 'here!', 'bp-lock' ); ?></p>
 </div>
