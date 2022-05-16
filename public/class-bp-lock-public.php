@@ -73,8 +73,9 @@ class Bp_Lock_Public {
 			$this->plugin_name,
 			'bplock_public_js_object',
 			array(
-				'ajaxurl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'bp_lock_nonce' ),
+				'ajaxurl'             => admin_url( 'admin-ajax.php' ),
+				'nonce'               => wp_create_nonce( 'bp_lock_nonce' ),
+				'is_recaptcha_active' => class_exists( 'Recaptcha_For_BuddyPress' ),
 			)
 		);
 	}
