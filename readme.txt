@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
 Tested up to: 5.9.3
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,12 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.8.0 =
+* Fix - Added Buddypress Recaptcha support for login/register forms
+* Fix - updated welcome title
+* Fix - #49 Login UI Issue managed
+* Fix - Added hook for login and register form
+
 = 1.7.1 =
 * Fix - Backend Options Improve UI
 * Fix - removed BP Components tab
