@@ -104,14 +104,16 @@ class Bp_Lock_Admin {
 	public function bplock_options_page_content() {
 		$tab = filter_input( INPUT_GET, 'tab' ) ? filter_input( INPUT_GET, 'tab' ) : 'welcome';
 		?>
-		<div class="wrap">
-					<hr class="wp-header-end">
-					<div class="wbcom-wrap">
+		<div class="wrap">		
+		<div class="wbcom-wrap">
 			<div class="blpro-header">
-				<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
-				<h1 class="wbcom-plugin-heading">
-					<?php esc_html_e( 'BuddyPress Private Community Settings', 'bp-lock' ); ?>
-				</h1>
+				<div class="wbcom_admin_header-wrapper">
+					<div id="wb_admin_plugin_name">
+						<?php esc_html_e( 'BuddyPress Private Community', 'bp-lock' ); ?>
+						<span><?php printf( __( 'Version %s', 'bp-lock' ), BPLOCK_PLUGIN_VERSION ); ?></span>
+					</div>
+					<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
+				</div>
 			</div>
 			<div class="wbcom-admin-settings-page">
 			<?php

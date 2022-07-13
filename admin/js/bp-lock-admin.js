@@ -3,7 +3,7 @@ jQuery(document).ready(function($) {
 	/**
 	 * Support Tab JS
 	 */
-	var acc = document.getElementsByClassName("bplock-accordion");
+	var acc = document.getElementsByClassName("wbcom-faq-accordion");
 	var i;
 	for (i = 0; i < acc.length; i++) {
 		acc[i].onclick = function() {
@@ -16,7 +16,7 @@ jQuery(document).ready(function($) {
 			}
 		}
 	}
-	$(document).on('click', '.bplock-accordion', function() {
+	$(document).on('click', '.wbcom-faq-accordion', function() {
 		return false;
 	});
 
@@ -43,14 +43,14 @@ jQuery(document).ready(function($) {
 
 		if (option == 'custom_form') {
 			$('.custom_form').show();
-			$('#wp-bplock-locked-content-wrap').closest("tr").show();
+			$('#wp-bplock-locked-content-wrap, #wp-bplock-locked-content-wrap-view').closest("div").show();
 			$('#logout_redirect_page').hide();
 		} else if (option == 'page_redirect') {
 			$('#logout_redirect_page').show();
 			$('.custom_form').hide();
-			$('#wp-bplock-locked-content-wrap').closest("tr").hide();
+			$('#wp-bplock-locked-content-wrap, #wp-bplock-locked-content-wrap-view').closest("div").hide();
 		} else {
-			$('#wp-bplock-locked-content-wrap').closest("tr").show();
+			$('#wp-bplock-locked-content-wrap, #wp-bplock-locked-content-wrap-view').closest("div").show();
 			$('.custom_form').hide();
 			$('#logout_redirect_page').hide();
 		}
