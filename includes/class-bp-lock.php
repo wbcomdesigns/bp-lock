@@ -173,6 +173,7 @@ class Bp_Lock {
 
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_wp_pages_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_support' );
+		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'wbcom_hide_all_admin_notices_from_setting_page' );
 	}
 
 	/**
