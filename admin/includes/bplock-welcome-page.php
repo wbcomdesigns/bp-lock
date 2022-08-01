@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wbcom-tab-content">
 	<div class="wbcom-welcome-main-wrapper">
 		<div class="wbcom-welcome-head">
-			<p class="wbcom-welcome-description"><?php esc_html_e( 'WLock down certain components of BuddyPress so that they won’t be accessed publically.', 'bp-lock' ); ?></p>	
+			<p class="wbcom-welcome-description"><?php esc_html_e( 'We can Lock down certain components of BuddyPress so that they won’t be accessed publically.', 'bp-lock' ); ?></p>	
 		</div><!-- .wbcom-welcome-head -->
 
 		<div class="wbcom-welcome-content">
