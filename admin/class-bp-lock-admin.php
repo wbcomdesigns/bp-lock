@@ -103,16 +103,16 @@ class Bp_Lock_Admin {
 		 *
 		 * @return void
 		 */
-		public function wbcom_hide_all_admin_notices_from_setting_page() {
-			$wbcom_pages_array  = array( 'wbcomplugins', 'wbcom-plugins-page', 'wbcom-support-page', 'bp-lock' );
-			$wbcom_setting_page = filter_input( INPUT_GET, 'page' ) ? filter_input( INPUT_GET, 'page' ) : '';
+	public function wbcom_hide_all_admin_notices_from_setting_page() {
+		$wbcom_pages_array  = array( 'wbcomplugins', 'wbcom-plugins-page', 'wbcom-support-page', 'bp-lock' );
+		$wbcom_setting_page = filter_input( INPUT_GET, 'page' ) ? filter_input( INPUT_GET, 'page' ) : '';
 
-			if ( in_array( $wbcom_setting_page, $wbcom_pages_array, true ) ) {
-				remove_all_actions( 'admin_notices' );
-				remove_all_actions( 'all_admin_notices' );
-			}
-
+		if ( in_array( $wbcom_setting_page, $wbcom_pages_array, true ) ) {
+			remove_all_actions( 'admin_notices' );
+			remove_all_actions( 'all_admin_notices' );
 		}
+
+	}
 
 	/**
 	 * Actions performed to create a options page content
@@ -120,7 +120,14 @@ class Bp_Lock_Admin {
 	public function bplock_options_page_content() {
 		$tab = filter_input( INPUT_GET, 'tab' ) ? filter_input( INPUT_GET, 'tab' ) : 'welcome';
 		?>
-		<div class="wrap">		
+		<div class="wrap">	
+		<div class="wbcom-bb-plugins-offer-wrapper">
+				<div id="wb_admin_logo">
+					<a href="https://wbcomdesigns.com/downloads/buddypress-community-bundle/" target="_blank">
+						<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL ) . 'admin/wbcom/assets/imgs/wbcom-offer-notice.png'; ?>">
+					</a>
+				</div>
+			</div>	
 		<div class="wbcom-wrap">
 			<div class="blpro-header">
 				<div class="wbcom_admin_header-wrapper">
@@ -187,22 +194,22 @@ class Bp_Lock_Admin {
 	 * BuddyPress Components Tab
 	 */
 	// public function bplock_bp_components_settings() {
-	// 	// global $bplock;.
-	// 	$general_settings = get_option( 'bplock_general_settings', true );
-	// 	if ( isset( $general_settings['bplock-bp-components'] ) ) {
-	// 		$this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
-	// 		register_setting( 'bp-components', 'bp-components' );
-	// 		add_settings_section( 'bp-components', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
-	// 	}
+	// global $bplock;.
+	// $general_settings = get_option( 'bplock_general_settings', true );
+	// if ( isset( $general_settings['bplock-bp-components'] ) ) {
+	// $this->plugin_settings_tabs['bp-components'] = esc_html__( 'BP Components', 'bp-lock' );
+	// register_setting( 'bp-components', 'bp-components' );
+	// add_settings_section( 'bp-components', ' ', array( &$this, 'bplock_bp_components_settings_content' ), 'bp-components' );
+	// }
 	// }
 
 	/**
 	 * BuddyPress Components Tab Content
 	 */
 	// public function bplock_bp_components_settings_content() {
-	// 	if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php' ) ) {
-	// 		require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php';
-	// 	}
+	// if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php' ) ) {
+	// require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-bp-components-settings.php';
+	// }
 	// }
 
 	/**
