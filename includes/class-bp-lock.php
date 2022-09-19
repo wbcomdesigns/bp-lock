@@ -188,7 +188,7 @@ class Bp_Lock {
 		$plugin_public = new Bp_Lock_Public( $this->get_plugin_name(), $this->get_version() );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_scripts' );
-		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages' );
+		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages',999, 1 );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_cpts' );
 		$this->loader->add_filter( 'single_template', $plugin_public, 'bplock_lock_cpt_single', 999 );
 		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 999, 2 );
