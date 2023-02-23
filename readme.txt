@@ -3,7 +3,7 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 6.0.1
+Tested up to: 6.1.1
 Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -86,6 +86,10 @@ We can't access single page of locked custom post type.
 5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.9.1 =
+* Fix - add bp lock icon
+* Fix - (#52)fixed lock pages do not work
+
 = 1.9.0 =
 * Fix - Updated admin ui
 * Fix - Change enable/disable button style
