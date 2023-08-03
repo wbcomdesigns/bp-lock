@@ -119,6 +119,26 @@ class Bp_Lock_Globals {
 	public $locked_content_template;
 
 	/**
+	 * Lr_form
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      array     $lr_form
+	 */
+	public $lr_form;
+
+
+	/**
+	 * Custom_form_content
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 *
+	 * @var      array  $custom_form_content
+	 */
+	public $custom_form_content;
+
+	/**
 	 * Define the global class constructor of the plugin.
 	 *
 	 * @since    1.0.0

@@ -39,6 +39,16 @@ class Bp_Lock_Admin {
 	 */
 	private $version;
 
+
+	/**
+	 * Plugin_settings_tabs
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var mixed        $plugin_settings_tabs  Tab of plugin
+	 */
+	public $plugin_settings_tabs;
+
 	/**
 	 * Initialize the class and set its properties.
 	 *
