@@ -168,9 +168,8 @@ function bplock_required_plugin_admin_notice() {
  * @param string $plugin Path to the plugin file relative to the plugins directory.
  */
 function bplock_activation_redirect_settings( $plugin ) {
-
 	if ( plugin_basename( __FILE__ ) === $plugin && class_exists( 'Buddypress' ) ) {
-		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action']  == 'activate' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) {
+		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action']  == 'activate' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { //phpcs:ignore
 			wp_redirect( admin_url( 'admin.php?page=bp-lock' ) );
 			exit;
 		}

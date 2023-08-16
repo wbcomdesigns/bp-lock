@@ -10,7 +10,10 @@
 		<div class="wbcom_admin_header-wrapper">
 			<div id="wb_admin_plugin_name">
 				<?php esc_html_e( 'BuddyPress Private Community', 'bp-lock' ); ?>
-				<span><?php printf( __( 'Version %s', 'bp-lock' ), BPLOCK_PLUGIN_VERSION ); ?></span>
+				<span><?php 
+				/* translators: %s: */
+				printf( esc_html__( 'Version %s', 'bp-lock' ), esc_attr( BPLOCK_PLUGIN_VERSION ) );
+				?></span>
 			</div>
 			<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
 		</div>
