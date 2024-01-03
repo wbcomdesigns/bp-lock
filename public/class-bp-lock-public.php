@@ -353,7 +353,7 @@ class Bp_Lock_Public {
 				<?php
 				// $file = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-register-form.php';
 				$file = $this->bplock_get_template( 'bplock-register-form.php' );
-				if ( file_exists( $file ) ) {
+				if ( $file !== null && $file !== '' && file_exists( $file ) ) {
 					include_once $file;
 				}
 				?>
