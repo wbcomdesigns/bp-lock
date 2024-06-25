@@ -218,10 +218,12 @@ class Bp_Lock_Globals {
 	public function copy_plugin_globals_to_option() {
 
 		$general_settings = get_option( 'bplock_general_settings' );
-
+		if ( ! is_array( $general_settings ) ) {
+			$general_settings = array();
+		}
 		$bplock_gen_globals_copied = get_option( 'bplock_gen_globals_copied' );
 		if ( ! $bplock_gen_globals_copied && 'copied' != $bplock_gen_globals_copied ) {
-			$general_settings['bplock-bp-components']    = $this->lock_bp_components;
+			$general_settings['bplock-bp-components']     = $this->lock_bp_components;
 			$general_settings['bplock-pages']             = $this->lock_wp_pages;
 			$general_settings['bplock-custom-post-types'] = $this->lock_cpt;
 			$general_settings['locked_content']           = $this->locked_content;
