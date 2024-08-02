@@ -331,15 +331,7 @@ class Bp_Lock_Public {
 		global $bplock;
 		?>
 		<div class="bplock-login-form-container">
-			<ul class="bplock-login-shortcode-tabs">
-				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php esc_html_e( 'Login', 'bp-lock' ); ?></li>
-				<?php $users_can_register = get_option( 'users_can_register' ); ?>
-				<?php if ( $users_can_register ) { ?>
-					<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php esc_html_e( 'Register', 'bp-lock' ); ?></li>
-				<?php } ?>
-			</ul>
-			<div id="tab-login" class="tab-content current">
-				<?php
+			<?php
 				// $file = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-login-form.php';
 				$file = $this->bplock_get_template( 'bplock-login-form.php' );
 				if ( ! empty( $file ) && $file !== null && is_string( $file ) ) {
@@ -348,16 +340,6 @@ class Bp_Lock_Public {
 					}
 				}
 				?>
-			</div>
-			<div id="tab-register" class="tab-content">
-				<?php
-				// $file = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-register-form.php';
-				$file = $this->bplock_get_template( 'bplock-register-form.php' );
-				if ( $file !== null && $file !== '' && file_exists( $file ) ) {
-					include_once $file;
-				}
-				?>
-			</div>
 		</div>
 		</div>
 		<?php

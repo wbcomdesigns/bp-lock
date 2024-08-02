@@ -35,7 +35,7 @@ jQuery(document).ready(function ($) {
 		var username = $('#bplock-login-username').val();
 		var password = $('#bplock-login-password').val();
 		if ( jQuery(this).hasClass('has-recaptcha-error') ) {
-			jQuery('#bplock-login-error').append('Recaptcha is required.');
+			jQuery('#bplock-login-error').html('Recaptcha is required.');
 			jQuery('#bplock-login-error').show();
 			return false;
 		}
@@ -57,9 +57,9 @@ jQuery(document).ready(function ($) {
 				success: function( response ) {
 					btn.html( btn_txt );
 					if( response['data']['login_success'] == 'no' ) {
-						$('#bplock-login-error').append( response['data']['message'] ).show();
+						$('#bplock-login-error').html( response['data']['message'] ).show();
 					} else {
-						$('#bplock-login-success').append( response['data']['message'] ).show();
+						$('#bplock-login-success').html( response['data']['message'] ).show();
 						location.reload();
 					}
 				}

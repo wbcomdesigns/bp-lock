@@ -28,9 +28,10 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 	<main id="main" class="site-main" role="main">
 		<article id="post-<?php echo esc_attr( $post->ID ); ?>" class="post-<?php echo esc_attr( $post->ID ); ?> page type-page status-publish hentry">
 				<header class="entry-header">
-					<h1 class="entry-title"><?php echo wp_kses_post( apply_filters( 'bplock_locked_template_pg_title', $pg_title ) ); ?></h1>
+					<h1 class="entry-title blpro-locked-title"><?php echo wp_kses_post( apply_filters( 'bplock_locked_template_pg_title', $pg_title ) ); ?></h1>
 				</header><!-- .entry-header -->
 				<div class="entry-content">
+					<div class="bplock-login-form-container-wrapper">
 					<?php
 						do_action( 'bplock_before_login_form' );
 						$locked_content = ( isset( $general_settings['locked_content'] ) ) ? $general_settings['locked_content'] : '';
@@ -48,6 +49,7 @@ $custom_form_content = ( isset( $general_settings['custom_form_content'] ) ) ? $
 						}
 						do_action( 'bplock_after_login_form' );
 						?>
+					</div>
 				</div><!-- .entry-content -->
 		</article><!-- #post-## -->
 	</main><!-- .site-main -->
