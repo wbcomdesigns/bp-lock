@@ -84,11 +84,14 @@ a#bplock-register-btn {
     background: #157dfd;
     font-size: 18px;
     border: none !important;
-    width: 120px;
+    width: 130px;
     padding:12px 10px;
     border-radius: 10px !important;
     margin-right: 10px;
+    display: block;
+    text-align: center;
     border: none;
+    align-items: center;
 }
 
 .bplock-btn-section a#bplock-register-btn {
