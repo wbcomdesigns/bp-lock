@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
 ?>
-<div class="bplock-login-form-container">
+<div class="bplock-login-form-container-inner">
 	<div class="isa_success bplock-message" id="bplock-login-success">
 		<i class="fa fa-check"></i>
 	</div>
@@ -25,12 +25,19 @@ if (!defined('ABSPATH')) {
 		<i class="fa fa-info-circle"></i><?php esc_html_e('Either of the details is empty!', 'bp-lock'); ?>
 	</div>
 
-	<p><input type="text" placeholder="<?php esc_attr_e('Username', 'bp-lock'); ?>" id="bplock-login-username"></p>
-	<p><input type="password" placeholder="<?php esc_attr_e('Password', 'bp-lock'); ?>" id="bplock-login-password"></p>
-	<?php do_action('bp_lock_after_login_form'); ?>
-	<p><button id="bplock-login-btn"><?php esc_html_e('Login', 'bp-lock'); ?></button></p>
-	<?php $users_can_register = get_option('users_can_register'); ?>
-	<?php if ($users_can_register) { ?>
-		<p><?php esc_html_e('New to this site?', 'bp-lock'); ?> <a href="javascript:void(0);" id="bplock-user-register"><?php esc_html_e('Register', 'bp-lock'); ?></a> <?php esc_html_e('here!', 'bp-lock'); ?></p>
-	<?php } ?>
+	<div class="bplock-formgroup">
+		<label><?php esc_html_e( 'Username', 'bp-lock' ); ?></label>
+		<input type="text" placeholder="<?php esc_html_e( 'Enter username', 'bp-lock' ); ?>" id="bplock-login-username">
+	</div>
+	<div class="bplock-formgroup">
+		<label><?php esc_html_e( 'Password', 'bp-lock' ); ?></label>
+		<input type="password" placeholder="<?php esc_html_e( 'Enter password', 'bp-lock' ); ?>" id="bplock-login-password">
+	</div>
+	<div class="bplock-btn-section">
+	<?php do_action( 'bp_lock_after_login_form' ); ?>
+		<button id="bplock-login-btn"><?php esc_html_e( 'Login', 'bp-lock' ); ?></button>
+		<?php if ( bp_get_signup_allowed() ) : ?>
+			<a href="<?php echo esc_url( bp_get_signup_page() ); ?>" id="bplock-register-btn"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
+		<?php endif; ?>
+	</div>
 </div>
