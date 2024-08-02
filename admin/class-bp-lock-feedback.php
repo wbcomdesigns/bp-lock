@@ -79,61 +79,64 @@ if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 		 *
 		 * @param string $seconds Seconds in time.
 		 */
-		public function seconds_to_words( $seconds ) {
+		public function seconds_to_words($seconds) {
 
 			// Get the years.
-			$years = ( intval( $seconds ) / YEAR_IN_SECONDS ) % 100;
-			if ( $years > 1 ) {
+			$years = floor(intval($seconds) / YEAR_IN_SECONDS) % 100;
+			if ($years > 1) {
 				/* translators: Number of years */
-				return sprintf( __( '%s years', 'bp-lock' ), $years );
-			} elseif ( $years > 0 ) {
-				return __( 'a year', 'bp-lock' );
+				return sprintf(__('%s years', 'bp-lock'), $years);
+			} elseif ($years > 0) {
+				return __('a year', 'bp-lock');
 			}
 
 			// Get the weeks.
-			$weeks = ( intval( $seconds ) / WEEK_IN_SECONDS ) % 52;
-			if ( $weeks > 1 ) {
+			$weeks = floor(intval($seconds) / WEEK_IN_SECONDS) % 52;
+			if ($weeks > 1) {
 				/* translators: Number of weeks */
-				return sprintf( __( '%s weeks', 'bp-lock' ), $weeks );
-			} elseif ( $weeks > 0 ) {
-				return __( 'a week', 'bp-lock' );
+				return sprintf(__('%s weeks', 'bp-lock'), $weeks);
+			} elseif ($weeks > 0) {
+				return __('a week', 'bp-lock');
 			}
 
 			// Get the days.
-			$days = ( intval( $seconds ) / DAY_IN_SECONDS ) % 7;
-			if ( $days > 1 ) {
+			$days = floor(intval($seconds) / DAY_IN_SECONDS) % 7;
+			if ($days > 1) {
 				/* translators: Number of days */
-				return sprintf( __( '%s days', 'bp-lock' ), $days );
-			} elseif ( $days > 0 ) {
-				return __( 'a day', 'bp-lock' );
+				return sprintf(__('%s days', 'bp-lock'), $days);
+			} elseif ($days > 0) {
+				return __('a day', 'bp-lock');
 			}
 
 			// Get the hours.
-			$hours = ( intval( $seconds ) / HOUR_IN_SECONDS ) % 24;
-			if ( $hours > 1 ) {
+			$hours = floor(intval($seconds) / HOUR_IN_SECONDS) % 24;
+			if ($hours > 1) {
 				/* translators: Number of hours */
-				return sprintf( __( '%s hours', 'bp-lock' ), $hours );
-			} elseif ( $hours > 0 ) {
-				return __( 'an hour', 'bp-lock' );
+				return sprintf(__('%s hours', 'bp-lock'), $hours);
+			} elseif ($hours > 0) {
+				return __('an hour', 'bp-lock');
 			}
 
 			// Get the minutes.
-			$minutes = ( intval( $seconds ) / MINUTE_IN_SECONDS ) % 60;
-			if ( $minutes > 1 ) {
+			$minutes = floor(intval($seconds) / MINUTE_IN_SECONDS) % 60;
+			if ($minutes > 1) {
 				/* translators: Number of minutes */
-				return sprintf( __( '%s minutes', 'bp-lock' ), $minutes );
-			} elseif ( $minutes > 0 ) {
-				return __( 'a minute', 'bp-lock' );
+				return sprintf(__('%s minutes', 'bp-lock'), $minutes);
+			} elseif ($minutes > 0) {
+				return __('a minute', 'bp-lock');
 			}
 
 			// Get the seconds.
-			$seconds = intval( $seconds ) % 60;
-			if ( $seconds > 1 ) {
+			$seconds = intval($seconds) % 60;
+			if ($seconds > 1) {
 				/* translators: Number of seconds */
-				return sprintf( __( '%s seconds', 'bp-lock' ), $seconds );
-			} elseif ( $seconds > 0 ) {
-				return __( 'a second', 'bp-lock' );
+				return sprintf(__('%s seconds', 'bp-lock'), $seconds);
+			} elseif ($seconds > 0) {
+				return __('a second', 'bp-lock');
 			}
+
+			// Return 'zero seconds' if no other time unit is applicable.
+			return __('zero seconds', 'bp-lock');
 		}
 
 		/**
@@ -268,7 +271,7 @@ if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 			<div class="notice updated bp-lock-notice">
 				<div class="bp-lock-notice-inner">
 					<div class="bp-lock-notice-icon">
-						<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL ) . '/admin/wbcom/assets/imgs/bp_lock.png'; ?>" alt="<?php echo esc_attr__( 'BuddyPress Lock', 'bp-lock' ); ?>" />
+						<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL ) . '/admin/wbcom/assets/imgs/bp_lock.png'; ?>" alt="<?php echo esc_attr__('Private Community for BuddyPress', 'bp-lock' ); ?>" />
 					</div>
 					<div class="bp-lock-notice-content">
 						<h3><?php echo esc_html__( 'Are you enjoying BuddyPress Lock?', 'bp-lock' ); ?></h3>
