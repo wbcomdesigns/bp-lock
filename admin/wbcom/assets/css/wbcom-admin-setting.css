@@ -960,7 +960,6 @@ License style
 .wbcom-support-info-wrap .wbcom-support-info-widgets {
     align-self: flex-start;
     width: 100%;
-    max-width: 325px;
     background: #fff;
     border-radius: 12px;
     padding: 30px;
