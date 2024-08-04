@@ -80,14 +80,14 @@ You can display a plugin-specific message or add third-party shortcodes for logi
 
 == Changelog ==
 = 1.9.3 =
-Enhancement: Managed register button style for better user experience.
-Fix: Resolved BP lock login page issue and removed tab for register option.
-Enhancement: Improved admin UI for a smoother workflow.
-Update: Ensured consistent and meaningful labels throughout the interface.
-Update: Changed label text to be more descriptive and consistent.
-Enhancement: Used constants, consistent output functions, and correctly escaped attributes.
-Fix: Addressed deprecation notices, including PHP deprecated implicit conversion from float to int.
-Fix: Resolved PHP deprecated issue.
+* Enhancement: Managed register button style for better user experience.
+* Fix: Resolved BP lock login page issue and removed tab for register option.
+* Enhancement: Improved admin UI for a smoother workflow.
+* Update: Ensured consistent and meaningful labels throughout the interface.
+* Update: Changed label text to be more descriptive and consistent.
+* Enhancement: Used constants, consistent output functions, and correctly escaped attributes.
+* Fix: Addressed deprecation notices, including PHP deprecated implicit conversion from float to int.
+* Fix: Resolved PHP deprecated issue.
 
 = 1.9.1 =
 * Fix - (#55)Fixed notice on the logged-out template
