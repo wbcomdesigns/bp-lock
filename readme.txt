@@ -1,24 +1,24 @@
 === Wbcom Designs - Private Community for BuddyPress ===
 Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
-Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress,BuddyPress Intranet, BuddyPress Members only
+Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress, BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
 Tested up to: 6.6.1
 Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
+BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users and gives options to lockdown pages.
 
 == Description ==
 
-BuddyPress Private Community allows the administrator to lock certain parts of their site. It helps create a private BuddyPress community by locking certain BuddyPress Components, WordPress Pages, Custom Post Types for public view without using any membership plugin. You can set the locked content, which will be displayed on the locked page.
-The user will need to login/register to view the locked content.
+BuddyPress Private Community allows the administrator to lock certain parts of their site. It helps create a private BuddyPress community by locking certain BuddyPress Components and WordPress Pages for public view without using any membership plugin. You can set the locked content, which will be displayed on the locked page.
+The user will need to log in/register to view the locked content.
 
 [vimeo https://vimeo.com/556942362]
 
 === THEME - WORDPRESS THEME WITH OUTSTANDING BUDDYPRESS SUPPORT ===
-* [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options giving you a whole new way to visualize BuddyPress.
+* [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options, giving you a whole new way to visualize BuddyPress.
 
 #### OUR ADON PLUGINS TO FURTHER IMPROVE YOUR BUDDYPRESS OR BUDDYBOSS PLATFORM COMMUNITY
 Check out free community add-ons by Wbcom Designs:
@@ -53,41 +53,44 @@ We are ready to provide incredible support. Ask your questions at [contact us di
 
 == Frequently Asked Questions ==
 
-= Is this plugin requires another plugin? =
-This plugin does not require any specific plugin. Although this plugin supports BuddyPress, if active.
+= Does this plugin require another plugin? =
+This plugin does not require any specific plugin. However, it supports BuddyPress if it is active.
 
-= What does this plugin work? =
-This plugin allows the site administrator to secure components of BuddyPress (if active), WordPress pages, custom post types from non-logged-in users. You can lockdown WordPress Pages, any Custom Post Type and any BuddyPress Component and can have some content displayed like if you want to show any shortcode content or any simple message.
+= What does this plugin do? =
+This plugin allows the site administrator to secure components of BuddyPress (if active) and WordPress pages from non-logged-in users. You can lock down WordPress Pages and any BuddyPress Component. It also allows you to display content like shortcodes or simple messages.
 
-= Why BuddyPress components setting tab, Custom Post Type setting tab and Page setting tab not displayed in plugin settings after plugin activate? =
-These setting tabs will be displayed after enable Lock option in general tab in plugin setting page.
+= What happens if the user enables the "Restrict BuddyPress Components" option? =
+If the "Restrict BuddyPress Components" option is enabled, logged-out users will not be able to access BuddyPress components. The admin can set content to be displayed on the restricted pages.
 
-= If user locked BuddyPress 'groups' component, what will be happen? =
-If the user will lock BuddyPress 'groups' component, then groups page will not display groups list and restrict access on the single group page too and show content which will be set by admin in Locked Content.
+= What happens if the user enables the "Restrict WordPress Pages" option? =
+If the "Restrict WordPress Pages" option is enabled, access to WordPress pages will be restricted for logged-out users. The admin can set content to be displayed on the restricted pages.
 
-= If user locked BuddyPress 'members' component, what will be happen? =
-If the user will lock BuddyPress 'members' component, then groups page will not display members list and restrict access on the single member page too and show content which will be set by admin in 'Locked Content'.
+= What is the Custom Restriction Message? =
+The Custom Restriction Message is a message the admin sets that will be displayed on protected pages when access is restricted.
 
-= In any archive page locked page content will display or not? =
-No, archive page will not be displayed any content of the locked page.
-
-= When we search anything related to locked component and page, it's content will be displayed or not? =
-No, it's content will not be displayed in search content if related page or component already blocked.
-
-= Can we access single page of locked custom post type? =
-We can't access single page of locked custom post type.
+= How can the Login and Registration Form be displayed? =
+You can display a plugin-specific message or add third-party shortcodes for login and registration forms on the protected pages.
 
 == Screenshots ==
 
 1. This screenshot shows the plugin general settings to screenshot-1.(png|jpg|jpeg|gif).
 2. This screenshot shows the BuddyPress Component options setting to screenshot-2.(png|jpg|jpeg|gif).
-3. This screenshot shows the Custom Post Type options setting to screenshot-3.(png|jpg|jpeg|gif).
-4. This screenshot shows the pages List options setting to screenshot-4.(png|jpg|jpeg|gif).
-5. This screenshot shows the locked pages setting layout to screenshot-5.(png|jpg|jpeg|gif).
+4. This screenshot shows the page List options setting to screenshot-4.(png|jpg|jpeg|gif).
+5. This screenshot shows the locked pages setting the layout to screenshot-5.(png|jpg|jpeg|gif).
 
 == Changelog ==
+= 1.9.3 =
+Enhancement: Managed register button style for better user experience.
+Fix: Resolved BP lock login page issue and removed tab for register option.
+Enhancement: Improved admin UI for a smoother workflow.
+Update: Ensured consistent and meaningful labels throughout the interface.
+Update: Changed label text to be more descriptive and consistent.
+Enhancement: Used constants, consistent output functions, and correctly escaped attributes.
+Fix: Addressed deprecation notices, including PHP deprecated implicit conversion from float to int.
+Fix: Resolved PHP deprecated issue.
+
 = 1.9.1 =
-* Fix - (#55)Fixed notice on the logged out template
+* Fix - (#55)Fixed notice on the logged-out template
 * Fix - (#56)Fixed deprecated notices with PHP 8.0
 * Fix - Compatibility fixes with BuddyPress 12.0
 * Fix - Compatibility fixes with WordPress 6.5
@@ -114,7 +117,7 @@ We can't access single page of locked custom post type.
 = 1.7.0 =
 * Fix - Fixed phpcs issues
 * Fix - Removed install plugin button from wrapper and phpcs fixes
-* Fix - (#39) Update login/register form UI for logged out mode
+* Fix - (#39) Update login/register form UI for logged-out mode
 
 = 1.6.0 =
 * Enhancement - Added redirect option for log out user
@@ -129,9 +132,9 @@ We can't access single page of locked custom post type.
 * Fix - Updated admin notice
 
 = 1.2.0 =
-* Fix - Add condition for display registration form according to 'Anyone can register' option. (#23)
+* Fix - Add condition for display registration form according to the 'Anyone can register' option. (#23)
 * Fix - Registration form input email style. (#26)
-* Enhancement - Added select/unselect all option in page list admin settings. (#8)
+* Enhancement - Added select/unselect all options in page list admin settings. (#8)
 
 = 1.1.1 =
 * Fix - Admin settings saving glitch.
@@ -144,8 +147,8 @@ We can't access single page of locked custom post type.
 
 = 1.0.4 =
 * Fix - Lock custom post type.
-* Enhancement - Locked page not be display in archive.
-* Enhancement - Locked component and page will not be display in searched content.
+* Enhancement - The locked page is not displayed in the archive.
+* Enhancement - Locked component and page will not be displayed in searched content.
 * Enhancement - Lock component single page if the component is blocked.
 
 = 1.0.3 =
