@@ -119,7 +119,7 @@ class Bp_Lock_Admin
 	public function wbcom_hide_all_admin_notices_from_setting_page()
 	{
 		$wbcom_pages_array  = array('wbcomplugins', 'wbcom-plugins-page', 'wbcom-support-page', 'bp-lock');
-		$wbcom_setting_page = filter_input(INPUT_GET, 'page', FILTER_SANITIZE_STRING) ? filter_input(INPUT_GET, 'page', FILTER_SANITIZE_STRING) : '';
+		$wbcom_setting_page = filter_input(INPUT_GET, 'page', FILTER_SANITIZE_SPECIAL_CHARS) ? filter_input(INPUT_GET, 'page', FILTER_SANITIZE_SPECIAL_CHARS) : '';
 
 		if (in_array($wbcom_setting_page, $wbcom_pages_array, true)) {
 			remove_all_actions('admin_notices');
@@ -134,7 +134,7 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_options_page_content()
 	{
-		$tab = filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_STRING) ? filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_STRING) : 'welcome';
+		$tab = filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS) ? filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS) : 'welcome';
 ?>
 		<div class="wrap">
 			<div class="wbcom-bb-plugins-offer-wrapper">
@@ -177,7 +177,7 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_plugin_settings_tabs()
 	{
-		$current_tab = filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_STRING) ? filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_STRING) : 'welcome';
+		$current_tab = filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS) ? filter_input(INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS) : 'welcome';
 
 		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html__('Menu', 'bp-lock') . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
 		foreach ($this->plugin_settings_tabs as $tab_key => $tab_caption) {
