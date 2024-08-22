@@ -3,15 +3,15 @@
  * included in this file.
  */
 
-.nav-tab-wrapper ul li.General a.nav-tab:before {
+.nav-tab-wrapper ul li.bp-lock a.nav-tab:before {
     content: "\f111";
 }
 
-.nav-tab-wrapper ul li.Pages a.nav-tab:before {
+.nav-tab-wrapper ul li.pages a.nav-tab:before {
     content: "\f133";
 }
 
-.nav-tab-wrapper ul li.Support a.nav-tab:before {
+.nav-tab-wrapper ul li.bp-lock-support a.nav-tab:before {
     content: "\f125";
 }
 
