@@ -46,7 +46,7 @@ if (!defined('ABSPATH')) {
 						<div class="wbcom-support-inner">
 							<h3><span class="dashicons dashicons-admin-comments"></span><?php esc_html_e('Got Feedback?', 'bp-lock'); ?></h3>
 							<p><?php esc_html_e('We want to hear about your experience with the plugin. We would also love to hear any suggestions you may have for future updates.', 'bp-lock'); ?></p>
-							<a href="<?php echo esc_url('https://wbcomdesigns.com/contact/'); ?>" class="button button-primary button-welcome-support" target="_blank"><?php esc_html_e('Send Feedback', 'bp-lock'); ?></a>
+							<a href="<?php echo esc_url('https://wbcomdesigns.com/submit-review/'); ?>" class="button button-primary button-welcome-support" target="_blank"><?php esc_html_e('Send Feedback', 'bp-lock'); ?></a>
 						</div>
 					</div>
 				</div>
