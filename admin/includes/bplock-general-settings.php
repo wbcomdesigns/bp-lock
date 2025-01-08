@@ -50,11 +50,18 @@ foreach ($pages as $page) { //phpcs:ignore
 					<div class='bplock-general-settings-container'>
 						<div class="form-table">
 							<!-- Lock BuddyPress Components, If BP Active -->
-							<?php if (defined('BPLOCK_IS_MULTISITE') && BPLOCK_IS_MULTISITE && defined('BPLOCK_IS_BP_NETWORK_ACTIVE') && BPLOCK_IS_BP_NETWORK_ACTIVE) { ?>
+							<?php if ( defined('BPLOCK_IS_MULTISITE') && ( BPLOCK_IS_MULTISITE || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) && defined('BPLOCK_IS_BP_NETWORK_ACTIVE') && ( BPLOCK_IS_BP_NETWORK_ACTIVE || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) ) { 
+								if ( isset( buddypress()->buddyboss ) ) {
+									$plugin_name = 'BuddyBoss'; 
+								} else {
+									$plugin_name = 'BuddyPress';
+								}
+								
+								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php esc_html_e('Restrict BuddyPress Components', 'bp-lock'); ?></label>
-										<p class="description"><?php esc_html_e('Enable this option to restrict access to BuddyPress components for logged-out users.', 'bp-lock'); ?></p>
+										<label for="bplock-bp-components"><?php esc_html_e('Restrict '.$plugin_name.' Components', 'bp-lock'); ?></label>
+										<p class="description"><?php esc_html_e('Enable this option to restrict access to '.$plugin_name.' components for logged-out users.', 'bp-lock'); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
@@ -63,11 +70,17 @@ foreach ($pages as $page) { //phpcs:ignore
 										</label>
 									</div>
 								</div>
-							<?php } elseif (defined('BPLOCK_IS_BP_ACTIVE') && BPLOCK_IS_BP_ACTIVE) { ?>
+							<?php } elseif ( ( defined('BPLOCK_IS_BP_ACTIVE') && BPLOCK_IS_BP_ACTIVE ) || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) { 
+								if (isset( buddypress()->buddyboss ) ) {
+									$plugin_name = 'BuddyBoss';
+								} else {
+									$plugin_name = 'BuddyPress';
+								}
+								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php esc_html_e('Restrict BuddyPress Components', 'bp-lock'); ?></label>
-										<p class="description"><?php esc_html_e('Enable this option to restrict access to BuddyPress components for logged-out users.', 'bp-lock'); ?></p>
+										<label for="bplock-bp-components"><?php esc_html_e('Restrict '.$plugin_name.' Components', 'bp-lock'); ?></label>
+										<p class="description"><?php esc_html_e('Enable this option to restrict access to '.$plugin_name.' components for logged-out users.', 'bp-lock'); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
