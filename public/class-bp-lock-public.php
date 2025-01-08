@@ -510,7 +510,7 @@ class Bp_Lock_Public
 		$template_file = $this->bplock_locate_template($template_name, $template_path, $default_path);
 
 		if (!file_exists($template_file)) {
-			_doing_it_wrong(__FUNCTION__, sprintf('<code>%s</code> does not exist.', $template_file), '1.0.0');
+			_doing_it_wrong(__FUNCTION__, sprintf('<code>%s</code> does not exist.', esc_html( $template_file ) ), '1.0.0');
 			return;
 		}
 
