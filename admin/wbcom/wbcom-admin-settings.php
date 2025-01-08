@@ -179,10 +179,10 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 						wp_enqueue_script( 'jquery-ui-sortable' );
 					}
 					if ( ! wp_style_is( 'wbcom-selectize-css', 'enqueued' ) ) {
-						wp_enqueue_style( 'wbcom-selectize-css', BPLOCK_PLUGIN_URL . 'admin/css/selectize.css' );
+						wp_enqueue_style( 'wbcom-selectize-css', BPLOCK_PLUGIN_URL . 'admin/css/vendor/selectize.css' );
 					}
 					if ( ! wp_script_is( 'wbcom-selectize-js', 'enqueued' ) ) {
-						wp_enqueue_script( 'wbcom-selectize-js', BPLOCK_PLUGIN_URL . 'admin/js/selectize.min.js', array( 'jquery' ) );
+						wp_enqueue_script( 'wbcom-selectize-js', BPLOCK_PLUGIN_URL . 'admin/js/vendor/selectize.min.js', array( 'jquery' ) );
 					}
 
 					if ( ! wp_script_is( 'wp-color-picker', 'enqueued' ) ) {

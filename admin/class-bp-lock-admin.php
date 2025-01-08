@@ -70,10 +70,18 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_enqueue_styles()
 	{
+		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			$extension = is_rtl() ? '.rtl.css' : '.css';
+			$path      = is_rtl() ? '/rtl' : '';
+		} else {
+			$extension = is_rtl() ? '.rtl.css' : '.min.css';
+			$path      = is_rtl() ? '/rtl' : '/min';
+		}
+
 		if (isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name)) {
-			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/font-awesome.min.css');
-			wp_enqueue_style($this->plugin_name . '-selectize-css', plugin_dir_url(__FILE__) . 'css/selectize.css');
-			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/bp-lock-admin.css');
+			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
+			wp_enqueue_style($this->plugin_name . '-selectize-css', plugin_dir_url(__FILE__) . 'css/vendor/selectize.css', array(), $this->version, 'all' );
+			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin' .$extension, array(), $this->version, 'all' );
 		}
 	}
 
@@ -84,9 +92,18 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_enqueue_scripts()
 	{
+		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			$extension = '.js';
+			$path      = '';
+		} else {
+			$extension = '.min.js';
+			$path      = '/min'; 
+		}
 		if (isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name)) {
-			wp_enqueue_script($this->plugin_name . '-selectize', plugin_dir_url(__FILE__) . 'js/selectize.min.js', array('jquery'), $this->version, true);
-			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/bp-lock-admin.js', array('jquery'), $this->version, true);
+			wp_enqueue_script($this->plugin_name . '-selectize', plugin_dir_url(__FILE__) . 'js/vendor/selectize.min.js', array('jquery'), $this->version, true);
+			
+			wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' .$path . '/bp-lock-admin' .$extension, array('jquery'), $this->version, true);
+			wp_enqueue_script( $this->plugin_name );
 			wp_localize_script(
 				$this->plugin_name,
 				'bplock_admin_js_object',
@@ -94,6 +111,8 @@ class Bp_Lock_Admin
 					'ajaxurl' => admin_url('admin-ajax.php'),
 				)
 			);
+
+			wp_set_script_translations( $this->plugin_name , 'bp-lock' );
 		}
 	}
 

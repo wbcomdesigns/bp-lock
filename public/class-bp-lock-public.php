@@ -61,8 +61,16 @@ class Bp_Lock_Public
 	 */
 	public function bplock_enqueue_styles()
 	{
-		wp_enqueue_style($this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/font-awesome.min.css', array(), $this->version, 'all');
-		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/bp-lock-public.css', array(), $this->version, 'all');
+		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			$extension = is_rtl() ? '.rtl.css' : '.css';
+			$path      = is_rtl() ? '/rtl' : '';
+		} else {
+			$extension = is_rtl() ? '.rtl.css' : '.min.css';
+			$path      = is_rtl() ? '/rtl' : '/min';
+		}
+
+		wp_enqueue_style($this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/vendor/font-awesome.min.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-public' . $extension, array(), $this->version, 'all');
 	}
 
 	/**
@@ -72,7 +80,16 @@ class Bp_Lock_Public
 	 */
 	public function bplock_enqueue_scripts()
 	{
-		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/bp-lock-public.js', array('jquery'), $this->version, false);
+
+		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			$extension = '.js';
+			$path      = '';
+		} else {
+			$extension = '.min.js';
+			$path      = '/min'; 
+		}
+		wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' . $path . '/bp-lock-public' . $extension, array('jquery'), $this->version, false);
+		wp_enqueue_script( $this->plugin_name );
 		wp_localize_script(
 			$this->plugin_name,
 			'bplock_public_js_object',
@@ -82,6 +99,8 @@ class Bp_Lock_Public
 				'is_recaptcha_active' => class_exists('Recaptcha_For_BuddyPress'),
 			)
 		);
+
+		wp_set_script_translations( $this->plugin_name, 'bp-lock' );
 	}
 
 	/**
