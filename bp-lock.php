@@ -108,9 +108,6 @@ function run_bp_lock() {
 	$plugin = new Bp_Lock();
 	$plugin->run();
 
-	require_once __DIR__ . '/vendor/autoload.php';
-	HardG\BuddyPress120URLPolyfills\Loader::init();
-
 }
 
 
