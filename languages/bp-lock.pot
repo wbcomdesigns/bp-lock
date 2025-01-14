@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-01-14T05:30:13+00:00\n"
+"POT-Creation-Date: 2025-01-14T05:50:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: bp-lock\n"
@@ -86,9 +86,9 @@ msgid "Pages"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:280
-#: admin/wbcom/wbcom-admin-settings.php:220
-#: admin/wbcom/wbcom-admin-settings.php:221
-#: admin/wbcom/wbcom-admin-settings.php:299
+#: admin/wbcom/wbcom-admin-settings.php:235
+#: admin/wbcom/wbcom-admin-settings.php:236
+#: admin/wbcom/wbcom-admin-settings.php:314
 #: bp-lock.php:135
 msgid "Support"
 msgstr ""
@@ -483,8 +483,8 @@ msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:29
 #: admin/wbcom/templates/wbcom-plugins-page.php:368
-#: admin/wbcom/wbcom-admin-settings.php:212
-#: admin/wbcom/wbcom-admin-settings.php:213
+#: admin/wbcom/wbcom-admin-settings.php:227
+#: admin/wbcom/wbcom-admin-settings.php:228
 msgid "Our Themes"
 msgstr ""
 
@@ -944,25 +944,25 @@ msgstr ""
 msgid "Create a new thread on our plugin page, participation is open to anyone from all around the world. We'll be there to help as well but can't guarantee any delay."
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:159
+#: admin/wbcom/wbcom-admin-settings.php:167
 msgid "Activate"
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:160
+#: admin/wbcom/wbcom-admin-settings.php:168
 msgid "Deactivate"
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:204
-#: admin/wbcom/wbcom-admin-settings.php:205
+#: admin/wbcom/wbcom-admin-settings.php:219
+#: admin/wbcom/wbcom-admin-settings.php:220
 msgid "Our Plugins"
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:287
+#: admin/wbcom/wbcom-admin-settings.php:302
 #: bp-lock.php:134
 msgid "Settings"
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:293
+#: admin/wbcom/wbcom-admin-settings.php:308
 msgid "Themes & Extension"
 msgstr ""
 
