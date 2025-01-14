@@ -73,6 +73,27 @@ div.updated {
     height: 25px;
 }
 
+a#bplock-select-all,
+a#bplock-unselect-all {
+    background: #2a32ef;
+    color: #fff;
+    margin: 0 10px 0 0;
+    padding: 5px 10px;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.form-table td p.wcpq-selection-tags {
+    margin-bottom: 14px;
+}
+
+a#bplock-select-all:hover,
+a#bplock-unselect-all:hover {
+    background: #272b41;
+}
+
 @media only screen and (max-width: 600px) {
 
     .wbcom-video-link-wrapper iframe,
