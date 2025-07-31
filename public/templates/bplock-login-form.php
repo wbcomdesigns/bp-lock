@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 		<i class="fa fa-times-circle"></i>
 	</div>
 	<div class="isa_info bplock-message" id="bplock-login-details-empty">
-		<i class="fa fa-info-circle"></i><?php esc_html_e('Either of the details is empty!', 'bp-lock'); ?>
+		<i class="fa fa-info-circle"></i><?php esc_html_e('One or more required fields are empty!', 'bp-lock'); ?>
 	</div>
 
 	<div class="bplock-formgroup">

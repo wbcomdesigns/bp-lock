@@ -410,7 +410,7 @@ class Bp_Lock_Public
 				$msg           = $user->get_error_message();
 			} else {
 				$login_success = 'yes';
-				$msg           = esc_html__('Login successful! Redirecting...', 'bp-lock');
+				$msg           = esc_html__('Login successful! Redirecting you now...', 'bp-lock');
 			}
 			$response = array(
 				'message'       => apply_filters('bplock_login_success_message', $msg),
@@ -439,7 +439,7 @@ class Bp_Lock_Public
 
 			if (!empty($user)) {
 				$register_success = 'no';
-				$msg              = apply_filters('bplock_register_user_already_exists_message', esc_html__('User account already exists with the requested email!', 'bp-lock'));
+				$msg              = apply_filters('bplock_register_user_already_exists_message', esc_html__('An account with this email address already exists!', 'bp-lock'));
 			} else {
 				$user_id       = wp_create_user($username, $password, $email);
 				$credentials   = array(
@@ -454,7 +454,7 @@ class Bp_Lock_Public
 					$msg              = $loggedin_user->get_error_message();
 				} else {
 					$register_success = 'yes';
-					$msg              = apply_filters('bplock_register_success_message', esc_html__('User registered! Logging in...', 'bp-lock'));
+					$msg              = apply_filters('bplock_register_success_message', esc_html__('Registration successful! Logging you in...', 'bp-lock'));
 				}
 			}
 			$response = array(

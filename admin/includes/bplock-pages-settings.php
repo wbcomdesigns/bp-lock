@@ -61,7 +61,7 @@ $locked_pages = get_option('bplock-pages', true);
 											<?php } ?>
 										<?php } ?>
 									</select>
-									<p class="description"><?php esc_html_e('Select the WordPress pages that you wish to restrict access for logged-out users.', 'bp-lock'); ?></p>
+									<p class="description"><?php esc_html_e('Select the WordPress pages for which you wish to restrict access for non-logged-in users.', 'bp-lock'); ?></p>
 								</td>
 							</tr>
 						</tbody>

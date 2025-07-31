@@ -46,7 +46,7 @@ $locked_cpts = get_option('custom-post-types', true);
 										<?php } ?>
 									<?php } ?>
 								</select>
-								<p class="description"><?php esc_html_e('Select the custom post types that you wish to restrict access for logged-out users.', 'bp-lock'); ?></p>
+								<p class="description"><?php esc_html_e('Select the custom post types for which you wish to restrict access for non-logged-in users.', 'bp-lock'); ?></p>
 							</td>
 						</tr>
 					</tbody>

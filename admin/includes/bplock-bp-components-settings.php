@@ -49,7 +49,7 @@ if (defined('BPLOCK_IS_MULTISITE') && BPLOCK_IS_MULTISITE && defined('BPLOCK_IS_
 										<?php } ?>
 									<?php } ?>
 								</select>
-								<p class="description"><?php esc_html_e('Select the BuddyPress components that you wish to restrict access for logged-out users.', 'bp-lock'); ?></p>
+								<p class="description"><?php esc_html_e('Select the BuddyPress components for which you wish to restrict access for non-logged-in users.', 'bp-lock'); ?></p>
 							</td>
 						</tr>
 					</tbody>

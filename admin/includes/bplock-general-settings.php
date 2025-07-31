@@ -95,7 +95,7 @@ foreach ($pages as $page) { //phpcs:ignore
 							<div class="wbcom-settings-section-wrap">
 								<div class="wbcom-settings-section-options-heading">
 									<label for="bplock-pages"><?php esc_html_e('Restrict WordPress Pages', 'bp-lock'); ?></label>
-									<p class="description"><?php esc_html_e('Enable this option to restrict access to WordPress pages for logged-out users.', 'bp-lock'); ?></p>
+									<p class="description"><?php esc_html_e('Enable this option to restrict access to WordPress pages for non-logged-in users.', 'bp-lock'); ?></p>
 								</div>
 								<div class="wbcom-settings-section-options">
 									<label class="wb-switch">
@@ -146,7 +146,7 @@ foreach ($pages as $page) { //phpcs:ignore
 							?>
 							<div class="wbcom-settings-section-wrap" id="logout_redirect_page" style="<?php echo esc_attr($style); ?>">
 								<div class="wbcom-settings-section-options-heading"><label for="blogname"><?php esc_html_e('Select Page to Redirect', 'bp-lock'); ?></label>
-									<p class="description" id="tagline-description"><?php esc_html_e('Select the page to which restricted users will be redirected. These pages will be locked for logged-out users.', 'bp-lock'); ?>
+									<p class="description" id="tagline-description"><?php esc_html_e('Select the page to which non-logged-in users will be redirected when accessing restricted content. Note: The redirect page itself will remain accessible.', 'bp-lock'); ?>
 									</p>
 								</div>
 								<div class="wbcom-settings-section-options wbcom-settings-member-retraction">
