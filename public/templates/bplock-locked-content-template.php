@@ -23,7 +23,7 @@ $custom_form_content = isset($general_settings['custom_form_content']) ? $genera
 $locked_content    = isset($general_settings['locked_content']) ? $general_settings['locked_content'] : '';
 
 if (empty($locked_content)) {
-	$locked_content = apply_filters('bploc_default_locked_message', esc_html__(`Hey there! Thanks for checking this page out -- however, it's restricted to logged-in members only. If you'd like to access it, please log in to the website.`, 'bp-lock'));
+	$locked_content = apply_filters('bploc_default_locked_message', esc_html__("Hey there! Thanks for checking this page out -- however, it's restricted to logged-in members only. If you'd like to access it, please log in to the website.", 'bp-lock'));
 }
 ?>
 

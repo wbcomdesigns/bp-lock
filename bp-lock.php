@@ -185,6 +185,12 @@ function bplock_activation_redirect_settings( $plugin ) {
 }
 add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 
+
+/**
+ * Redirect to plugin settings page after activated.
+ *
+ * @param void 
+ */
 function bplock_do_activation_redirect() {
 	if ( get_transient( '_bplock_is_new_install' ) ) {
 		delete_transient( '_bplock_is_new_install' );

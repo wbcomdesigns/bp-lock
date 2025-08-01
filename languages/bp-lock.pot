@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-04-11T10:13:52+00:00\n"
+"POT-Creation-Date: 2025-08-01T11:03:05+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: bp-lock\n"
@@ -191,7 +191,7 @@ msgid "BuddyPress Components"
 msgstr ""
 
 #: admin/includes/bplock-bp-components-settings.php:52
-msgid "Select the BuddyPress components that you wish to restrict access for logged-out users."
+msgid "Select the BuddyPress components for which you wish to restrict access for non-logged-in users."
 msgstr ""
 
 #: admin/includes/bplock-cpt-settings.php:33
@@ -203,7 +203,7 @@ msgid "Select Custom Post Types to Lock"
 msgstr ""
 
 #: admin/includes/bplock-cpt-settings.php:49
-msgid "Select the custom post types that you wish to restrict access for logged-out users."
+msgid "Select the custom post types for which you wish to restrict access for non-logged-in users."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:47
@@ -225,7 +225,7 @@ msgid "Restrict WordPress Pages"
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:98
-msgid "Enable this option to restrict access to WordPress pages for logged-out users."
+msgid "Enable this option to restrict access to WordPress pages for non-logged-in users."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:111
@@ -257,7 +257,7 @@ msgid "Select Page to Redirect"
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:149
-msgid "Select the page to which restricted users will be redirected. These pages will be locked for logged-out users."
+msgid "Select the page to which non-logged-in users will be redirected when accessing restricted content. Note: The redirect page itself will remain accessible."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:175
@@ -269,7 +269,6 @@ msgid "The above message will be displayed on the protected pages."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:187
-#: public/templates/bplock-locked-content-template.php:26
 msgid "Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website."
 msgstr ""
 
@@ -290,7 +289,7 @@ msgid "Unselect All"
 msgstr ""
 
 #: admin/includes/bplock-pages-settings.php:64
-msgid "Select the WordPress pages that you wish to restrict access for logged-out users."
+msgid "Select the WordPress pages for which you wish to restrict access for non-logged-in users."
 msgstr ""
 
 #: admin/includes/bplock-support.php:20
@@ -302,7 +301,7 @@ msgid "Does this plugin require another plugin?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:30
-msgid "This plugin does not require any specific plugin. Although this plugin supports BuddyPress, if active."
+msgid "This plugin does not require any other plugins to function. However, it provides additional features when BuddyPress is active."
 msgstr ""
 
 #: admin/includes/bplock-support.php:37
@@ -310,7 +309,7 @@ msgid "How does this plugin work?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:39
-msgid "This plugin allows the site administrator to secure components of BuddyPress (if active) and WordPress pages from non-logged in users."
+msgid "This plugin allows site administrators to secure BuddyPress components (when active) and WordPress pages from non-logged-in users."
 msgstr ""
 
 #: admin/includes/bplock-support.php:40
@@ -330,7 +329,7 @@ msgid "What happens if the BuddyPress \"Groups\" component is locked?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:58
-msgid "If the BuddyPress \"Groups\" component is locked, the groups page will not display the groups list and will restrict access to the single group page, showing content set by the admin in Locked Content."
+msgid "When the BuddyPress \"Groups\" component is locked, the groups page will not display the groups list and single group pages will be restricted, showing the admin-defined locked content instead."
 msgstr ""
 
 #: admin/includes/bplock-support.php:65
@@ -338,7 +337,7 @@ msgid "What happens if the BuddyPress \"Members\" component is locked?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:67
-msgid "If the BuddyPress \"Members\" component is locked, the members page will not display the members list and will restrict access to the single member page, showing content set by the admin in \"Locked Content\"."
+msgid "When the BuddyPress \"Members\" component is locked, the members page will not display the members list and single member pages will be restricted, showing the admin-defined \"Locked Content\"."
 msgstr ""
 
 #: admin/includes/bplock-support.php:74
@@ -354,7 +353,7 @@ msgid "Can we override the template files?"
 msgstr ""
 
 #: admin/includes/bplock-support.php:85
-msgid "Yes, the path to override is theme or child-theme/bp-lock/template.php"
+msgid "Yes, the path to override is: theme or child-theme/bp-lock/template.php"
 msgstr ""
 
 #: admin/includes/bplock-support.php:92
@@ -374,11 +373,11 @@ msgid "Please submit your details at "
 msgstr ""
 
 #: admin/includes/bplock-support.php:103
-msgid " for any queries related to the plugin and BuddyPress."
+msgid " for any plugin or BuddyPress-related queries."
 msgstr ""
 
 #: admin/includes/bplock-support.php:111
-msgid "To get more functionality, purchase the pro version. You can purchase the pro version from"
+msgid "To access additional functionality, purchase the pro version from:"
 msgstr ""
 
 #: admin/includes/bplock-support.php:111
@@ -394,7 +393,7 @@ msgid "Help & Support Resources"
 msgstr ""
 
 #: admin/includes/bplock-welcome-page.php:27
-msgid "Here are all the resources you may need to get help from us. Documentation is usually the best place to start. Should you require help anytime, our customer care team is available to assist you at the support center."
+msgid "Here are all the resources you may need to get help from us. Documentation is usually the best place to start. Should you require help at any time, our customer care team is available to assist you at the support center."
 msgstr ""
 
 #: admin/includes/bplock-welcome-page.php:31
@@ -414,7 +413,7 @@ msgid "Support Center"
 msgstr ""
 
 #: admin/includes/bplock-welcome-page.php:40
-msgid "We strive to offer the best customer care via our support center. Once your theme is activated, you can ask us for help anytime."
+msgid "We strive to offer the best customer care via our support center. Once the plugin is activated, you can ask us for help anytime."
 msgstr ""
 
 #: admin/includes/bplock-welcome-page.php:41
@@ -1151,23 +1150,27 @@ msgid "Register"
 msgstr ""
 
 #: public/class-bp-lock-public.php:413
-msgid "Login successful! Redirecting..."
+msgid "Login successful! Redirecting you now..."
 msgstr ""
 
 #: public/class-bp-lock-public.php:442
-msgid "User account already exists with the requested email!"
+msgid "An account with this email address already exists!"
 msgstr ""
 
 #: public/class-bp-lock-public.php:457
-msgid "User registered! Logging in..."
+msgid "Registration successful! Logging you in..."
 msgstr ""
 
 #: public/templates/bplock-locked-content-template.php:19
-msgid "Logged in members only!"
+msgid "Members Only"
+msgstr ""
+
+#: public/templates/bplock-locked-content-template.php:26
+msgid "Hey there! Thanks for checking this page out -- however, it's restricted to logged-in members only. If you'd like to access it, please log in to the website."
 msgstr ""
 
 #: public/templates/bplock-login-form.php:25
-msgid "Either of the details is empty!"
+msgid "One or more required fields are empty!"
 msgstr ""
 
 #: public/templates/bplock-login-form.php:29
