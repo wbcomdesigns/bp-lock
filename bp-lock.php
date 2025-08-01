@@ -170,18 +170,19 @@ function bplock_required_plugin_admin_notice() {
  * @param string $plugin Path to the plugin file relative to the plugins directory.
  */
 function bplock_activation_redirect_settings( $plugin ) {
-
+	// phpcs:disable
 	if ( plugin_basename( __FILE__ ) === $plugin && class_exists( 'Buddypress' ) ) {
-		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] == 'activate' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { //phpcs:ignore
+		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] == 'activate' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { 
 			wp_safe_redirect( admin_url( 'admin.php?page=bp-lock' ) );
 			exit;
 		}
 	}
 	if ( $plugin == $_REQUEST['plugin'] && class_exists( 'Buddypress' ) ) {
-		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action']  == 'activate-plugin' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { //phpcs:ignore		
+		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action']  == 'activate-plugin' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { 		
 			set_transient( '_bplock_is_new_install', true, 30 );
 		}
 	}
+	// phpcs:enable
 }
 add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 

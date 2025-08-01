@@ -140,7 +140,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 		 */
 		public function wbcom_enqueue_admin_scripts() {
 			if ( ! wp_style_is( 'font-awesome', 'enqueued' ) ) {
-				wp_enqueue_style( 'font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css' );
+				wp_enqueue_style( 'font-awesome',  BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/css/vendor/font-awesome.min.css' , array(), BPLOCK_PLUGIN_VERSION, 'all'  );
 			}
 			if ( ! wp_script_is( 'wbcom-admin-setting-js', 'enqueued' ) ) {
 
@@ -156,7 +156,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 					$handle    = 'wbcom_admin_setting_js',
 					$src       = BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/js' . $path . '/wbcom-admin-setting' . $extension,
 					$deps      = array( 'jquery' ),
-					$ver       = time(),
+					$ver       = BPLOCK_PLUGIN_VERSION,
 					$in_footer = true
 				);
 				wp_localize_script(
@@ -181,7 +181,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 					$extension = is_rtl() ? '.rtl.css' : '.min.css';
 					$path      = is_rtl() ? '/rtl' : '/min';
 				}
-				wp_enqueue_style( 'wbcom-admin-setting-css', BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/css' . $path . '/wbcom-admin-setting' . $extension );
+				wp_enqueue_style( 'wbcom-admin-setting-css', BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/css' . $path . '/wbcom-admin-setting' . $extension, array(), BPLOCK_PLUGIN_VERSION, 'all' );
 			}
 
 			if ( function_exists( 'get_current_screen' ) ) {
@@ -194,10 +194,10 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 						wp_enqueue_script( 'jquery-ui-sortable' );
 					}
 					if ( ! wp_style_is( 'wbcom-selectize-css', 'enqueued' ) ) {
-						wp_enqueue_style( 'wbcom-selectize-css', BPLOCK_PLUGIN_URL . 'admin/css/vendor/selectize.css' );
+						wp_enqueue_style( 'wbcom-selectize-css', BPLOCK_PLUGIN_URL . 'admin/css/vendor/selectize.css', array(), BPLOCK_PLUGIN_VERSION, 'all'  );
 					}
 					if ( ! wp_script_is( 'wbcom-selectize-js', 'enqueued' ) ) {
-						wp_enqueue_script( 'wbcom-selectize-js', BPLOCK_PLUGIN_URL . 'admin/js/vendor/selectize.min.js', array( 'jquery' ) );
+						wp_enqueue_script( 'wbcom-selectize-js', BPLOCK_PLUGIN_URL . 'admin/js/vendor/selectize.min.js', array( 'jquery' ), BPLOCK_PLUGIN_VERSION, true );
 					}
 
 					if ( ! wp_script_is( 'wp-color-picker', 'enqueued' ) ) {

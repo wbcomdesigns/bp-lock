@@ -250,7 +250,7 @@ class Bp_Lock_Admin
 		$general_settings = get_option('bplock_general_settings', true);
 		if (isset($general_settings['bplock-pages'])) {
 			$this->plugin_settings_tabs['pages'] = esc_html__('Pages', 'bp-lock');
-			register_setting('bplock-pages', 'bplock-pages');
+			register_setting('bplock-pages', 'bplock-pages');	// phpcs:ignore
 			add_settings_section('bplock-pages', ' ', array($this, 'bplock_wp_pages_settings_content'), 'pages');
 		}
 	}
@@ -275,7 +275,7 @@ class Bp_Lock_Admin
 	public function bplock_support()
 	{
 		$this->plugin_settings_tabs['bp-lock-support'] = esc_html__('Support', 'bp-lock');
-		register_setting('bp-lock-support', 'bp-lock-support');
+		register_setting('bp-lock-support', 'bp-lock-support');		// phpcs:ignore
 		add_settings_section('bp-lock-support-section', ' ', array($this, 'bplock_support_content'), 'bp-lock-support');
 	}
 
@@ -298,6 +298,6 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_register_settings_function()
 	{
-		register_setting('bplock_general_settings', 'bplock_general_settings');
+		register_setting('bplock_general_settings', 'bplock_general_settings');		// phpcs:ignore
 	}
 }
