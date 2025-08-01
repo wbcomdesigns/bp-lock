@@ -175,7 +175,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 
 			if ( ! wp_style_is( 'wbcom-admin-setting-css', 'enqueued' ) ) {
 				if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-					$extension = '.css';
+					$extension = is_rtl() ? '.rtl.css' : '.css';
 					$path      = is_rtl() ? '/rtl' : '';
 				} else {
 					$extension = is_rtl() ? '.rtl.css' : '.min.css';
