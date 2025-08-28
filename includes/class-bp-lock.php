@@ -169,11 +169,10 @@ class Bp_Lock {
 
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
-		// $this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_bp_components_settings' );
-
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_wp_pages_settings' );
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_support' );
 		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'wbcom_hide_all_admin_notices_from_setting_page' );
+		
+		// AJAX handlers
+		$this->loader->add_action( 'wp_ajax_bplock_get_all_pages', $plugin_admin, 'bplock_get_all_pages_ajax' );
 	}
 
 	/**
@@ -189,8 +188,7 @@ class Bp_Lock {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_scripts' );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages',999, 1 );
-		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_cpts' );
-		$this->loader->add_filter( 'single_template', $plugin_public, 'bplock_lock_cpt_single', 999 );
+		// CPT protection removed - feature deprecated
 		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 999, 2 );
 		$this->loader->add_shortcode( 'bplock_login_form', $plugin_public, 'bplock_login_form_template' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );

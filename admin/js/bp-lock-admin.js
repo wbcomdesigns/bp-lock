@@ -24,23 +24,7 @@ jQuery(document).ready(function($) {
 		return false;
 	});
 
-	$('#bplock-cpt-list').selectize({
-		placeholder: "Select custom post types",
-		plugins: ['remove_button']
-	});
-
-	var wp_pages = $('#bplock-pages-list').selectize({
-		placeholder: "Select pages",
-		plugins: ['remove_button']
-	});
-	if (wp_pages[0]) {
-		var wp_pages_selectize = wp_pages[0].selectize;
-	}
-
-	$('#bplock-bp-components-list').selectize({
-		placeholder: "Select buddypress components",
-		plugins: ['remove_button']
-	});
+	// Selectize code removed - using checkboxes and textarea now
 
 	$('.lr-form').click(function() {
 		var option = $(this).data('id');
@@ -60,15 +44,5 @@ jQuery(document).ready(function($) {
 		}
 	});
 
-	$(document).on('click', '#bplock-select-all', function() {
-		var pt_names = [], i;
-		var pt_options = wp_pages_selectize.options;
-		for (i in pt_options) {
-			pt_names.push(pt_options[i]['value']);
-		}
-		wp_pages_selectize.setValue(pt_names);
-	});
-	$(document).on('click', '#bplock-unselect-all', function() {
-		wp_pages_selectize.setValue([]);
-	});
+	// Select all functionality removed - no longer needed
 });

@@ -3,16 +3,56 @@
  * included in this file.
  */
 
-.nav-tab-wrapper ul li.bp-lock a.nav-tab:before {
-    content: "\f111";
+/* Tab Icons Styling */
+.nav-tab-wrapper .nav-tab .dashicons {
+    vertical-align: middle;
+    margin-right: 5px;
+    font-size: 18px;
+    line-height: 1.2;
 }
 
-.nav-tab-wrapper ul li.pages a.nav-tab:before {
-    content: "\f133";
+.nav-tab-wrapper .nav-tab-active .dashicons {
+    color: #2271b1;
 }
 
-.nav-tab-wrapper ul li.bp-lock-support a.nav-tab:before {
-    content: "\f125";
+/* Specific icon colors for visual distinction */
+.nav-tab-wrapper li.welcome .dashicons-admin-home {
+    color: #4a8bc2;
+}
+
+.nav-tab-wrapper li.partial-protection .dashicons-unlock {
+    color: #f0b849;
+}
+
+.nav-tab-wrapper li.full-protection .dashicons-lock {
+    color: #d63638;
+}
+
+.nav-tab-wrapper li.protection-rules .dashicons-admin-settings {
+    color: #00a32a;
+}
+
+.nav-tab-wrapper li.support .dashicons-sos {
+    color: #8c5fcd;
+}
+
+/* Active state maintains icon colors */
+.nav-tab-wrapper .nav-tab-active .dashicons-admin-home,
+.nav-tab-wrapper .nav-tab-active .dashicons-unlock,
+.nav-tab-wrapper .nav-tab-active .dashicons-lock,
+.nav-tab-wrapper .nav-tab-active .dashicons-admin-settings,
+.nav-tab-wrapper .nav-tab-active .dashicons-sos {
+    color: inherit;
+}
+
+/* Remove duplicate icons from wbcom CSS :before pseudo-elements */
+.nav-tab-wrapper ul li.welcome a.nav-tab:before,
+.nav-tab-wrapper ul li.partial-protection a.nav-tab:before,
+.nav-tab-wrapper ul li.full-protection a.nav-tab:before,
+.nav-tab-wrapper ul li.protection-rules a.nav-tab:before,
+.nav-tab-wrapper ul li.support a.nav-tab:before {
+    content: none !important;
+    display: none;
 }
 
 .wbcom-settings-member-retraction.wbcom-settings-section-options {

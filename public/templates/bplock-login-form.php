@@ -36,8 +36,15 @@ if (!defined('ABSPATH')) {
 	<div class="bplock-btn-section">
 	<?php do_action( 'bp_lock_after_login_form' ); ?>
 		<button id="bplock-login-btn"><?php esc_html_e( 'Login', 'bp-lock' ); ?></button>
-		<?php if ( bp_get_signup_allowed() ) : ?>
-			<a href="<?php echo esc_url( bp_get_signup_page() ); ?>" id="bplock-register-btn"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
-		<?php endif; ?>
+		<?php 
+		$users_can_register = get_option('users_can_register');
+		if ( $users_can_register ) : 
+			// Check if BuddyPress is active and has a signup page
+			if ( function_exists('bp_get_signup_page') && bp_get_signup_allowed() ) : ?>
+				<a href="<?php echo esc_url( bp_get_signup_page() ); ?>" id="bplock-user-register"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
+			<?php else : ?>
+				<a href="<?php echo esc_url( wp_registration_url() ); ?>" id="bplock-user-register"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
+			<?php endif; 
+		endif; ?>
 	</div>
 </div>

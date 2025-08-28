@@ -12,10 +12,25 @@ BuddyPress Private Community allows the site owner to lock the different BuddyPr
 
 == Description ==
 
-BuddyPress Private Community allows the administrator to lock certain parts of their site. It helps create a private BuddyPress community by locking certain BuddyPress Components and WordPress Pages for public view without using any membership plugin. You can set the locked content, which will be displayed on the locked page.
-The user will need to log in/register to view the locked content.
+Private Community (formerly BP Lock) is a powerful WordPress plugin that allows administrators to create private, members-only areas on their website. Perfect for building exclusive communities, membership sites, or private company portals.
+
+**Key Features:**
+• **Partial Protection** - Protect specific pages, URLs, or BuddyPress/BuddyBoss components
+• **Full Protection** - Lock your entire website with a customizable whitelist
+• **Flexible Protection Rules** - Choose between built-in login forms, custom forms, or page redirects
+• **URL Pattern Matching** - Use wildcards (*) to protect multiple pages at once
+• **Developer Friendly** - Extensive hooks and filters for customization
+• **Backward Compatible** - Seamlessly upgrades from older versions
 
 [vimeo https://vimeo.com/556942362]
+
+== Documentation ==
+
+📚 **Comprehensive Documentation Available:**
+
+• [User Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/USER_GUIDE.md) - Complete setup and configuration guide
+• [Developer Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/DEVELOPER_GUIDE.md) - Hooks, filters, and API reference
+• [Testing Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/TESTING_GUIDE.md) - Quality assurance and testing procedures
 
 === THEME - WORDPRESS THEME WITH OUTSTANDING BUDDYPRESS SUPPORT ===
 * [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options, giving you a whole new way to visualize BuddyPress.

@@ -304,7 +304,7 @@ add_action('init',function(){
 	new BP_Lock_Feedback(
 		array(
 			'slug'       => 'bp_lock',
-			'name'       => __('BP Private Community', 'bp-lock'),
+			'name'       => __('Private Community', 'bp-lock'),
 			'time_limit' => WEEK_IN_SECONDS,
 		)
 	);

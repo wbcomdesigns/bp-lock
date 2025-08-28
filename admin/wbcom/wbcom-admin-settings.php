@@ -140,7 +140,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 		 */
 		public function wbcom_enqueue_admin_scripts() {
 			if ( ! wp_style_is( 'font-awesome', 'enqueued' ) ) {
-				wp_enqueue_style( 'font-awesome',  BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/css/vendor/font-awesome.min.css' , array(), BPLOCK_PLUGIN_VERSION, 'all'  );
+				wp_enqueue_style( 'font-awesome',  BPLOCK_PLUGIN_URL . 'admin/css/vendor/font-awesome.min.css' , array(), BPLOCK_PLUGIN_VERSION, 'all'  );
 			}
 			if ( ! wp_script_is( 'wbcom-admin-setting-js', 'enqueued' ) ) {
 
@@ -193,12 +193,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 					if ( ! wp_script_is( 'jquery-ui-sortable', 'enqueued' ) ) {
 						wp_enqueue_script( 'jquery-ui-sortable' );
 					}
-					if ( ! wp_style_is( 'wbcom-selectize-css', 'enqueued' ) ) {
-						wp_enqueue_style( 'wbcom-selectize-css', BPLOCK_PLUGIN_URL . 'admin/css/vendor/selectize.css', array(), BPLOCK_PLUGIN_VERSION, 'all'  );
-					}
-					if ( ! wp_script_is( 'wbcom-selectize-js', 'enqueued' ) ) {
-						wp_enqueue_script( 'wbcom-selectize-js', BPLOCK_PLUGIN_URL . 'admin/js/vendor/selectize.min.js', array( 'jquery' ), BPLOCK_PLUGIN_VERSION, true );
-					}
+					// Selectize library removed - no longer needed
 
 					if ( ! wp_script_is( 'wp-color-picker', 'enqueued' ) ) {
 						wp_enqueue_style( 'wp-color-picker' );

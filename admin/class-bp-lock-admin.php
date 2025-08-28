@@ -83,7 +83,7 @@ class Bp_Lock_Admin
 			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
 		) {
 			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
-			wp_enqueue_style($this->plugin_name . '-selectize-css', plugin_dir_url(__FILE__) . 'css/vendor/selectize.css', array(), $this->version, 'all' );
+			// Selectize CSS removed - no longer needed
 			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin' .$extension, array(), $this->version, 'all' );
 		}
 	}
@@ -106,7 +106,7 @@ class Bp_Lock_Admin
 			( isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name) !== false ) ||
 			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
 		) {
-			wp_enqueue_script($this->plugin_name . '-selectize', plugin_dir_url(__FILE__) . 'js/vendor/selectize.min.js', array('jquery'), $this->version, true);
+			// Selectize JS removed - no longer needed
 			
 			wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' .$path . '/bp-lock-admin' .$extension, array('jquery'), $this->version, true);
 			wp_enqueue_script( $this->plugin_name );
@@ -133,7 +133,7 @@ class Bp_Lock_Admin
 			add_menu_page(esc_html__('WB Plugins', 'bp-lock'), esc_html__('WB Plugins', 'bp-lock'), 'manage_options', 'wbcomplugins', array($this, 'bplock_options_page_content'), 'dashicons-lightbulb', 59);
 			add_submenu_page('wbcomplugins', esc_html__('General', 'bp-lock'), esc_html__('General', 'bp-lock'), 'manage_options', 'wbcomplugins');
 		}
-		add_submenu_page('wbcomplugins', esc_html__('BuddyPress Lock Settings', 'bp-lock'), esc_html__('BP Private Community', 'bp-lock'), 'manage_options', 'bp-lock', array($this, 'bplock_options_page_content'));
+		add_submenu_page('wbcomplugins', esc_html__('Private Community Settings', 'bp-lock'), esc_html__('Private Community', 'bp-lock'), 'manage_options', 'bp-lock', array($this, 'bplock_options_page_content'));
 	}
 
 	/**
@@ -170,7 +170,7 @@ class Bp_Lock_Admin
 				<div class="blpro-header">
 					<div class="wbcom_admin_header-wrapper">
 						<div id="wb_admin_plugin_name">
-							<?php esc_html_e('BuddyPress Private Community', 'bp-lock'); ?>
+							<?php esc_html_e('Private Community', 'bp-lock'); ?>
 							<span>
 								<?php
 								/* translators: %s: */
@@ -204,7 +204,7 @@ class Bp_Lock_Admin
 		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html__('Menu', 'bp-lock') . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
 		foreach ($this->plugin_settings_tabs as $tab_key => $tab_caption) {
 			$active = $current_tab === $tab_key ? 'nav-tab-active' : '';
-			echo '<li class=' . esc_attr($tab_key) . '><a class="nav-tab ' . esc_attr($active) . '" href="?page=' . esc_attr($this->plugin_name) . '&tab=' . esc_attr($tab_key) . '">' . esc_html($tab_caption) . '</a></li>';
+			echo '<li class=' . esc_attr($tab_key) . '><a class="nav-tab ' . esc_attr($active) . '" href="?page=' . esc_attr($this->plugin_name) . '&tab=' . esc_attr($tab_key) . '">' . wp_kses($tab_caption, array('span' => array('class' => array()))) . '</a></li>';
 		}
 		echo '</ul></div></div>';
 	}
@@ -216,10 +216,25 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_general_settings()
 	{
-		$this->plugin_settings_tabs['welcome'] = esc_html__('Welcome', 'bp-lock');
+		// Welcome tab
+		$this->plugin_settings_tabs['welcome'] = '<span class="dashicons dashicons-admin-home"></span> ' . esc_html__('Welcome', 'bp-lock');
 		add_settings_section('bplock_welcome_settings', ' ', array($this, 'bplock_welcome_page_content'), 'welcome');
-		$this->plugin_settings_tabs[$this->plugin_name] = esc_html__('General', 'bp-lock');
-		add_settings_section('bplock_general_settings', ' ', array($this, 'bplock_general_settings_content'), $this->plugin_name);
+		
+		// Partial Protection tab
+		$this->plugin_settings_tabs['partial-protection'] = '<span class="dashicons dashicons-unlock"></span> ' . esc_html__('Partial Protection', 'bp-lock');
+		add_settings_section('bplock_partial_protection', ' ', array($this, 'bplock_partial_protection_content'), 'partial-protection');
+		
+		// Full Protection tab
+		$this->plugin_settings_tabs['full-protection'] = '<span class="dashicons dashicons-lock"></span> ' . esc_html__('Full Protection', 'bp-lock');
+		add_settings_section('bplock_full_protection', ' ', array($this, 'bplock_full_protection_content'), 'full-protection');
+		
+		// Protection Rules tab
+		$this->plugin_settings_tabs['protection-rules'] = '<span class="dashicons dashicons-admin-settings"></span> ' . esc_html__('Protection Rules', 'bp-lock');
+		add_settings_section('bplock_protection_rules', ' ', array($this, 'bplock_protection_rules_content'), 'protection-rules');
+		
+		// Support tab
+		$this->plugin_settings_tabs['support'] = '<span class="dashicons dashicons-sos"></span> ' . esc_html__('Support', 'bp-lock');
+		add_settings_section('bplock_support', ' ', array($this, 'bplock_support_content'), 'support');
 	}
 
 	/**
@@ -229,8 +244,8 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_welcome_page_content()
 	{
-		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php')) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-welcome-page.php';
+		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-welcome-page.php')) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-welcome-page.php';
 		}
 	}
 
@@ -247,42 +262,39 @@ class Bp_Lock_Admin
 	}
 
 	/**
-	 * Register WP Pages Settings.
+	 * Partial Protection Tab Content.
 	 *
 	 * @since    1.0.0
 	 */
-	public function bplock_wp_pages_settings()
+	public function bplock_partial_protection_content()
 	{
-		$general_settings = get_option('bplock_general_settings', true);
-		if (isset($general_settings['bplock-pages'])) {
-			$this->plugin_settings_tabs['pages'] = esc_html__('Pages', 'bp-lock');
-			register_setting('bplock-pages', 'bplock-pages');	// phpcs:ignore
-			add_settings_section('bplock-pages', ' ', array($this, 'bplock_wp_pages_settings_content'), 'pages');
+		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-partial-protection.php')) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-partial-protection.php';
 		}
 	}
 
 	/**
-	 * WP Pages Tab Content.
+	 * Full Protection Tab Content.
 	 *
 	 * @since    1.0.0
 	 */
-	public function bplock_wp_pages_settings_content()
+	public function bplock_full_protection_content()
 	{
-		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-pages-settings.php')) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-pages-settings.php';
+		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-full-protection.php')) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-full-protection.php';
 		}
 	}
 
 	/**
-	 * Register Support Tab.
+	 * Protection Rules Tab Content.
 	 *
 	 * @since    1.0.0
 	 */
-	public function bplock_support()
+	public function bplock_protection_rules_content()
 	{
-		$this->plugin_settings_tabs['bp-lock-support'] = esc_html__('Support', 'bp-lock');
-		register_setting('bp-lock-support', 'bp-lock-support');		// phpcs:ignore
-		add_settings_section('bp-lock-support-section', ' ', array($this, 'bplock_support_content'), 'bp-lock-support');
+		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-protection-rules.php')) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-protection-rules.php';
+		}
 	}
 
 	/**
@@ -292,8 +304,8 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_support_content()
 	{
-		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-support.php')) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-support.php';
+		if (file_exists(BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-support.php')) {
+			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-support.php';
 		}
 	}
 
@@ -305,5 +317,28 @@ class Bp_Lock_Admin
 	public function bplock_register_settings_function()
 	{
 		register_setting('bplock_general_settings', 'bplock_general_settings');		// phpcs:ignore
+	}
+
+	/**
+	 * AJAX handler to get all pages for whitelist.
+	 *
+	 * @since    1.0.0
+	 */
+	public function bplock_get_all_pages_ajax()
+	{
+		// Verify nonce
+		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'bplock_admin_nonce')) {
+			wp_send_json_error('Invalid nonce');
+		}
+
+		// Get all pages
+		$pages = get_pages();
+		$page_urls = array();
+		
+		foreach ($pages as $page) {
+			$page_urls[] = str_replace(home_url(), '', get_permalink($page->ID));
+		}
+
+		wp_send_json_success($page_urls);
 	}
 }

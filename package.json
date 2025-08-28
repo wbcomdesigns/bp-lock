@@ -1,29 +1,35 @@
 {
   "name": "bp-lock",
-  "version": "2.0.1",
-  "url": "https://github.com/wbcomdesigns/bp-lock",
+  "version": "1.9.3",
+  "description": "Private Community plugin for WordPress",
+  "main": "gruntfile.js",
+  "scripts": {
+    "build": "grunt build",
+    "package": "grunt package",
+    "watch": "grunt watch",
+    "rtl": "grunt rtl",
+    "pot": "grunt makepot",
+    "translate": "grunt translate"
+  },
+  "keywords": [
+    "wordpress",
+    "buddypress",
+    "private",
+    "community",
+    "protection"
+  ],
+  "author": "Wbcom Designs",
   "license": "GPL-2.0+",
-  "description": "buddypress-poll",
   "devDependencies": {
-    "grunt": "^1.3.0",
-    "grunt-checktextdomain": "^1.0.1",
+    "grunt": "^1.6.1",
+    "grunt-contrib-clean": "^2.0.1",
+    "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-cssmin": "^5.0.0",
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-rtlcss": "^2.0.2",
-    "grunt-shell": "^4.0.0",
     "grunt-wp-i18n": "^1.0.3",
-    "load-grunt-tasks": "^3.5.2"
-  },
-  "engines": {
-    "node": ">=6.9.1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/wbcomdesigns/bp-lock"
-  },
-  "dependencies": {
-    "load-grunt-tasks": "^3.5.2",
-    "npm": "^8.15.1"
+    "grunt-zip": "^0.18.2",
+    "load-grunt-tasks": "^5.1.0"
   }
 }

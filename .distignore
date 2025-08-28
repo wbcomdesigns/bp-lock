@@ -1,0 +1,42 @@
+# Development files
+package.json
+package-lock.json
+gruntfile.js
+composer.json
+composer.lock
+phpcs.xml
+.eslintrc
+.gitignore
+.git
+node_modules/
+vendor/
+tests/
+bin/
+
+# Build files
+*.scss
+*.map
+.sass-cache/
+
+# Documentation
+docs/
+*.md
+!readme.txt
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Development assets
+assets/dev/
+src/
+
+# Backup files
+*.bak
+*.backup
+*~
+*.swp

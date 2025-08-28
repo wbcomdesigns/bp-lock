@@ -1,198 +1,243 @@
-module.exports = function (grunt) {
+module.exports = function(grunt) {
+    'use strict';
+
     // Load all grunt tasks
     require('load-grunt-tasks')(grunt);
 
-    // Project configuration
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
 
-        // Task for checking text domain
-        checktextdomain: {
-            options: {
-                text_domain: 'bp-lock', // Change this to your text domain
-                keywords: [
-                    '__:1,2d',
-                    '_e:1,2d',
-                    '_x:1,2c,3d',
-                    'esc_html__:1,2d',
-                    'esc_html_e:1,2d',
-                    'esc_html_x:1,2c,3d',
-                    'esc_attr__:1,2d',
-                    'esc_attr_e:1,2d',
-                    'esc_attr_x:1,2c,3d',
-                    '_ex:1,2c,3d',
-                    '_n:1,2,4d',
-                    '_nx:1,2,4c,5d',
-                    '_n_noop:1,2,3d',
-                    '_nx_noop:1,2,3c,4d'
-                ],
-            },
-            files: {
-                src: [
-                    '*.php',
-                    '**/*.php',
-                    '!node_modules/**',
-                    '!options/framework/**',
-                    '!tests/**'
-                ],
-                expand: true
-            },
+        // Clean directories
+        clean: {
+            build: ['admin/css/min', 'admin/js/min', 'public/css/min', 'public/js/min'],
+            rtl: ['admin/css/rtl', 'public/css/rtl'],
+            dist: ['dist/'],
+            package: ['bp-lock.zip']
         },
 
-        // Task for CSS minification
-        cssmin: {
-            public: {
-                files: [{
-                    expand: true,
-                    cwd: 'public/css/', // Source directory for frontend CSS files
-                    src: ['*.css', '!*.min.css', '!vendor/*.css'], // Minify all frontend CSS files except already minified ones
-                    dest: 'public/css/min', // Destination directory for minified frontend CSS
-                    ext: '.min.css', // Extension for minified files
-                }],
-            },
-            admin: {
-                files: [{
-                    expand: true,
-                    cwd: 'admin/css/', // Source directory for admin CSS files
-                    src: ['*.css', '!*.min.css', '!vendor/*.css'], // Minify all admin CSS files except already minified ones
-                    dest: 'admin/css/min/', // Destination directory for minified admin CSS
-                    ext: '.min.css', // Extension for minified files
-                }],
-            },
-            wbcom: {
-                files: [{
-                    expand: true,
-                    cwd: 'admin/wbcom/assets/css/', // Source directory for admin CSS files
-                    src: ['*.css', '!*.min.css', '!vendor/*.css'], // Minify all admin CSS files except already minified ones
-                    dest: 'admin/wbcom/assets/css/min/', // Destination directory for minified admin CSS
-                    ext: '.min.css', // Extension for minified files
-                }],
-            },
-        },
-
-        // Task for JavaScript minification
-        uglify: {
-            public: {
-                options: {
-                    mangle: false, // Prevents variable name mangling
-                },
-                files: [{
-                    expand: true,
-                    cwd: 'public/js/', // Source directory for frontend JS files
-                    src: ['*.js', '!*.min.js', '!vendor/*.js'], // Minify all frontend JS files except already minified ones
-                    dest: 'public/js/min/', // Destination directory for minified frontend JS
-                    ext: '.min.js', // Extension for minified files
-                }],
-            },
-            admin: {
-                options: {
-                    mangle: false, // Prevents variable name mangling
-                },
-                files: [{
-                    expand: true,
-                    cwd: 'admin/js/', // Source directory for admin JS files
-                    src: ['*.js', '!*.min.js', '!vendor/*.js'], // Minify all admin JS files except already minified ones
-                    dest: 'admin/js/min/', // Destination directory for minified admin JS
-                    ext: '.min.js', // Extension for minified files
-                }],
-            },
-            wbcom: {
-                options: {
-                    mangle: false, // Prevents variable name mangling
-                },
-                files: [{
-                    expand: true,
-                    cwd: 'admin/wbcom/assets/js/', // Source directory for wbcom admin JS files
-                    src: ['*.js', '!*.min.js', '!vendor/*.js'], // Minify all admin JS files except already minified ones
-                    dest: 'admin/wbcom/assets/js/min/', // Destination directory for minified wbcom admin JS
-                    ext: '.min.js', // Extension for minified files
-                }],
-            },
-        },
-
-        // Task for watching file changes
-        watch: {
-            css: {
-                files: ['public/css/*.css'], // Watch for changes in frontend CSS files
-                tasks: ['cssmin:public'], // Run frontend CSS minification task
-            },
-            adminCss: {
-                files: ['admin/css/*.css'], // Watch for changes in admin CSS files
-                tasks: ['cssmin:admin'], // Run admin CSS minification task
-            },
-            js: {
-                files: ['public/js/*.js'], // Watch for changes in frontend JS files
-                tasks: ['uglify:public'], // Run frontend JS minification task
-            },
-            adminJs: {
-                files: ['admin/js/*.js'], // Watch for changes in admin JS files
-                tasks: ['uglify:admin'], // Run admin JS minification task
-            },
-            php: {
-                files: ['**/*.php'], // Watch for changes in PHP files
-                tasks: ['checktextdomain'], // Run text domain check
-            },
-        },
-
-        // Task for generating RTL CSS
-        rtlcss: {
-            myTask: {
-                options: {
-                    // Generate source maps
-                    map: { inline: false },
-                    // RTL CSS options
-                    opts: {
-                        clean: false
-                    },
-                    // RTL CSS plugins
-                    plugins: [],
-                    // Save unmodified files
-                    saveUnmodified: true,
-                },
+        // Copy files for packaging
+        copy: {
+            dist: {
                 files: [
                     {
                         expand: true,
-                        cwd: 'public/css/', // Source directory for public CSS
-                        src: ['**/*.min.css', '!vendor/**/*.css'], // Source files, excluding vendor CSS
-                        dest: 'public/css/rtl/', // Destination directory for public RTL CSS
-                        ext: '.rtl.css', // Extension for RTL files
-                        flatten: true // Prevents creating subdirectories
-                    },
-                    {
-                        expand: true,
-                        cwd: 'admin/css/', // Source directory for admin CSS
-                        src: ['**/*.min.css', '!vendor/**/*.css'], // Source files, excluding vendor CSS
-                        dest: 'admin/css/rtl/', // Destination directory for admin RTL CSS
-                        ext: '.rtl.css', // Extension for RTL files
-                        flatten: true // Prevents creating subdirectories
-                    },
-                    {
-                        expand: true,
-                        cwd: 'admin/wbcom/assets/css', // Source directory for wbcom admin CSS
-                        src: ['**/*.css', '!**/*.min.css', '!vendor/**/*.css'], // Source files, excluding vendor CSS
-                        dest: 'admin/wbcom/assets/css/rtl/', // Destination directory for wbcom admin RTL CSS
-                        ext: '.rtl.css', // Extension for RTL files
-                        flatten: true // Prevents creating subdirectories
+                        src: [
+                            '**',
+                            '!node_modules/**',
+                            '!dist/**',
+                            '!.git/**',
+                            '!.gitignore',
+                            '!package.json',
+                            '!package-lock.json',
+                            '!Gruntfile.js',
+                            '!BUILD.md',
+                            '!docs/BUILD_PROCESS.md',
+                            '!**/*.zip'
+                        ],
+                        dest: 'dist/bp-lock/'
                     }
                 ]
             }
         },
-        shell: {
-            wpcli: {
-                command: 'wp i18n make-pot . languages/bp-lock.pot',
+
+        // Create ZIP package
+        zip: {
+            package: {
+                cwd: 'dist/',
+                src: ['dist/bp-lock/**'],
+                dest: 'bp-lock.zip'
+            }
+        },
+
+        // CSS Minification
+        cssmin: {
+            admin: {
+                files: [{
+                    expand: true,
+                    cwd: 'admin/css/',
+                    src: ['*.css', '!*.min.css'],
+                    dest: 'admin/css/min/',
+                    ext: '.min.css'
+                }]
+            },
+            public: {
+                files: [{
+                    expand: true,
+                    cwd: 'public/css/',
+                    src: ['*.css', '!*.min.css'],
+                    dest: 'public/css/min/',
+                    ext: '.min.css'
+                }]
+            }
+        },
+
+        // JavaScript Minification
+        uglify: {
+            options: {
+                mangle: true,
+                compress: {
+                    drop_console: false
+                },
+                output: {
+                    comments: false
+                }
+            },
+            admin: {
+                files: [{
+                    expand: true,
+                    cwd: 'admin/js/',
+                    src: ['*.js', '!*.min.js'],
+                    dest: 'admin/js/min/',
+                    ext: '.min.js'
+                }]
+            },
+            public: {
+                files: [{
+                    expand: true,
+                    cwd: 'public/js/',
+                    src: ['*.js', '!*.min.js'],
+                    dest: 'public/js/min/',
+                    ext: '.min.js'
+                }]
+            }
+        },
+
+        // RTL CSS Generation
+        rtlcss: {
+            admin: {
+                expand: true,
+                cwd: 'admin/css/',
+                src: ['*.css', '!*.min.css', '!*.rtl.css'],
+                dest: 'admin/css/rtl/',
+                ext: '.rtl.css'
+            },
+            public: {
+                expand: true,
+                cwd: 'public/css/',
+                src: ['*.css', '!*.min.css', '!*.rtl.css'],
+                dest: 'public/css/rtl/',
+                ext: '.rtl.css'
+            }
+        },
+
+        // POT File Generation
+        makepot: {
+            target: {
+                options: {
+                    cwd: '',
+                    domainPath: '/languages',
+                    exclude: ['node_modules/.*', 'vendor/.*'],
+                    include: [],
+                    mainFile: 'bp-lock.php',
+                    potComments: 'Copyright (C) {year} Wbcom Designs\\nThis file is distributed under the same license as the Private Community plugin.',
+                    potFilename: 'bp-lock.pot',
+                    potHeaders: {
+                        'poedit': true,
+                        'x-poedit-keywordslist': true,
+                        'report-msgid-bugs-to': 'https://wbcomdesigns.com/support/',
+                        'last-translator': 'Wbcom Designs <admin@wbcomdesigns.com>',
+                        'language-team': 'Wbcom Designs <admin@wbcomdesigns.com>',
+                        'x-textdomain-support': 'yes'
+                    },
+                    processPot: function( pot, options ) {
+                        pot.headers['plural-forms'] = 'nplurals=2; plural=(n != 1);';
+                        pot.headers['x-poedit-country'] = 'United States';
+                        pot.headers['x-poedit-sourcecharset'] = 'UTF-8';
+                        pot.headers['x-poedit-basepath'] = '../';
+                        pot.headers['x-poedit-searchpath-0'] = '.';
+                        pot.headers['x-poedit-bookmarks'] = '';
+                        pot.headers['x-generator'] = 'Grunt WP i18n';
+                        return pot;
+                    },
+                    type: 'wp-plugin',
+                    updateTimestamp: true,
+                    updatePoFiles: false
+                }
+            }
+        },
+
+        // PO/MO File Processing
+        po2mo: {
+            files: {
+                src: 'languages/*.po',
+                expand: true
+            }
+        },
+
+        // Watch for changes
+        watch: {
+            css: {
+                files: ['admin/css/*.css', 'public/css/*.css', '!**/*.min.css', '!**/*.rtl.css'],
+                tasks: ['cssmin', 'rtlcss']
+            },
+            js: {
+                files: ['admin/js/*.js', 'public/js/*.js', '!**/*.min.js'],
+                tasks: ['uglify']
+            },
+            php: {
+                files: ['**/*.php'],
+                tasks: ['makepot']
             }
         }
     });
 
-    // Load the plugins
-    grunt.loadNpmTasks('grunt-wp-i18n');
-    grunt.loadNpmTasks('grunt-contrib-uglify');
-    grunt.loadNpmTasks('grunt-contrib-cssmin');
-    grunt.loadNpmTasks('grunt-contrib-watch');
-    grunt.loadNpmTasks('grunt-checktextdomain');
-    grunt.loadNpmTasks('grunt-rtlcss');
-    grunt.loadNpmTasks('grunt-shell');
+    // Custom task to process PO files to MO
+    grunt.registerMultiTask('po2mo', 'Convert PO files to MO files', function() {
+        var spawn = require('child_process').spawn;
+        var done = this.async();
+        var files = grunt.file.expand(this.data.src);
+        var remaining = files.length;
 
-    // Register default tasks
-    grunt.registerTask('default', ['cssmin', 'uglify', 'checktextdomain', 'rtlcss', 'shell', 'watch']);
+        if (remaining === 0) {
+            grunt.log.warn('No PO files found.');
+            done();
+            return;
+        }
+
+        files.forEach(function(file) {
+            var moFile = file.replace('.po', '.mo');
+            var msgfmt = spawn('msgfmt', ['-o', moFile, file]);
+
+            msgfmt.on('close', function(code) {
+                if (code === 0) {
+                    grunt.log.ok('Generated: ' + moFile);
+                } else {
+                    grunt.log.error('Failed to generate: ' + moFile);
+                }
+                remaining--;
+                if (remaining === 0) {
+                    done();
+                }
+            });
+
+            msgfmt.on('error', function(err) {
+                if (err.code === 'ENOENT') {
+                    grunt.log.warn('msgfmt not found. Install gettext tools to generate MO files.');
+                } else {
+                    grunt.log.error('Error generating MO file: ' + err.message);
+                }
+                remaining--;
+                if (remaining === 0) {
+                    done();
+                }
+            });
+        });
+    });
+
+    // Register task groups
+    grunt.registerTask('minify', ['cssmin', 'uglify']);
+    grunt.registerTask('rtl', ['rtlcss']);
+    grunt.registerTask('translate', ['makepot', 'po2mo']);
+    grunt.registerTask('build', ['clean:build', 'minify', 'clean:rtl', 'rtl']);
+    grunt.registerTask('package', ['build', 'translate', 'clean:dist', 'copy:dist', 'zip:package', 'clean:dist']);
+    grunt.registerTask('default', ['build']);
+
+    // Development tasks
+    grunt.registerTask('dev', ['build', 'watch']);
+    
+    // Individual tasks for quick access
+    grunt.registerTask('css', ['cssmin']);
+    grunt.registerTask('js', ['uglify']);
+    grunt.registerTask('pot', ['makepot']);
+    grunt.registerTask('mo', ['po2mo']);
 };

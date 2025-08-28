@@ -104,6 +104,238 @@ class Bp_Lock_Public
 	}
 
 	/**
+	 * Check if the current page should be whitelisted (accessible without login).
+	 *
+	 * @since    1.0.0
+	 * @return bool True if page should be accessible, false otherwise.
+	 */
+	private function bplock_is_whitelisted_page() {
+		// Always allow access for logged-in users
+		if (is_user_logged_in()) {
+			return true;
+		}
+		
+		// Get current URL components
+		$current_url = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+		$current_full_url = home_url($current_url);
+		$current_path = parse_url($current_full_url, PHP_URL_PATH);
+		
+		// Get settings
+		$general_settings = get_option('bplock_general_settings', true);
+		
+		// Always allow access to the redirect page if set
+		$redirect_page = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
+		if (!empty($redirect_page)) {
+			global $post;
+			if ($post && $post->ID == $redirect_page) {
+				return true;
+			}
+		}
+		
+		// Check custom whitelisted URLs from textarea
+		$whitelist_urls = isset($general_settings['bplock-whitelist-urls']) ? $general_settings['bplock-whitelist-urls'] : '';
+		if (!empty($whitelist_urls)) {
+			// Split URLs by newline
+			$urls = explode("\n", $whitelist_urls);
+			
+			/**
+			 * Filter the whitelist URLs.
+			 *
+			 * @since 1.0.0
+			 * @param array $urls Array of whitelisted URL patterns.
+			 * @param string $current_url Current request URI.
+			 */
+			$urls = apply_filters('bplock_whitelist_urls', $urls, $current_url);
+			
+			foreach ($urls as $url) {
+				$url = trim($url);
+				
+				// Skip empty lines and comments
+				if (empty($url) || strpos($url, '#') === 0) {
+					continue;
+				}
+				
+				// Special check for homepage
+				if ($url === '/' && (is_home() || is_front_page())) {
+					return true;
+				}
+				
+				// Handle wildcards (e.g., /docs/* to match all docs pages)
+				$has_wildcard = strpos($url, '*') !== false;
+				if ($has_wildcard) {
+					// Convert wildcard to regex pattern
+					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
+					if (preg_match('/' . $pattern . '/', $current_url)) {
+						return true;
+					}
+					continue;
+				}
+				
+				// Check for WordPress login page variations
+				if (strpos($url, 'wp-login.php') !== false) {
+					if (strpos($current_url, $url) !== false) {
+						return true;
+					}
+				}
+				
+				// Check for BuddyPress register page
+				if ($url === 'register') {
+					// Check multiple BuddyPress register detection methods
+					if (function_exists('bp_is_register_page') && bp_is_register_page()) {
+						return true;
+					}
+					global $bp;
+					if (isset($bp->current_component) && $bp->current_component === 'register') {
+						return true;
+					}
+					if (strpos($current_url, '/register') !== false) {
+						return true;
+					}
+				}
+				
+				// Remove leading/trailing slashes for comparison
+				$url_clean = trim($url, '/');
+				$current_check = trim($current_url, '/');
+				
+				// Check if URL matches current page
+				if (!empty($url_clean)) {
+					// Check for exact match or partial match
+					if ($current_check === $url_clean || strpos($current_check, $url_clean) !== false) {
+						return true;
+					}
+					
+					// Check against full URL
+					if (strpos($current_full_url, $url) !== false) {
+						return true;
+					}
+					
+					// Check if it's a page slug
+					global $post;
+					if ($post && $post->post_name === $url_clean) {
+						return true;
+					}
+					
+					// Check if it's a page ID
+					if ($post && is_numeric($url) && $post->ID == $url) {
+						return true;
+					}
+				}
+			}
+		}
+		
+		// Allow AJAX requests for login/register functionality
+		if (wp_doing_ajax()) {
+			return true;
+		}
+		
+		// Allow REST API authentication endpoints
+		if (defined('REST_REQUEST') && REST_REQUEST) {
+			$rest_route = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+			if (strpos($rest_route, '/wp-json/') !== false) {
+				// Allow authentication-related endpoints
+				if (strpos($rest_route, '/jwt-auth/') !== false || 
+					strpos($rest_route, '/wp/v2/users/register') !== false ||
+					strpos($rest_route, '/wp/v2/users/lostpassword') !== false) {
+					return true;
+				}
+			}
+		}
+		
+		return false;
+	}
+
+	/**
+	 * Apply protection (redirect or template) based on settings.
+	 *
+	 * @since    1.0.0
+	 * @param string $template Current template.
+	 * @param array $general_settings Plugin settings.
+	 * @return string Modified template.
+	 */
+	private function bplock_apply_protection($template, $general_settings) {
+		global $bplock;
+		
+		/**
+		 * Filter the protection method before applying protection.
+		 *
+		 * @since 1.0.0
+		 * @param string $lr_form Protection method (plugin_form, custom_form, page_redirect).
+		 * @param array $general_settings Plugin settings.
+		 */
+		$lr_form = apply_filters('bplock_protection_method', 
+			isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form',
+			$general_settings
+		);
+		
+		/**
+		 * Fires before applying protection to a page.
+		 *
+		 * @since 1.0.0
+		 * @param string $lr_form Protection method.
+		 * @param array $general_settings Plugin settings.
+		 */
+		do_action('bplock_before_apply_protection', $lr_form, $general_settings);
+		
+		if ('page_redirect' === $lr_form) {
+			$redirepage = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
+			$redirepage_url = get_permalink($redirepage);
+			
+			/**
+			 * Filter the redirect URL for protected pages.
+			 *
+			 * @since 1.0.0
+			 * @param string $redirepage_url Redirect URL.
+			 * @param int $redirepage Redirect page ID.
+			 */
+			$redirepage_url = apply_filters('bplock_redirect_url', $redirepage_url, $redirepage);
+			
+			if (!empty($redirepage_url)) {
+				// Use PHP redirect instead of JavaScript
+				wp_safe_redirect($redirepage_url);
+				exit();
+			}
+		} else {
+			if (file_exists($bplock->locked_content_template)) {
+				$template = $bplock->locked_content_template;
+			}
+		}
+		
+		/**
+		 * Filter the template used for protected content.
+		 *
+		 * @since 1.0.0
+		 * @param string $template Template path.
+		 * @param string $lr_form Protection method.
+		 * @param array $general_settings Plugin settings.
+		 */
+		return apply_filters('bplock_protected_template', $template, $lr_form, $general_settings);
+	}
+	
+	/**
+	 * Lock the complete site for non-logged-in users.
+	 *
+	 * @since    1.0.0
+	 * @param string $template Current template.
+	 * @return string Modified template.
+	 */
+	public function bplock_lock_complete_site($template) {
+		$general_settings = get_option('bplock_general_settings', true);
+		
+		// Check if complete site lock is enabled
+		if (!isset($general_settings['bplock-complete-site']) || $general_settings['bplock-complete-site'] !== 'on') {
+			return $template;
+		}
+		
+		// Check if user is logged in or on a whitelisted page
+		if ($this->bplock_is_whitelisted_page()) {
+			return $template;
+		}
+		
+		// Apply the protection
+		return $this->bplock_apply_protection($template, $general_settings);
+	}
+
+	/**
 	 * Modify the template of the locked pages.
 	 *
 	 * @since    1.0.0
@@ -118,39 +350,111 @@ class Bp_Lock_Public
 		$general_settings = get_option('bplock_general_settings', true);
 		$lr_form          = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
 
-		if (!isset($general_settings['bplock-pages'])) {
+		// If complete site lock is enabled, handle it there instead
+		if (isset($general_settings['bplock-complete-site']) && $general_settings['bplock-complete-site'] === 'on') {
+			return $this->bplock_lock_complete_site($template);
+		}
+
+		// Check if user is logged in
+		if (is_user_logged_in()) {
 			return $template;
 		}
-		$locked_pages = get_option('bplock-pages', true);
 
-		$current_url = home_url($wp->request);
-		$match       = false;
-		if (is_array($locked_pages)) {
-			foreach ($locked_pages as $pid) {
-				$slug = get_post_field('post_name', $pid);
-				if ($slug) {
-					if (strpos($current_url, $slug) !== false) {
-						$match = true;
+		// Check new URL-based protection first
+		$protected = false;
+		$current_url = $_SERVER['REQUEST_URI'];
+		
+		/**
+		 * Filter whether the current page should be protected.
+		 *
+		 * @since 1.0.0
+		 * @param bool $protected Whether the page is protected.
+		 * @param string $current_url Current request URI.
+		 * @param array $general_settings Plugin settings.
+		 */
+		$protected = apply_filters('bplock_is_page_protected', $protected, $current_url, $general_settings);
+		
+		if (!$protected && isset($general_settings['locked-urls']) && !empty($general_settings['locked-urls'])) {
+			$locked_urls = explode("\n", $general_settings['locked-urls']);
+			
+			/**
+			 * Filter the list of locked URLs.
+			 *
+			 * @since 1.0.0
+			 * @param array $locked_urls Array of locked URL patterns.
+			 * @param string $current_url Current request URI.
+			 */
+			$locked_urls = apply_filters('bplock_locked_urls', $locked_urls, $current_url);
+			
+			foreach ($locked_urls as $url) {
+				$url = trim($url);
+				// Skip comments and empty lines
+				if (empty($url) || strpos($url, '#') === 0) {
+					continue;
+				}
+				
+				// Check for wildcard patterns
+				if (strpos($url, '*') !== false) {
+					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
+					if (preg_match('/^' . $pattern . '$/i', $current_url)) {
+						$protected = true;
+						break;
+					}
+				} else {
+					// Exact match (with or without trailing slash)
+				if (trim($current_url, '/') === trim($url, '/')) {
+						$protected = true;
+						break;
 					}
 				}
 			}
 		}
-		if ((!is_user_logged_in() && is_array($locked_pages) && !empty($post) && in_array($post->ID, $locked_pages)) || (!is_user_logged_in() && is_array($locked_pages) && $match)) {
-			if ('page_redirect' === $lr_form) {
-				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
-				$redirepage_url = get_permalink($redirepage);
-				if (!empty($redirepage_url)) {
-					// Use PHP redirect instead of JavaScript
-					wp_safe_redirect($redirepage_url);
-					exit();
-				}
-			} else {
-				if (file_exists($bplock->locked_content_template)) {
-					$template = $bplock->locked_content_template;
+
+		// Fallback to old page-based protection
+		if (!$protected && isset($general_settings['bplock-pages'])) {
+			$locked_pages = get_option('bplock-pages', true);
+			$current_url = home_url($wp->request);
+			
+			if (is_array($locked_pages)) {
+				// Check by page ID
+				if (!empty($post) && in_array($post->ID, $locked_pages)) {
+					$protected = true;
+				} else {
+					// Check by slug
+					foreach ($locked_pages as $pid) {
+						$slug = get_post_field('post_name', $pid);
+						if ($slug && strpos($current_url, $slug) !== false) {
+							$protected = true;
+							break;
+						}
+					}
 				}
 			}
 		}
-		return $template;
+
+		// Apply protection if needed
+		if ($protected) {
+			/**
+			 * Fires before protecting a page.
+			 *
+			 * @since 1.0.0
+			 * @param string $current_url Current request URI.
+			 * @param array $general_settings Plugin settings.
+			 */
+			do_action('bplock_protecting_page', $current_url, $general_settings);
+			
+			$template = $this->bplock_apply_protection($template, $general_settings);
+		}
+		
+		/**
+		 * Filter the final template for the page.
+		 *
+		 * @since 1.0.0
+		 * @param string $template Template path.
+		 * @param bool $protected Whether the page was protected.
+		 * @param array $general_settings Plugin settings.
+		 */
+		return apply_filters('bplock_page_template', $template, $protected, $general_settings);
 	}
 
 	/**
@@ -165,133 +469,95 @@ class Bp_Lock_Public
 		global $wp;
 
 		$general_settings = get_option('bplock_general_settings', true);
-
-		$locked_bp_components = get_option('bp-components', true);
-		$locked_pages         = get_option('bplock-pages', true);
-		$locked_cpts          = get_option('custom-post-types', true);
-
+		
+		// Skip if user is logged in
+		if (is_user_logged_in()) {
+			return $query;
+		}
+		
 		$match = array();
-		if (!is_user_logged_in() && isset($general_settings['bplock-bp-components']) && is_array($locked_bp_components)) {
-			foreach ($locked_bp_components as $bpc) {
-				$pid = get_page_by_path($bpc);
-				if ($pid) {
-					$match[] = $pid->ID;
+		
+		// If Full Protection is enabled, exclude ALL pages except whitelisted ones
+		if (isset($general_settings['bplock-complete-site']) && $general_settings['bplock-complete-site'] === 'on') {
+			// Get all pages
+			$all_pages = get_pages(array('post_status' => 'publish'));
+			$whitelist_urls = isset($general_settings['bplock-whitelist-urls']) ? $general_settings['bplock-whitelist-urls'] : '';
+			$whitelisted_ids = array();
+			
+			if (!empty($whitelist_urls)) {
+				$urls = explode("\n", $whitelist_urls);
+				foreach ($urls as $url) {
+					$url = trim($url);
+					if (empty($url) || strpos($url, '#') === 0 || strpos($url, '*') !== false) {
+						continue;
+					}
+					// Try to find page by path
+					$page = get_page_by_path(trim($url, '/'));
+					if ($page) {
+						$whitelisted_ids[] = $page->ID;
+					}
 				}
 			}
-		}
+			
+			// Exclude all pages that are NOT whitelisted
+			foreach ($all_pages as $page) {
+				if (!in_array($page->ID, $whitelisted_ids)) {
+					$match[] = $page->ID;
+				}
+			}
+		} else {
+			// Partial Protection mode - only exclude specifically protected content
+			
+			// Get locked components from both old and new locations
+			$locked_bp_components = isset($general_settings['bp-components']) ? $general_settings['bp-components'] : get_option('bp-components', array());
+			
+			// Get locked pages from old location (new system uses URLs, harder to exclude from search)
+			$locked_pages = get_option('bplock-pages', array());
+				// Exclude BuddyPress component pages
+				if (!empty($locked_bp_components) && is_array($locked_bp_components)) {
+					foreach ($locked_bp_components as $bpc) {
+						$pid = get_page_by_path($bpc);
+						if ($pid) {
+							$match[] = $pid->ID;
+						}
+					}
+				}
 
-		if (!is_user_logged_in() && isset($general_settings['bplock-pages']) && is_array($locked_pages)) {
-			foreach ($locked_pages as $pid) {
-				if ($pid && !in_array($pid, $match)) {
-					$match[] = $pid;
+				// Exclude locked pages
+				if (!empty($locked_pages) && is_array($locked_pages)) {
+					foreach ($locked_pages as $pid) {
+						if ($pid && !in_array($pid, $match)) {
+							$match[] = $pid;
+						}
+					}
 				}
-			}
-		}
-		$match_cpt = array();
-		$cpts      = array();
-		if (!is_user_logged_in() && isset($general_settings['bplock-custom-post-types']) && is_array($locked_cpts)) {
-			$args = array(
-				'public'              => true,
-				'_builtin'            => false,
-				'exclude_from_search' => false,
-			);
-			$cpts = get_post_types($args, 'name');
-			if (!empty($cpts)) {
-				$cpts = array_keys($cpts);
-			}
-			foreach ($locked_cpts as $cpt) {
-				if ($cpt) {
-					$match_cpt[] = $cpt;
+				
+				// For URL-based protection, try to find matching pages
+				if (isset($general_settings['locked-urls']) && !empty($general_settings['locked-urls'])) {
+					$locked_urls = explode("\n", $general_settings['locked-urls']);
+					foreach ($locked_urls as $url) {
+						$url = trim($url);
+						if (empty($url) || strpos($url, '#') === 0 || strpos($url, '*') !== false) {
+							continue; // Skip comments and wildcards
+						}
+						// Try to find page by path
+						$page = get_page_by_path(trim($url, '/'));
+						if ($page && !in_array($page->ID, $match)) {
+							$match[] = $page->ID;
+						}
+					}
 				}
-			}
-		}
-		$new_cpts = array();
-		if (!empty($match_cpt) && !empty($cpts)) {
-			foreach ($cpts as $key => $cpt) {
-				if (!in_array($cpt, $match_cpt)) {
-					$new_cpts[] = $cpt;
-				}
-			}
+			
 		}
 		if ($query->is_search) {
 			if (!empty($match)) {
 				$query->set('post__not_in', $match);
-			}
-			if (!empty($new_cpts)) {
-				$query->set('post_type', $new_cpts);
 			}
 		}
 
 		return $query;
 	}
 
-	/**
-	 * Modify the archive template of the locked custom post types.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @param string $template The current template.
-	 * @return string The modified template.
-	 */
-	public function bplock_lock_cpts($template)
-	{
-		global $post, $bplock;
-
-		$general_settings = get_option('bplock_general_settings', true);
-		$locked_cpts      = get_option('custom-post-types', true);
-		$lr_form          = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
-
-		if (!is_user_logged_in() && isset($general_settings['bplock-custom-post-types']) && is_array($locked_cpts) && !empty($post) && in_array($post->post_type, $locked_cpts)) {
-			if ('page_redirect' === $lr_form) {
-				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
-				$redirepage_url = get_permalink($redirepage);
-				if (!empty($redirepage_url)) {
-					// Use PHP redirect instead of JavaScript
-					wp_safe_redirect($redirepage_url);
-					exit();
-				}
-			} else {
-				if (file_exists($bplock->locked_content_template)) {
-					$template = $bplock->locked_content_template;
-				}
-			}
-		}
-		return $template;
-	}
-
-	/**
-	 * Modify the single template of the locked custom post types.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @param string $template The current template.
-	 * @return string The modified template.
-	 */
-	public function bplock_lock_cpt_single($template)
-	{
-		global $post, $bplock;
-
-		$general_settings = get_option('bplock_general_settings', true);
-		$locked_cpts      = get_option('custom-post-types', true);
-		$lr_form          = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
-
-		if (!is_user_logged_in() && isset($general_settings['bplock-custom-post-types']) && is_array($locked_cpts) && !empty($post) && in_array($post->post_type, $locked_cpts)) {
-			if ('page_redirect' === $lr_form) {
-				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
-				$redirepage_url = get_permalink($redirepage);
-				if (!empty($redirepage_url)) {
-					// Use PHP redirect instead of JavaScript
-					wp_safe_redirect($redirepage_url);
-					exit();
-				}
-			} else {
-				if (file_exists($bplock->locked_content_template)) {
-					$template = $bplock->locked_content_template;
-				}
-			}
-		}
-		return $template;
-	}
 
 	/**
 	 * Modify the BuddyPress components template.
@@ -307,32 +573,53 @@ class Bp_Lock_Public
 		global $bplock, $bp, $wp;
 
 		$general_settings     = get_option('bplock_general_settings', true);
-		$locked_bp_components = get_option('bp-components', true);
-		$lr_form              = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
+		
+		// If complete site lock is enabled and user is not logged in
+		if (isset($general_settings['bplock-complete-site']) && $general_settings['bplock-complete-site'] === 'on' && !is_user_logged_in()) {
+			// Check if we're on a whitelisted page
+			if (!$this->bplock_is_whitelisted_page()) {
+				return $this->bplock_apply_protection($found_template, $general_settings);
+			}
+			return $found_template;
+		}
+		
+		// Get locked components from both old and new locations
+		$locked_bp_components = array();
+		
+		// Check new location first (in general settings)
+		if (isset($general_settings['bp-components']) && is_array($general_settings['bp-components'])) {
+			$locked_bp_components = $general_settings['bp-components'];
+		} 
+		// Fallback to old separate option
+		else {
+			$old_components = get_option('bp-components', array());
+			if (is_array($old_components)) {
+				$locked_bp_components = $old_components;
+			}
+		}
+		
+		$lr_form = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
 
-		$current_url = home_url($wp->request);
-		$match       = false;
-		if (is_array($locked_bp_components) && isset($general_settings['bplock-bp-components'])) {
-			foreach ($locked_bp_components as $url) {
-				if (strpos($current_url, $url) !== false) {
-					$match = true;
+		// Check if current component is protected
+		$protected = false;
+		if (!is_user_logged_in() && !empty($locked_bp_components)) {
+			// Check by component name
+			if (isset($bp->current_component) && in_array($bp->current_component, $locked_bp_components)) {
+				$protected = true;
+			} else {
+				// Check by URL match
+				$current_url = home_url($wp->request);
+				foreach ($locked_bp_components as $component) {
+					if (strpos($current_url, $component) !== false) {
+						$protected = true;
+						break;
+					}
 				}
 			}
 		}
-		if ((!is_user_logged_in() && isset($general_settings['bplock-bp-components']) && is_array($locked_bp_components) && in_array($bp->current_component, $locked_bp_components)) || (!is_user_logged_in() && isset($general_settings['bplock-bp-components']) && is_array($locked_bp_components) && $match)) {
-			if ('page_redirect' === $lr_form) {
-				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
-				$redirepage_url = get_permalink($redirepage);
-				if (!empty($redirepage_url)) {
-					// Use PHP redirect instead of JavaScript
-					wp_safe_redirect($redirepage_url);
-					exit();
-				}
-			} else {
-				if (file_exists($bplock->locked_content_template)) {
-					$found_template = $bplock->locked_content_template;
-				}
-			}
+		
+		if ($protected) {
+			$found_template = $this->bplock_apply_protection($found_template, $general_settings);
 		}
 		return $found_template;
 	}

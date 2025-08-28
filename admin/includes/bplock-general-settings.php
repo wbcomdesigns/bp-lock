@@ -16,6 +16,13 @@ if (!defined('ABSPATH')) {
 
 $general_settings = get_option('bplock_general_settings', true);
 
+$lock_complete_site = (isset($general_settings['bplock-complete-site']) && 'on' == $general_settings['bplock-complete-site']) ? 'checked' : '';
+
+// Get saved whitelist or set defaults
+$default_whitelist = "# Homepage (remove this line to force login on homepage)\n/\n\n# WordPress Login Page\nwp-login.php\n\n# BuddyPress/BuddyBoss Register Page\nregister\n\n# Password Reset Pages\nwp-login.php?action=lostpassword\nwp-login.php?action=rp\nwp-login.php?action=resetpass\n\n# Add your custom URLs below (one per line)\n# Examples:\n# /contact\n# /about-us\n# /docs/*";
+
+$whitelist_urls = (isset($general_settings['bplock-whitelist-urls'])) ? $general_settings['bplock-whitelist-urls'] : $default_whitelist;
+
 $lock_bp_components = (isset($general_settings['bplock-bp-components']) && 'on' == $general_settings['bplock-bp-components']) ? 'checked' : '';
 
 $lock_wp_pages = (isset($general_settings['bplock-pages']) && 'on' == $general_settings['bplock-pages']) ? 'checked' : '';
@@ -49,6 +56,53 @@ foreach ($pages as $page) { //phpcs:ignore
 				<div class="wbcom-admin-option-wrap wbcom-admin-option-wrap-view">
 					<div class='bplock-general-settings-container'>
 						<div class="form-table">
+							<!-- Lock Complete Site -->
+							<div class="wbcom-settings-section-wrap">
+								<div class="wbcom-settings-section-options-heading">
+									<label for="bplock-complete-site"><?php esc_html_e('Lock Complete Site', 'bp-lock'); ?></label>
+									<p class="description"><?php esc_html_e('Enable this option to lock the entire site for non-logged-in users.', 'bp-lock'); ?></p>
+									<p class="description"><?php esc_html_e('By default, these pages remain accessible: Homepage, WordPress Login page, and BuddyPress/BuddyBoss Register page.', 'bp-lock'); ?></p>
+									<p class="description" style="color: #d63638; font-weight: 500;"><?php esc_html_e('Note: When enabled, this will override all other lock settings below.', 'bp-lock'); ?></p>
+								</div>
+								<div class="wbcom-settings-section-options">
+									<label class="wb-switch">
+										<input type="checkbox" id="bplock-complete-site" name="bplock_general_settings[bplock-complete-site]" <?php echo esc_attr($lock_complete_site); ?>>
+										<span class="wb-slider wb-round"></span>
+									</label>
+								</div>
+							</div>
+							
+							<!-- Whitelist URLs (only visible when Complete Site Lock is enabled) -->
+							<div class="wbcom-settings-section-wrap" id="bplock-whitelist-section" style="<?php echo $lock_complete_site ? '' : 'display:none;'; ?>">
+								<div class="wbcom-settings-section-options-heading">
+									<label for="bplock-whitelist-urls"><?php esc_html_e('Whitelisted URLs (Pages That Remain Accessible)', 'bp-lock'); ?></label>
+									<p class="description"><?php esc_html_e('Edit the list below to control which pages remain accessible when the site is locked.', 'bp-lock'); ?></p>
+									<p class="description" style="color: #2271b1;"><strong><?php esc_html_e('💡 Tip:', 'bp-lock'); ?></strong> <?php esc_html_e('Remove the homepage (/) line if you want to force login on the homepage too.', 'bp-lock'); ?></p>
+									<p class="description"><strong><?php esc_html_e('Format Guidelines:', 'bp-lock'); ?></strong></p>
+									<ul style="list-style: disc; margin-left: 20px;">
+										<li class="description"><?php esc_html_e('One URL per line', 'bp-lock'); ?></li>
+										<li class="description"><?php esc_html_e('Lines starting with # are comments (ignored)', 'bp-lock'); ?></li>
+										<li class="description"><?php esc_html_e('Use * for wildcards (e.g., /docs/* for all docs pages)', 'bp-lock'); ?></li>
+										<li class="description"><?php esc_html_e('Supports slugs, paths, full URLs, or page IDs', 'bp-lock'); ?></li>
+									</ul>
+								</div>
+								<div class="wbcom-settings-section-options">
+									<textarea 
+										id="bplock-whitelist-urls" 
+										name="bplock_general_settings[bplock-whitelist-urls]" 
+										rows="20" 
+										cols="50" 
+										style="width: 100%; max-width: 600px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.5;"><?php echo esc_textarea($whitelist_urls); ?></textarea>
+									<p class="description" style="margin-top: 10px;">
+										<strong><?php esc_html_e('Quick Actions:', 'bp-lock'); ?></strong>
+										<a href="#" id="bplock-reset-whitelist" style="margin-left: 10px;"><?php esc_html_e('Reset to Defaults', 'bp-lock'); ?></a>
+										<a href="#" id="bplock-clear-whitelist" style="margin-left: 10px;"><?php esc_html_e('Clear All', 'bp-lock'); ?></a>
+									</p>
+								</div>
+							</div>
+							
+							<hr style="margin: 20px 0; border-top: 1px solid #e5e5e5;">
+							
 							<!-- Lock BuddyPress Components, If BP Active -->
 							<?php if ( defined('BPLOCK_IS_MULTISITE') && ( BPLOCK_IS_MULTISITE || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) && defined('BPLOCK_IS_BP_NETWORK_ACTIVE') && ( BPLOCK_IS_BP_NETWORK_ACTIVE || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) ) { 
 								if ( isset( buddypress()->buddyboss ) ) {
@@ -60,8 +114,8 @@ foreach ($pages as $page) { //phpcs:ignore
 								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php esc_html_e('Restrict '.$plugin_name.' Components', 'bp-lock'); ?></label>
-										<p class="description"><?php esc_html_e('Enable this option to restrict access to '.$plugin_name.' components for logged-out users.', 'bp-lock'); ?></p>
+										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), $plugin_name); ?></label>
+										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), $plugin_name); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
@@ -79,8 +133,8 @@ foreach ($pages as $page) { //phpcs:ignore
 								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php esc_html_e('Restrict '.$plugin_name.' Components', 'bp-lock'); ?></label>
-										<p class="description"><?php esc_html_e('Enable this option to restrict access to '.$plugin_name.' components for logged-out users.', 'bp-lock'); ?></p>
+										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), $plugin_name); ?></label>
+										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), $plugin_name); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
@@ -200,3 +254,53 @@ foreach ($pages as $page) { //phpcs:ignore
 		</div>
 	</form>
 </div>
+
+<script type="text/javascript">
+jQuery(document).ready(function($) {
+	// Default whitelist content
+	var defaultWhitelist = "# Homepage (remove this line to force login on homepage)\n/\n\n# WordPress Login Page\nwp-login.php\n\n# BuddyPress/BuddyBoss Register Page\nregister\n\n# Password Reset Pages\nwp-login.php?action=lostpassword\nwp-login.php?action=rp\nwp-login.php?action=resetpass\n\n# Add your custom URLs below (one per line)\n# Examples:\n# /contact\n# /about-us\n# /docs/*";
+	
+	// Show/hide whitelist URLs field based on Complete Site Lock toggle
+	$('#bplock-complete-site').on('change', function() {
+		if ($(this).is(':checked')) {
+			$('#bplock-whitelist-section').slideDown();
+			// If textarea is empty, populate with defaults
+			if ($('#bplock-whitelist-urls').val().trim() === '') {
+				$('#bplock-whitelist-urls').val(defaultWhitelist);
+			}
+		} else {
+			$('#bplock-whitelist-section').slideUp();
+		}
+	});
+	
+	// Also dim other sections when complete site lock is enabled
+	$('#bplock-complete-site').on('change', function() {
+		if ($(this).is(':checked')) {
+			$('.wbcom-settings-section-wrap').not('#bplock-whitelist-section').not(':first').css('opacity', '0.5');
+		} else {
+			$('.wbcom-settings-section-wrap').css('opacity', '1');
+		}
+	});
+	
+	// Reset to defaults
+	$('#bplock-reset-whitelist').on('click', function(e) {
+		e.preventDefault();
+		if (confirm('<?php esc_html_e('Reset whitelist to default values?', 'bp-lock'); ?>')) {
+			$('#bplock-whitelist-urls').val(defaultWhitelist);
+		}
+	});
+	
+	// Clear all
+	$('#bplock-clear-whitelist').on('click', function(e) {
+		e.preventDefault();
+		if (confirm('<?php esc_html_e('Clear all whitelisted URLs? This will lock ALL pages including homepage and login!', 'bp-lock'); ?>')) {
+			$('#bplock-whitelist-urls').val('');
+		}
+	});
+	
+	// On page load, check if complete site lock is enabled
+	if ($('#bplock-complete-site').is(':checked')) {
+		$('.wbcom-settings-section-wrap').not('#bplock-whitelist-section').not(':first').css('opacity', '0.5');
+	}
+});
+</script>
