@@ -331,12 +331,13 @@ class Bp_Lock_Admin
 			wp_send_json_error('Invalid nonce');
 		}
 
-		// Get all pages
-		$pages = get_pages();
+		// Memory-efficient approach: Get only page IDs and generate URLs
+		global $wpdb;
+		$page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
 		$page_urls = array();
 		
-		foreach ($pages as $page) {
-			$page_urls[] = str_replace(home_url(), '', get_permalink($page->ID));
+		foreach ($page_ids as $page_id) {
+			$page_urls[] = str_replace(home_url(), '', get_permalink($page_id));
 		}
 
 		wp_send_json_success($page_urls);

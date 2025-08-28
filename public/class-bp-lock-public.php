@@ -420,12 +420,20 @@ class Bp_Lock_Public
 				if (!empty($post) && in_array($post->ID, $locked_pages)) {
 					$protected = true;
 				} else {
-					// Check by slug
-					foreach ($locked_pages as $pid) {
-						$slug = get_post_field('post_name', $pid);
-						if ($slug && strpos($current_url, $slug) !== false) {
-							$protected = true;
-							break;
+					// Check by slug - memory efficient batch query
+					if (!empty($locked_pages) && count($locked_pages) < 1000) { // Prevent excessive queries
+						global $wpdb;
+						$page_ids = array_filter(array_map('intval', $locked_pages));
+						if (!empty($page_ids)) {
+							$page_ids_str = implode(',', $page_ids);
+							$slugs = $wpdb->get_col("SELECT post_name FROM {$wpdb->posts} WHERE ID IN ($page_ids_str) AND post_type = 'page'");
+							
+							foreach ($slugs as $slug) {
+								if ($slug && strpos($current_url, $slug) !== false) {
+									$protected = true;
+									break;
+								}
+							}
 						}
 					}
 				}
@@ -479,8 +487,7 @@ class Bp_Lock_Public
 		
 		// If Full Protection is enabled, exclude ALL pages except whitelisted ones
 		if (isset($general_settings['bplock-complete-site']) && $general_settings['bplock-complete-site'] === 'on') {
-			// Get all pages
-			$all_pages = get_pages(array('post_status' => 'publish'));
+			// Get whitelisted page IDs efficiently
 			$whitelist_urls = isset($general_settings['bplock-whitelist-urls']) ? $general_settings['bplock-whitelist-urls'] : '';
 			$whitelisted_ids = array();
 			
@@ -491,18 +498,29 @@ class Bp_Lock_Public
 					if (empty($url) || strpos($url, '#') === 0 || strpos($url, '*') !== false) {
 						continue;
 					}
-					// Try to find page by path
-					$page = get_page_by_path(trim($url, '/'));
-					if ($page) {
-						$whitelisted_ids[] = $page->ID;
+					// Try to find page by path - memory efficient
+					$url_trimmed = trim($url, '/');
+					if (!empty($url_trimmed)) {
+						global $wpdb;
+						$page_id = $wpdb->get_var($wpdb->prepare(
+							"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+							$url_trimmed
+						));
+						if ($page_id) {
+							$whitelisted_ids[] = (int) $page_id;
+						}
 					}
 				}
 			}
 			
+			// Memory-efficient approach: Get all page IDs without loading full objects
+			global $wpdb;
+			$all_page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
+			
 			// Exclude all pages that are NOT whitelisted
-			foreach ($all_pages as $page) {
-				if (!in_array($page->ID, $whitelisted_ids)) {
-					$match[] = $page->ID;
+			foreach ($all_page_ids as $page_id) {
+				if (!in_array($page_id, $whitelisted_ids)) {
+					$match[] = (int) $page_id;
 				}
 			}
 		} else {
@@ -516,9 +534,13 @@ class Bp_Lock_Public
 				// Exclude BuddyPress component pages
 				if (!empty($locked_bp_components) && is_array($locked_bp_components)) {
 					foreach ($locked_bp_components as $bpc) {
-						$pid = get_page_by_path($bpc);
+						global $wpdb;
+						$pid = $wpdb->get_var($wpdb->prepare(
+							"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+							$bpc
+						));
 						if ($pid) {
-							$match[] = $pid->ID;
+							$match[] = (int) $pid;
 						}
 					}
 				}
@@ -540,10 +562,17 @@ class Bp_Lock_Public
 						if (empty($url) || strpos($url, '#') === 0 || strpos($url, '*') !== false) {
 							continue; // Skip comments and wildcards
 						}
-						// Try to find page by path
-						$page = get_page_by_path(trim($url, '/'));
-						if ($page && !in_array($page->ID, $match)) {
-							$match[] = $page->ID;
+						// Try to find page by path - memory efficient
+						$url_trimmed = trim($url, '/');
+						if (!empty($url_trimmed)) {
+							global $wpdb;
+							$page_id = $wpdb->get_var($wpdb->prepare(
+								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+								$url_trimmed
+							));
+							if ($page_id && !in_array($page_id, $match)) {
+								$match[] = (int) $page_id;
+							}
 						}
 					}
 				}

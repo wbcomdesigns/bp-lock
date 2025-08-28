@@ -37,7 +37,9 @@ $cfc_style = ('plugin_form' === $lr_form || 'page_redirect' === $lr_form) ? 'dis
 
 $custom_form_content = (isset($general_settings['custom_form_content'])) ? $general_settings['custom_form_content'] : '';
 
-$pages = get_pages(); //phpcs:ignore
+// Memory-efficient approach: Get only ID and title, not full page objects
+global $wpdb;
+$pages = $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC");
 foreach ($pages as $page) { //phpcs:ignore
 	$wp_pages[$page->ID] = $page->post_title;
 }
