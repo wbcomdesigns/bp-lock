@@ -76,9 +76,12 @@ class Bp_Lock_Admin
 		} else {
 			$extension = is_rtl() ? '.rtl.css' : '.min.css';
 			$path      = is_rtl() ? '/rtl' : '/min';
-		}
+		} 
 
-		if (isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name)) {
+		if (
+			( isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name) !== false ) ||
+			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
+		) {
 			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
 			wp_enqueue_style($this->plugin_name . '-selectize-css', plugin_dir_url(__FILE__) . 'css/vendor/selectize.css', array(), $this->version, 'all' );
 			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin' .$extension, array(), $this->version, 'all' );
@@ -99,7 +102,10 @@ class Bp_Lock_Admin
 			$extension = '.min.js';
 			$path      = '/min'; 
 		}
-		if (isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name)) {
+		if (
+			( isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name) !== false ) ||
+			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
+		) {
 			wp_enqueue_script($this->plugin_name . '-selectize', plugin_dir_url(__FILE__) . 'js/vendor/selectize.min.js', array('jquery'), $this->version, true);
 			
 			wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' .$path . '/bp-lock-admin' .$extension, array('jquery'), $this->version, true);
