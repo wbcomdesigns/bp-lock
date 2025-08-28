@@ -140,11 +140,9 @@ class Bp_Lock_Public
 				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
 				$redirepage_url = get_permalink($redirepage);
 				if (!empty($redirepage_url)) {
-?>
-					<script>
-						window.location = '<?php echo esc_url($redirepage_url); ?>';
-					</script>
-				<?php
+					// Use PHP redirect instead of JavaScript
+					wp_safe_redirect($redirepage_url);
+					exit();
 				}
 			} else {
 				if (file_exists($bplock->locked_content_template)) {
@@ -330,11 +328,9 @@ class Bp_Lock_Public
 				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
 				$redirepage_url = get_permalink($redirepage);
 				if (!empty($redirepage_url)) {
-				?>
-					<script>
-						window.location = '<?php echo esc_url($redirepage_url); ?>';
-					</script>
-		<?php
+					// Use PHP redirect instead of JavaScript
+					wp_safe_redirect($redirepage_url);
+					exit();
 				}
 			} else {
 				if (file_exists($bplock->locked_content_template)) {
