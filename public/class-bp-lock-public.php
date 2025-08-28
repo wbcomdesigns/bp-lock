@@ -396,7 +396,8 @@ class Bp_Lock_Public
 		}
 		if (isset($_POST['action']) && 'bplock_login' === $_POST['action']) {
 			$username = isset($_POST['username']) ? sanitize_text_field(wp_unslash($_POST['username'])) : '';
-			$password = isset($_POST['password']) ? sanitize_text_field(wp_unslash($_POST['password'])) : '';
+			// Don't sanitize password to preserve special characters
+			$password = isset($_POST['password']) ? wp_unslash($_POST['password']) : '';
 
 			$credentials   = array(
 				'user_login'    => $username,
@@ -432,9 +433,10 @@ class Bp_Lock_Public
 			exit();
 		}
 		if (isset($_POST['action']) && 'bplock_register' === $_POST['action']) {
-			$email    = isset($_POST['email']) ? sanitize_text_field(wp_unslash($_POST['email'])) : '';
+			$email    = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
 			$username = isset($_POST['username']) ? sanitize_text_field(wp_unslash($_POST['username'])) : '';
-			$password = isset($_POST['password']) ? sanitize_text_field(wp_unslash($_POST['password'])) : '';
+			// Don't sanitize password to preserve special characters
+			$password = isset($_POST['password']) ? wp_unslash($_POST['password']) : '';
 			$user     = get_user_by('email', $email);
 
 			if (!empty($user)) {
