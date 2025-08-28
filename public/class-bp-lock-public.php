@@ -246,11 +246,9 @@ class Bp_Lock_Public
 				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
 				$redirepage_url = get_permalink($redirepage);
 				if (!empty($redirepage_url)) {
-				?>
-					<script>
-						window.location = '<?php echo esc_url($redirepage_url); ?>';
-					</script>
-				<?php
+					// Use PHP redirect instead of JavaScript
+					wp_safe_redirect($redirepage_url);
+					exit();
 				}
 			} else {
 				if (file_exists($bplock->locked_content_template)) {
@@ -282,11 +280,9 @@ class Bp_Lock_Public
 				$redirepage     = isset($general_settings['logout_redirect_page']) ? $general_settings['logout_redirect_page'] : '';
 				$redirepage_url = get_permalink($redirepage);
 				if (!empty($redirepage_url)) {
-				?>
-					<script>
-						window.location = '<?php echo esc_url($redirepage_url); ?>';
-					</script>
-				<?php
+					// Use PHP redirect instead of JavaScript
+					wp_safe_redirect($redirepage_url);
+					exit();
 				}
 			} else {
 				if (file_exists($bplock->locked_content_template)) {
@@ -381,6 +377,59 @@ class Bp_Lock_Public
 	}
 
 	/**
+	 * Check if rate limit has been exceeded for login attempts.
+	 *
+	 * @since 1.0.0
+	 * @param string $identifier User identifier (username or IP).
+	 * @return bool True if rate limit exceeded, false otherwise.
+	 */
+	private function bplock_is_rate_limited($identifier) {
+		$transient_key = 'bplock_login_attempts_' . md5($identifier);
+		$attempts = get_transient($transient_key);
+		
+		if ($attempts === false) {
+			$attempts = 0;
+		}
+		
+		// Allow 5 attempts per 15 minutes
+		if ($attempts >= 5) {
+			return true;
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Increment login attempts counter.
+	 *
+	 * @since 1.0.0
+	 * @param string $identifier User identifier (username or IP).
+	 */
+	private function bplock_increment_login_attempts($identifier) {
+		$transient_key = 'bplock_login_attempts_' . md5($identifier);
+		$attempts = get_transient($transient_key);
+		
+		if ($attempts === false) {
+			$attempts = 0;
+		}
+		
+		$attempts++;
+		// Set transient for 15 minutes
+		set_transient($transient_key, $attempts, 15 * MINUTE_IN_SECONDS);
+	}
+	
+	/**
+	 * Clear login attempts counter.
+	 *
+	 * @since 1.0.0
+	 * @param string $identifier User identifier (username or IP).
+	 */
+	private function bplock_clear_login_attempts($identifier) {
+		$transient_key = 'bplock_login_attempts_' . md5($identifier);
+		delete_transient($transient_key);
+	}
+
+	/**
 	 * AJAX server, to login the user.
 	 *
 	 * @since 1.0.0
@@ -394,6 +443,39 @@ class Bp_Lock_Public
 			$username = isset($_POST['username']) ? sanitize_text_field(wp_unslash($_POST['username'])) : '';
 			// Don't sanitize password to preserve special characters
 			$password = isset($_POST['password']) ? wp_unslash($_POST['password']) : '';
+			
+			// Validate input fields
+			if (empty($username)) {
+				$response = array(
+					'message'       => esc_html__('Please enter your username or email address.', 'bp-lock'),
+					'login_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			if (empty($password)) {
+				$response = array(
+					'message'       => esc_html__('Please enter your password.', 'bp-lock'),
+					'login_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			// Get user IP for rate limiting
+			$user_ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+			$rate_limit_identifier = $username ? $username : $user_ip;
+			
+			// Check rate limiting
+			if ($this->bplock_is_rate_limited($rate_limit_identifier)) {
+				$response = array(
+					'message'       => esc_html__('Too many login attempts. Please try again after 15 minutes.', 'bp-lock'),
+					'login_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
 
 			$credentials   = array(
 				'user_login'    => $username,
@@ -403,9 +485,40 @@ class Bp_Lock_Public
 			$secure_cookie = true;
 			$user          = wp_signon($credentials, $secure_cookie);
 			if (is_wp_error($user)) {
+				// Increment failed login attempts
+				$this->bplock_increment_login_attempts($rate_limit_identifier);
 				$login_success = 'no';
-				$msg           = $user->get_error_message();
+				
+				// Provide more specific error messages
+				$error_code = $user->get_error_code();
+				switch ($error_code) {
+					case 'invalid_username':
+						$msg = esc_html__('Invalid username. Please check your username and try again.', 'bp-lock');
+						break;
+					case 'invalid_email':
+						$msg = esc_html__('Invalid email address. Please check your email and try again.', 'bp-lock');
+						break;
+					case 'incorrect_password':
+						$attempts_left = 5 - (int)get_transient('bplock_login_attempts_' . md5($rate_limit_identifier));
+						$msg = sprintf(
+							esc_html__('Incorrect password. You have %d attempt(s) remaining.', 'bp-lock'),
+							max(0, $attempts_left)
+						);
+						break;
+					case 'authentication_failed':
+						$msg = esc_html__('Authentication failed. Please contact the site administrator.', 'bp-lock');
+						break;
+					default:
+						// Fall back to original error message
+						$msg = $user->get_error_message();
+						if (empty($msg)) {
+							$msg = esc_html__('Login failed. Please check your credentials and try again.', 'bp-lock');
+						}
+						break;
+				}
 			} else {
+				// Clear login attempts on successful login
+				$this->bplock_clear_login_attempts($rate_limit_identifier);
 				$login_success = 'yes';
 				$msg           = esc_html__('Login successful! Redirecting you now...', 'bp-lock');
 			}
@@ -433,26 +546,105 @@ class Bp_Lock_Public
 			$username = isset($_POST['username']) ? sanitize_text_field(wp_unslash($_POST['username'])) : '';
 			// Don't sanitize password to preserve special characters
 			$password = isset($_POST['password']) ? wp_unslash($_POST['password']) : '';
-			$user     = get_user_by('email', $email);
-
-			if (!empty($user)) {
-				$register_success = 'no';
-				$msg              = apply_filters('bplock_register_user_already_exists_message', esc_html__('An account with this email address already exists!', 'bp-lock'));
-			} else {
-				$user_id       = wp_create_user($username, $password, $email);
-				$credentials   = array(
-					'user_login'    => $username,
-					'user_password' => $password,
-					'remember'      => true,
+			
+			// Validate required fields
+			if (empty($username)) {
+				$response = array(
+					'message'          => esc_html__('Please enter a username.', 'bp-lock'),
+					'register_success' => 'no',
 				);
-				$secure_cookie = true;
-				$loggedin_user = wp_signon($credentials, $secure_cookie);
-				if (is_wp_error($loggedin_user)) {
+				wp_send_json_success($response);
+				die;
+			}
+			
+			if (empty($email)) {
+				$response = array(
+					'message'          => esc_html__('Please enter your email address.', 'bp-lock'),
+					'register_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			if (!is_email($email)) {
+				$response = array(
+					'message'          => esc_html__('Please enter a valid email address.', 'bp-lock'),
+					'register_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			if (empty($password)) {
+				$response = array(
+					'message'          => esc_html__('Please enter a password.', 'bp-lock'),
+					'register_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			// Check password strength
+			if (strlen($password) < 6) {
+				$response = array(
+					'message'          => esc_html__('Password must be at least 6 characters long.', 'bp-lock'),
+					'register_success' => 'no',
+				);
+				wp_send_json_success($response);
+				die;
+			}
+			
+			// Check if username already exists
+			if (username_exists($username)) {
+				$register_success = 'no';
+				$msg = esc_html__('This username is already taken. Please choose another one.', 'bp-lock');
+			} elseif (email_exists($email)) {
+				$register_success = 'no';
+				$msg = esc_html__('An account with this email address already exists. Please use a different email or login.', 'bp-lock');
+			} else {
+				$user_id = wp_create_user($username, $password, $email);
+				
+				if (is_wp_error($user_id)) {
 					$register_success = 'no';
-					$msg              = $loggedin_user->get_error_message();
+					$error_code = $user_id->get_error_code();
+					
+					switch ($error_code) {
+						case 'existing_user_login':
+							$msg = esc_html__('This username already exists. Please choose a different username.', 'bp-lock');
+							break;
+						case 'existing_user_email':
+							$msg = esc_html__('This email is already registered. Please use a different email or login.', 'bp-lock');
+							break;
+						case 'empty_user_login':
+							$msg = esc_html__('Username cannot be empty.', 'bp-lock');
+							break;
+						case 'invalid_username':
+							$msg = esc_html__('Invalid username. Please use only letters, numbers, spaces, underscores, hyphens, and dots.', 'bp-lock');
+							break;
+						default:
+							$msg = $user_id->get_error_message();
+							if (empty($msg)) {
+								$msg = esc_html__('Registration failed. Please try again or contact support.', 'bp-lock');
+							}
+							break;
+					}
 				} else {
-					$register_success = 'yes';
-					$msg              = apply_filters('bplock_register_success_message', esc_html__('Registration successful! Logging you in...', 'bp-lock'));
+					// Automatically log in the user after successful registration
+					$credentials   = array(
+						'user_login'    => $username,
+						'user_password' => $password,
+						'remember'      => true,
+					);
+					$secure_cookie = true;
+					$loggedin_user = wp_signon($credentials, $secure_cookie);
+					
+					if (is_wp_error($loggedin_user)) {
+						$register_success = 'yes'; // Registration was successful
+						$msg = esc_html__('Registration successful! Please login with your credentials.', 'bp-lock');
+					} else {
+						$register_success = 'yes';
+						$msg = apply_filters('bplock_register_success_message', esc_html__('Registration successful! Logging you in...', 'bp-lock'));
+					}
 				}
 			}
 			$response = array(
