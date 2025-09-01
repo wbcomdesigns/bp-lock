@@ -1,9 +1,9 @@
 # Copyright (C) 2025 Wbcom Designs\nThis file is distributed under the same license as the Private Community plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 1.9.3\n"
+"Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wbcomdesigns.com/support/\n"
-"POT-Creation-Date: 2025-08-28 08:22:33+00:00\n"
+"POT-Creation-Date: 2025-09-01 19:02:13+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -56,7 +56,7 @@ msgid "Welcome"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:224
-#: admin/templates/bplock-partial-protection.php:82
+#: admin/templates/bplock-partial-protection.php:73
 msgid "Partial Protection"
 msgstr ""
 
@@ -65,7 +65,7 @@ msgid "Full Protection"
 msgstr ""
 
 #: admin/class-bp-lock-admin.php:232
-#: admin/templates/bplock-protection-rules.php:38
+#: admin/templates/bplock-protection-rules.php:40
 msgid "Protection Rules"
 msgstr ""
 
@@ -157,154 +157,154 @@ msgstr ""
 msgid "No thanks / I already have"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:54
+#: admin/includes/bplock-general-settings.php:56
 msgid "General Settings"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:62
+#: admin/includes/bplock-general-settings.php:64
 msgid "Lock Complete Site"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:63
+#: admin/includes/bplock-general-settings.php:65
 msgid "Enable this option to lock the entire site for non-logged-in users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:64
+#: admin/includes/bplock-general-settings.php:66
 msgid ""
 "By default, these pages remain accessible: Homepage, WordPress Login page, "
 "and BuddyPress/BuddyBoss Register page."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:65
+#: admin/includes/bplock-general-settings.php:67
 msgid "Note: When enabled, this will override all other lock settings below."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:78
+#: admin/includes/bplock-general-settings.php:80
 msgid "Whitelisted URLs (Pages That Remain Accessible)"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:79
+#: admin/includes/bplock-general-settings.php:81
 msgid ""
 "Edit the list below to control which pages remain accessible when the site "
 "is locked."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:80
+#: admin/includes/bplock-general-settings.php:82
 msgid "💡 Tip:"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:80
+#: admin/includes/bplock-general-settings.php:82
 msgid "Remove the homepage (/) line if you want to force login on the homepage too."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:81
+#: admin/includes/bplock-general-settings.php:83
 msgid "Format Guidelines:"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:83
+#: admin/includes/bplock-general-settings.php:85
 msgid "One URL per line"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:84
+#: admin/includes/bplock-general-settings.php:86
 msgid "Lines starting with # are comments (ignored)"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:85
+#: admin/includes/bplock-general-settings.php:87
 msgid "Use * for wildcards (e.g., /docs/* for all docs pages)"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:86
+#: admin/includes/bplock-general-settings.php:88
 msgid "Supports slugs, paths, full URLs, or page IDs"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:97
+#: admin/includes/bplock-general-settings.php:99
 msgid "Quick Actions:"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:98
+#: admin/includes/bplock-general-settings.php:100
 msgid "Reset to Defaults"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:99
+#: admin/includes/bplock-general-settings.php:101
 msgid "Clear All"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:117
-#: admin/includes/bplock-general-settings.php:136
+#: admin/includes/bplock-general-settings.php:119
+#: admin/includes/bplock-general-settings.php:138
 msgid "Restrict %s Components"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:118
-#: admin/includes/bplock-general-settings.php:137
+#: admin/includes/bplock-general-settings.php:120
+#: admin/includes/bplock-general-settings.php:139
 msgid "Enable this option to restrict access to %s components for logged-out users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:151
+#: admin/includes/bplock-general-settings.php:153
 msgid "Restrict WordPress Pages"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:152
+#: admin/includes/bplock-general-settings.php:154
 msgid ""
 "Enable this option to restrict access to WordPress pages for non-logged-in "
 "users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:165
+#: admin/includes/bplock-general-settings.php:167
 msgid "Login and Registration Form"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:170
+#: admin/includes/bplock-general-settings.php:172
 msgid "Use Plugin's Template"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:174
+#: admin/includes/bplock-general-settings.php:176
 msgid "3rd Party Plugin Shortcode"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:178
+#: admin/includes/bplock-general-settings.php:180
 msgid "Redirect to Page"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:186
+#: admin/includes/bplock-general-settings.php:188
 msgid "Custom Form Content"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:187
+#: admin/includes/bplock-general-settings.php:189
 msgid "Please insert a login/registration form shortcode."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:202
+#: admin/includes/bplock-general-settings.php:204
 msgid "Select Page to Redirect"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:203
+#: admin/includes/bplock-general-settings.php:205
 msgid ""
 "Select the page to which non-logged-in users will be redirected when "
 "accessing restricted content. Note: The redirect page itself will remain "
 "accessible."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:229
+#: admin/includes/bplock-general-settings.php:231
 msgid "Custom Restriction Message"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:230
+#: admin/includes/bplock-general-settings.php:232
 msgid "The above message will be displayed on the protected pages."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:241
+#: admin/includes/bplock-general-settings.php:243
 msgid ""
 "Hey Member! Thanks for checking this page out -- however, it’s restricted "
 "to logged members only. If you’d like to access it, please login to the "
 "website."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:288
+#: admin/includes/bplock-general-settings.php:290
 #: admin/templates/bplock-full-protection.php:133
 msgid "Reset whitelist to default values?"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:296
+#: admin/includes/bplock-general-settings.php:298
 #: admin/templates/bplock-full-protection.php:141
 msgid ""
 "Clear all whitelisted URLs? This will lock ALL pages including homepage and "
@@ -375,98 +375,98 @@ msgstr ""
 msgid "Blogs (Sites)"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:83
+#: admin/templates/bplock-partial-protection.php:74
 msgid ""
 "Protect specific components and pages while keeping the rest of your site "
 "public."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:97
+#: admin/templates/bplock-partial-protection.php:88
 msgid "%s Components"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:99
+#: admin/templates/bplock-partial-protection.php:90
 msgid "Check the components that should require login to access."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:125
+#: admin/templates/bplock-partial-protection.php:116
 msgid "Protected URLs"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:127
+#: admin/templates/bplock-partial-protection.php:118
 msgid "Enter URLs that should be protected. One URL per line, use * for wildcards."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:142
+#: admin/templates/bplock-partial-protection.php:133
 msgid "Quick Tips:"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:145
+#: admin/templates/bplock-partial-protection.php:136
 msgid "Use # for comments"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:146
+#: admin/templates/bplock-partial-protection.php:137
 msgid "Use * for wildcards (/docs/*)"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:147
+#: admin/templates/bplock-partial-protection.php:138
 msgid "Full Protection overrides these settings"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:47
+#: admin/templates/bplock-protection-rules.php:49
 msgid "Protection Method"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:48
+#: admin/templates/bplock-protection-rules.php:50
 msgid "Choose how to handle visitors on protected pages."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:54
+#: admin/templates/bplock-protection-rules.php:56
 msgid "Show Login Form"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:59
+#: admin/templates/bplock-protection-rules.php:61
 msgid "Show Custom Content"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:64
+#: admin/templates/bplock-protection-rules.php:66
 msgid "Redirect to Another Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:73
+#: admin/templates/bplock-protection-rules.php:75
 msgid "Custom Content"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:74
+#: admin/templates/bplock-protection-rules.php:76
 msgid "Add custom HTML or shortcodes to display instead of the login form."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:85
+#: admin/templates/bplock-protection-rules.php:87
 #: admin/templates/bplock-support.php:74
 msgid "Examples:"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:99
+#: admin/templates/bplock-protection-rules.php:101
 msgid "Redirect Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:100
+#: admin/templates/bplock-protection-rules.php:102
 msgid "Select page to redirect visitors."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:104
+#: admin/templates/bplock-protection-rules.php:106
 msgid "Select Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:122
+#: admin/templates/bplock-protection-rules.php:124
 msgid "Restriction Message"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:123
+#: admin/templates/bplock-protection-rules.php:125
 msgid "This message appears above the login form to explain why login is required."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:132
+#: admin/templates/bplock-protection-rules.php:134
 #: public/templates/bplock-locked-content-template.php:26
 msgid ""
 "Welcome! This content is exclusive to our members. Please login to access "
@@ -1851,111 +1851,111 @@ msgstr ""
 msgid "%1$s is ineffective now as it requires %2$s to be installed and active."
 msgstr ""
 
-#: public/class-bp-lock-public.php:638
+#: public/class-bp-lock-public.php:661
 #: public/templates/bplock-login-form.php:38
 msgid "Login"
 msgstr ""
 
-#: public/class-bp-lock-public.php:641
+#: public/class-bp-lock-public.php:664
 #: public/templates/bplock-login-form.php:44
 #: public/templates/bplock-login-form.php:46
 #: public/templates/bplock-register-form.php:41
 msgid "Register"
 msgstr ""
 
-#: public/class-bp-lock-public.php:737
+#: public/class-bp-lock-public.php:760
 msgid "Please enter your username or email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:746
+#: public/class-bp-lock-public.php:769
 msgid "Please enter your password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:760
+#: public/class-bp-lock-public.php:783
 msgid "Too many login attempts. Please try again after 15 minutes."
 msgstr ""
 
-#: public/class-bp-lock-public.php:783
+#: public/class-bp-lock-public.php:806
 msgid "Invalid username. Please check your username and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:786
+#: public/class-bp-lock-public.php:809
 msgid "Invalid email address. Please check your email and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:791
+#: public/class-bp-lock-public.php:814
 msgid "Incorrect password. You have %d attempt(s) remaining."
 msgstr ""
 
-#: public/class-bp-lock-public.php:796
+#: public/class-bp-lock-public.php:819
 msgid "Authentication failed. Please contact the site administrator."
 msgstr ""
 
-#: public/class-bp-lock-public.php:802
+#: public/class-bp-lock-public.php:825
 msgid "Login failed. Please check your credentials and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:810
+#: public/class-bp-lock-public.php:833
 msgid "Login successful! Redirecting you now..."
 msgstr ""
 
-#: public/class-bp-lock-public.php:840
+#: public/class-bp-lock-public.php:863
 msgid "Please enter a username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:849
+#: public/class-bp-lock-public.php:872
 msgid "Please enter your email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:858
+#: public/class-bp-lock-public.php:881
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:867
+#: public/class-bp-lock-public.php:890
 msgid "Please enter a password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:877
+#: public/class-bp-lock-public.php:900
 msgid "Password must be at least 6 characters long."
 msgstr ""
 
-#: public/class-bp-lock-public.php:887
+#: public/class-bp-lock-public.php:910
 msgid "This username is already taken. Please choose another one."
 msgstr ""
 
-#: public/class-bp-lock-public.php:890
+#: public/class-bp-lock-public.php:913
 msgid ""
 "An account with this email address already exists. Please use a different "
 "email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:900
+#: public/class-bp-lock-public.php:923
 msgid "This username already exists. Please choose a different username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:903
+#: public/class-bp-lock-public.php:926
 msgid "This email is already registered. Please use a different email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:906
+#: public/class-bp-lock-public.php:929
 msgid "Username cannot be empty."
 msgstr ""
 
-#: public/class-bp-lock-public.php:909
+#: public/class-bp-lock-public.php:932
 msgid ""
 "Invalid username. Please use only letters, numbers, spaces, underscores, "
 "hyphens, and dots."
 msgstr ""
 
-#: public/class-bp-lock-public.php:914
+#: public/class-bp-lock-public.php:937
 msgid "Registration failed. Please try again or contact support."
 msgstr ""
 
-#: public/class-bp-lock-public.php:930
+#: public/class-bp-lock-public.php:953
 msgid "Registration successful! Please login with your credentials."
 msgstr ""
 
-#: public/class-bp-lock-public.php:933
+#: public/class-bp-lock-public.php:956
 msgid "Registration successful! Logging you in..."
 msgstr ""
 
