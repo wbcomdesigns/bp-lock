@@ -1,0 +1,100 @@
+# Changelog
+All notable changes to BP Lock (Private Community for BuddyPress) will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.0.0] - 2025-09-01
+
+### Major Rewrite
+This is a complete rewrite of the plugin with modern architecture and improved functionality.
+
+### Added
+- **New Admin Interface**: Complete redesign with tabbed navigation
+  - Welcome tab with quick setup guide
+  - Partial Protection tab for selective locking
+  - Full Protection tab for site-wide locking
+  - Protection Rules tab for configuration
+  - Support tab for help and documentation
+
+- **Partial Protection Mode**
+  - Protect specific BuddyPress components (Members, Groups, Activity)
+  - URL-based protection with pattern matching
+  - Support for wildcard URLs (e.g., /docs/*, /members/*)
+  - Migrate from page IDs to URL-based system
+
+- **Full Protection Mode**
+  - Lock entire site with whitelist exceptions
+  - Smart default whitelisting (home, login, register)
+  - Custom whitelist URLs with wildcard support
+
+- **Protection Rules**
+  - Plugin form (built-in login/registration)
+  - Custom form (any shortcode)
+  - Page redirect (redirect to specific page)
+
+- **Security Enhancements**
+  - Rate limiting for login attempts (5 per 15 minutes)
+  - Improved nonce verification
+  - Better input sanitization and validation
+  - Secure password handling
+
+- **Developer Features**
+  - 15+ action and filter hooks
+  - Extensive customization options
+  - Clean OOP architecture
+  - PHPDoc documentation
+
+### Changed
+- Migrated from page-based to URL-based protection system
+- Improved memory efficiency for large sites
+- Better AJAX and REST API handling
+- Enhanced error messages and user feedback
+- Modernized code structure following WordPress standards
+
+### Fixed
+- PHP 8.2 compatibility issues
+- Undefined array key warning in activation redirect
+- BuddyPress/BuddyBoss detection improvements
+- Search exclusion logic enhancements
+- Memory leak prevention in large queries
+
+### Performance
+- Memory-efficient database queries
+- Batch limiting for large datasets (1000 page limit)
+- Smart caching for frequently accessed data
+- Optimized URL generation and matching
+
+### Compatibility
+- WordPress 6.7.1 ready
+- PHP 8.2 compatible
+- BuddyPress 14.0 compatible
+- Proper conflict handling with BuddyBoss
+
+## [1.9.3] - Previous Version
+* Enhancement: Managed register button style for better user experience
+* Fix: Resolved BP lock login page issue and removed tab for register option
+* Enhancement: Improved admin UI for a smoother workflow
+* Update: Ensured consistent and meaningful labels throughout the interface
+* Update: Changed label text to be more descriptive and consistent
+* Enhancement: Used constants, consistent output functions, and correctly escaped attributes
+* Fix: Addressed deprecation notices, including PHP deprecated implicit conversion from float to int
+* Fix: Resolved PHP deprecated issue
+
+## Migration Notes for 2.0.0
+
+### For Users
+- Settings are automatically migrated from older versions
+- Page-based locks are converted to URL-based locks
+- No action required - the plugin handles migration automatically
+
+### For Developers
+- Review custom code using old hooks
+- Update any direct database queries
+- Test integrations with the new filter system
+- Check compatibility with new URL-based protection
+
+### Breaking Changes
+- Direct access to option 'bplock-pages' deprecated (use 'locked-urls' instead)
+- Some internal functions renamed for clarity
+- Hook priorities changed (now using 999 for main filters)

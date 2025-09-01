@@ -3,24 +3,52 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private BuddyPress, BuddyPress Intranet, BuddyPress Members only
 Requires at least: 4.0
-Tested up to: 6.6.1
-Stable tag: 1.9.3
+Tested up to: 6.7.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users and gives options to lockdown pages.
+Create a private BuddyPress community by restricting access to non-members. Control who sees what with flexible privacy settings.
 
 == Description ==
 
-Private Community (formerly BP Lock) is a powerful WordPress plugin that allows administrators to create private, members-only areas on their website. Perfect for building exclusive communities, membership sites, or private company portals.
+**Turn your BuddyPress site into an exclusive private community in minutes!**
 
-**Key Features:**
-• **Partial Protection** - Protect specific pages, URLs, or BuddyPress/BuddyBoss components
-• **Full Protection** - Lock your entire website with a customizable whitelist
-• **Flexible Protection Rules** - Choose between built-in login forms, custom forms, or page redirects
-• **URL Pattern Matching** - Use wildcards (*) to protect multiple pages at once
-• **Developer Friendly** - Extensive hooks and filters for customization
-• **Backward Compatible** - Seamlessly upgrades from older versions
+Private Community 2.0 helps you create members-only areas on your WordPress site. Whether you're building a company intranet, paid membership site, or exclusive community, this plugin gives you complete control over who can access your content.
+
+**🎯 Perfect For:**
+• Company intranets and team portals
+• Paid membership communities
+• Private family or group websites
+• Educational course platforms
+• Exclusive member networks
+
+**✨ What's New in Version 2.0:**
+We've completely rebuilt the plugin from the ground up with a focus on simplicity and performance. The new tabbed interface makes setup a breeze, while powerful features work behind the scenes to keep your site secure.
+
+**🔒 Two Simple Protection Modes:**
+
+**1. Partial Protection** - Keep some areas public
+• Lock specific member directories or group pages
+• Protect certain URLs while keeping others open
+• Use wildcards to protect entire sections (like /premium/*)
+
+**2. Full Protection** - Lock everything except what you choose
+• Make your entire site members-only
+• Whitelist specific pages for public access
+• Perfect for private company sites
+
+**⚙️ How Your Visitors See It:**
+• **Built-in Login** - Beautiful login form that matches your theme
+• **Custom Forms** - Use your favorite form plugin
+• **Smart Redirect** - Send visitors to a specific welcome page
+
+**💪 Why Choose Private Community?**
+• **Set up in 2 minutes** - No complicated configurations
+• **Works with any theme** - Tested with popular BuddyPress themes
+• **Lightning fast** - Optimized for sites with thousands of pages
+• **Secure by default** - Blocks brute force attacks automatically
+• **Always compatible** - Regular updates for latest WordPress versions
 
 [vimeo https://vimeo.com/556942362]
 
@@ -63,37 +91,63 @@ We are ready to provide incredible support. Ask your questions at [contact us di
 
 == Installation ==
 
-1. Upload `bp-lock` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
+**Quick Setup (2 minutes):**
+
+1. Upload the plugin to your `/wp-content/plugins/` directory
+2. Activate 'Private Community for BuddyPress' in your Plugins menu
+3. Go to **Settings → Private Community**
+4. Choose your protection mode and save
+
+That's it! Your private community is ready.
 
 == Frequently Asked Questions ==
 
-= Does this plugin require another plugin? =
-This plugin does not require any specific plugin. However, it supports BuddyPress if it is active.
+= Do I need BuddyPress to use this plugin? =
+Yes, this plugin is designed specifically for BuddyPress communities. It won't work without BuddyPress installed and active.
 
-= What does this plugin do? =
-This plugin allows the site administrator to secure components of BuddyPress (if active) and WordPress pages from non-logged-in users. You can lock down WordPress Pages and any BuddyPress Component. It also allows you to display content like shortcodes or simple messages.
+= How quickly can I set this up? =
+Most users have their private community running in under 2 minutes. Just choose your protection mode and you're done!
 
-= What happens if the user enables the "Restrict BuddyPress Components" option? =
-If the "Restrict BuddyPress Components" option is enabled, logged-out users will not be able to access BuddyPress components. The admin can set content to be displayed on the restricted pages.
+= Can I keep some pages public while protecting others? =
+Absolutely! Use Partial Protection mode to choose exactly which pages to protect, or use Full Protection with a whitelist for public pages.
 
-= What happens if the user enables the "Restrict WordPress Pages" option? =
-If the "Restrict WordPress Pages" option is enabled, access to WordPress pages will be restricted for logged-out users. The admin can set content to be displayed on the restricted pages.
+= Will this slow down my site? =
+No. Version 2.0 is optimized for performance and can handle sites with thousands of pages without any speed issues.
 
-= What is the Custom Restriction Message? =
-The Custom Restriction Message is a message the admin sets that will be displayed on protected pages when access is restricted.
+= Can members still register if my site is locked? =
+Yes! The registration page can be whitelisted so new members can still sign up while the rest of your site remains private.
 
-= How can the Login and Registration Form be displayed? =
-You can display a plugin-specific message or add third-party shortcodes for login and registration forms on the protected pages.
+= Does it work with my theme? =
+Private Community works with any properly coded WordPress theme. It's been tested with all major BuddyPress themes.
+
+= What happens when non-members try to access protected content? =
+You choose! Show them a login form, redirect to a specific page, or display a custom message using any shortcode.
+
+= Is there a limit to how many pages I can protect? =
+No limits! Protect one page or your entire site - the plugin handles both equally well.
 
 == Screenshots ==
 
-1. This screenshot shows the plugin general settings to screenshot-1.(png|jpg|jpeg|gif).
-2. This screenshot shows the BuddyPress Component options setting to screenshot-2.(png|jpg|jpeg|gif).
-4. This screenshot shows the page List options setting to screenshot-4.(png|jpg|jpeg|gif).
-5. This screenshot shows the locked pages setting the layout to screenshot-5.(png|jpg|jpeg|gif).
+1. Welcome tab - Quick setup and overview of the plugin features
+2. Partial Protection tab - Select specific BuddyPress components and URLs to protect
+3. Full Protection tab - Enable site-wide protection with whitelist configuration
+4. Protection Rules tab - Configure how protected content is displayed (forms vs redirect)
+5. Frontend view - Login form displayed on protected pages
+6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.0.0 - Major Update =
+* Completely rebuilt from the ground up for better performance
+* New modern admin interface that's easier to use
+* Added Partial Protection mode for selective content locking
+* Added Full Protection mode for complete site privacy
+* URL patterns with wildcards now supported (/docs/*)
+* Choose how to display login: built-in form, custom shortcode, or redirect
+* Automatic brute force protection (5 login attempts per 15 minutes)
+* Works smoothly with sites having 1000+ pages
+* Fixed compatibility with PHP 8.2
+* Your existing settings are automatically migrated
+
 = 1.9.3 =
 * Enhancement: Managed register button style for better user experience.
 * Fix: Resolved BP lock login page issue and removed tab for register option.
@@ -179,3 +233,8 @@ You can display a plugin-specific message or add third-party shortcodes for logi
 
 = 1.0.0 =
 * first version.
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+Major update with new features and improvements. Your settings will be automatically migrated. Backup recommended before upgrading.
