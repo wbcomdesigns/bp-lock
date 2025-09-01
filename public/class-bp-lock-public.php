@@ -387,22 +387,23 @@ class Bp_Lock_Public
 			$locked_urls = apply_filters('bplock_locked_urls', $locked_urls, $current_url);
 			
 			foreach ($locked_urls as $url) {
-				$url = trim($url);
+				$url = trim($url);				
 				// Skip comments and empty lines
 				if (empty($url) || strpos($url, '#') === 0) {
 					continue;
 				}
 				
 				// Check for wildcard patterns
-				if (strpos($url, '*') !== false) {
+				if (strpos($url, '*') !== false) {					
 					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
 					if (preg_match('/^' . $pattern . '$/i', $current_url)) {
 						$protected = true;
 						break;
 					}
-				} else {
+				} else {					
 					// Exact match (with or without trailing slash)
-				if (trim($current_url, '/') === trim($url, '/')) {
+					// if (trim($current_url, '/') === trim($url, '/')) {
+					if( strpos( $url, $current_url ) !== false ){
 						$protected = true;
 						break;
 					}
@@ -411,7 +412,7 @@ class Bp_Lock_Public
 		}
 
 		// Fallback to old page-based protection
-		if (!$protected && isset($general_settings['bplock-pages'])) {
+		if (!$protected && isset($general_settings['bplock-pages'])) {			
 			$locked_pages = get_option('bplock-pages', true);
 			$current_url = home_url($wp->request);
 			
@@ -614,18 +615,11 @@ class Bp_Lock_Public
 		
 		// Get locked components from both old and new locations
 		$locked_bp_components = array();
-		
+
 		// Check new location first (in general settings)
 		if (isset($general_settings['bp-components']) && is_array($general_settings['bp-components'])) {
 			$locked_bp_components = $general_settings['bp-components'];
-		} 
-		// Fallback to old separate option
-		else {
-			$old_components = get_option('bp-components', array());
-			if (is_array($old_components)) {
-				$locked_bp_components = $old_components;
-			}
-		}
+		}		
 		
 		$lr_form = isset($general_settings['lr-form']) ? $general_settings['lr-form'] : 'plugin_form';
 

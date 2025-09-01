@@ -31,18 +31,9 @@ if ( ( defined('BPLOCK_IS_BP_ACTIVE') && BPLOCK_IS_BP_ACTIVE ) || ( class_exists
 
 // Get saved selections - check both new and old locations for backward compatibility
 $locked_bp_components = array();
-if (isset($general_settings['bp-components'])) {
+if (isset($general_settings['bp-components'])) {	
 	// New location in general settings
 	$locked_bp_components = $general_settings['bp-components'];
-} else {
-	// Old separate option
-	$old_bp_components = get_option('bp-components', array());
-	if (!empty($old_bp_components)) {
-		$locked_bp_components = $old_bp_components;
-		// Migrate to new location
-		$general_settings['bp-components'] = $old_bp_components;
-		update_option('bplock_general_settings', $general_settings);
-	}
 }
 
 // Handle URLs - migrate from old page IDs if needed
