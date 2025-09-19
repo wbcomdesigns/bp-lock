@@ -173,6 +173,7 @@ class Bp_Lock {
 		
 		// AJAX handlers
 		$this->loader->add_action( 'wp_ajax_bplock_get_all_pages', $plugin_admin, 'bplock_get_all_pages_ajax' );
+		$this->loader->add_action( 'wp_ajax_bplock_save_tab_settings', $plugin_admin, 'bplock_save_tab_settings_ajax' );
 	}
 
 	/**

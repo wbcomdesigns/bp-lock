@@ -5,6 +5,11 @@
  * @link       http://www.wbcomdesigns.com
  * @since      1.0.0
  *
+ * @changelog  1.1.0  Added intelligent duplicate prevention for "Add All Pages"
+ *                    Added "Remove Duplicates" utility button
+ *                    Improved UX with loading states and success feedback
+ *                    Added timestamp tracking for bulk page additions
+ *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/admin/includes
  */
@@ -27,6 +32,30 @@ $whitelist_urls = (isset($general_settings['bplock-whitelist-urls'])) ? $general
 		<?php
 		settings_fields('bplock_general_settings');
 		do_settings_sections('bplock_general_settings');
+
+		// Preserve settings from other tabs
+		$preserved_fields = array(
+			'bp-components',
+			'locked-urls',
+			'locked_content',
+			'lr-form',
+			'custom_form_content',
+			'logout_redirect_page'
+		);
+
+		foreach ($preserved_fields as $field) {
+			if (isset($general_settings[$field])) {
+				if (is_array($general_settings[$field])) {
+					// Handle array fields like bp-components
+					foreach ($general_settings[$field] as $value) {
+						echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . '][]" value="' . esc_attr($value) . '">';
+					}
+				} else {
+					// For multiline text fields, use htmlspecialchars to preserve line breaks
+					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . htmlspecialchars($general_settings[$field], ENT_QUOTES, 'UTF-8') . '">';
+				}
+			}
+		}
 		?>
 		<div class="wrap">
 			<div class="wbcom-welcome-main-wrapper">
@@ -72,15 +101,24 @@ $whitelist_urls = (isset($general_settings['bplock-whitelist-urls'])) ? $general
 										cols="50" 
 										style="width: 100%; max-width: 700px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; padding: 15px; border: 1px solid #c3c4c7; border-radius: 4px;"><?php echo esc_textarea($whitelist_urls); ?></textarea>
 									<p class="description" style="margin-top: 10px;">
-										<button type="button" class="button" id="bplock-reset-whitelist" style="margin-right: 5px;">
+										<button type="button" class="button" id="bplock-reset-whitelist" style="margin-right: 5px;" title="<?php esc_attr_e('Restore default whitelist URLs', 'bp-lock'); ?>">
 											<?php esc_html_e('Reset Defaults', 'bp-lock'); ?>
 										</button>
-										<button type="button" class="button" id="bplock-clear-whitelist" style="margin-right: 5px;">
-											<?php esc_html_e('Clear', 'bp-lock'); ?>
+										<button type="button" class="button" id="bplock-clear-whitelist" style="margin-right: 5px;" title="<?php esc_attr_e('Remove all URLs (careful: locks everything!)', 'bp-lock'); ?>">
+											<?php esc_html_e('Clear All', 'bp-lock'); ?>
 										</button>
-										<button type="button" class="button" id="bplock-add-current-pages">
+										<button type="button" class="button" id="bplock-add-current-pages" style="margin-right: 5px;" title="<?php esc_attr_e('Add all WordPress pages (skips duplicates)', 'bp-lock'); ?>">
+											<span class="dashicons dashicons-plus" style="vertical-align: text-top;"></span>
 											<?php esc_html_e('Add All Pages', 'bp-lock'); ?>
 										</button>
+										<button type="button" class="button" id="bplock-remove-duplicates" title="<?php esc_attr_e('Remove duplicate URLs from the list', 'bp-lock'); ?>">
+											<span class="dashicons dashicons-filter" style="vertical-align: text-top;"></span>
+											<?php esc_html_e('Remove Duplicates', 'bp-lock'); ?>
+										</button>
+									</p>
+									<p class="description" style="margin-top: 8px; font-size: 12px; color: #787c82;">
+										<span class="dashicons dashicons-info-outline" style="font-size: 14px; vertical-align: text-top;"></span>
+										<?php esc_html_e('Tip: "Add All Pages" intelligently skips pages that are already in your whitelist.', 'bp-lock'); ?>
 									</p>
 								</div>
 							</div>
@@ -143,20 +181,216 @@ jQuery(document).ready(function($) {
 		}
 	});
 	
-	// Add all current pages
+	// Add all current pages (with duplicate prevention)
 	$('#bplock-add-current-pages').on('click', function(e) {
 		e.preventDefault();
+
+		var $button = $(this);
+		var originalText = $button.text();
+
+		// Show loading state
+		$button.text('Loading...').prop('disabled', true);
+
 		// Ajax call to get all pages
 		$.post(ajaxurl, {
 			action: 'bplock_get_all_pages',
 			nonce: '<?php echo wp_create_nonce('bplock_admin_nonce'); ?>'
 		}, function(response) {
-			if (response.success) {
+			if (response.success && response.data) {
 				var currentVal = $('#bplock-whitelist-urls').val();
-				var newPages = "\n\n# All Site Pages (added automatically)\n" + response.data.join("\n");
-				$('#bplock-whitelist-urls').val(currentVal + newPages);
+				var existingUrls = [];
+				var newUrls = [];
+				var addedCount = 0;
+
+				// Parse existing URLs from the textarea
+				var lines = currentVal.split('\n');
+				for (var i = 0; i < lines.length; i++) {
+					var line = lines[i].trim();
+					// Skip comments and empty lines
+					if (line && !line.startsWith('#')) {
+						existingUrls.push(line);
+					}
+				}
+
+				// Check each page URL and add only if not already present
+				for (var j = 0; j < response.data.length; j++) {
+					var pageUrl = response.data[j];
+					var isAlreadyAdded = false;
+
+					// Check if this URL already exists
+					for (var k = 0; k < existingUrls.length; k++) {
+						if (existingUrls[k] === pageUrl || existingUrls[k].includes(pageUrl)) {
+							isAlreadyAdded = true;
+							break;
+						}
+					}
+
+					// Add to new URLs if not already present
+					if (!isAlreadyAdded) {
+						newUrls.push(pageUrl);
+						addedCount++;
+					}
+				}
+
+				// Only append if there are new URLs to add
+				if (newUrls.length > 0) {
+					var timestamp = new Date().toLocaleString();
+					var newContent = "\n\n# Pages added on " + timestamp + " (" + addedCount + " new)\n" + newUrls.join("\n");
+					$('#bplock-whitelist-urls').val(currentVal + newContent);
+
+					// Show success message
+					$button.text('✓ Added ' + addedCount + ' new pages');
+					setTimeout(function() {
+						$button.text(originalText).prop('disabled', false);
+					}, 2000);
+				} else {
+					// All pages already added
+					$button.text('✓ All pages already added');
+					setTimeout(function() {
+						$button.text(originalText).prop('disabled', false);
+					}, 2000);
+				}
+			} else {
+				// Error occurred
+				$button.text('Error loading pages');
+				setTimeout(function() {
+					$button.text(originalText).prop('disabled', false);
+				}, 2000);
 			}
+		}).fail(function() {
+			// Network error
+			$button.text('Connection error');
+			setTimeout(function() {
+				$button.text(originalText).prop('disabled', false);
+			}, 2000);
 		});
+	});
+
+	// Remove duplicate URLs
+	$('#bplock-remove-duplicates').on('click', function(e) {
+		e.preventDefault();
+
+		var $button = $(this);
+		var originalText = $button.text();
+		var currentVal = $('#bplock-whitelist-urls').val();
+		var lines = currentVal.split('\n');
+		var uniqueUrls = [];
+		var comments = [];
+		var seenUrls = {};
+		var duplicatesFound = 0;
+
+		// Process each line
+		for (var i = 0; i < lines.length; i++) {
+			var line = lines[i].trim();
+
+			// Preserve empty lines between sections
+			if (line === '' && i > 0 && i < lines.length - 1) {
+				comments.push('');
+				continue;
+			}
+
+			// Preserve comments
+			if (line.startsWith('#') || line === '') {
+				comments.push(lines[i]); // Keep original formatting for comments
+			} else {
+				// It's a URL - check for duplicates
+				if (!seenUrls[line]) {
+					seenUrls[line] = true;
+					uniqueUrls.push(line);
+
+					// Add any preceding comments
+					if (comments.length > 0) {
+						uniqueUrls = comments.concat(uniqueUrls);
+						comments = [];
+					}
+				} else {
+					duplicatesFound++;
+				}
+			}
+		}
+
+		// Add any remaining comments
+		if (comments.length > 0) {
+			uniqueUrls = uniqueUrls.concat(comments);
+		}
+
+		if (duplicatesFound > 0) {
+			// Update textarea with deduplicated content
+			$('#bplock-whitelist-urls').val(uniqueUrls.join('\n'));
+
+			// Show success message
+			$button.text('✓ Removed ' + duplicatesFound + ' duplicates');
+			setTimeout(function() {
+				$button.text(originalText);
+			}, 2000);
+
+			// Mark form as changed
+			$('#bplock-whitelist-urls').trigger('change');
+		} else {
+			// No duplicates found
+			$button.text('✓ No duplicates found');
+			setTimeout(function() {
+				$button.text(originalText);
+			}, 2000);
+		}
+	});
+
+	// Add a sort URLs button functionality (bonus feature)
+	$('#bplock-sort-urls').on('click', function(e) {
+		e.preventDefault();
+
+		var currentVal = $('#bplock-whitelist-urls').val();
+		var lines = currentVal.split('\n');
+		var sections = [];
+		var currentSection = { comments: [], urls: [] };
+
+		// Parse into sections
+		for (var i = 0; i < lines.length; i++) {
+			var line = lines[i];
+
+			if (line.trim().startsWith('#')) {
+				// If we have URLs in current section, save it and start new
+				if (currentSection.urls.length > 0) {
+					sections.push(currentSection);
+					currentSection = { comments: [line], urls: [] };
+				} else {
+					currentSection.comments.push(line);
+				}
+			} else if (line.trim() !== '') {
+				currentSection.urls.push(line);
+			} else if (currentSection.comments.length > 0 || currentSection.urls.length > 0) {
+				// Empty line - save current section if it has content
+				sections.push(currentSection);
+				currentSection = { comments: [], urls: [] };
+			}
+		}
+
+		// Don't forget the last section
+		if (currentSection.comments.length > 0 || currentSection.urls.length > 0) {
+			sections.push(currentSection);
+		}
+
+		// Sort URLs within each section
+		var result = [];
+		for (var j = 0; j < sections.length; j++) {
+			if (sections[j].comments.length > 0) {
+				result = result.concat(sections[j].comments);
+			}
+			if (sections[j].urls.length > 0) {
+				sections[j].urls.sort();
+				result = result.concat(sections[j].urls);
+			}
+			// Add empty line between sections (except last)
+			if (j < sections.length - 1) {
+				result.push('');
+			}
+		}
+
+		$('#bplock-whitelist-urls').val(result.join('\n'));
+		$(this).text('✓ Sorted');
+		setTimeout(function() {
+			$(this).text('Sort URLs');
+		}.bind(this), 2000);
 	});
 });
 </script>

@@ -33,6 +33,28 @@ foreach ($pages as $page) {
 		<?php
 		settings_fields('bplock_general_settings');
 		do_settings_sections('bplock_general_settings');
+
+		// Preserve settings from other tabs
+		$preserved_fields = array(
+			'bp-components',
+			'locked-urls',
+			'bplock-complete-site',
+			'bplock-whitelist-urls'
+		);
+
+		foreach ($preserved_fields as $field) {
+			if (isset($general_settings[$field])) {
+				if (is_array($general_settings[$field])) {
+					// Handle array fields like bp-components
+					foreach ($general_settings[$field] as $value) {
+						echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . '][]" value="' . esc_attr($value) . '">';
+					}
+				} else {
+					// For multiline text fields, use htmlspecialchars to preserve line breaks
+					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . htmlspecialchars($general_settings[$field], ENT_QUOTES, 'UTF-8') . '">';
+				}
+			}
+		}
 		?>
 		<div class="wrap">
 			<div class="wbcom-welcome-main-wrapper">

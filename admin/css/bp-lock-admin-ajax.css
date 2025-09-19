@@ -1,0 +1,219 @@
+/**
+ * BP Lock Admin AJAX Styles
+ * Visual improvements for settings pages
+ */
+
+/* Success button state */
+.button-success {
+    background: #00a32a !important;
+    border-color: #00a32a !important;
+    color: #fff !important;
+}
+
+/* Emphasized save button when changes made */
+.button-primary-emphasis {
+    background: #135e96 !important;
+    border-color: #135e96 !important;
+    box-shadow: 0 0 0 1px #135e96 !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(19, 94, 150, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(19, 94, 150, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(19, 94, 150, 0);
+    }
+}
+
+/* Unsaved indicator */
+.unsaved-indicator {
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Notice improvements */
+.bplock-notice {
+    border-left-width: 4px !important;
+    padding: 12px !important;
+    margin: 15px 0 !important;
+}
+
+.bplock-notice.notice-success {
+    border-left-color: #00a32a !important;
+    background: #d4f4dd !important;
+}
+
+.bplock-notice.notice-error {
+    border-left-color: #d63638 !important;
+    background: #fef1f2 !important;
+}
+
+.bplock-notice p {
+    margin: 0.5em 0 !important;
+    padding: 2px !important;
+    font-size: 14px !important;
+}
+
+/* Spinner alignment */
+.spinner.is-active {
+    visibility: visible;
+    float: none;
+    margin: 0 0 0 5px;
+    vertical-align: middle;
+}
+
+/* Tab content form improvements */
+.wbcom-tab-content form {
+    position: relative;
+}
+
+/* Settings sections hover effect */
+.wbcom-settings-section-wrap {
+    transition: background-color 0.2s ease;
+}
+
+.wbcom-settings-section-wrap:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Submit button container */
+.bplock-submit {
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 30px;
+}
+
+/* Improved textarea styling */
+textarea[name*="bplock_general_settings"] {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea[name*="bplock_general_settings"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+/* Switch animation improvement */
+.wb-switch input:checked + .wb-slider {
+    animation: switchOn 0.3s ease;
+}
+
+@keyframes switchOn {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Loading overlay for form submission */
+.form-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* Help text improvements */
+.description {
+    font-style: normal !important;
+    color: #646970;
+    margin-top: 4px;
+}
+
+/* Tab navigation active indicator */
+.nav-tab.nav-tab-active {
+    background: #fff;
+    border-bottom: 1px solid #fff;
+    font-weight: 600;
+}
+
+/* Button states for utility buttons */
+#bplock-add-current-pages:disabled,
+#bplock-remove-duplicates:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#bplock-reset-whitelist {
+    color: #d63638;
+    border-color: #d63638;
+}
+
+#bplock-reset-whitelist:hover {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+
+#bplock-clear-whitelist {
+    color: #d63638;
+    border-color: #d63638;
+}
+
+#bplock-clear-whitelist:hover {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+
+#bplock-add-current-pages {
+    color: #00a32a;
+    border-color: #00a32a;
+}
+
+#bplock-add-current-pages:hover:not(:disabled) {
+    background: #00a32a;
+    border-color: #00a32a;
+    color: #fff;
+}
+
+#bplock-remove-duplicates {
+    color: #2271b1;
+    border-color: #2271b1;
+}
+
+#bplock-remove-duplicates:hover {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+/* Success checkmark animation */
+button[id^="bplock-"]:not(:disabled):active {
+    transform: scale(0.95);
+}
+
+/* URL count indicator */
+.url-count-indicator {
+    display: inline-block;
+    background: #f0f0f1;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    margin-left: 10px;
+    color: #646970;
+}

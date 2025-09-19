@@ -85,6 +85,8 @@ class Bp_Lock_Admin
 			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
 			// Selectize CSS removed - no longer needed
 			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin' .$extension, array(), $this->version, 'all' );
+			// Enqueue AJAX styles
+			wp_enqueue_style($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'css/bp-lock-admin-ajax.css', array(), $this->version, 'all');
 		}
 	}
 
@@ -110,11 +112,17 @@ class Bp_Lock_Admin
 			
 			wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' .$path . '/bp-lock-admin' .$extension, array('jquery'), $this->version, true);
 			wp_enqueue_script( $this->plugin_name );
+
+			// Enqueue the new AJAX handler script
+			wp_enqueue_script($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'js/bp-lock-admin-ajax.js', array('jquery'), $this->version, true);
+
 			wp_localize_script(
 				$this->plugin_name,
 				'bplock_admin_js_object',
 				array(
 					'ajaxurl' => admin_url('admin-ajax.php'),
+					'nonce' => wp_create_nonce('bplock_admin_nonce'),
+					'save_nonce' => wp_create_nonce('bplock_admin_nonce'),
 				)
 			);
 
@@ -341,5 +349,83 @@ class Bp_Lock_Admin
 		}
 
 		wp_send_json_success($page_urls);
+	}
+
+	/**
+	 * AJAX handler to save tab-specific settings.
+	 * Preserves settings from other tabs while saving current tab.
+	 *
+	 * @since    1.0.0
+	 */
+	public function bplock_save_tab_settings_ajax()
+	{
+		// Verify nonce
+		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'bplock_admin_nonce')) {
+			wp_send_json_error('Invalid security token. Please refresh the page and try again.');
+		}
+
+		// Check user capabilities
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error('You do not have permission to save these settings.');
+		}
+
+		// Get current tab
+		$current_tab = isset($_POST['tab']) ? sanitize_text_field($_POST['tab']) : '';
+
+		// Get existing settings
+		$existing_settings = get_option('bplock_general_settings', array());
+
+		// Get new settings from the form
+		$new_settings = isset($_POST['bplock_general_settings']) ? $_POST['bplock_general_settings'] : array();
+
+		// Define which fields belong to each tab
+		$tab_fields = array(
+			'partial-protection' => array('bp-components', 'locked-urls'),
+			'full-protection' => array('bplock-complete-site', 'bplock-whitelist-urls'),
+			'protection-rules' => array('locked_content', 'lr-form', 'custom_form_content', 'logout_redirect_page')
+		);
+
+		// Merge settings based on current tab
+		if (isset($tab_fields[$current_tab])) {
+			// Start with existing settings
+			$merged_settings = $existing_settings;
+
+			// Update only the fields for the current tab
+			foreach ($tab_fields[$current_tab] as $field) {
+				if (isset($new_settings[$field])) {
+					// Sanitize based on field type
+					if ($field === 'bp-components') {
+						$merged_settings[$field] = array_map('sanitize_text_field', $new_settings[$field]);
+					} elseif ($field === 'locked-urls' || $field === 'bplock-whitelist-urls') {
+						$merged_settings[$field] = sanitize_textarea_field($new_settings[$field]);
+					} elseif ($field === 'locked_content' || $field === 'custom_form_content') {
+						$merged_settings[$field] = wp_kses_post($new_settings[$field]);
+					} elseif ($field === 'bplock-complete-site') {
+						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
+					} elseif ($field === 'logout_redirect_page') {
+						$merged_settings[$field] = intval($new_settings[$field]);
+					} else {
+						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
+					}
+				} else {
+					// Field not in form (unchecked checkbox or empty field)
+					if ($field === 'bp-components') {
+						$merged_settings[$field] = array();
+					} elseif ($field === 'bplock-complete-site') {
+						unset($merged_settings[$field]);
+					}
+				}
+			}
+
+			// Save the merged settings
+			update_option('bplock_general_settings', $merged_settings);
+
+			wp_send_json_success(array(
+				'message' => 'Settings saved successfully!',
+				'tab' => $current_tab
+			));
+		} else {
+			wp_send_json_error('Invalid tab specified.');
+		}
 	}
 }
