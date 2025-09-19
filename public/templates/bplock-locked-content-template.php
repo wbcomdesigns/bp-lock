@@ -30,7 +30,7 @@ if (empty($locked_content)) {
 <div class="wrap">
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main" role="main">
-			<article id="post-<?php echo esc_attr($post->ID); ?>" <?php post_class(); ?>>
+			<article id="post-<?php echo esc_attr($post ? $post->ID : 0); ?>" <?php post_class(); ?>>
 				<header class="entry-header">
 					<h1 class="entry-title blpro-locked-title"><?php echo wp_kses_post(apply_filters('bplock_locked_template_pg_title', $pg_title)); ?></h1>
 				</header><!-- .entry-header -->
