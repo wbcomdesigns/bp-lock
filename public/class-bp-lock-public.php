@@ -116,7 +116,7 @@ class Bp_Lock_Public
 		}
 		
 		// Get current URL components
-		$current_url = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+		$current_url = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 		$current_full_url = home_url($current_url);
 		$current_path = parse_url($current_full_url, PHP_URL_PATH);
 		
@@ -230,7 +230,7 @@ class Bp_Lock_Public
 		
 		// Allow REST API authentication endpoints
 		if (defined('REST_REQUEST') && REST_REQUEST) {
-			$rest_route = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+			$rest_route = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 			if (strpos($rest_route, '/wp-json/') !== false) {
 				// Allow authentication-related endpoints
 				if (strpos($rest_route, '/jwt-auth/') !== false || 
@@ -362,7 +362,7 @@ class Bp_Lock_Public
 
 		// Check new URL-based protection first
 		$protected = false;
-		$current_url = $_SERVER['REQUEST_URI'];
+		$current_url = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 		
 		/**
 		 * Filter whether the current page should be protected.
@@ -426,8 +426,21 @@ class Bp_Lock_Public
 						global $wpdb;
 						$page_ids = array_filter(array_map('intval', $locked_pages));
 						if (!empty($page_ids)) {
-							$page_ids_str = implode(',', $page_ids);
-							$slugs = $wpdb->get_col("SELECT post_name FROM {$wpdb->posts} WHERE ID IN ($page_ids_str) AND post_type = 'page'");
+							// Cache slugs lookup
+							$cache_key = 'bplock_page_slugs_' . md5(serialize($page_ids));
+							$slugs = wp_cache_get($cache_key);
+
+							if ($slugs === false) {
+								$placeholders = implode(',', array_fill(0, count($page_ids), '%d'));
+								// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+								$query = $wpdb->prepare(
+									"SELECT post_name FROM {$wpdb->posts} WHERE ID IN ($placeholders) AND post_type = 'page'",
+									...$page_ids
+								);
+								// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+								$slugs = $wpdb->get_col($query);
+								wp_cache_set($cache_key, $slugs, '', 3600); // Cache for 1 hour
+							}
 							
 							foreach ($slugs as $slug) {
 								if ($slug && strpos($current_url, $slug) !== false) {
@@ -502,11 +515,17 @@ class Bp_Lock_Public
 					// Try to find page by path - memory efficient
 					$url_trimmed = trim($url, '/');
 					if (!empty($url_trimmed)) {
-						global $wpdb;
-						$page_id = $wpdb->get_var($wpdb->prepare(
-							"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-							$url_trimmed
-						));
+						$cache_key = 'bplock_page_by_path_' . md5($url_trimmed);
+						$page_id = wp_cache_get($cache_key);
+
+						if ($page_id === false) {
+							global $wpdb;
+							$page_id = $wpdb->get_var($wpdb->prepare(
+								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+								$url_trimmed
+							));
+							wp_cache_set($cache_key, $page_id ? $page_id : 0, '', 3600); // Cache for 1 hour
+						}
 						if ($page_id) {
 							$whitelisted_ids[] = (int) $page_id;
 						}
@@ -515,8 +534,14 @@ class Bp_Lock_Public
 			}
 			
 			// Memory-efficient approach: Get all page IDs without loading full objects
-			global $wpdb;
-			$all_page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
+			$cache_key = 'bplock_all_published_page_ids';
+			$all_page_ids = wp_cache_get($cache_key);
+
+			if ($all_page_ids === false) {
+				global $wpdb;
+				$all_page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
+				wp_cache_set($cache_key, $all_page_ids, '', 3600); // Cache for 1 hour
+			}
 			
 			// Exclude all pages that are NOT whitelisted
 			foreach ($all_page_ids as $page_id) {
@@ -535,11 +560,17 @@ class Bp_Lock_Public
 				// Exclude BuddyPress component pages
 				if (!empty($locked_bp_components) && is_array($locked_bp_components)) {
 					foreach ($locked_bp_components as $bpc) {
-						global $wpdb;
-						$pid = $wpdb->get_var($wpdb->prepare(
-							"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-							$bpc
-						));
+						$cache_key = 'bplock_component_page_id_' . md5($bpc);
+						$pid = wp_cache_get($cache_key);
+
+						if ($pid === false) {
+							global $wpdb;
+							$pid = $wpdb->get_var($wpdb->prepare(
+								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+								$bpc
+							));
+							wp_cache_set($cache_key, $pid ? $pid : 0, '', 3600); // Cache for 1 hour
+						}
 						if ($pid) {
 							$match[] = (int) $pid;
 						}
@@ -566,11 +597,17 @@ class Bp_Lock_Public
 						// Try to find page by path - memory efficient
 						$url_trimmed = trim($url, '/');
 						if (!empty($url_trimmed)) {
-							global $wpdb;
-							$page_id = $wpdb->get_var($wpdb->prepare(
-								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-								$url_trimmed
-							));
+							$cache_key = 'bplock_locked_url_page_id_' . md5($url_trimmed);
+							$page_id = wp_cache_get($cache_key);
+
+							if ($page_id === false) {
+								global $wpdb;
+								$page_id = $wpdb->get_var($wpdb->prepare(
+									"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
+									$url_trimmed
+								));
+								wp_cache_set($cache_key, $page_id ? $page_id : 0, '', 3600); // Cache for 1 hour
+							}
 							if ($page_id && !in_array($page_id, $match)) {
 								$match[] = (int) $page_id;
 							}
@@ -811,6 +848,7 @@ class Bp_Lock_Public
 					case 'incorrect_password':
 						$attempts_left = 5 - (int)get_transient('bplock_login_attempts_' . md5($rate_limit_identifier));
 						$msg = sprintf(
+							/* translators: %d: number of remaining attempts */
 							esc_html__('Incorrect password. You have %d attempt(s) remaining.', 'bp-lock'),
 							max(0, $attempts_left)
 						);

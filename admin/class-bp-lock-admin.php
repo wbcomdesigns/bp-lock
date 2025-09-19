@@ -78,9 +78,10 @@ class Bp_Lock_Admin
 			$path      = is_rtl() ? '/rtl' : '/min';
 		} 
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if (
 			( isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name) !== false ) ||
-			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
+			( isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'wbcomplugins' )
 		) {
 			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
 			// Selectize CSS removed - no longer needed
@@ -104,9 +105,10 @@ class Bp_Lock_Admin
 			$extension = '.min.js';
 			$path      = '/min'; 
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if (
 			( isset($_SERVER['REQUEST_URI']) && stripos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), $this->plugin_name) !== false ) ||
-			( isset($_GET['page']) && $_GET['page'] === 'wbcomplugins' )
+			( isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'wbcomplugins' )
 		) {
 			// Selectize JS removed - no longer needed
 			
@@ -335,13 +337,19 @@ class Bp_Lock_Admin
 	public function bplock_get_all_pages_ajax()
 	{
 		// Verify nonce
-		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'bplock_admin_nonce')) {
+		if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bplock_admin_nonce')) {
 			wp_send_json_error('Invalid nonce');
 		}
 
 		// Memory-efficient approach: Get only page IDs and generate URLs
-		global $wpdb;
-		$page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
+		$cache_key = 'bplock_all_page_ids_ajax';
+		$page_ids = wp_cache_get($cache_key);
+
+		if ($page_ids === false) {
+			global $wpdb;
+			$page_ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'");
+			wp_cache_set($cache_key, $page_ids, '', 3600); // Cache for 1 hour
+		}
 		$page_urls = array();
 		
 		foreach ($page_ids as $page_id) {
@@ -360,7 +368,7 @@ class Bp_Lock_Admin
 	public function bplock_save_tab_settings_ajax()
 	{
 		// Verify nonce
-		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'bplock_admin_nonce')) {
+		if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bplock_admin_nonce')) {
 			wp_send_json_error('Invalid security token. Please refresh the page and try again.');
 		}
 
@@ -370,13 +378,13 @@ class Bp_Lock_Admin
 		}
 
 		// Get current tab
-		$current_tab = isset($_POST['tab']) ? sanitize_text_field($_POST['tab']) : '';
+		$current_tab = isset($_POST['tab']) ? sanitize_text_field(wp_unslash($_POST['tab'])) : '';
 
 		// Get existing settings
 		$existing_settings = get_option('bplock_general_settings', array());
 
 		// Get new settings from the form
-		$new_settings = isset($_POST['bplock_general_settings']) ? $_POST['bplock_general_settings'] : array();
+		$new_settings = isset($_POST['bplock_general_settings']) ? map_deep(wp_unslash($_POST['bplock_general_settings']), 'sanitize_text_field') : array();
 
 		// Define which fields belong to each tab
 		$tab_fields = array(

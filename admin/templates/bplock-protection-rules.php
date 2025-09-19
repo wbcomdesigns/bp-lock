@@ -22,8 +22,14 @@ $custom_form_content = (isset($general_settings['custom_form_content'])) ? $gene
 
 $wp_pages = array();
 // Memory-efficient approach: Get only ID and title, not full page objects
-global $wpdb;
-$pages = $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC");
+$cache_key = 'bplock_published_pages_rules';
+$pages = wp_cache_get($cache_key);
+
+if ($pages === false) {
+	global $wpdb;
+	$pages = $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC");
+	wp_cache_set($cache_key, $pages, '', 3600); // Cache for 1 hour
+}
 foreach ($pages as $page) {
 	$wp_pages[$page->ID] = $page->post_title;
 }
@@ -50,8 +56,8 @@ foreach ($pages as $page) {
 						echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . '][]" value="' . esc_attr($value) . '">';
 					}
 				} else {
-					// For multiline text fields, use htmlspecialchars to preserve line breaks
-					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . htmlspecialchars($general_settings[$field], ENT_QUOTES, 'UTF-8') . '">';
+					// For multiline text fields, use esc_attr to preserve line breaks
+					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . esc_attr($general_settings[$field]) . '">';
 				}
 			}
 		}

@@ -85,8 +85,8 @@ if (empty($locked_urls)) {
 						echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . '][]" value="' . esc_attr($value) . '">';
 					}
 				} else {
-					// For multiline text fields, use htmlspecialchars to preserve line breaks
-					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . htmlspecialchars($general_settings[$field], ENT_QUOTES, 'UTF-8') . '">';
+					// For multiline text fields, use esc_attr to preserve line breaks
+					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . esc_attr($general_settings[$field]) . '">';
 				}
 			}
 		}
@@ -109,7 +109,8 @@ if (empty($locked_urls)) {
 									<div class="wbcom-settings-section-options-heading">
 										<label>
 											<i class="dashicons dashicons-buddicons-buddypress-logo" style="font-size: 20px; vertical-align: middle; margin-right: 5px;"></i>
-											<?php echo sprintf( esc_html__('%s Components', 'bp-lock'), $plugin_name ); ?>
+											<?php /* translators: %s: Plugin name (BuddyPress or BuddyBoss) */ ?>
+											<?php echo sprintf( esc_html__('%s Components', 'bp-lock'), esc_html($plugin_name) ); ?>
 										</label>
 										<p class="description"><?php esc_html_e('Check the components that should require login to access.', 'bp-lock'); ?></p>
 									</div>

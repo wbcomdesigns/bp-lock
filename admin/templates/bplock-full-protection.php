@@ -51,8 +51,8 @@ $whitelist_urls = (isset($general_settings['bplock-whitelist-urls'])) ? $general
 						echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . '][]" value="' . esc_attr($value) . '">';
 					}
 				} else {
-					// For multiline text fields, use htmlspecialchars to preserve line breaks
-					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . htmlspecialchars($general_settings[$field], ENT_QUOTES, 'UTF-8') . '">';
+					// For multiline text fields, use esc_attr to preserve line breaks
+					echo '<input type="hidden" name="bplock_general_settings[' . esc_attr($field) . ']" value="' . esc_attr($general_settings[$field]) . '">';
 				}
 			}
 		}
@@ -194,7 +194,7 @@ jQuery(document).ready(function($) {
 		// Ajax call to get all pages
 		$.post(ajaxurl, {
 			action: 'bplock_get_all_pages',
-			nonce: '<?php echo wp_create_nonce('bplock_admin_nonce'); ?>'
+			nonce: '<?php echo esc_js(wp_create_nonce('bplock_admin_nonce')); ?>'
 		}, function(response) {
 			if (response.success && response.data) {
 				var currentVal = $('#bplock-whitelist-urls').val();

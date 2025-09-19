@@ -38,8 +38,14 @@ $cfc_style = ('plugin_form' === $lr_form || 'page_redirect' === $lr_form) ? 'dis
 $custom_form_content = (isset($general_settings['custom_form_content'])) ? $general_settings['custom_form_content'] : '';
 
 // Memory-efficient approach: Get only ID and title, not full page objects
-global $wpdb;
-$pages = $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC");
+$cache_key = 'bplock_published_pages';
+$pages = wp_cache_get($cache_key);
+
+if ($pages === false) {
+	global $wpdb;
+	$pages = $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC");
+	wp_cache_set($cache_key, $pages, '', 3600); // Cache for 1 hour
+}
 foreach ($pages as $page) { //phpcs:ignore
 	$wp_pages[$page->ID] = $page->post_title;
 }
@@ -116,8 +122,10 @@ foreach ($pages as $page) { //phpcs:ignore
 								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), $plugin_name); ?></label>
-										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), $plugin_name); ?></p>
+										<?php /* translators: %s: Plugin name (BuddyPress or BuddyBoss) */ ?>
+										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), esc_html($plugin_name)); ?></label>
+										<?php /* translators: %s: Plugin name (BuddyPress or BuddyBoss) */ ?>
+										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), esc_html($plugin_name)); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
@@ -135,8 +143,10 @@ foreach ($pages as $page) { //phpcs:ignore
 								?>
 								<div class="wbcom-settings-section-wrap">
 									<div class="wbcom-settings-section-options-heading">
-										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), $plugin_name); ?></label>
-										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), $plugin_name); ?></p>
+										<?php /* translators: %s: Plugin name (BuddyPress or BuddyBoss) */ ?>
+										<label for="bplock-bp-components"><?php echo sprintf(esc_html__('Restrict %s Components', 'bp-lock'), esc_html($plugin_name)); ?></label>
+										<?php /* translators: %s: Plugin name (BuddyPress or BuddyBoss) */ ?>
+										<p class="description"><?php echo sprintf(esc_html__('Enable this option to restrict access to %s components for logged-out users.', 'bp-lock'), esc_html($plugin_name)); ?></p>
 									</div>
 									<div class="wbcom-settings-section-options">
 										<label class="wb-switch">
