@@ -149,14 +149,17 @@ foreach ($pages as $page) {
 							?>
 							<div class="wbcom-settings-section-wrap" id="wp-bplock-locked-content-wrap-view" style="<?php echo esc_attr($style); ?>">
 								<div class="wbcom-settings-section-options-heading">
-									<label for="bplock-display-content"><?php esc_html_e('Restriction Message', 'bp-lock'); ?></label>
+									<label for="bplock-locked-content"><?php esc_html_e('Restriction Message', 'bp-lock'); ?></label>
 									<p class="description"><?php esc_html_e('This message appears above the login form to explain why login is required.', 'bp-lock'); ?></p>
 								</div>
-								<div class="wbcom-settings-member-retraction">
+								<div class="wbcom-settings-section-options">
 									<?php
 									$options = array(
 										'textarea_rows' => 5,
 										'textarea_name' => 'bplock_general_settings[locked_content]',
+										'media_buttons' => false,
+										'teeny' => true,
+										'quicktags' => true,
 									);
 									if (empty($locked_content)) {
 										$locked_content = apply_filters('bploc_default_locked_message', esc_html__('Welcome! This content is exclusive to our members. Please login to access this page.', 'bp-lock'));

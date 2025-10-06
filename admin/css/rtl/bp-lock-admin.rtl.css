@@ -134,6 +134,58 @@ a#bplock-unselect-all:hover {
     background: #272b41;
 }
 
+/* WordPress Editor - Override wbcom styles to use WP defaults */
+.wbcom-settings-section-options .wp-editor-wrap {
+    max-width: 900px;
+    margin: 0;
+}
+
+/* Reset wbcom input styles for wp-editor elements */
+.wbcom-settings-section-options .wp-editor-container textarea,
+.wbcom-settings-section-options .wp-editor-area {
+    min-height: 250px !important;
+    height: 250px !important;
+    max-height: 500px;
+    border-radius: 0 !important;
+    background-color: #fff !important;
+    border: 1px solid #dcdcde !important;
+    width: 100%;
+    box-shadow: none !important;
+    padding: 10px !important;
+    overflow-y: auto !important;
+    resize: vertical;
+}
+
+/* Hide scrollbar but keep functionality (optional - cleaner look) */
+.wbcom-settings-section-options .wp-editor-container textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+.wbcom-settings-section-options .wp-editor-container textarea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.wbcom-settings-section-options .wp-editor-container textarea::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.wbcom-settings-section-options .wp-editor-container textarea::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* TinyMCE editor iframe */
+.wbcom-settings-section-options .wp-editor-wrap iframe {
+    min-height: 250px !important;
+    height: 250px !important;
+}
+
+.wbcom-settings-section-options .wp-editor-wrap .wp-editor-tools,
+.wbcom-settings-section-options .wp-editor-wrap .wp-media-buttons {
+    background: transparent !important;
+    border: none !important;
+}
+
 @media only screen and (max-width: 600px) {
 
     .wbcom-video-link-wrapper iframe,
@@ -148,5 +200,10 @@ a#bplock-unselect-all:hover {
     .bplock-pages-settings-container.form-table td,
     .bplock-general-settings-container .form-table td {
         padding: 15px !important;
+    }
+
+    /* Editor responsive */
+    .wbcom-settings-section-options .wp-editor-wrap {
+        max-width: 100%;
     }
 }
