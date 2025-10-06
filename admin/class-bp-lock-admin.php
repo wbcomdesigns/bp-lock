@@ -326,7 +326,80 @@ class Bp_Lock_Admin
 	 */
 	public function bplock_register_settings_function()
 	{
-		register_setting('bplock_general_settings', 'bplock_general_settings');		// phpcs:ignore
+		register_setting('bplock_general_settings', 'bplock_general_settings', array(
+			'sanitize_callback' => array($this, 'bplock_sanitize_settings')
+		));
+	}
+
+	/**
+	 * Sanitize settings callback for WordPress Settings API.
+	 * Properly sanitizes each field type to preserve formatting.
+	 *
+	 * @since    2.1.0
+	 * @param    array $input Raw input from form submission
+	 * @return   array Sanitized settings
+	 */
+	public function bplock_sanitize_settings($input)
+	{
+		if (!is_array($input)) {
+			return array();
+		}
+
+		$sanitized = array();
+
+		// Get existing settings to preserve data from other tabs
+		$existing = get_option('bplock_general_settings', array());
+
+		// Merge with existing settings
+		$sanitized = $existing;
+
+		// Sanitize each field based on its type
+		foreach ($input as $key => $value) {
+			switch ($key) {
+				case 'bp-components':
+					// Array of component slugs
+					$sanitized[$key] = is_array($value) ? array_map('sanitize_text_field', $value) : array();
+					break;
+
+				case 'locked-urls':
+				case 'bplock-whitelist-urls':
+					// Textarea fields - preserve line breaks
+					$sanitized[$key] = sanitize_textarea_field($value);
+					break;
+
+				case 'locked_content':
+				case 'custom_form_content':
+					// Rich text fields - preserve HTML formatting
+					$sanitized[$key] = wp_kses_post($value);
+					break;
+
+				case 'logout_redirect_page':
+					// Integer page ID
+					$sanitized[$key] = intval($value);
+					break;
+
+				case 'bplock-complete-site':
+				case 'bplock-bp-components':
+				case 'bplock-pages':
+				case 'bplock-custom-post-types':
+					// Checkbox values
+					$sanitized[$key] = ($value === 'on') ? 'on' : '';
+					break;
+
+				case 'lr-form':
+					// Radio button - one of specific values
+					$allowed_values = array('plugin_form', 'custom_form', 'page_redirect');
+					$sanitized[$key] = in_array($value, $allowed_values, true) ? $value : 'plugin_form';
+					break;
+
+				default:
+					// Default to text field sanitization
+					$sanitized[$key] = sanitize_text_field($value);
+					break;
+			}
+		}
+
+		return $sanitized;
 	}
 
 	/**
@@ -383,8 +456,9 @@ class Bp_Lock_Admin
 		// Get existing settings
 		$existing_settings = get_option('bplock_general_settings', array());
 
-		// Get new settings from the form
-		$new_settings = isset($_POST['bplock_general_settings']) ? map_deep(wp_unslash($_POST['bplock_general_settings']), 'sanitize_text_field') : array();
+		// Get new settings from the form - DON'T sanitize here to preserve formatting
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$new_settings = isset($_POST['bplock_general_settings']) ? wp_unslash($_POST['bplock_general_settings']) : array();
 
 		// Define which fields belong to each tab
 		$tab_fields = array(
@@ -403,7 +477,7 @@ class Bp_Lock_Admin
 				if (isset($new_settings[$field])) {
 					// Sanitize based on field type
 					if ($field === 'bp-components') {
-						$merged_settings[$field] = array_map('sanitize_text_field', $new_settings[$field]);
+						$merged_settings[$field] = array_map('sanitize_text_field', (array) $new_settings[$field]);
 					} elseif ($field === 'locked-urls' || $field === 'bplock-whitelist-urls') {
 						$merged_settings[$field] = sanitize_textarea_field($new_settings[$field]);
 					} elseif ($field === 'locked_content' || $field === 'custom_form_content') {
@@ -412,6 +486,8 @@ class Bp_Lock_Admin
 						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
 					} elseif ($field === 'logout_redirect_page') {
 						$merged_settings[$field] = intval($new_settings[$field]);
+					} elseif ($field === 'lr-form') {
+						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
 					} else {
 						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
 					}

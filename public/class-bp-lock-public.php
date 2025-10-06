@@ -387,23 +387,26 @@ class Bp_Lock_Public
 			$locked_urls = apply_filters('bplock_locked_urls', $locked_urls, $current_url);
 			
 			foreach ($locked_urls as $url) {
-				$url = trim($url);				
+				$url = trim($url);
 				// Skip comments and empty lines
 				if (empty($url) || strpos($url, '#') === 0) {
 					continue;
 				}
-				
+
 				// Check for wildcard patterns
-				if (strpos($url, '*') !== false) {					
+				if (strpos($url, '*') !== false) {
 					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
 					if (preg_match('/^' . $pattern . '$/i', $current_url)) {
 						$protected = true;
 						break;
 					}
-				} else {					
-					// Exact match (with or without trailing slash)
-					// if (trim($current_url, '/') === trim($url, '/')) {
-					if( strpos( $url, $current_url ) !== false ){
+				} else {
+					// Check if current URL matches the pattern (with or without trailing slash)
+					$url_clean = trim($url, '/');
+					$current_clean = trim($current_url, '/');
+
+					// Exact match or current URL starts with the pattern
+					if ($current_clean === $url_clean || strpos($current_clean, $url_clean) === 0) {
 						$protected = true;
 						break;
 					}
