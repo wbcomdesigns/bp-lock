@@ -1,6 +1,4 @@
-if (typeof wp !== 'undefined' && wp.i18n) {
-	const { __ } = wp.i18n;
-}
+const { __ } = wp.i18n;
 
 jQuery(document).ready(function ($) {
   "use strict";
@@ -39,14 +37,14 @@ jQuery(document).ready(function ($) {
 		var username = $('#bplock-login-username').val();
 		var password = $('#bplock-login-password').val();
 		if ( jQuery(this).hasClass('has-recaptcha-error') ) {
-			jQuery('#bplock-login-error').html('Recaptcha is required.');
+			jQuery('#bplock-login-error').html(__('Recaptcha is required.', 'bp-lock'));
 			jQuery('#bplock-login-error').show();
 			return false;
 		}
 		if( username == '' || password == '' ){
 			$('#bplock-login-details-empty').show();
 		} else {
-			btn.html('<i class="fa fa-refresh fa-spin"></i> Logging in...');
+			btn.html('<i class="fa fa-refresh fa-spin"></i> ' + __('Logging in...', 'bp-lock'));
 			var data = {
 				'action'	: 'bplock_login',
 				'username'	: username,
@@ -82,18 +80,18 @@ jQuery(document).ready(function ($) {
 		var username = $('#bplock-register-username').val();
 		var password = $('#bplock-register-password').val();
 		if ( jQuery(this).hasClass('has-recaptcha-error') ) {
-			jQuery('#bplock-register-error').append('Recaptcha is required.');
+			jQuery('#bplock-register-error').append(__('Recaptcha is required.', 'bp-lock'));
 			jQuery('#bplock-register-error').show();
 			return false;
 		}
 		if( email == '' || username == '' || password == '' ){
-			$('#bplock-register-details-empty').append('Either of the detail is empty!').show();
+			$('#bplock-register-details-empty').append(__('Either of the detail is empty!', 'bp-lock')).show();
 		} else {
 			var email_regex = /^([\w-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([\w-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$/;
 			if( !email_regex.test( email ) ) {
-				$('#bplock-register-details-empty').append('Invalid Email!').show();	
+				$('#bplock-register-details-empty').append(__('Invalid Email!', 'bp-lock')).show();
 			} else {
-				btn.html('<i class="fa fa-refresh fa-spin"></i> Registering...');
+				btn.html('<i class="fa fa-refresh fa-spin"></i> ' + __('Registering...', 'bp-lock'));
 				var data = {
 					'action'	: 'bplock_register',
 					'email'		: email,

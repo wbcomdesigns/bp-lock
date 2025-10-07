@@ -129,6 +129,7 @@ class Bp_Lock_Admin
 			);
 
 			wp_set_script_translations( $this->plugin_name , 'bp-lock' );
+			wp_set_script_translations( $this->plugin_name . '-ajax' , 'bp-lock' );
 		}
 	}
 

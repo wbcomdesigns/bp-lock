@@ -6,6 +6,8 @@
 (function($) {
     'use strict';
 
+    const { __ } = wp.i18n;
+
     $(document).ready(function() {
 
         // Override form submission for each tab
@@ -18,7 +20,7 @@
             var currentTab = new URLSearchParams(window.location.search).get('tab') || 'welcome';
 
             // Show saving state
-            $submitBtn.val('Saving...').prop('disabled', true);
+            $submitBtn.val(__('Saving...', 'bp-lock')).prop('disabled', true);
 
             // Add spinner
             if (!$submitBtn.next('.spinner').length) {
@@ -41,16 +43,16 @@
                 success: function(response) {
                     if (response.success) {
                         // Show success message
-                        showNotification('Settings saved successfully!', 'success');
+                        showNotification(__('Settings saved successfully!', 'bp-lock'), 'success');
 
                         // Update button
-                        $submitBtn.val('Saved!').removeClass('button-primary').addClass('button-success');
+                        $submitBtn.val(__('Saved!', 'bp-lock')).removeClass('button-primary').addClass('button-success');
 
                         setTimeout(function() {
                             $submitBtn.val(originalBtnText).removeClass('button-success').addClass('button-primary').prop('disabled', false);
                         }, 2000);
                     } else {
-                        showNotification(response.data || 'Error saving settings. Please try again.', 'error');
+                        showNotification(response.data || __('Error saving settings. Please try again.', 'bp-lock'), 'error');
                         $submitBtn.val(originalBtnText).prop('disabled', false);
                     }
 
@@ -58,7 +60,7 @@
                     $submitBtn.next('.spinner').remove();
                 },
                 error: function() {
-                    showNotification('Connection error. Please check your network and try again.', 'error');
+                    showNotification(__('Connection error. Please check your network and try again.', 'bp-lock'), 'error');
                     $submitBtn.val(originalBtnText).prop('disabled', false);
                     $submitBtn.next('.spinner').remove();
                 }
@@ -76,7 +78,7 @@
             var $notice = $('<div class="notice bplock-notice ' + noticeClass + ' is-dismissible" style="margin: 15px 0;">' +
                 '<p><span class="dashicons ' + icon + '" style="color: ' + (type === 'success' ? '#00a32a' : '#d63638') + '; margin-right: 5px;"></span>' +
                 '<strong>' + message + '</strong></p>' +
-                '<button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>' +
+                '<button type="button" class="notice-dismiss"><span class="screen-reader-text">' + __('Dismiss this notice.', 'bp-lock') + '</span></button>' +
                 '</div>');
 
             $('.wbcom-admin-title-section').after($notice);
@@ -112,7 +114,7 @@
 
                 // Add unsaved indicator
                 if (!$('.unsaved-indicator').length) {
-                    $('.wbcom-admin-title-section h3').append('<span class="unsaved-indicator" style="color: #d63638; font-size: 14px; margin-left: 10px; font-weight: normal;">• Unsaved changes</span>');
+                    $('.wbcom-admin-title-section h3').append('<span class="unsaved-indicator" style="color: #d63638; font-size: 14px; margin-left: 10px; font-weight: normal;">' + __('• Unsaved changes', 'bp-lock') + '</span>');
                 }
             }
         });
@@ -129,7 +131,7 @@
         // Warn before leaving with unsaved changes
         $(window).on('beforeunload', function(e) {
             if (formChanged) {
-                var message = 'You have unsaved changes. Are you sure you want to leave?';
+                var message = __('You have unsaved changes. Are you sure you want to leave?', 'bp-lock');
                 e.returnValue = message;
                 return message;
             }
@@ -138,7 +140,7 @@
         // Clear warning when switching tabs intentionally
         $('.nav-tab').on('click', function() {
             if (formChanged) {
-                if (!confirm('You have unsaved changes. Do you want to leave without saving?')) {
+                if (!confirm(__('You have unsaved changes. Do you want to leave without saving?', 'bp-lock'))) {
                     return false;
                 }
                 formChanged = false;

@@ -1,82 +1,100 @@
-# Copyright (C) 2025 Wbcom Designs\nThis file is distributed under the same license as the Private Community plugin.
+# Copyright (C) 2025 Wbcom Designs
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 2.0.0\n"
-"Report-Msgid-Bugs-To: https://wbcomdesigns.com/support/\n"
-"POT-Creation-Date: 2025-09-01 19:02:13+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bp-lock\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Wbcom Designs <admin@wbcomdesigns.com>\n"
-"Language-Team: Wbcom Designs <admin@wbcomdesigns.com>\n"
-"Language: en\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Country: United States\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
-"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
-"X-Poedit-Basepath: ../\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-Bookmarks: \n"
-"X-Textdomain-Support: yes\n"
-"X-Generator: Grunt WP i18n\n"
+"POT-Creation-Date: 2025-10-07T13:14:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bp-lock\n"
 
-#: admin/class-bp-lock-admin.php:133
+#. Plugin Name of the plugin
+#: bp-lock.php
+msgid "Wbcom Designs - Private Community for BuddyPress"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: bp-lock.php
+msgid "http://www.wbcomdesigns.com"
+msgstr ""
+
+#. Description of the plugin
+#: bp-lock.php
+msgid "BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages."
+msgstr ""
+
+#. Author of the plugin
+#: bp-lock.php
+#: admin/templates/bplock-support.php:290
+msgid "Wbcom Designs"
+msgstr ""
+
+#: admin/class-bp-lock-admin.php:144
 msgid "WB Plugins"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:134
+#: admin/class-bp-lock-admin.php:145
 msgid "General"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:136
+#: admin/class-bp-lock-admin.php:147
 msgid "Private Community Settings"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:136 admin/class-bp-lock-admin.php:173
+#: admin/class-bp-lock-admin.php:147
+#: admin/class-bp-lock-admin.php:184
 #: admin/class-bp-lock-feedback.php:307
 msgid "Private Community"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:177
+#. translators: %s:
+#: admin/class-bp-lock-admin.php:188
 #: admin/wbcom/templates/wbcom-license-page.php:13
 #: admin/wbcom/templates/wbcom-support-page.php:13
-#. translators: %s:
+#, php-format
 msgid "Version %s"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:204
+#: admin/class-bp-lock-admin.php:215
 msgid "Menu"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:220
+#: admin/class-bp-lock-admin.php:231
 msgid "Welcome"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:224
-#: admin/templates/bplock-partial-protection.php:73
+#: admin/class-bp-lock-admin.php:235
+#: admin/templates/bplock-partial-protection.php:97
 msgid "Partial Protection"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:228
+#: admin/class-bp-lock-admin.php:239
 msgid "Full Protection"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:232
-#: admin/templates/bplock-protection-rules.php:40
+#: admin/class-bp-lock-admin.php:243
+#: admin/templates/bplock-protection-rules.php:68
 msgid "Protection Rules"
 msgstr ""
 
-#: admin/class-bp-lock-admin.php:236 admin/wbcom/wbcom-admin-settings.php:230
+#: admin/class-bp-lock-admin.php:247
+#: admin/wbcom/wbcom-admin-settings.php:230
 #: admin/wbcom/wbcom-admin-settings.php:231
-#: admin/wbcom/wbcom-admin-settings.php:309 bp-lock.php:135
+#: admin/wbcom/wbcom-admin-settings.php:309
+#: bp-lock.php:135
 msgid "Support"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:87
 #. translators: Number of years
+#: admin/class-bp-lock-feedback.php:87
+#, php-format
 msgid "%s years"
 msgstr ""
 
@@ -84,8 +102,9 @@ msgstr ""
 msgid "a year"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:95
 #. translators: Number of weeks
+#: admin/class-bp-lock-feedback.php:95
+#, php-format
 msgid "%s weeks"
 msgstr ""
 
@@ -93,8 +112,9 @@ msgstr ""
 msgid "a week"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:103
 #. translators: Number of days
+#: admin/class-bp-lock-feedback.php:103
+#, php-format
 msgid "%s days"
 msgstr ""
 
@@ -102,8 +122,9 @@ msgstr ""
 msgid "a day"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:111
 #. translators: Number of hours
+#: admin/class-bp-lock-feedback.php:111
+#, php-format
 msgid "%s hours"
 msgstr ""
 
@@ -111,8 +132,9 @@ msgstr ""
 msgid "an hour"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:119
 #. translators: Number of minutes
+#: admin/class-bp-lock-feedback.php:119
+#, php-format
 msgid "%s minutes"
 msgstr ""
 
@@ -120,8 +142,9 @@ msgstr ""
 msgid "a minute"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:127
 #. translators: Number of seconds
+#: admin/class-bp-lock-feedback.php:127
+#, php-format
 msgid "%s seconds"
 msgstr ""
 
@@ -141,12 +164,10 @@ msgstr ""
 msgid "Are you enjoying Private Community for BuddyPress?"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:273
 #. translators: %1$s is replaced with the plugin name
-msgid ""
-"We hope you're enjoying %1$s! Could you please do us a BIG favor and give "
-"it a 5-star rating on WordPress to help us spread the word and boost our "
-"motivation?"
+#: admin/class-bp-lock-feedback.php:273
+#, php-format
+msgid "We hope you're enjoying %1$s! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?"
 msgstr ""
 
 #: admin/class-bp-lock-feedback.php:277
@@ -157,205 +178,212 @@ msgstr ""
 msgid "No thanks / I already have"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:56
+#: admin/includes/bplock-general-settings.php:62
 msgid "General Settings"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:64
+#: admin/includes/bplock-general-settings.php:70
 msgid "Lock Complete Site"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:65
+#: admin/includes/bplock-general-settings.php:71
 msgid "Enable this option to lock the entire site for non-logged-in users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:66
-msgid ""
-"By default, these pages remain accessible: Homepage, WordPress Login page, "
-"and BuddyPress/BuddyBoss Register page."
+#: admin/includes/bplock-general-settings.php:72
+msgid "By default, these pages remain accessible: Homepage, WordPress Login page, and BuddyPress/BuddyBoss Register page."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:67
+#: admin/includes/bplock-general-settings.php:73
 msgid "Note: When enabled, this will override all other lock settings below."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:80
+#: admin/includes/bplock-general-settings.php:86
 msgid "Whitelisted URLs (Pages That Remain Accessible)"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:81
-msgid ""
-"Edit the list below to control which pages remain accessible when the site "
-"is locked."
-msgstr ""
-
-#: admin/includes/bplock-general-settings.php:82
-msgid "💡 Tip:"
-msgstr ""
-
-#: admin/includes/bplock-general-settings.php:82
-msgid "Remove the homepage (/) line if you want to force login on the homepage too."
-msgstr ""
-
-#: admin/includes/bplock-general-settings.php:83
-msgid "Format Guidelines:"
-msgstr ""
-
-#: admin/includes/bplock-general-settings.php:85
-msgid "One URL per line"
-msgstr ""
-
-#: admin/includes/bplock-general-settings.php:86
-msgid "Lines starting with # are comments (ignored)"
-msgstr ""
-
 #: admin/includes/bplock-general-settings.php:87
-msgid "Use * for wildcards (e.g., /docs/* for all docs pages)"
+msgid "Edit the list below to control which pages remain accessible when the site is locked."
 msgstr ""
 
 #: admin/includes/bplock-general-settings.php:88
+msgid "💡 Tip:"
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:88
+msgid "Remove the homepage (/) line if you want to force login on the homepage too."
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:89
+msgid "Format Guidelines:"
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:91
+msgid "One URL per line"
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:92
+msgid "Lines starting with # are comments (ignored)"
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:93
+msgid "Use * for wildcards (e.g., /docs/* for all docs pages)"
+msgstr ""
+
+#: admin/includes/bplock-general-settings.php:94
 msgid "Supports slugs, paths, full URLs, or page IDs"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:99
+#: admin/includes/bplock-general-settings.php:105
 msgid "Quick Actions:"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:100
+#: admin/includes/bplock-general-settings.php:106
 msgid "Reset to Defaults"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:101
+#: admin/includes/bplock-general-settings.php:107
+#: admin/templates/bplock-full-protection.php:108
 msgid "Clear All"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:119
-#: admin/includes/bplock-general-settings.php:138
+#. translators: %s: Plugin name (BuddyPress or BuddyBoss)
+#: admin/includes/bplock-general-settings.php:126
+#: admin/includes/bplock-general-settings.php:147
+#, php-format
 msgid "Restrict %s Components"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:120
-#: admin/includes/bplock-general-settings.php:139
+#. translators: %s: Plugin name (BuddyPress or BuddyBoss)
+#: admin/includes/bplock-general-settings.php:128
+#: admin/includes/bplock-general-settings.php:149
+#, php-format
 msgid "Enable this option to restrict access to %s components for logged-out users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:153
+#: admin/includes/bplock-general-settings.php:163
 msgid "Restrict WordPress Pages"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:154
-msgid ""
-"Enable this option to restrict access to WordPress pages for non-logged-in "
-"users."
+#: admin/includes/bplock-general-settings.php:164
+msgid "Enable this option to restrict access to WordPress pages for non-logged-in users."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:167
+#: admin/includes/bplock-general-settings.php:177
 msgid "Login and Registration Form"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:172
+#: admin/includes/bplock-general-settings.php:182
 msgid "Use Plugin's Template"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:176
+#: admin/includes/bplock-general-settings.php:186
 msgid "3rd Party Plugin Shortcode"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:180
+#: admin/includes/bplock-general-settings.php:190
 msgid "Redirect to Page"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:188
+#: admin/includes/bplock-general-settings.php:198
 msgid "Custom Form Content"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:189
+#: admin/includes/bplock-general-settings.php:199
 msgid "Please insert a login/registration form shortcode."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:204
+#: admin/includes/bplock-general-settings.php:214
 msgid "Select Page to Redirect"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:205
-msgid ""
-"Select the page to which non-logged-in users will be redirected when "
-"accessing restricted content. Note: The redirect page itself will remain "
-"accessible."
+#: admin/includes/bplock-general-settings.php:215
+msgid "Select the page to which non-logged-in users will be redirected when accessing restricted content. Note: The redirect page itself will remain accessible."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:231
+#: admin/includes/bplock-general-settings.php:241
 msgid "Custom Restriction Message"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:232
+#: admin/includes/bplock-general-settings.php:242
 msgid "The above message will be displayed on the protected pages."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:243
-msgid ""
-"Hey Member! Thanks for checking this page out -- however, it’s restricted "
-"to logged members only. If you’d like to access it, please login to the "
-"website."
+#: admin/includes/bplock-general-settings.php:253
+msgid "Hey Member! Thanks for checking this page out -- however, it’s restricted to logged members only. If you’d like to access it, please login to the website."
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:290
-#: admin/templates/bplock-full-protection.php:133
+#: admin/includes/bplock-general-settings.php:300
+#: admin/templates/bplock-full-protection.php:171
 msgid "Reset whitelist to default values?"
 msgstr ""
 
-#: admin/includes/bplock-general-settings.php:298
-#: admin/templates/bplock-full-protection.php:141
-msgid ""
-"Clear all whitelisted URLs? This will lock ALL pages including homepage and "
-"login!"
-msgstr ""
-
-#: admin/templates/bplock-full-protection.php:34
-msgid "Full Site Protection"
-msgstr ""
-
-#: admin/templates/bplock-full-protection.php:35
-msgid ""
-"Lock your entire website and specify which pages remain public. Perfect for "
-"membership sites."
-msgstr ""
-
-#: admin/templates/bplock-full-protection.php:46
-msgid "Enable Full Site Lock"
-msgstr ""
-
-#: admin/templates/bplock-full-protection.php:48
-msgid ""
-"When enabled, visitors must login to access any page except those "
-"whitelisted below."
+#: admin/includes/bplock-general-settings.php:308
+#: admin/templates/bplock-full-protection.php:179
+msgid "Clear all whitelisted URLs? This will lock ALL pages including homepage and login!"
 msgstr ""
 
 #: admin/templates/bplock-full-protection.php:63
+msgid "Full Site Protection"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:64
+msgid "Lock your entire website and specify which pages remain public. Perfect for membership sites."
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:75
+msgid "Enable Full Site Lock"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:77
+msgid "When enabled, visitors must login to access any page except those whitelisted below."
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:92
 msgid "Public Pages (Whitelist)"
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:65
+#: admin/templates/bplock-full-protection.php:94
 msgid "These pages will remain accessible without login. One URL per line."
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:76
+#: admin/templates/bplock-full-protection.php:104
+msgid "Restore default whitelist URLs"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:105
 msgid "Reset Defaults"
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:79
-msgid "Clear"
+#: admin/templates/bplock-full-protection.php:107
+msgid "Remove all URLs (careful: locks everything!)"
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:82
+#: admin/templates/bplock-full-protection.php:110
+msgid "Add all WordPress pages (skips duplicates)"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:112
 msgid "Add All Pages"
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:93
+#: admin/templates/bplock-full-protection.php:114
+msgid "Remove duplicate URLs from the list"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:116
+msgid "Remove Duplicates"
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:121
+msgid "Tip: \"Add All Pages\" intelligently skips pages that are already in your whitelist."
+msgstr ""
+
+#: admin/templates/bplock-full-protection.php:131
 msgid "Protection Active"
 msgstr ""
 
-#: admin/templates/bplock-full-protection.php:96
+#: admin/templates/bplock-full-protection.php:134
 msgid "Protection Inactive"
 msgstr ""
 
@@ -375,102 +403,100 @@ msgstr ""
 msgid "Blogs (Sites)"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:74
-msgid ""
-"Protect specific components and pages while keeping the rest of your site "
-"public."
+#: admin/templates/bplock-partial-protection.php:98
+msgid "Protect specific components and pages while keeping the rest of your site public."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:88
+#. translators: %s: Plugin name (BuddyPress or BuddyBoss)
+#: admin/templates/bplock-partial-protection.php:113
+#, php-format
 msgid "%s Components"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:90
+#: admin/templates/bplock-partial-protection.php:115
 msgid "Check the components that should require login to access."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:116
+#: admin/templates/bplock-partial-protection.php:141
 msgid "Protected URLs"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:118
+#: admin/templates/bplock-partial-protection.php:143
 msgid "Enter URLs that should be protected. One URL per line, use * for wildcards."
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:133
+#: admin/templates/bplock-partial-protection.php:158
 msgid "Quick Tips:"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:136
+#: admin/templates/bplock-partial-protection.php:161
 msgid "Use # for comments"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:137
+#: admin/templates/bplock-partial-protection.php:162
 msgid "Use * for wildcards (/docs/*)"
 msgstr ""
 
-#: admin/templates/bplock-partial-protection.php:138
+#: admin/templates/bplock-partial-protection.php:163
 msgid "Full Protection overrides these settings"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:49
+#: admin/templates/bplock-protection-rules.php:77
 msgid "Protection Method"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:50
+#: admin/templates/bplock-protection-rules.php:78
 msgid "Choose how to handle visitors on protected pages."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:56
+#: admin/templates/bplock-protection-rules.php:84
 msgid "Show Login Form"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:61
+#: admin/templates/bplock-protection-rules.php:89
 msgid "Show Custom Content"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:66
+#: admin/templates/bplock-protection-rules.php:94
 msgid "Redirect to Another Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:75
+#: admin/templates/bplock-protection-rules.php:103
 msgid "Custom Content"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:76
+#: admin/templates/bplock-protection-rules.php:104
 msgid "Add custom HTML or shortcodes to display instead of the login form."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:87
+#: admin/templates/bplock-protection-rules.php:109
+#: admin/templates/bplock-protection-rules.php:168
+msgid "<strong>Members-Only Content</strong><br>This content is exclusively available to our registered members. Please sign in to your account or create one to unlock full access to our community features, resources, and discussions."
+msgstr ""
+
+#: admin/templates/bplock-protection-rules.php:118
 #: admin/templates/bplock-support.php:74
 msgid "Examples:"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:101
+#: admin/templates/bplock-protection-rules.php:132
 msgid "Redirect Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:102
+#: admin/templates/bplock-protection-rules.php:133
 msgid "Select page to redirect visitors."
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:106
+#: admin/templates/bplock-protection-rules.php:137
 msgid "Select Page"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:124
+#: admin/templates/bplock-protection-rules.php:155
 msgid "Restriction Message"
 msgstr ""
 
-#: admin/templates/bplock-protection-rules.php:125
+#: admin/templates/bplock-protection-rules.php:156
 msgid "This message appears above the login form to explain why login is required."
-msgstr ""
-
-#: admin/templates/bplock-protection-rules.php:134
-#: public/templates/bplock-locked-content-template.php:26
-msgid ""
-"Welcome! This content is exclusive to our members. Please login to access "
-"this page."
 msgstr ""
 
 #: admin/templates/bplock-support.php:20
@@ -487,9 +513,7 @@ msgid "Quick Start Guide:"
 msgstr ""
 
 #: admin/templates/bplock-support.php:32
-msgid ""
-"Choose Protection Type: Go to either Partial Protection (lock specific "
-"areas) or Full Protection (lock entire site)."
+msgid "Choose Protection Type: Go to either Partial Protection (lock specific areas) or Full Protection (lock entire site)."
 msgstr ""
 
 #: admin/templates/bplock-support.php:33
@@ -497,9 +521,7 @@ msgid "Configure What to Protect: Select components/pages or enable full site lo
 msgstr ""
 
 #: admin/templates/bplock-support.php:34
-msgid ""
-"Set Protection Rules: Choose what visitors see (login form, custom content, "
-"or redirect)."
+msgid "Set Protection Rules: Choose what visitors see (login form, custom content, or redirect)."
 msgstr ""
 
 #: admin/templates/bplock-support.php:35
@@ -928,15 +950,11 @@ msgid "Yes, the path to override is: theme or child-theme/bp-lock/template.php"
 msgstr ""
 
 #: admin/templates/bplock-support.php:279
-msgid ""
-"Will content related to locked components and pages be displayed in search "
-"results?"
+msgid "Will content related to locked components and pages be displayed in search results?"
 msgstr ""
 
 #: admin/templates/bplock-support.php:281
-msgid ""
-"No, content related to locked components or pages will not be displayed in "
-"search results."
+msgid "No, content related to locked components or pages will not be displayed in search results."
 msgstr ""
 
 #: admin/templates/bplock-support.php:288
@@ -945,10 +963,6 @@ msgstr ""
 
 #: admin/templates/bplock-support.php:290
 msgid "Please submit your details at "
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Wbcom Designs"
 msgstr ""
 
 #: admin/templates/bplock-support.php:290
@@ -964,9 +978,7 @@ msgid "here"
 msgstr ""
 
 #: admin/templates/bplock-welcome-page.php:21
-msgid ""
-"Create a private community by controlling access to your content. Protect "
-"specific pages or lock your entire site."
+msgid "Create a private community by controlling access to your content. Protect specific pages or lock your entire site."
 msgstr ""
 
 #: admin/templates/bplock-welcome-page.php:27
@@ -978,9 +990,7 @@ msgid "Documentation"
 msgstr ""
 
 #: admin/templates/bplock-welcome-page.php:32
-msgid ""
-"Step-by-step guides to configure and customize your private community "
-"settings."
+msgid "Step-by-step guides to configure and customize your private community settings."
 msgstr ""
 
 #: admin/templates/bplock-welcome-page.php:33
@@ -1080,10 +1090,7 @@ msgid "Advanced Username Manager"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:32
-msgid ""
-"Allow users to change their usernames directly from their profile settings. "
-"Enhance flexibility for members while keeping admin-level approval and "
-"control over username updates."
+msgid "Allow users to change their usernames directly from their profile settings. Enhance flexibility for members while keeping admin-level approval and control over username updates."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:34
@@ -1209,10 +1216,7 @@ msgid "BuddyLists"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:42
-msgid ""
-"Empower users to create personalized lists of friends, follow curated "
-"streams, and organize their connections for a better social experience "
-"within your community."
+msgid "Empower users to create personalized lists of friends, follow curated streams, and organize their connections for a better social experience within your community."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:51
@@ -1220,9 +1224,7 @@ msgid "BuddyPress Schedule Activity"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:52
-msgid ""
-"Plan posts and activities in advance with easy scheduling tools. Keep your "
-"community active even during off-hours and automate important updates."
+msgid "Plan posts and activities in advance with easy scheduling tools. Keep your community active even during off-hours and automate important updates."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:61
@@ -1230,10 +1232,7 @@ msgid "BuddyPress Anonymous Activity"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:62
-msgid ""
-"Enable members to share updates anonymously without revealing their "
-"identity, encouraging more honest, open, and candid conversations across "
-"your platform."
+msgid "Enable members to share updates anonymously without revealing their identity, encouraging more honest, open, and candid conversations across your platform."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:71
@@ -1241,9 +1240,7 @@ msgid "BuddyPress Edit Activity"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:72
-msgid ""
-"Let users edit their posted activities anytime. Help members fix mistakes "
-"or update their posts, keeping conversations fresh and accurate."
+msgid "Let users edit their posted activities anytime. Help members fix mistakes or update their posts, keeping conversations fresh and accurate."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:81
@@ -1251,10 +1248,7 @@ msgid "WP Stories"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:82
-msgid ""
-"Introduce Instagram-style stories where users can share photos and videos. "
-"Boost community engagement through visual storytelling and real-time "
-"content sharing."
+msgid "Introduce Instagram-style stories where users can share photos and videos. Boost community engagement through visual storytelling and real-time content sharing."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:91
@@ -1262,9 +1256,7 @@ msgid "BuddyPress Business Profile"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:92
-msgid ""
-"Allow businesses to set up profile pages, showcase their services, and "
-"directly connect with potential customers through your social network."
+msgid "Allow businesses to set up profile pages, showcase their services, and directly connect with potential customers through your social network."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:101
@@ -1272,9 +1264,7 @@ msgid "BuddyPress Moderation Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:102
-msgid ""
-"Allow members to flag inappropriate content and maintain a safe, "
-"respectful, and welcoming community environment."
+msgid "Allow members to flag inappropriate content and maintain a safe, respectful, and welcoming community environment."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:111
@@ -1282,9 +1272,7 @@ msgid "BuddyPress Resume Manager"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:112
-msgid ""
-"Let users upload and display professional resumes right on their profiles. "
-"Ideal for building career-focused communities."
+msgid "Let users upload and display professional resumes right on their profiles. Ideal for building career-focused communities."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:121
@@ -1292,9 +1280,7 @@ msgid "BuddyPress Polls"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:122
-msgid ""
-"Let members create polls and surveys directly inside activity streams to "
-"collect opinions, boost participation, and spark discussions easily."
+msgid "Let members create polls and surveys directly inside activity streams to collect opinions, boost participation, and spark discussions easily."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:131
@@ -1302,9 +1288,7 @@ msgid "BuddyPress Private Community Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:132
-msgid ""
-"Restrict access to BuddyPress areas. Protect member profiles and create a "
-"fully private, members-only experience."
+msgid "Restrict access to BuddyPress areas. Protect member profiles and create a fully private, members-only experience."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:141
@@ -1312,9 +1296,7 @@ msgid "BuddyPress Profile Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:142
-msgid ""
-"Add custom repeater fields and groups to member profiles. Collect richer "
-"information and enhance profile personalization."
+msgid "Add custom repeater fields and groups to member profiles. Collect richer information and enhance profile personalization."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:151
@@ -1322,9 +1304,7 @@ msgid "BuddyPress Check-ins Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:152
-msgid ""
-"Allow users to check in at places like restaurants or events. Encourage "
-"social interactions and real-world meetups through your platform."
+msgid "Allow users to check in at places like restaurants or events. Encourage social interactions and real-world meetups through your platform."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:161
@@ -1332,9 +1312,7 @@ msgid "BuddyPress Ideapush Integration"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:162
-msgid ""
-"Streamline idea management. Let members submit ideas, provide feedback, and "
-"spark innovation directly within their profiles."
+msgid "Streamline idea management. Let members submit ideas, provide feedback, and spark innovation directly within their profiles."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:171
@@ -1342,10 +1320,7 @@ msgid "BuddyPress Contact Me"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:172
-msgid ""
-"Add easy-to-use contact forms on member profiles. Enable seamless "
-"communication between visitors and users without sharing personal "
-"information."
+msgid "Add easy-to-use contact forms on member profiles. Enable seamless communication between visitors and users without sharing personal information."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:181
@@ -1353,9 +1328,7 @@ msgid "BuddyPress Member Blog Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:182
-msgid ""
-"Offer personal blogging spaces for members. Let users share articles, "
-"stories, and updates, turning your community into a vibrant content hub."
+msgid "Offer personal blogging spaces for members. Let users share articles, stories, and updates, turning your community into a vibrant content hub."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:191
@@ -1363,9 +1336,7 @@ msgid "BuddyVendor"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:192
-msgid ""
-"Combine e-commerce with social networking. Allow users to buy, sell, and "
-"interact on a community-driven multi-vendor marketplace."
+msgid "Combine e-commerce with social networking. Allow users to buy, sell, and interact on a community-driven multi-vendor marketplace."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:201
@@ -1373,9 +1344,7 @@ msgid "BuddyPress Statistics"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:202
-msgid ""
-"Get detailed community analytics. Monitor activities, understand engagement "
-"patterns, and make smarter decisions to grow your site."
+msgid "Get detailed community analytics. Monitor activities, understand engagement patterns, and make smarter decisions to grow your site."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:211
@@ -1383,9 +1352,7 @@ msgid "Who viewed my profile"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:212
-msgid ""
-"Give users visibility into who has visited their profile. Build curiosity, "
-"drive more profile views, and increase member engagement."
+msgid "Give users visibility into who has visited their profile. Build curiosity, drive more profile views, and increase member engagement."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:221
@@ -1393,9 +1360,7 @@ msgid "BuddyPress Friend & Follow Suggestion"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:222
-msgid ""
-"Provide personalized friend and follow suggestions based on profile data, "
-"boosting connections and community interactions."
+msgid "Provide personalized friend and follow suggestions based on profile data, boosting connections and community interactions."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:231
@@ -1403,9 +1368,7 @@ msgid "BuddyPress Giphy"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:232
-msgid ""
-"Enable GIF sharing in activities, comments, and private messages. Make "
-"conversations more fun, expressive, and visually engaging."
+msgid "Enable GIF sharing in activities, comments, and private messages. Make conversations more fun, expressive, and visually engaging."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:241
@@ -1413,9 +1376,7 @@ msgid "Shortcodes for BuddyPress Pro"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:242
-msgid ""
-"Add BuddyPress components anywhere on your site with shortcodes and "
-"Elementor widgets. Enjoy full design freedom and flexibility."
+msgid "Add BuddyPress components anywhere on your site with shortcodes and Elementor widgets. Enjoy full design freedom and flexibility."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:251
@@ -1423,9 +1384,7 @@ msgid "BuddyPress Sticky Post"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:252
-msgid ""
-"Highlight important updates by pinning posts to the top of activity "
-"streams. Ensure key messages are always seen by members."
+msgid "Highlight important updates by pinning posts to the top of activity streams. Ensure key messages are always seen by members."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:261
@@ -1433,9 +1392,7 @@ msgid "BuddyPress Quotes"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:262
-msgid ""
-"Let users decorate their posts with vibrant backgrounds and images, making "
-"activity updates more expressive and attention-grabbing."
+msgid "Let users decorate their posts with vibrant backgrounds and images, making activity updates more expressive and attention-grabbing."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:271
@@ -1443,9 +1400,7 @@ msgid "BuddyPress Auto Friends"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:272
-msgid ""
-"Automatically add specific users as friends to new members, helping them "
-"build their network and feel connected from day one."
+msgid "Automatically add specific users as friends to new members, helping them build their network and feel connected from day one."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:281
@@ -1453,9 +1408,7 @@ msgid "BuddyPress Newsfeed"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:282
-msgid ""
-"Organize activity updates into a familiar Facebook-style newsfeed, helping "
-"members find new content quickly and engage more."
+msgid "Organize activity updates into a familiar Facebook-style newsfeed, helping members find new content quickly and engage more."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:291
@@ -1463,9 +1416,7 @@ msgid "BuddyPress Status"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:292
-msgid ""
-"Allow members to post quick status updates and react to activities, making "
-"your community more dynamic and lively."
+msgid "Allow members to post quick status updates and react to activities, making your community more dynamic and lively."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:301
@@ -1473,9 +1424,7 @@ msgid "BuddyPress Hashtags"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:302
-msgid ""
-"Boost discoverability and organize discussions by adding hashtag "
-"functionality across activities, posts, and comments."
+msgid "Boost discoverability and organize discussions by adding hashtag functionality across activities, posts, and comments."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:311
@@ -1483,9 +1432,7 @@ msgid "BuddyPress Profanity Filter"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:312
-msgid ""
-"Block unwanted words and keep your community safe, family-friendly, and "
-"free from offensive language."
+msgid "Block unwanted words and keep your community safe, family-friendly, and free from offensive language."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:326
@@ -1497,9 +1444,7 @@ msgid "LMS Notes"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:333
-msgid ""
-"LMS Notes will extend the LMS functionality to create Notes for courses, "
-"lessons and topics."
+msgid "LMS Notes will extend the LMS functionality to create Notes for courses, lessons and topics."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:342
@@ -1507,9 +1452,7 @@ msgid "Learndash wpForo"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:343
-msgid ""
-"The LearnDash wpForo integration allows you to create dedicated discussion "
-"channels for your learners and link your courses to multiple forums."
+msgid "The LearnDash wpForo integration allows you to create dedicated discussion channels for your learners and link your courses to multiple forums."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:352
@@ -1517,10 +1460,7 @@ msgid "LearnDash Dashboard"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:353
-msgid ""
-"The LearnDash Dashboard provides admins, instructors, group leaders, and "
-"students with personalized dashboards, allowing them to easily manage their "
-"courses, lessons, and communication."
+msgid "The LearnDash Dashboard provides admins, instructors, group leaders, and students with personalized dashboards, allowing them to easily manage their courses, lessons, and communication."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:367
@@ -1532,9 +1472,7 @@ msgid "Reign Theme"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:373
-msgid ""
-"Create your social network website for the company, school, sports team, or "
-"any niche community using a highly customizable WordPress, Community theme."
+msgid "Create your social network website for the company, school, sports team, or any niche community using a highly customizable WordPress, Community theme."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:382
@@ -1542,10 +1480,7 @@ msgid "BuddyX Pro Theme"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:383
-msgid ""
-"Build a flexible, code-free online community website with full control. "
-"Enjoy unique layouts, clean code, and easy customization for "
-"BuddyPress/BossBoss Platform."
+msgid "Build a flexible, code-free online community website with full control. Enjoy unique layouts, clean code, and easy customization for BuddyPress/BossBoss Platform."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:392
@@ -1553,10 +1488,7 @@ msgid "BuddyX Theme"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:393
-msgid ""
-"BuddyX is a free, fast, and responsive WordPress theme for creating social "
-"network sites like Facebook. Ideal for BuddyPress and BuddyBoss "
-"communities, memberships, eLearning, and marketplaces."
+msgid "BuddyX is a free, fast, and responsive WordPress theme for creating social network sites like Facebook. Ideal for BuddyPress and BuddyBoss communities, memberships, eLearning, and marketplaces."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:402
@@ -1564,9 +1496,7 @@ msgid "KnowX Theme"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:403
-msgid ""
-"A Free WordPress Knowledge base Theme. KnowX helps you set up a Knowledge "
-"Base in WordPress in less time than it takes to brew a coffee."
+msgid "A Free WordPress Knowledge base Theme. KnowX helps you set up a Knowledge Base in WordPress in less time than it takes to brew a coffee."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:416
@@ -1578,10 +1508,7 @@ msgid "Wbcom Essential"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:423
-msgid ""
-"Get dozens of stylish widgets packed inside Wbcom Essential. Enhance your "
-"BuddyPress site's design with advanced customizations without needing any "
-"technical skills."
+msgid "Get dozens of stylish widgets packed inside Wbcom Essential. Enhance your BuddyPress site's design with advanced customizations without needing any technical skills."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:432
@@ -1589,10 +1516,7 @@ msgid "BuddyPress Member Type"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:433
-msgid ""
-"Effortlessly create and manage multiple member types. Personalize user "
-"experiences and organize your community more effectively based on user "
-"profiles."
+msgid "Effortlessly create and manage multiple member types. Personalize user experiences and organize your community more effectively based on user profiles."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:442
@@ -1600,9 +1524,7 @@ msgid "BuddyPress Advertisement Placements"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:443
-msgid ""
-"Add advertisement placements across your BuddyPress community. Increase "
-"engagement and generate extra revenue with seamless ad integration."
+msgid "Add advertisement placements across your BuddyPress community. Increase engagement and generate extra revenue with seamless ad integration."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:452
@@ -1610,9 +1532,7 @@ msgid "reCaptcha for BuddyPress"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:453
-msgid ""
-"Secure your BuddyPress, WordPress, and WooCommerce sites by adding powerful "
-"Google reCaptcha protection against bots and spam activities."
+msgid "Secure your BuddyPress, WordPress, and WooCommerce sites by adding powerful Google reCaptcha protection against bots and spam activities."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:462
@@ -1620,9 +1540,7 @@ msgid "BuddyPress Member Blog"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:463
-msgid ""
-"Allow community members to create and manage their blog posts directly from "
-"their BuddyPress profiles, boosting engagement and user-generated content."
+msgid "Allow community members to create and manage their blog posts directly from their BuddyPress profiles, boosting engagement and user-generated content."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:472
@@ -1630,9 +1548,7 @@ msgid "BuddyPress WooCommerce Integration"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:473
-msgid ""
-"Easily integrate WooCommerce with BuddyPress. Showcase WooCommerce "
-"activities inside profiles and create a seamless social shopping experience."
+msgid "Easily integrate WooCommerce with BuddyPress. Showcase WooCommerce activities inside profiles and create a seamless social shopping experience."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:482
@@ -1640,9 +1556,7 @@ msgid "BuddyPress Activity Link Preview"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:483
-msgid ""
-"Automatically generate rich link previews inside the activity feed, "
-"displaying title, description, and image to make posts more engaging."
+msgid "Automatically generate rich link previews inside the activity feed, displaying title, description, and image to make posts more engaging."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:492
@@ -1650,9 +1564,7 @@ msgid "BuddyPress Birthday Widget"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:493
-msgid ""
-"Celebrate community members' birthdays by displaying upcoming birthdays in "
-"a sidebar widget, fostering deeper social interactions."
+msgid "Celebrate community members' birthdays by displaying upcoming birthdays in a sidebar widget, fostering deeper social interactions."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:502
@@ -1660,9 +1572,7 @@ msgid "BuddyPress Redirect"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:503
-msgid ""
-"Redirect users to custom pages after login or logout, based on their user "
-"roles, creating a more personalized navigation experience."
+msgid "Redirect users to custom pages after login or logout, based on their user roles, creating a more personalized navigation experience."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:512
@@ -1670,9 +1580,7 @@ msgid "BuddyPress Activity Bump"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:513
-msgid ""
-"Move the most recent interactions to the top of the activity feed "
-"automatically, keeping your BuddyPress newsfeed lively and active."
+msgid "Move the most recent interactions to the top of the activity feed automatically, keeping your BuddyPress newsfeed lively and active."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:522
@@ -1680,9 +1588,7 @@ msgid "BuddyPress Lock – Private Community"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:523
-msgid ""
-"Lock down selected BuddyPress components to create a private, members-only "
-"community and protect your site's content from the public."
+msgid "Lock down selected BuddyPress components to create a private, members-only community and protect your site's content from the public."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:532
@@ -1690,9 +1596,7 @@ msgid "Shortcodes for BuddyPress"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:533
-msgid ""
-"Use simple shortcodes to embed BuddyPress components like activity streams, "
-"member lists, or groups on any page or post."
+msgid "Use simple shortcodes to embed BuddyPress components like activity streams, member lists, or groups on any page or post."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:542
@@ -1700,9 +1604,7 @@ msgid "BuddyPress User Todo List"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:543
-msgid ""
-"Allow users to create, organize, and manage personal to-do lists with "
-"categories directly from their BuddyPress profiles."
+msgid "Allow users to create, organize, and manage personal to-do lists with categories directly from their BuddyPress profiles."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:552
@@ -1710,9 +1612,7 @@ msgid "BuddyPress Job Manager"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:553
-msgid ""
-"Create dedicated job tabs for employers and candidates inside their "
-"BuddyPress profiles, enhancing your site's job board functionality."
+msgid "Create dedicated job tabs for employers and candidates inside their BuddyPress profiles, enhancing your site's job board functionality."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:562
@@ -1720,9 +1620,7 @@ msgid "BuddyPress Group Reviews"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:563
-msgid ""
-"Enable members to rate and review BuddyPress groups based on multiple "
-"criteria, improving group quality and encouraging community feedback."
+msgid "Enable members to rate and review BuddyPress groups based on multiple criteria, improving group quality and encouraging community feedback."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:572
@@ -1730,9 +1628,7 @@ msgid "BuddyPress Member Reviews"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:573
-msgid ""
-"Allow users to rate and review other member profiles based on customizable "
-"criteria, helping build trust and credibility within your community."
+msgid "Allow users to rate and review other member profiles based on customizable criteria, helping build trust and credibility within your community."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:582
@@ -1740,9 +1636,7 @@ msgid "BuddyPress Check-ins"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:583
-msgid ""
-"Allow community members to post activity updates along with their current "
-"location, encouraging real-world interactions and meetups."
+msgid "Allow community members to post activity updates along with their current location, encouraging real-world interactions and meetups."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:592
@@ -1750,9 +1644,7 @@ msgid "BuddyPress Activity Filter"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:593
-msgid ""
-"Display customized activity feeds by applying filters to show specific "
-"content types based on your community's needs."
+msgid "Display customized activity feeds by applying filters to show specific content types based on your community's needs."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:602
@@ -1760,9 +1652,7 @@ msgid "BuddyPress Favorite Notification"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:603
-msgid ""
-"Send real-time notifications to members when someone favorites their "
-"content, boosting engagement and interaction across your community."
+msgid "Send real-time notifications to members when someone favorites their content, boosting engagement and interaction across your community."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:612
@@ -1770,9 +1660,7 @@ msgid "BuddyPress Activity Social Share"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-plugins-page.php:613
-msgid ""
-"Allow users to share their BuddyPress activity updates easily to external "
-"social media platforms, extending their reach. "
+msgid "Allow users to share their BuddyPress activity updates easily to external social media platforms, extending their reach. "
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:20
@@ -1780,10 +1668,7 @@ msgid "How can we help you?"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:21
-msgid ""
-"Our team is here to help you out at anytime. If you have any idea about how "
-"we could improve. You can share access to your site on our helpdesk if it "
-"can help getting faster."
+msgid "Our team is here to help you out at anytime. If you have any idea about how we could improve. You can share access to your site on our helpdesk if it can help getting faster."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:30
@@ -1791,10 +1676,7 @@ msgid "Tickets Support"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:31
-msgid ""
-"Open a ticket on our helpdesk, we don't guarantee a fast response but "
-"within a week. Except if you've purchased one of our product we'll reply "
-"within 24 hours."
+msgid "Open a ticket on our helpdesk, we don't guarantee a fast response but within a week. Except if you've purchased one of our product we'll reply within 24 hours."
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:34
@@ -1807,10 +1689,7 @@ msgid "Contact Us"
 msgstr ""
 
 #: admin/wbcom/templates/wbcom-support-page.php:48
-msgid ""
-"Create a new thread on our plugin page, participation is open to anyone "
-"from all around the world. We'll be there to help as well but can't "
-"guarantee any delay."
+msgid "Create a new thread on our plugin page, participation is open to anyone from all around the world. We'll be there to help as well but can't guarantee any delay."
 msgstr ""
 
 #: admin/wbcom/wbcom-admin-settings.php:167
@@ -1826,7 +1705,8 @@ msgstr ""
 msgid "Our Plugins"
 msgstr ""
 
-#: admin/wbcom/wbcom-admin-settings.php:297 bp-lock.php:134
+#: admin/wbcom/wbcom-admin-settings.php:297
+#: bp-lock.php:134
 msgid "Settings"
 msgstr ""
 
@@ -1846,121 +1726,131 @@ msgstr ""
 msgid "BuddyPress"
 msgstr ""
 
-#: bp-lock.php:162
 #. translators: %1$s: BuddyPress Lock, %2$s: BuddyPress
+#: bp-lock.php:162
+#, php-format
 msgid "%1$s is ineffective now as it requires %2$s to be installed and active."
 msgstr ""
 
-#: public/class-bp-lock-public.php:661
+#: public/class-bp-lock-public.php:736
 #: public/templates/bplock-login-form.php:38
 msgid "Login"
 msgstr ""
 
-#: public/class-bp-lock-public.php:664
+#: public/class-bp-lock-public.php:739
 #: public/templates/bplock-login-form.php:44
 #: public/templates/bplock-login-form.php:46
 #: public/templates/bplock-register-form.php:41
 msgid "Register"
 msgstr ""
 
-#: public/class-bp-lock-public.php:760
+#: public/class-bp-lock-public.php:835
 msgid "Please enter your username or email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:769
+#: public/class-bp-lock-public.php:844
 msgid "Please enter your password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:783
+#: public/class-bp-lock-public.php:858
 msgid "Too many login attempts. Please try again after 15 minutes."
 msgstr ""
 
-#: public/class-bp-lock-public.php:806
+#: public/class-bp-lock-public.php:881
 msgid "Invalid username. Please check your username and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:809
+#: public/class-bp-lock-public.php:884
 msgid "Invalid email address. Please check your email and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:814
+#. translators: %d: number of remaining attempts
+#: public/class-bp-lock-public.php:890
+#, php-format
 msgid "Incorrect password. You have %d attempt(s) remaining."
 msgstr ""
 
-#: public/class-bp-lock-public.php:819
+#: public/class-bp-lock-public.php:895
 msgid "Authentication failed. Please contact the site administrator."
 msgstr ""
 
-#: public/class-bp-lock-public.php:825
+#: public/class-bp-lock-public.php:901
 msgid "Login failed. Please check your credentials and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:833
+#: public/class-bp-lock-public.php:909
 msgid "Login successful! Redirecting you now..."
 msgstr ""
 
-#: public/class-bp-lock-public.php:863
+#: public/class-bp-lock-public.php:939
 msgid "Please enter a username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:872
+#: public/class-bp-lock-public.php:948
 msgid "Please enter your email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:881
+#: public/class-bp-lock-public.php:957
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:890
+#: public/class-bp-lock-public.php:966
 msgid "Please enter a password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:900
+#: public/class-bp-lock-public.php:976
 msgid "Password must be at least 6 characters long."
 msgstr ""
 
-#: public/class-bp-lock-public.php:910
+#: public/class-bp-lock-public.php:986
 msgid "This username is already taken. Please choose another one."
 msgstr ""
 
-#: public/class-bp-lock-public.php:913
-msgid ""
-"An account with this email address already exists. Please use a different "
-"email or login."
+#: public/class-bp-lock-public.php:989
+msgid "An account with this email address already exists. Please use a different email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:923
+#: public/class-bp-lock-public.php:999
 msgid "This username already exists. Please choose a different username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:926
+#: public/class-bp-lock-public.php:1002
 msgid "This email is already registered. Please use a different email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:929
+#: public/class-bp-lock-public.php:1005
 msgid "Username cannot be empty."
 msgstr ""
 
-#: public/class-bp-lock-public.php:932
-msgid ""
-"Invalid username. Please use only letters, numbers, spaces, underscores, "
-"hyphens, and dots."
+#: public/class-bp-lock-public.php:1008
+msgid "Invalid username. Please use only letters, numbers, spaces, underscores, hyphens, and dots."
 msgstr ""
 
-#: public/class-bp-lock-public.php:937
+#: public/class-bp-lock-public.php:1013
 msgid "Registration failed. Please try again or contact support."
 msgstr ""
 
-#: public/class-bp-lock-public.php:953
+#: public/class-bp-lock-public.php:1029
 msgid "Registration successful! Please login with your credentials."
 msgstr ""
 
-#: public/class-bp-lock-public.php:956
+#: public/class-bp-lock-public.php:1032
 msgid "Registration successful! Logging you in..."
 msgstr ""
 
 #: public/templates/bplock-locked-content-template.php:19
 msgid "Members Only"
+msgstr ""
+
+#. translators: 1: site name, 2: page title
+#: public/templates/bplock-locked-content-template.php:32
+#, php-format
+msgid "<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. %2$s Please <a href=\"%3$s\">sign in</a> to your account or <a href=\"%4$s\">create one</a> to unlock full access to our community features, resources, and discussions."
+msgstr ""
+
+#: public/templates/bplock-locked-content-template.php:34
+#, php-format
+msgid "You're trying to access: <em>%s</em>."
 msgstr ""
 
 #: public/templates/bplock-login-form.php:25
@@ -2009,17 +1899,59 @@ msgstr ""
 msgid "Login here"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Wbcom Designs - Private Community for BuddyPress"
+#: admin/js/bp-lock-admin-ajax.js:23
+msgid "Saving..."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "http://www.wbcomdesigns.com"
+#: admin/js/bp-lock-admin-ajax.js:46
+msgid "Settings saved successfully!"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"BuddyPress Private Community allows the site owner to lock the different "
-"BuddyPress components on the site for non-logged-in users. It also gives "
-"options to lockdown pages."
+#: admin/js/bp-lock-admin-ajax.js:49
+msgid "Saved!"
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:55
+msgid "Error saving settings. Please try again."
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:63
+msgid "Connection error. Please check your network and try again."
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:81
+msgid "Dismiss this notice."
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:117
+msgid "• Unsaved changes"
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:134
+msgid "You have unsaved changes. Are you sure you want to leave?"
+msgstr ""
+
+#: admin/js/bp-lock-admin-ajax.js:143
+msgid "You have unsaved changes. Do you want to leave without saving?"
+msgstr ""
+
+#: public/js/bp-lock-public.js:40
+#: public/js/bp-lock-public.js:83
+msgid "Recaptcha is required."
+msgstr ""
+
+#: public/js/bp-lock-public.js:47
+msgid "Logging in..."
+msgstr ""
+
+#: public/js/bp-lock-public.js:88
+msgid "Either of the detail is empty!"
+msgstr ""
+
+#: public/js/bp-lock-public.js:92
+msgid "Invalid Email!"
+msgstr ""
+
+#: public/js/bp-lock-public.js:94
+msgid "Registering..."
 msgstr ""
