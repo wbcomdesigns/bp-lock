@@ -353,6 +353,16 @@ class Bp_Lock_Admin
 		// Merge with existing settings
 		$sanitized = $existing;
 
+		// List of checkbox fields that should be removed when not present
+		$checkbox_fields = array('bplock-complete-site', 'bplock-bp-components', 'bplock-pages', 'bplock-custom-post-types');
+
+		// Remove checkbox values if they're not in the input (unchecked)
+		foreach ($checkbox_fields as $checkbox_field) {
+			if (!isset($input[$checkbox_field]) && isset($sanitized[$checkbox_field])) {
+				unset($sanitized[$checkbox_field]);
+			}
+		}
+
 		// Sanitize each field based on its type
 		foreach ($input as $key => $value) {
 			switch ($key) {
@@ -369,7 +379,7 @@ class Bp_Lock_Admin
 
 				case 'locked_content':
 				case 'custom_form_content':
-					// Rich text fields - preserve HTML formatting
+					// Rich text fields - preserve HTML formatting and line breaks
 					$sanitized[$key] = wp_kses_post($value);
 					break;
 
@@ -382,8 +392,12 @@ class Bp_Lock_Admin
 				case 'bplock-bp-components':
 				case 'bplock-pages':
 				case 'bplock-custom-post-types':
-					// Checkbox values
-					$sanitized[$key] = ($value === 'on') ? 'on' : '';
+					// Checkbox values - only save if 'on'
+					if ($value === 'on') {
+						$sanitized[$key] = 'on';
+					} else {
+						unset($sanitized[$key]);
+					}
 					break;
 
 				case 'lr-form':
@@ -479,11 +493,19 @@ class Bp_Lock_Admin
 					if ($field === 'bp-components') {
 						$merged_settings[$field] = array_map('sanitize_text_field', (array) $new_settings[$field]);
 					} elseif ($field === 'locked-urls' || $field === 'bplock-whitelist-urls') {
+						// Preserve line breaks in textarea fields
 						$merged_settings[$field] = sanitize_textarea_field($new_settings[$field]);
 					} elseif ($field === 'locked_content' || $field === 'custom_form_content') {
+						// Preserve HTML and line breaks in rich text fields
 						$merged_settings[$field] = wp_kses_post($new_settings[$field]);
 					} elseif ($field === 'bplock-complete-site') {
-						$merged_settings[$field] = sanitize_text_field($new_settings[$field]);
+						// Only save if value is 'on'
+						if ($new_settings[$field] === 'on') {
+							$merged_settings[$field] = 'on';
+						} else {
+							// Remove from settings if not 'on'
+							unset($merged_settings[$field]);
+						}
 					} elseif ($field === 'logout_redirect_page') {
 						$merged_settings[$field] = intval($new_settings[$field]);
 					} elseif ($field === 'lr-form') {
@@ -494,8 +516,10 @@ class Bp_Lock_Admin
 				} else {
 					// Field not in form (unchecked checkbox or empty field)
 					if ($field === 'bp-components') {
+						// Clear the array when no components are selected
 						$merged_settings[$field] = array();
 					} elseif ($field === 'bplock-complete-site') {
+						// Remove from settings when checkbox is unchecked
 						unset($merged_settings[$field]);
 					}
 				}

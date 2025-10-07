@@ -405,8 +405,21 @@ class Bp_Lock_Public
 					$url_clean = trim($url, '/');
 					$current_clean = trim($current_url, '/');
 
-					// Exact match or current URL starts with the pattern
-					if ($current_clean === $url_clean || strpos($current_clean, $url_clean) === 0) {
+					// Exact match
+					if ($current_clean === $url_clean) {
+						$protected = true;
+						break;
+					}
+
+					// Check if current URL starts with the pattern followed by a URL boundary
+					// This ensures /page matches /page/subpage but not /page-2
+					if (strpos($current_clean, $url_clean . '/') === 0) {
+						$protected = true;
+						break;
+					}
+
+					// Also check for query strings or fragments
+					if (strpos($current_clean, $url_clean . '?') === 0 || strpos($current_clean, $url_clean . '#') === 0) {
 						$protected = true;
 						break;
 					}
