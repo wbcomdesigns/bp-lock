@@ -163,9 +163,11 @@ class Bp_Lock_Public
 				// Handle wildcards (e.g., /docs/* to match all docs pages)
 				$has_wildcard = strpos($url, '*') !== false;
 				if ($has_wildcard) {
-					// Convert wildcard to regex pattern
-					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
-					if (preg_match('/' . $pattern . '/', $current_url)) {
+					// Convert wildcard to regex pattern (fix: replace * before preg_quote to avoid escaping)
+					$pattern = str_replace('*', '___WILDCARD___', $url);
+					$pattern = preg_quote($pattern, '/');
+					$pattern = str_replace('___WILDCARD___', '.*', $pattern);
+					if (preg_match('/^' . $pattern . '$/i', $current_url)) {
 						return true;
 					}
 					continue;
