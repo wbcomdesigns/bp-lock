@@ -23,7 +23,20 @@ $custom_form_content = isset($general_settings['custom_form_content']) ? $genera
 $locked_content    = isset($general_settings['locked_content']) ? $general_settings['locked_content'] : '';
 
 if (empty($locked_content)) {
-	$locked_content = apply_filters('bplock_default_locked_message', esc_html__('Welcome! This content is exclusive to our members. Please login to access this page.', 'bp-lock'));
+	$site_name = get_bloginfo('name');
+	$page_title = $post ? get_the_title($post->ID) : '';
+
+	// Create a more engaging default message with dynamic content
+	$default_message = sprintf(
+		/* translators: 1: site name, 2: page title */
+		__('<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. %2$s Please <a href="%3$s">sign in</a> to your account or <a href="%4$s">create one</a> to unlock full access to our community features, resources, and discussions.', 'bp-lock'),
+		esc_html($site_name),
+		$page_title ? sprintf(__('You\'re trying to access: <em>%s</em>.', 'bp-lock'), esc_html($page_title)) : '',
+		wp_login_url(get_permalink()),
+		wp_registration_url()
+	);
+
+	$locked_content = apply_filters('bplock_default_locked_message', $default_message);
 }
 ?>
 

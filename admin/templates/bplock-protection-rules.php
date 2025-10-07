@@ -105,6 +105,9 @@ foreach ($pages as $page) {
 								</div>
 								<div class="wbcom-settings-member-retraction">
 									<?php
+									if (empty($custom_form_content)) {
+										$custom_form_content = __('<strong>Members-Only Content</strong><br>This content is exclusively available to our registered members. Please sign in to your account or create one to unlock full access to our community features, resources, and discussions.', 'bp-lock');
+									}
 									$custom_options = array(
 										'textarea_rows' => 8,
 										'textarea_name' => 'bplock_general_settings[custom_form_content]',
@@ -162,7 +165,7 @@ foreach ($pages as $page) {
 										'quicktags' => true,
 									);
 									if (empty($locked_content)) {
-										$locked_content = apply_filters('bploc_default_locked_message', esc_html__('Welcome! This content is exclusive to our members. Please login to access this page.', 'bp-lock'));
+										$locked_content = apply_filters('bploc_default_locked_message', __('<strong>Members-Only Content</strong><br>This content is exclusively available to our registered members. Please sign in to your account or create one to unlock full access to our community features, resources, and discussions.', 'bp-lock'));
 									}
 									wp_editor($locked_content, 'bplock-locked-content', $options);
 									?>

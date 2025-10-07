@@ -363,7 +363,10 @@ class Bp_Lock_Public
 		// Check new URL-based protection first
 		$protected = false;
 		$current_url = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-		
+
+		// Get current URL as full URL for better comparison
+		$current_full_url = home_url($current_url);
+
 		/**
 		 * Filter whether the current page should be protected.
 		 *
@@ -373,10 +376,10 @@ class Bp_Lock_Public
 		 * @param array $general_settings Plugin settings.
 		 */
 		$protected = apply_filters('bplock_is_page_protected', $protected, $current_url, $general_settings);
-		
+
 		if (!$protected && isset($general_settings['locked-urls']) && !empty($general_settings['locked-urls'])) {
 			$locked_urls = explode("\n", $general_settings['locked-urls']);
-			
+
 			/**
 			 * Filter the list of locked URLs.
 			 *
@@ -385,7 +388,7 @@ class Bp_Lock_Public
 			 * @param string $current_url Current request URI.
 			 */
 			$locked_urls = apply_filters('bplock_locked_urls', $locked_urls, $current_url);
-			
+
 			foreach ($locked_urls as $url) {
 				$url = trim($url);
 				// Skip comments and empty lines
@@ -393,16 +396,35 @@ class Bp_Lock_Public
 					continue;
 				}
 
+				// Normalize URLs: if locked URL is full URL, extract path; otherwise use as-is
+				$url_path = $url;
+				if (strpos($url, 'http://') === 0 || strpos($url, 'https://') === 0) {
+					// Extract path from full URL
+					$parsed = parse_url($url);
+					$url_path = isset($parsed['path']) ? $parsed['path'] : '/';
+					// Add query string if present
+					if (isset($parsed['query'])) {
+						$url_path .= '?' . $parsed['query'];
+					}
+					// Add fragment if present
+					if (isset($parsed['fragment'])) {
+						$url_path .= '#' . $parsed['fragment'];
+					}
+				}
+
 				// Check for wildcard patterns
-				if (strpos($url, '*') !== false) {
-					$pattern = str_replace('*', '.*', preg_quote($url, '/'));
+				if (strpos($url_path, '*') !== false) {
+					// Replace * with placeholder, quote, then replace placeholder with .*
+				$pattern = str_replace('*', '___WILDCARD___', $url_path);
+				$pattern = preg_quote($pattern, '/');
+				$pattern = str_replace('___WILDCARD___', '.*', $pattern);
 					if (preg_match('/^' . $pattern . '$/i', $current_url)) {
 						$protected = true;
 						break;
 					}
 				} else {
 					// Check if current URL matches the pattern (with or without trailing slash)
-					$url_clean = trim($url, '/');
+					$url_clean = trim($url_path, '/');
 					$current_clean = trim($current_url, '/');
 
 					// Exact match
