@@ -136,7 +136,6 @@ a#bplock-unselect-all:hover {
 
 /* WordPress Editor - Override wbcom styles to use WP defaults */
 .wbcom-settings-section-options .wp-editor-wrap {
-    max-width: 900px;
     margin: 0;
 }
 
@@ -172,6 +171,17 @@ a#bplock-unselect-all:hover {
 
 .wbcom-settings-section-options .wp-editor-container textarea::-webkit-scrollbar-thumb:hover {
     background: #a8a8a8;
+}
+
+/* Save setting button */
+.wbcom-admin-settings-page .wbcom-tab-content .button.button-success:not(.button-welcome-support)[disabled] {
+    color: #4F8A10 !important;
+    background-color: #DFF2BF !important;
+    line-height: 55px;
+    padding: 0 45px;
+    border: 0;
+    box-shadow: 0 10px 25px rgba(32, 53, 85, .35);
+    border-radius: var(--border-radius-large);
 }
 
 /* TinyMCE editor iframe */
