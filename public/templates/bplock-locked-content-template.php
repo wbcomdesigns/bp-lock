@@ -49,20 +49,22 @@ if (empty($locked_content)) {
 				</header><!-- .entry-header -->
 				<div class="entry-content">
 					<div class="bplock-login-form-container-wrapper">
-					<?php
-					do_action('bplock_before_login_form');
-					?>
-					<div class="bplock-content"></div>
-					<p class="bplock-locked-message"><?php echo wp_kses_post($locked_content); ?></p>
-					<?php
-					if ('plugin_form' === $lr_form) {
-						echo do_shortcode('[bplock_login_form]');
-					} elseif ('custom_form' === $lr_form) {
-						echo do_shortcode($custom_form_content);
-					}
-					do_action('bplock_after_login_form');
-					?>
-					</div>
+						<?php do_action('bplock_before_login_form'); ?>
+
+						<div class="bplock-content">
+							<div class="bplock-locked-message"><?php echo wp_kses_post($locked_content); ?></div>
+
+							<?php
+							if ('plugin_form' === $lr_form) {
+								echo do_shortcode('[bplock_login_form]');
+							} elseif ('custom_form' === $lr_form) {
+								echo do_shortcode($custom_form_content);
+							}
+							?>
+						</div><!-- .bplock-content -->
+
+						<?php do_action('bplock_after_login_form'); ?>
+					</div><!-- .bplock-login-form-container-wrapper -->
 				</div><!-- .entry-content -->
 			</article><!-- #post-## -->
 		</main><!-- .site-main -->
