@@ -19,23 +19,7 @@ h1.entry-title.blpro-locked-title {
     padding: 0 15px !important;
 }
 
-.bplock-locked-message {
-    background: #fff;
-    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
-    margin: 10px 0;
-    padding: 15px !important;
-    position: relative;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    text-align: center;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    line-height: 1.6;
-}
-
+.bplock-locked-message,
 .bplock-custom-content {
     background: #fff;
     box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
@@ -54,153 +38,54 @@ h1.entry-title.blpro-locked-title {
 }
 
 .bplock-login-form-container {
-    margin: 0;
-    padding: 30px 0;
-}
-
-.bplock-login-form-container-inner {
-    background: #fff;
-    padding: 40px 30px;
-    margin: 0 auto;
-    border-radius: 15px;
-}
-
-.bplock-formgroup {
-    margin-bottom: 15px;
-}
-
-.bplock-formgroup label {
-    margin-bottom: 8px;
-    display: block;
-}
-
-.bplock-login-form-container input[id],
-.bplock-login-form-container button {
-    background: #fff;
-    position: relative;
-    vertical-align: top;
-    border: 1px solid #d1d4d6 !important;
-    display: inline-block;
-    color: #34495e;
-    outline: 0;
-    height: 50px;
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-}
-
-.bplock-btn-section {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    gap: 5px;
-    margin: 20px 0 5px;
-}
-
-a#bplock-register-btn {
-    margin: auto 0;
-}
-
-button#bplock-login-btn,
-a#bplock-register-btn {
-    color: #fff;
-    height: auto;
-    background: #157dfd;
-    font-size: 18px;
-    border: none !important;
-    width: 130px;
-    padding: 12px 10px;
-    border-radius: 10px !important;
-    margin-right: 10px;
-    display: block;
-    text-align: center;
-    border: none;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    cursor: pointer;
-}
-
-.bplock-btn-section a#bplock-register-btn {
-    background: #00c3a5;
-    border-color: #00c3a5;
-}
-
-.bplock-register-form-container {
-    margin: 40px 30px;
-}
-
-.bplock-register-form-container #bplock-user-login {
-    margin-left: 4px;
-}
-
-.bplock-login-form-container input:focus,
-.bplock-login-form-container button:focus {
-    border-color: #555 !important;
-}
-
-#bplock-login-btn,
-#bplock-register-btn {
-    font-size: 18px;
-    line-height: normal;
-    cursor: pointer;
-}
-
-.bplock-register-form-container input {
-    margin-bottom: 0 !important;
-}
-
-ul.bplock-login-shortcode-tabs {
-    margin: 0px !important;
-    padding: 0px;
-    list-style: none;
-}
-
-ul.bplock-login-shortcode-tabs li {
-    color: #222;
-    display: inline-block;
-    padding: 10px 25px;
-    cursor: pointer;
-    text-align: center;
-    border: 1px solid #eee;
-    background: #fff;
-    border-bottom: none;
-}
-
-.bplock-login-form-container p {
-    margin-bottom: 20px;
-}
-
-.bplock-login-form-container p:last-child {
-    margin-bottom: 0;
-}
-
-ul.bplock-login-shortcode-tabs li.current {
+    margin: 40px auto;
     background: #ffffff;
-    color: #157dfd;
-    box-shadow: 0px 2px 0 #157dfd;
-    border-radius: 0;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
-#bplock-login-tab i.fa.fa-sign-in {
-    font-family: FontAwesome !important;
+/* Tab navigation */
+.bplock-login-shortcode-tabs {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
 }
 
-.bplock-login-form-container .tab-content {
-    display: none;
-    background: #fff;
+.bplock-login-shortcode-tabs li {
+    flex: 1;
+    text-align: center;
     padding: 15px;
-    border: 1px solid #eee;
+    cursor: pointer;
+    font-weight: 500;
+    color: #666;
+    transition: background 0.3s, color 0.3s;
 }
 
-.bplock-login-form-container .tab-content.current {
-    display: inherit;
-    box-shadow: 0 0 50px #f3f3f3;
+.bplock-login-shortcode-tabs li.current {
+    background: #ffffff;
+    color: #333;
+    border-bottom: 2px solid #007BFF;
 }
 
+.bplock-login-shortcode-tabs li:hover {
+    background: #e9e9e9;
+}
+
+/* Tab content */
+.tab-content {
+    padding: 20px;
+    display: none;
+}
+
+.tab-content.current {
+    display: block;
+}
+
+/* Form messages */
 .isa_info,
 .isa_success,
 .isa_warning,
@@ -240,9 +125,144 @@ ul.bplock-login-shortcode-tabs li.current {
 .bplock-message {
     display: none;
     padding: 10px 15px;
-    border-radius: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 14px;
 }
 
-#bplock-login-error {
-    background: #fdefef;
+#bplock-login-success,
+#bplock-register-success {
+    background: #d4edda;
+    color: #155724;
+    display: none;
+}
+
+#bplock-login-error,
+#bplock-register-error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+#bplock-login-details-empty,
+#bplock-register-details-empty {
+    background: #fff3cd;
+    color: #856404;
+    display: none;
+}
+
+/* Form groups */
+.bplock-formgroup {
+    margin-bottom: 20px;
+}
+
+.bplock-formgroup label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.bplock-formgroup input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.bplock-login-form-container input[id],
+.bplock-login-form-container button {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #d1d4d6;
+    border-radius: 6px;
+    transition: border-color .3s,box-shadow .3s;
+}
+
+.bplock-formgroup input:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    outline: none;
+}
+
+/* Buttons */
+.bplock-btn-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bplock-btn-section button {
+    flex: 1 1 auto;
+    background: #007BFF;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.bplock-btn-section button:hover {
+    background: #0056b3;
+    border: none;
+    transform: translateY(-1px);
+}
+
+.bplock-btn-section a {
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.bplock-btn-section a:hover {
+    color: #0056b3;
+}
+
+/* Switch form text */
+.bplock-switch-form {
+    margin: 0;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.bplock-switch-form a {
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.bplock-switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* Font Awesome icons alignment */
+.bplock-login-shortcode-tabs i,
+.bplock-message i {
+    margin-right: 6px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .bplock-btn-section {
+        flex-direction: column;
+    }
+
+    .bplock-btn-section button {
+        width: 100%;
+    }
+
+    .bplock-btn-section a {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0 0;
+    }
 }
