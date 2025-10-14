@@ -58,7 +58,7 @@ if (empty($locked_content)) {
 							if ('plugin_form' === $lr_form) {
 								echo do_shortcode('[bplock_login_form]');
 							} elseif ('custom_form' === $lr_form) {
-								echo do_shortcode($custom_form_content);
+								echo '<div class="bplock-custom-content">' . do_shortcode($custom_form_content) . '</div>';
 							}
 							?>
 						</div><!-- .bplock-content -->

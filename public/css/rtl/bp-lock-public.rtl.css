@@ -31,6 +31,26 @@ h1.entry-title.blpro-locked-title {
     -ms-border-radius: 10px;
     -o-border-radius: 10px;
     text-align: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+.bplock-custom-content {
+    background: #fff;
+    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
+    margin: 10px 0;
+    padding: 15px !important;
+    position: relative;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    text-align: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
 }
 
 .bplock-login-form-container {
