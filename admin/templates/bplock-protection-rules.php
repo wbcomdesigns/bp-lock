@@ -182,26 +182,3 @@ foreach ($pages as $page) {
 		</div>
 	</form>
 </div>
-
-<script type="text/javascript">
-jQuery(document).ready(function($) {
-	// Show/hide fields based on protection action selection
-	$('.lr-form').click(function() {
-		var option = $(this).data('id');
-		
-		if (option == 'custom_form') {
-			$('.custom_form').show();
-			$('#wp-bplock-locked-content-wrap-view').hide();
-			$('#logout_redirect_page').hide();
-		} else if (option == 'page_redirect') {
-			$('#logout_redirect_page').show();
-			$('.custom_form').hide();
-			$('#wp-bplock-locked-content-wrap-view').hide();
-		} else {
-			$('#wp-bplock-locked-content-wrap-view').show();
-			$('.custom_form').hide();
-			$('#logout_redirect_page').hide();
-		}
-	});
-});
-</script>

@@ -52,11 +52,12 @@ if (empty($locked_content)) {
 						<?php do_action('bplock_before_login_form'); ?>
 
 						<div class="bplock-content">
-							<div class="bplock-locked-message"><?php echo wp_kses_post($locked_content); ?></div>
-
 							<?php
-							if ('plugin_form' === $lr_form) {
-								echo do_shortcode('[bplock_login_form]');
+							if ('plugin_form' === $lr_form) { ?>
+								
+								<div class="bplock-locked-message"><?php echo wp_kses_post($locked_content); ?></div>
+
+								<?php echo do_shortcode('[bplock_login_form]');
 							} elseif ('custom_form' === $lr_form) {
 								echo '<div class="bplock-custom-content">' . do_shortcode($custom_form_content) . '</div>';
 							}
