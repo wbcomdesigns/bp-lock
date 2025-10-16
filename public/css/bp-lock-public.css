@@ -76,12 +76,12 @@ h1.entry-title.blpro-locked-title {
 }
 
 /* Tab content */
-.tab-content {
+.bplock-login-form-container .tab-content {
     padding: 20px;
     display: none;
 }
 
-.tab-content.current {
+.bplock-login-form-container .tab-content.current {
     display: block;
 }
 
