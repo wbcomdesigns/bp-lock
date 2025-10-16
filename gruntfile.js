@@ -29,9 +29,10 @@ module.exports = function(grunt) {
                             '!.gitignore',
                             '!package.json',
                             '!package-lock.json',
+                            '!gruntfile.js',
                             '!Gruntfile.js',
-                            '!BUILD.md',
-                            '!docs/BUILD_PROCESS.md',
+                            '!docs/**',
+                            '!**/*.md',
                             '!**/*.zip'
                         ],
                         dest: 'dist/bp-lock/'
