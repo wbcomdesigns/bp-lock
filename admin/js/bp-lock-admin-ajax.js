@@ -10,6 +10,25 @@
 
     $(document).ready(function() {
 
+        // Protection Rules UI update function
+        function updateProtectionRulesUI() {
+            var selectedOption = $('.lr-form:checked').data('id');
+            
+            if (selectedOption == 'custom_form') {
+                $('.custom_form').show();
+                $('#wp-bplock-locked-content-wrap-view').hide();
+                $('#logout_redirect_page').hide();
+            } else if (selectedOption == 'page_redirect') {
+                $('#logout_redirect_page').show();
+                $('.custom_form').hide();
+                $('#wp-bplock-locked-content-wrap-view').hide();
+            } else {
+                $('#wp-bplock-locked-content-wrap-view').show();
+                $('.custom_form').hide();
+                $('#logout_redirect_page').hide();
+            }
+        }
+
         // Override form submission for each tab
         $('.wbcom-tab-content form').on('submit', function(e) {
             e.preventDefault();
@@ -47,6 +66,11 @@
 
                         // Update button
                         $submitBtn.val(__('Saved!', 'bp-lock')).removeClass('button-primary').addClass('button-success');
+
+                        // Update Protection Rules UI if on protection-rules tab
+                        if (currentTab === 'protection-rules') {
+                            updateProtectionRulesUI();
+                        }
 
                         setTimeout(function() {
                             $submitBtn.val(originalBtnText).removeClass('button-success').addClass('button-primary').prop('disabled', false);
@@ -146,6 +170,16 @@
                 formChanged = false;
             }
         });
+
+        // Initialize Protection Rules UI on page load
+        if ($('.lr-form').length > 0) {
+            updateProtectionRulesUI();
+            
+            // Add click handlers for Protection Rules radio buttons
+            $('.lr-form').on('click', function() {
+                updateProtectionRulesUI();
+            });
+        }
     });
 
 })(jQuery);
