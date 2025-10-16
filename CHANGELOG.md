@@ -4,6 +4,36 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2025-10-16
+
+### Enhanced
+- Improved login and registration popup display and functionality
+- Enhanced UI for login and register forms with better styling
+- Improved save settings button design and user experience
+- Enhanced locked message content display and formatting
+- Better form handling with custom content messages positioned above forms
+- Modernized CSS styling throughout the plugin
+- Advanced whitelist support with wildcard patterns for flexible URL protection
+
+### Fixed
+- Fixed protection rules form submission and validation issues
+- Fixed line break rendering in restriction messages to display properly
+- Fixed custom content message positioning in login/registration forms
+- Fixed settings persistence to prevent data loss
+- Fixed duplicate entry prevention in protection rules
+- Fixed null post object handling to prevent PHP warnings
+- Fixed AJAX handler to properly preserve newlines and HTML formatting in rich text fields
+
+### Security
+- Implemented double sanitization for enhanced security across all inputs
+- Improved data validation and escaping
+
+### Developer
+- Enhanced translation system for better internationalization support
+- WordPress Coding Standards (WPCS) compliance improvements
+- Updated default content and messaging
+- Improved code quality and maintainability
+
 ## [2.0.0] - 2025-09-01
 
 ### Major Rewrite

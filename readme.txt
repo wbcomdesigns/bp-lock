@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
 Tested up to: 6.8
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,28 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.1.0 =
+* Enhancement: Improved login and registration popup display and functionality
+* Enhancement: Enhanced UI for login and register forms with better styling
+* Enhancement: Improved save settings button design and user experience
+* Enhancement: Enhanced locked message content display and formatting
+* Enhancement: Better form handling with custom content messages positioned above forms
+* Enhancement: Modernized CSS styling throughout the plugin
+* Enhancement: Advanced whitelist support with wildcard patterns for flexible URL protection
+* Fix: Fixed protection rules form submission and validation issues
+* Fix: Fixed line break rendering in restriction messages to display properly
+* Fix: Fixed custom content message positioning in login/registration forms
+* Fix: Fixed settings persistence to prevent data loss
+* Fix: Fixed duplicate entry prevention in protection rules
+* Fix: Fixed null post object handling to prevent PHP warnings
+* Fix: Fixed AJAX handler to properly preserve newlines and HTML formatting in rich text fields
+* Security: Implemented double sanitization for enhanced security across all inputs
+* Security: Improved data validation and escaping
+* Dev: Enhanced translation system for better internationalization support
+* Dev: WordPress Coding Standards (WPCS) compliance improvements
+* Dev: Updated default content and messaging
+* Dev: Improved code quality and maintainability
+
 = 2.0.0 - Major Update =
 * Completely rebuilt from the ground up for better performance
 * New modern admin interface that's easier to use
