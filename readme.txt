@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
 Tested up to: 6.8
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,12 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.1.1 =
+* Fix: Fixed BuddyPress activation pages being locked in both partial and full protection modes
+* Fix: Activation URLs now properly bypass protection to allow new user account activation
+* Enhancement: Implemented BuddyPress-native detection for URL-structure agnostic handling
+* Enhancement: Added activation patterns to default whitelist template
+
 = 2.1.0 =
 * Enhancement: Improved login and registration popup display and functionality
 * Enhancement: Enhanced UI for login and register forms with better styling

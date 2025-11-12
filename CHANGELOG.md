@@ -4,6 +4,15 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2025-01-12
+
+### Fixed
+- Fixed BuddyPress activation pages being locked in both partial and full protection modes
+- Activation URLs (e.g., `/activate/TOKEN/`) now properly bypass protection to allow new user account activation
+- Implemented BuddyPress-native detection using `bp_is_activation_page()` for URL-structure agnostic handling
+- Added activation patterns to default whitelist template for visual documentation
+- Fix works with custom activation slugs, pretty/non-pretty permalinks, and all BuddyPress configurations
+
 ## [2.1.0] - 2025-10-16
 
 ### Enhanced
