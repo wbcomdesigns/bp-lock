@@ -23,7 +23,7 @@ $general_settings = get_option('bplock_general_settings', true);
 $lock_complete_site = (isset($general_settings['bplock-complete-site']) && 'on' == $general_settings['bplock-complete-site']) ? 'checked' : '';
 
 // Get saved whitelist or set defaults
-$default_whitelist = "# Homepage (remove this line to force login on homepage)\n/\n\n# WordPress Login Page\nwp-login.php\n\n# BuddyPress/BuddyBoss Register Page\nregister\n\n# Password Reset Pages\nwp-login.php?action=lostpassword\nwp-login.php?action=rp\nwp-login.php?action=resetpass\n\n# Add your custom URLs below (one per line)\n# Examples:\n# /contact\n# /about-us\n# /docs/*";
+$default_whitelist = "# Homepage (remove this line to force login on homepage)\n/\n\n# WordPress Login Page\nwp-login.php\n\n# BuddyPress/BuddyBoss Register Page\nregister\n\n# BuddyPress Account Activation\nactivate\n/activate/*\n\n# Password Reset Pages\nwp-login.php?action=lostpassword\nwp-login.php?action=rp\nwp-login.php?action=resetpass\n\n# Add your custom URLs below (one per line)\n# Examples:\n# /contact\n# /about-us\n# /docs/*";
 
 $whitelist_urls = (isset($general_settings['bplock-whitelist-urls'])) ? $general_settings['bplock-whitelist-urls'] : $default_whitelist;
 ?>

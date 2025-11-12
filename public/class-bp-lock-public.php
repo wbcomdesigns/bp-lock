@@ -131,7 +131,18 @@ class Bp_Lock_Public
 				return true;
 			}
 		}
-		
+
+		// Always allow BuddyPress activation pages (critical for user registration flow)
+		// Use BP's native detection - works with custom slugs, pretty/non-pretty permalinks
+		if (function_exists('bp_is_activation_page') && bp_is_activation_page()) {
+			return true;
+		}
+		// Fallback: Direct component check for edge cases
+		global $bp;
+		if (isset($bp->current_component) && $bp->current_component === 'activate') {
+			return true;
+		}
+
 		// Check custom whitelisted URLs from textarea
 		$whitelist_urls = isset($general_settings['bplock-whitelist-urls']) ? $general_settings['bplock-whitelist-urls'] : '';
 		if (!empty($whitelist_urls)) {
