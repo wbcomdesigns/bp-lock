@@ -11,8 +11,7 @@ module.exports = function(grunt) {
         clean: {
             build: ['admin/css/min', 'admin/js/min', 'public/css/min', 'public/js/min'],
             rtl: ['admin/css/rtl', 'public/css/rtl'],
-            dist: ['dist/'],
-            package: ['bp-lock.zip']
+            dist: ['dist/']
         },
 
         // Copy files for packaging
@@ -46,7 +45,7 @@ module.exports = function(grunt) {
             package: {
                 cwd: 'dist/',
                 src: ['dist/bp-lock/**'],
-                dest: 'bp-lock.zip'
+                dest: 'dist/bp-lock.zip'
             }
         },
 
@@ -230,7 +229,7 @@ module.exports = function(grunt) {
     grunt.registerTask('rtl', ['rtlcss']);
     grunt.registerTask('translate', ['makepot', 'po2mo']);
     grunt.registerTask('build', ['clean:build', 'minify', 'clean:rtl', 'rtl']);
-    grunt.registerTask('package', ['build', 'translate', 'clean:dist', 'copy:dist', 'zip:package', 'clean:dist']);
+    grunt.registerTask('package', ['build', 'translate', 'clean:dist', 'copy:dist', 'zip:package']);
     grunt.registerTask('default', ['build']);
 
     // Development tasks
