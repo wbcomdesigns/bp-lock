@@ -3,15 +3,17 @@
 ## Quick Setup
 
 ```bash
-# Install grunt globally
+# Install grunt globally (if not already installed)
 npm install -g grunt-cli
 
 # Install dependencies
 npm install
 
-# Run complete build
-grunt build
+# Run complete build (REQUIRED after fresh clone)
+npm run build
 ```
+
+**IMPORTANT:** After cloning the repository, you MUST run `npm run build` to generate minified CSS/JS and RTL files. These files are not tracked in git and are generated during the build process.
 
 ## Available Tasks
 
