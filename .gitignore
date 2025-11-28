@@ -8,6 +8,7 @@ yarn-error.log*
 dist/
 *.zip
 *.cmd
+plugin-check-report.json
 
 # OS generated files
 .DS_Store

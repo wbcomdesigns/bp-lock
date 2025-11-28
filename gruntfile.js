@@ -41,11 +41,19 @@ module.exports = function(grunt) {
         },
 
         // Create ZIP package
-        zip: {
+        compress: {
             package: {
-                cwd: 'dist/',
-                src: ['dist/bp-lock/**'],
-                dest: 'dist/bp-lock.zip'
+                options: {
+                    archive: 'dist/bp-lock-<%= pkg.version %>.zip'
+                },
+                files: [
+                    {
+                        expand: true,
+                        cwd: 'dist/',
+                        src: ['bp-lock/**'],
+                        dest: '/'
+                    }
+                ]
             }
         },
 
@@ -229,7 +237,7 @@ module.exports = function(grunt) {
     grunt.registerTask('rtl', ['rtlcss']);
     grunt.registerTask('translate', ['makepot', 'po2mo']);
     grunt.registerTask('build', ['clean:build', 'minify', 'clean:rtl', 'rtl']);
-    grunt.registerTask('package', ['build', 'translate', 'clean:dist', 'copy:dist', 'zip:package']);
+    grunt.registerTask('package', ['build', 'translate', 'clean:dist', 'copy:dist', 'compress:package']);
     grunt.registerTask('default', ['build']);
 
     // Development tasks

@@ -40,6 +40,11 @@ grunt dev       # Build + watch mode
 
 ## File Structure
 
+### Development Repository
+- Source files (unminified CSS/JS)
+- Build configuration (gruntfile.js, package.json)
+- Development dependencies (node_modules/)
+
 ### Generated Files
 - `admin/css/min/*.min.css` - Minified admin styles
 - `admin/js/min/*.min.js` - Minified admin scripts
@@ -48,6 +53,10 @@ grunt dev       # Build + watch mode
 - `admin/css/rtl/*.rtl.css` - RTL admin styles
 - `public/css/rtl/*.rtl.css` - RTL public styles
 - `languages/bp-lock.pot` - Translation template
+
+### Distribution Files
+- `dist/bp-lock/` - Clean plugin files (no dev files)
+- `dist/bp-lock-{version}.zip` - Production-ready ZIP for WordPress.org
 
 ## WordPress Integration
 
