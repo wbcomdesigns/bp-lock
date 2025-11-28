@@ -9,8 +9,8 @@ module.exports = function(grunt) {
 
         // Clean directories
         clean: {
-            build: ['admin/css/min', 'admin/js/min', 'public/css/min', 'public/js/min'],
-            rtl: ['admin/css/rtl', 'public/css/rtl'],
+            build: ['admin/css/min', 'admin/js/min', 'public/css/min', 'public/js/min', 'admin/wbcom/assets/css/min', 'admin/wbcom/assets/js/min'],
+            rtl: ['admin/css/rtl', 'public/css/rtl', 'admin/wbcom/assets/css/rtl'],
             dist: ['dist/']
         },
 
@@ -76,6 +76,15 @@ module.exports = function(grunt) {
                     dest: 'public/css/min/',
                     ext: '.min.css'
                 }]
+            },
+            wbcom: {
+                files: [{
+                    expand: true,
+                    cwd: 'admin/wbcom/assets/css/',
+                    src: ['*.css', '!*.min.css'],
+                    dest: 'admin/wbcom/assets/css/min/',
+                    ext: '.min.css'
+                }]
             }
         },
 
@@ -107,6 +116,15 @@ module.exports = function(grunt) {
                     dest: 'public/js/min/',
                     ext: '.min.js'
                 }]
+            },
+            wbcom: {
+                files: [{
+                    expand: true,
+                    cwd: 'admin/wbcom/assets/js/',
+                    src: ['*.js', '!*.min.js'],
+                    dest: 'admin/wbcom/assets/js/min/',
+                    ext: '.min.js'
+                }]
             }
         },
 
@@ -124,6 +142,13 @@ module.exports = function(grunt) {
                 cwd: 'public/css/',
                 src: ['*.css', '!*.min.css', '!*.rtl.css'],
                 dest: 'public/css/rtl/',
+                ext: '.rtl.css'
+            },
+            wbcom: {
+                expand: true,
+                cwd: 'admin/wbcom/assets/css/',
+                src: ['*.css', '!*.min.css', '!*.rtl.css'],
+                dest: 'admin/wbcom/assets/css/rtl/',
                 ext: '.rtl.css'
             }
         },
@@ -175,11 +200,11 @@ module.exports = function(grunt) {
         // Watch for changes
         watch: {
             css: {
-                files: ['admin/css/*.css', 'public/css/*.css', '!**/*.min.css', '!**/*.rtl.css'],
+                files: ['admin/css/*.css', 'public/css/*.css', 'admin/wbcom/assets/css/*.css', '!**/*.min.css', '!**/*.rtl.css'],
                 tasks: ['cssmin', 'rtlcss']
             },
             js: {
-                files: ['admin/js/*.js', 'public/js/*.js', '!**/*.min.js'],
+                files: ['admin/js/*.js', 'public/js/*.js', 'admin/wbcom/assets/js/*.js', '!**/*.min.js'],
                 tasks: ['uglify']
             },
             php: {

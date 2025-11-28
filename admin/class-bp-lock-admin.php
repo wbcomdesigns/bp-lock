@@ -76,7 +76,7 @@ class Bp_Lock_Admin
 		} else {
 			$extension = is_rtl() ? '.rtl.css' : '.min.css';
 			$path      = is_rtl() ? '/rtl' : '/min';
-		} 
+		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if (
@@ -86,8 +86,8 @@ class Bp_Lock_Admin
 			wp_enqueue_style($this->plugin_name . '-font-awesome', plugin_dir_url(__FILE__) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all');
 			// Selectize CSS removed - no longer needed
 			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin' .$extension, array(), $this->version, 'all' );
-			// Enqueue AJAX styles
-			wp_enqueue_style($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'css/bp-lock-admin-ajax.css', array(), $this->version, 'all');
+			// Enqueue AJAX styles with proper minification/RTL support
+			wp_enqueue_style($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'css' . $path . '/bp-lock-admin-ajax' . $extension, array(), $this->version, 'all');
 		}
 	}
 
@@ -103,7 +103,7 @@ class Bp_Lock_Admin
 			$path      = '';
 		} else {
 			$extension = '.min.js';
-			$path      = '/min'; 
+			$path      = '/min';
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if (
@@ -111,12 +111,12 @@ class Bp_Lock_Admin
 			( isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'wbcomplugins' )
 		) {
 			// Selectize JS removed - no longer needed
-			
+
 			wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' .$path . '/bp-lock-admin' .$extension, array('jquery'), $this->version, true);
 			wp_enqueue_script( $this->plugin_name );
 
-			// Enqueue the new AJAX handler script
-			wp_enqueue_script($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'js/bp-lock-admin-ajax.js', array('jquery'), $this->version, true);
+			// Enqueue the AJAX handler script with proper minification support
+			wp_enqueue_script($this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'js' . $path . '/bp-lock-admin-ajax' . $extension, array('jquery'), $this->version, true);
 
 			wp_localize_script(
 				$this->plugin_name,
