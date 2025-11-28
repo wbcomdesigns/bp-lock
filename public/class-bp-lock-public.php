@@ -61,6 +61,11 @@ class Bp_Lock_Public
 	 */
 	public function bplock_enqueue_styles()
 	{
+		// Only load public assets for logged-out users (login/registration forms).
+		if (is_user_logged_in()) {
+			return;
+		}
+
 		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
 			$extension = is_rtl() ? '.rtl.css' : '.css';
 			$path      = is_rtl() ? '/rtl' : '';
@@ -80,13 +85,17 @@ class Bp_Lock_Public
 	 */
 	public function bplock_enqueue_scripts()
 	{
+		// Only load public assets for logged-out users (login/registration forms).
+		if (is_user_logged_in()) {
+			return;
+		}
 
 		if( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
 			$extension = '.js';
 			$path      = '';
 		} else {
 			$extension = '.min.js';
-			$path      = '/min'; 
+			$path      = '/min';
 		}
 		wp_register_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js' . $path . '/bp-lock-public' . $extension, array('jquery'), $this->version, false);
 		wp_enqueue_script( $this->plugin_name );
@@ -937,9 +946,23 @@ class Bp_Lock_Public
 	 */
 	public function bplock_register()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bp_lock_nonce')) {
-			exit();
+		// Security: Nonce must be present and valid.
+		if (!isset($_POST['nonce'])) {
+			wp_send_json_error(array('message' => esc_html__('Security check failed: Missing nonce.', 'bp-lock')));
+			die;
 		}
+
+		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bp_lock_nonce')) {
+			wp_send_json_error(array('message' => esc_html__('Security check failed: Invalid nonce.', 'bp-lock')));
+			die;
+		}
+
+		// Security: Check if WordPress registration is enabled.
+		if (!get_option('users_can_register')) {
+			wp_send_json_error(array('message' => esc_html__('Registration is currently disabled.', 'bp-lock')));
+			die;
+		}
+
 		if (isset($_POST['action']) && 'bplock_register' === $_POST['action']) {
 			$email    = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
 			$username = isset($_POST['username']) ? sanitize_text_field(wp_unslash($_POST['username'])) : '';
