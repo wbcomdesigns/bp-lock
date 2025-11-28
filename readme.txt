@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
 Tested up to: 6.8
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,15 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.1.2 =
+* Security: Fixed critical registration bypass vulnerability that allowed user registration without proper nonce verification
+* Security: Hardened nonce verification with separate checks for presence and validity
+* Security: Added WordPress registration setting validation to prevent unauthorized registrations
+* Enhancement: Optimized script and style enqueuing to load only for logged-out users, preventing conflicts
+* Enhancement: Admin AJAX assets now properly load minified versions in production for better performance
+* Enhancement: Added wbcom assets to build process for complete minification and RTL support
+* Fix: All CSS/JS files now properly use minified versions when SCRIPT_DEBUG is disabled
+
 = 2.1.1 =
 * Fix: Fixed BuddyPress activation pages being locked in both partial and full protection modes
 * Fix: Activation URLs now properly bypass protection to allow new user account activation
