@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
 Tested up to: 6.9
-Stable tag: 2.1.2
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,14 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.2.0 =
+* Code Quality: Fixed all WordPress Coding Standards (WPCS) violations across 28 PHP files
+* Code Quality: Applied strict comparisons, Yoda conditions, and proper type casting throughout
+* Code Quality: Added ABSPATH direct access protection to all PHP files
+* Code Quality: Replaced deprecated functions (parse_url, serialize) with WordPress equivalents
+* Code Quality: Fixed all Plugin Check errors (0 errors)
+* Compatibility: Updated "Tested up to" to WordPress 6.9
+
 = 2.1.2 =
 * Security: Fixed critical registration bypass vulnerability that allowed user registration without proper nonce verification
 * Security: Hardened nonce verification with separate checks for presence and validity
