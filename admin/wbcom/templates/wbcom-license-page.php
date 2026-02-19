@@ -5,6 +5,10 @@
  * @package Bp_Lock
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 ?>
 <div class="wrap">
 	<div class="wbcom-bb-plugins-offer-wrapper">

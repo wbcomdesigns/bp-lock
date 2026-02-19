@@ -12,6 +12,10 @@
  * @subpackage Bp_Lock/includes
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * The core plugin class.
  *

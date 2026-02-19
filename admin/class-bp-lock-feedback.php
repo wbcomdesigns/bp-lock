@@ -9,6 +9,10 @@
  * @package Bp_Lock
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 
 	/**
