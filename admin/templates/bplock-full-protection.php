@@ -85,7 +85,7 @@ $whitelist_urls = ( isset( $general_settings['bplock-whitelist-urls'] ) ) ? $gen
 							</div>
 							
 							<!-- Whitelist URLs -->
-							<div class="wbcom-settings-section-wrap" id="bplock-whitelist-section" style="<?php echo $lock_complete_site ? '' : 'display:none;'; ?>">
+							<div class="wbcom-settings-section-wrap" id="bplock-whitelist-section" style="<?php echo esc_attr( $lock_complete_site ? '' : 'display:none;' ); ?>">
 								<div class="wbcom-settings-section-options-heading">
 									<label for="bplock-whitelist-urls">
 										<i class="dashicons dashicons-yes-alt" style="font-size: 20px; vertical-align: middle; margin-right: 5px; color: #00a32a;"></i>

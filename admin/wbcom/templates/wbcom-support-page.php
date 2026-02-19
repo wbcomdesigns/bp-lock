@@ -17,7 +17,7 @@
 				<?php esc_html_e( 'BuddyPress Private Community', 'bp-lock' ); ?>
 				<span>
 				<?php
-				/* translators: %s: */
+				/* translators: %s: Plugin version number. */
 				printf( esc_html__( 'Version %s', 'bp-lock' ), esc_attr( BPLOCK_PLUGIN_VERSION ) );
 				?>
 				</span>

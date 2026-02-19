@@ -179,7 +179,7 @@ class Bp_Lock_Admin {
 							<?php esc_html_e( 'Private Community', 'bp-lock' ); ?>
 							<span>
 								<?php
-								/* translators: %s: */
+								/* translators: %s: Plugin version number. */
 								printf( esc_html__( 'Version %s', 'bp-lock' ), esc_attr( $this->version ) );
 								?>
 							</span>

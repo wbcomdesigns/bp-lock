@@ -46,8 +46,8 @@ if ( false === $bplock_pages ) {
 	$bplock_pages = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC" );
 	wp_cache_set( $cache_key, $bplock_pages, '', 3600 ); // Cache for 1 hour.
 }
-foreach ($bplock_pages as $page) { //phpcs:ignore
-	$wp_pages[ $page->ID ] = $page->post_title;
+foreach ( $bplock_pages as $bplock_page ) {
+	$wp_pages[ $bplock_page->ID ] = $bplock_page->post_title;
 }
 ?>
 <div class="wbcom-tab-content">
@@ -81,7 +81,7 @@ foreach ($bplock_pages as $page) { //phpcs:ignore
 							</div>
 							
 							<!-- Whitelist URLs (only visible when Complete Site Lock is enabled) -->
-							<div class="wbcom-settings-section-wrap" id="bplock-whitelist-section" style="<?php echo $lock_complete_site ? '' : 'display:none;'; ?>">
+							<div class="wbcom-settings-section-wrap" id="bplock-whitelist-section" style="<?php echo esc_attr( $lock_complete_site ? '' : 'display:none;' ); ?>">
 								<div class="wbcom-settings-section-options-heading">
 									<label for="bplock-whitelist-urls"><?php esc_html_e( 'Whitelisted URLs (Pages That Remain Accessible)', 'bp-lock' ); ?></label>
 									<p class="description"><?php esc_html_e( 'Edit the list below to control which pages remain accessible when the site is locked.', 'bp-lock' ); ?></p>

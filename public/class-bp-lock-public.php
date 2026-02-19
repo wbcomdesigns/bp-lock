@@ -132,7 +132,7 @@ class Bp_Lock_Public {
 		$redirect_page = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
 		if ( ! empty( $redirect_page ) ) {
 			global $post;
-			if ( $post && $post->ID === (int) $redirect_page ) {
+			if ( $post && (int) $redirect_page === $post->ID ) {
 				return true;
 			}
 		}
@@ -234,7 +234,7 @@ class Bp_Lock_Public {
 					}
 
 					// Check if it's a page ID.
-					if ( $post && is_numeric( $url ) && $post->ID === (int) $url ) {
+					if ( $post && is_numeric( $url ) && (int) $url === $post->ID ) {
 						return true;
 					}
 				}
@@ -314,7 +314,7 @@ class Bp_Lock_Public {
 				exit();
 			}
 		} elseif ( file_exists( $bplock->locked_content_template ) ) {
-				$template = $bplock->locked_content_template;
+			$template = $bplock->locked_content_template;
 		}
 
 		/**
