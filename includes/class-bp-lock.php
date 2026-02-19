@@ -86,7 +86,7 @@ class Bp_Lock {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Bp_Lock_Loader. Orchestrates the hooks of the plugin.
-	 * - Bp_Lock_i18n. Defines internationalization functionality.
+	 * - Bp_Lock_I18n. Defines internationalization functionality.
 	 * - Bp_Lock_Admin. Defines all hooks for the admin area.
 	 * - Bp_Lock_Public. Defines all hooks for the public side of the site.
 	 *
@@ -102,35 +102,35 @@ class Bp_Lock {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-bp-lock-loader.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-bp-lock-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-bp-lock-i18n.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-bp-lock-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-bp-lock-admin.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-bp-lock-admin.php';
 
 		/**
 		 * The class responsible for defining the global variable of the plugin
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-bp-lock-globals.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-bp-lock-globals.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-bp-lock-public.php';
+		require_once plugin_dir_path( __DIR__ ) . 'public/class-bp-lock-public.php';
 
 		/* Enqueue wbcom plugin folder file. */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/wbcom/wbcom-admin-settings.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/wbcom/wbcom-admin-settings.php';
 
-		/* Include bp-lock feedback class */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-bp-lock-feedback.php';
+		/* Include bp-lock feedback class. */
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-bp-lock-feedback.php';
 
 		$this->loader = new Bp_Lock_Loader();
 	}
@@ -138,7 +138,7 @@ class Bp_Lock {
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Bp_Lock_i18n class in order to set the domain and to register the hook
+	 * Uses the Bp_Lock_I18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -146,7 +146,7 @@ class Bp_Lock {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Bp_Lock_i18n();
+		$plugin_i18n = new Bp_Lock_I18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 	}
@@ -170,8 +170,8 @@ class Bp_Lock {
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
 		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'wbcom_hide_all_admin_notices_from_setting_page' );
-		
-		// AJAX handlers
+
+		// AJAX handlers.
 		$this->loader->add_action( 'wp_ajax_bplock_get_all_pages', $plugin_admin, 'bplock_get_all_pages_ajax' );
 		$this->loader->add_action( 'wp_ajax_bplock_save_tab_settings', $plugin_admin, 'bplock_save_tab_settings_ajax' );
 	}
@@ -188,8 +188,8 @@ class Bp_Lock {
 		$plugin_public = new Bp_Lock_Public( $this->get_plugin_name(), $this->get_version() );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'bplock_enqueue_scripts' );
-		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages',999, 1 );
-		// CPT protection removed - feature deprecated
+		$this->loader->add_filter( 'template_include', $plugin_public, 'bplock_lock_pages', 999, 1 );
+		// CPT protection removed - feature deprecated.
 		$this->loader->add_filter( 'bp_located_template', $plugin_public, 'bplock_lock_bp_components', 999, 2 );
 		$this->loader->add_shortcode( 'bplock_login_form', $plugin_public, 'bplock_login_form_template' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );
@@ -247,5 +247,4 @@ class Bp_Lock {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

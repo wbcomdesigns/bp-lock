@@ -1,14 +1,12 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * Class to add top header pages of wbcom plugin and additional features.
  *
  * @author   Wbcom Designs
- * @package  BuddyPress_Member_Reviews
+ * @package  Bp_Lock
  */
 
 // Exit if accessed directly.
-
-
 defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
@@ -48,7 +46,6 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 				echo esc_html( $display_extention );
 				die;
 			}
-
 		}
 
 		/**
@@ -75,7 +72,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 		 * @access public
 		 * @param string $slug Plugin's slug.
 		 */
-		function wbcom_is_plugin_installed( $slug ) {
+		public function wbcom_is_plugin_installed( $slug ) {
 			if ( ! function_exists( 'get_plugins' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 			}
@@ -140,7 +137,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 		 */
 		public function wbcom_enqueue_admin_scripts() {
 			if ( ! wp_style_is( 'font-awesome', 'enqueued' ) ) {
-				wp_enqueue_style( 'font-awesome',  BPLOCK_PLUGIN_URL . 'admin/css/vendor/font-awesome.min.css' , array(), BPLOCK_PLUGIN_VERSION, 'all'  );
+				wp_enqueue_style( 'font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/vendor/font-awesome.min.css', array(), BPLOCK_PLUGIN_VERSION, 'all' );
 			}
 			if ( ! wp_script_is( 'wbcom-admin-setting-js', 'enqueued' ) ) {
 
@@ -153,11 +150,11 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 				}
 
 				wp_register_script(
-					$handle    = 'wbcom_admin_setting_js',
-					$src       = BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/js' . $path . '/wbcom-admin-setting' . $extension,
-					$deps      = array( 'jquery' ),
-					$ver       = BPLOCK_PLUGIN_VERSION,
-					$in_footer = true
+					'wbcom_admin_setting_js',
+					BPLOCK_PLUGIN_URL . 'admin/wbcom/assets/js' . $path . '/wbcom-admin-setting' . $extension,
+					array( 'jquery' ),
+					BPLOCK_PLUGIN_VERSION,
+					true
 				);
 				wp_localize_script(
 					'wbcom_admin_setting_js',
@@ -193,7 +190,7 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 					if ( ! wp_script_is( 'jquery-ui-sortable', 'enqueued' ) ) {
 						wp_enqueue_script( 'jquery-ui-sortable' );
 					}
-					// Selectize library removed - no longer needed
+					// Selectize library removed - no longer needed.
 
 					if ( ! wp_script_is( 'wp-color-picker', 'enqueued' ) ) {
 						wp_enqueue_style( 'wp-color-picker' );
@@ -272,8 +269,10 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 		 * @access public
 		 */
 		public function wbcom_admin_setting_header_html() {
-			$page          = filter_input( INPUT_GET, 'page' ) ? filter_input( INPUT_GET, 'page' ) : 'wbcom-themes-page';
-			$plugin_active = $theme_active = $support_active = $settings_active = '';
+			$page            = filter_input( INPUT_GET, 'page' ) ? filter_input( INPUT_GET, 'page' ) : 'wbcom-themes-page';
+			$plugin_active   = '';
+			$support_active  = '';
+			$settings_active = '';
 			switch ( $page ) {
 				case 'wbcom-plugins-page':
 					$plugin_active = 'is_active';
@@ -315,10 +314,14 @@ if ( ! class_exists( 'Wbcom_Admin_Settings' ) ) {
 			</div>
 			<?php
 		}
-
 	}
 
-	function instantiate_wbcom_plugin_manager() {
+	/**
+	 * Instantiate the Wbcom_Admin_Settings class.
+	 *
+	 * @since 1.1.0
+	 */
+	function instantiate_wbcom_plugin_manager() { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO.Mixed
 		new Wbcom_Admin_Settings();
 	}
 

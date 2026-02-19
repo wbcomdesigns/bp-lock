@@ -44,7 +44,7 @@ if ( ! defined( 'BPLOCK_PLUGIN_URL' ) ) {
 }
 
 if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
-	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ) ) );
+	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ), true ) );
 }
 
 if ( ! defined( 'BP_ENABLE_MULTIBLOG' ) ) {
@@ -107,7 +107,6 @@ function run_bp_lock() {
 	require plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock.php';
 	$plugin = new Bp_Lock();
 	$plugin->run();
-
 }
 
 
@@ -159,7 +158,7 @@ function bplock_required_plugin_admin_notice() {
 	$bp_plugin       = esc_html__( 'BuddyPress', 'bp-lock' );
 	echo '<div class="error"><p>';
 	/* translators: %1$s: BuddyPress Lock, %2$s: BuddyPress */
-	echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ), '<strong>' . esc_html( $bpquotes_plugin ) . '</strong>', '<strong>' . esc_html( $bp_plugin ) . '</strong>' );
+	printf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ), '<strong>' . esc_html( $bpquotes_plugin ) . '</strong>', '<strong>' . esc_html( $bp_plugin ) . '</strong>' );
 	echo '</p></div>';
 }
 
@@ -189,8 +188,6 @@ add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 
 /**
  * Redirect to plugin settings page after activated.
- *
- * @param void 
  */
 function bplock_do_activation_redirect() {
 	if ( get_transient( '_bplock_is_new_install' ) ) {

@@ -23,7 +23,7 @@
  * @subpackage Bp_Lock/includes
  * @author     Wbcom Designs <admin@wbcomdesigns.com>
  */
-class Bp_Lock_i18n {
+class Bp_Lock_I18n {
 
 
 	/**
@@ -38,9 +38,5 @@ class Bp_Lock_i18n {
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);
-
 	}
-
-
-
 }
