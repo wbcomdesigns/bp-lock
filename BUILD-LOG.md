@@ -74,7 +74,7 @@ rather than dropped:
 ```
 admin/css/vendor/font-awesome.min.css        -> public/css/vendor/font-awesome.min.css
 admin/fonts/fontawesome-webfont.{eot,svg,ttf,woff,woff2}, FontAwesome.otf
-                                              -> public/css/fonts/*   (matches the "../fonts/" path inside the FA CSS)
+                                              -> public/fonts/*   (the FA CSS at public/css/vendor/ uses "../../fonts/", which resolves to public/fonts/)
 admin/wbcom/assets/imgs/bp_lock.png          -> assets/images/bp_lock.png   (used by the review-prompt feedback notice)
 ```
 
@@ -196,3 +196,27 @@ save on one tab from wiping another tab's sub-keys:
    new `assets/css/admin.css` + `assets/js/admin.js` are unminified single files (loaded
    directly, no `.min` switch). `gruntfile.js` may need its admin-asset globs updated for
    the next build. Flagged for the release/build owner.
+
+## Fix: Font Awesome font 404 (WRAPPER-AUDIT finding #1, HIGH) — 2026-06-05
+
+The 6 FA font files were `git mv`'d from `public/css/fonts/` to `public/fonts/` (new
+dir created). Root cause: `public/css/vendor/font-awesome.min.css` references its glyphs
+via `url('../../fonts/fontawesome-webfont.*')`; from `public/css/vendor/` that resolves to
+`public/fonts/`, but the migration had placed the fonts one level too deep at
+`public/css/fonts/` (so `public/fonts/` did not exist and every glyph 404'd as a blank box
+on the public login/register forms). No CSS and no PHP enqueue were changed — the existing
+`../../fonts/` path now resolves to real files. Verified: all 5 web font formats
+(eot/woff2/woff/ttf/svg) referenced by the CSS resolve to existing files under
+`public/fonts/`; empty `public/css/fonts/` removed; grep confirms no code/CSS/grunt target
+referenced the old `public/css/fonts/` path (only docs did). The earlier relocation note in
+this log ("-> public/css/fonts/* (matches the ../fonts/ path)") was inaccurate on both the
+destination and the relative path; corrected above to `public/fonts/*` with `../../fonts/`.
+
+```
+public/css/fonts/FontAwesome.otf                -> public/fonts/FontAwesome.otf
+public/css/fonts/fontawesome-webfont.eot        -> public/fonts/fontawesome-webfont.eot
+public/css/fonts/fontawesome-webfont.svg        -> public/fonts/fontawesome-webfont.svg
+public/css/fonts/fontawesome-webfont.ttf        -> public/fonts/fontawesome-webfont.ttf
+public/css/fonts/fontawesome-webfont.woff       -> public/fonts/fontawesome-webfont.woff
+public/css/fonts/fontawesome-webfont.woff2      -> public/fonts/fontawesome-webfont.woff2
+```
