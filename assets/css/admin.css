@@ -1,0 +1,1129 @@
+/**
+ * Private Community (bp-lock) — Admin Styles
+ *
+ * Card-based settings panel following the wp-plugin-development skill
+ * Part 6 pattern and the references/wbcom-wrapper-migration.md playbook.
+ * All tokens scoped under --bplock-admin-* so nothing leaks to other
+ * plugins on the same admin screen. Visual language is intentionally
+ * identical to the rest of the Wbcom bundle (Playbook Part 10).
+ *
+ * @since 2.3.0
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   Design Tokens
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-admin {
+	--bplock-admin-accent: #2563eb;
+	--bplock-admin-accent-hover: #1d4ed8;
+	--bplock-admin-accent-light: #eff6ff;
+
+	--bplock-admin-white: #ffffff;
+	--bplock-admin-surface-1: #f8fafc;
+	--bplock-admin-surface-2: #f1f5f9;
+	--bplock-admin-border: #e2e8f0;
+	--bplock-admin-border-strong: #cbd5e1;
+
+	--bplock-admin-text: #1e293b;
+	--bplock-admin-text-2: #475569;
+	--bplock-admin-text-3: #64748b;
+	--bplock-admin-text-4: #374151;
+	--bplock-admin-text-muted: #94a3b8;
+
+	--bplock-admin-success: #16a34a;
+	--bplock-admin-success-light: #dcfce7;
+	--bplock-admin-warn: #f59e0b;
+	--bplock-admin-warn-light: #fef9c3;
+	--bplock-admin-danger: #dc2626;
+	--bplock-admin-danger-dark: #b91c1c;
+	--bplock-admin-danger-light: #fee2e2;
+
+	--bplock-admin-radius: 8px;
+	--bplock-admin-radius-sm: 6px;
+	--bplock-admin-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+	--bplock-admin-shadow-hover: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+
+	--bplock-admin-gap-sm: 8px;
+	--bplock-admin-gap-md: 16px;
+	--bplock-admin-gap-lg: 20px;
+	--bplock-admin-gap-xl: 32px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Page wrapper + page header
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-admin {
+	margin: 0 20px 0 0;
+	color: var(--bplock-admin-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bplock-admin h1,
+.bplock-admin h2,
+.bplock-admin h3,
+.bplock-admin p {
+	margin: 0;
+	color: inherit;
+}
+
+.bplock-admin a {
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-page-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--bplock-admin-gap-md);
+	padding: 18px 0 14px;
+	margin: 0 0 18px;
+	border-bottom: 1px solid var(--bplock-admin-border);
+}
+
+.bplock-page-header__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.bplock-page-header__title h1 {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
+	padding: 0;
+}
+
+.bplock-page-header__title .dashicons {
+	color: var(--bplock-admin-accent);
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+}
+
+.bplock-page-header__subtitle {
+	font-size: 13px;
+	color: var(--bplock-admin-text-3);
+	margin: 2px 0 0;
+}
+
+.bplock-page-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.bplock-version-pill {
+	display: inline-block;
+	padding: 4px 10px;
+	background: var(--bplock-admin-accent);
+	color: #fff;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Two-column settings layout
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-settings-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 0;
+	margin-top: var(--bplock-admin-gap-md);
+}
+
+.bplock-settings-sidebar {
+	width: 240px;
+	flex-shrink: 0;
+	background: var(--bplock-admin-white);
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius);
+	box-shadow: var(--bplock-admin-shadow);
+	position: sticky;
+	top: 32px;
+	overflow: hidden;
+}
+
+.bplock-settings-sidebar-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 16px 14px;
+	border-bottom: 1px solid var(--bplock-admin-surface-2);
+}
+
+.bplock-settings-brand-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--bplock-admin-radius-sm);
+	background: var(--bplock-admin-accent);
+	color: #fff;
+	flex-shrink: 0;
+}
+
+.bplock-settings-brand-icon .dashicons {
+	color: #fff;
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+.bplock-settings-brand-text {
+	min-width: 0;
+}
+
+.bplock-settings-brand-name {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--bplock-admin-text);
+	line-height: 1.2;
+}
+
+.bplock-settings-brand-sub {
+	margin: 2px 0 0;
+	font-size: 10px;
+	color: var(--bplock-admin-text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+}
+
+.bplock-settings-sidebar-nav {
+	padding: 8px;
+}
+
+.bplock-snav-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 10px;
+	border-radius: var(--bplock-admin-radius-sm);
+	color: var(--bplock-admin-text-2);
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	transition: background 0.12s, color 0.12s;
+	margin-bottom: 1px;
+}
+
+.bplock-snav-link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	flex-shrink: 0;
+	color: var(--bplock-admin-text-muted);
+	transition: color 0.12s;
+}
+
+.bplock-snav-link:hover,
+.bplock-snav-link:focus {
+	background: var(--bplock-admin-surface-1);
+	color: var(--bplock-admin-text);
+	box-shadow: none;
+}
+
+.bplock-snav-link:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.bplock-snav-link:hover .dashicons,
+.bplock-snav-link:focus .dashicons {
+	color: var(--bplock-admin-text-3);
+}
+
+.bplock-snav-link:focus-visible {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: 2px;
+}
+
+.bplock-snav-link--active,
+.bplock-snav-link--active:hover,
+.bplock-snav-link--active:focus {
+	background: var(--bplock-admin-accent-light);
+	color: var(--bplock-admin-accent);
+	font-weight: 600;
+}
+
+.bplock-snav-link--active .dashicons {
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-snav-link__ext {
+	margin-left: auto;
+	width: 13px !important;
+	height: 13px !important;
+	font-size: 13px !important;
+}
+
+.bplock-snav-divider {
+	height: 1px;
+	background: var(--bplock-admin-surface-2);
+	margin: 8px 0;
+}
+
+.bplock-snav-section-label {
+	margin: 8px 0 4px 10px;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--bplock-admin-text-muted);
+}
+
+.bplock-settings-main {
+	flex: 1;
+	min-width: 0;
+	margin-left: var(--bplock-admin-gap-lg);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Cards
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-card {
+	background: var(--bplock-admin-white);
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius);
+	box-shadow: var(--bplock-admin-shadow);
+	margin-bottom: var(--bplock-admin-gap-lg);
+	overflow: hidden;
+}
+
+.bplock-card__head {
+	padding: 14px 20px 12px;
+	border-bottom: 1px solid var(--bplock-admin-border);
+	background: var(--bplock-admin-surface-1);
+}
+
+.bplock-card__title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--bplock-admin-text);
+	margin: 0 0 2px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.bplock-card__desc {
+	font-size: 13px;
+	color: var(--bplock-admin-text-3);
+	margin: 0;
+	line-height: 1.5;
+}
+
+.bplock-card__body {
+	padding: 20px;
+}
+
+.bplock-card .description {
+	margin: 6px 0 0;
+	color: var(--bplock-admin-text-3);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Inputs (textarea, select)
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-textarea,
+.bplock-select {
+	width: 100%;
+	max-width: 640px;
+	padding: 8px 10px;
+	border: 1px solid var(--bplock-admin-border-strong);
+	border-radius: var(--bplock-admin-radius-sm);
+	font-size: 13px;
+	line-height: 1.5;
+	box-shadow: none;
+	background: var(--bplock-admin-white);
+	color: var(--bplock-admin-text);
+}
+
+.bplock-textarea--code {
+	font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+	font-size: 13px;
+}
+
+.bplock-textarea:focus,
+.bplock-select:focus {
+	border-color: var(--bplock-admin-accent);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.bplock-textarea:focus:not(:focus-visible),
+.bplock-select:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Field row (label + control on one line, e.g. the toggle)
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-field-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--bplock-admin-gap-md);
+}
+
+.bplock-field-row__text {
+	min-width: 0;
+}
+
+.bplock-field-row__label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bplock-admin-text-4);
+}
+
+.bplock-field-row__control {
+	flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Toggle switch
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-switch {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+}
+
+.bplock-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.bplock-switch__slider {
+	position: absolute;
+	cursor: pointer;
+	inset: 0;
+	background: var(--bplock-admin-border-strong);
+	border-radius: 999px;
+	transition: background 0.15s;
+}
+
+.bplock-switch__slider::before {
+	content: "";
+	position: absolute;
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.15s;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bplock-switch input:checked + .bplock-switch__slider {
+	background: var(--bplock-admin-accent);
+}
+
+.bplock-switch input:checked + .bplock-switch__slider::before {
+	transform: translateX(20px);
+}
+
+.bplock-switch input:focus-visible + .bplock-switch__slider {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Checkbox / radio lists
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-check-list,
+.bplock-radio-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.bplock-check,
+.bplock-radio {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	background: var(--bplock-admin-surface-1);
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius-sm);
+	cursor: pointer;
+	transition: background 0.12s, border-color 0.12s;
+	min-height: 40px;
+}
+
+.bplock-check:hover,
+.bplock-radio:hover {
+	background: var(--bplock-admin-white);
+	border-color: var(--bplock-admin-border-strong);
+}
+
+.bplock-check input,
+.bplock-radio input {
+	margin: 0;
+	flex-shrink: 0;
+	accent-color: var(--bplock-admin-accent);
+}
+
+.bplock-check__label,
+.bplock-radio__label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--bplock-admin-text-4);
+	line-height: 1.3;
+}
+
+.bplock-check:has(input:checked),
+.bplock-radio:has(input:checked) {
+	background: var(--bplock-admin-accent-light);
+	border-color: rgba(37, 99, 235, 0.35);
+}
+
+.bplock-check:has(input:checked) .bplock-check__label,
+.bplock-radio:has(input:checked) .bplock-radio__label {
+	color: var(--bplock-admin-accent);
+	font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Toolbar (button row under a textarea)
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.bplock-tip-list {
+	list-style: disc;
+	margin: 6px 0 0 18px;
+	padding: 0;
+}
+
+.bplock-tip-list li {
+	font-size: 12px;
+	color: inherit;
+	margin: 2px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Buttons
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border-radius: var(--bplock-admin-radius-sm);
+	border: 1px solid transparent;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.12s, border-color 0.12s, color 0.12s;
+	min-height: 40px;
+	box-shadow: none;
+}
+
+.bplock-btn-sm {
+	min-height: 32px;
+	padding: 6px 12px;
+}
+
+.bplock-btn .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.bplock-btn-primary {
+	background: var(--bplock-admin-accent);
+	color: #fff;
+	border-color: var(--bplock-admin-accent);
+}
+
+.bplock-btn-primary:hover,
+.bplock-btn-primary:focus {
+	background: var(--bplock-admin-accent-hover);
+	border-color: var(--bplock-admin-accent-hover);
+	color: #fff;
+}
+
+.bplock-btn-secondary {
+	background: var(--bplock-admin-white);
+	color: var(--bplock-admin-text);
+	border-color: var(--bplock-admin-border-strong);
+}
+
+.bplock-btn-secondary:hover,
+.bplock-btn-secondary:focus {
+	background: var(--bplock-admin-surface-1);
+	color: var(--bplock-admin-text);
+	border-color: var(--bplock-admin-border-strong);
+}
+
+.bplock-btn-danger {
+	background: var(--bplock-admin-white);
+	color: var(--bplock-admin-danger);
+	border-color: var(--bplock-admin-danger-light);
+}
+
+.bplock-btn-danger:hover,
+.bplock-btn-danger:focus {
+	background: var(--bplock-admin-danger);
+	color: #fff;
+	border-color: var(--bplock-admin-danger);
+}
+
+.bplock-btn:focus-visible {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Save bar
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-save-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.bplock-save-bar-card .bplock-save-bar {
+	padding: 16px 20px;
+	background: var(--bplock-admin-surface-1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Notices + status
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 16px;
+	border-radius: var(--bplock-admin-radius-sm);
+	border: 1px solid var(--bplock-admin-border);
+	background: var(--bplock-admin-surface-1);
+	margin-bottom: var(--bplock-admin-gap-md);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bplock-notice .dashicons {
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+.bplock-notice--info {
+	background: var(--bplock-admin-accent-light);
+	border-color: rgba(37, 99, 235, 0.2);
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-notice--warn {
+	background: var(--bplock-admin-warn-light);
+	border-color: rgba(245, 158, 11, 0.3);
+	color: #92400e;
+}
+
+.bplock-notice--success {
+	background: var(--bplock-admin-success-light);
+	border-color: rgba(22, 163, 74, 0.2);
+	color: var(--bplock-admin-success);
+}
+
+.bplock-status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.bplock-status--on {
+	color: var(--bplock-admin-success);
+}
+
+.bplock-status--off {
+	color: var(--bplock-admin-text-3);
+	font-weight: 500;
+}
+
+.bplock-inline-hint {
+	margin-left: 6px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Welcome: hero + choices + resources
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-welcome-hero__lead {
+	font-size: 14px;
+	color: var(--bplock-admin-text-2);
+	line-height: 1.6;
+	margin: 0;
+}
+
+.bplock-choice-grid,
+.bplock-resource-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--bplock-admin-gap-md);
+}
+
+.bplock-choice {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 18px;
+	background: var(--bplock-admin-surface-1);
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius);
+	text-decoration: none;
+	color: var(--bplock-admin-text);
+	transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+
+.bplock-choice:hover,
+.bplock-choice:focus {
+	border-color: var(--bplock-admin-accent);
+	box-shadow: var(--bplock-admin-shadow-hover);
+	transform: translateY(-1px);
+	color: var(--bplock-admin-text);
+}
+
+.bplock-choice:focus-visible {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: 2px;
+}
+
+.bplock-choice__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: var(--bplock-admin-accent-light);
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-choice__icon .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	color: inherit;
+}
+
+.bplock-choice__title {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--bplock-admin-text);
+}
+
+.bplock-choice__desc {
+	font-size: 12px;
+	color: var(--bplock-admin-text-3);
+	line-height: 1.5;
+}
+
+.bplock-resource h3 {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	margin: 0 0 6px;
+}
+
+.bplock-resource h3 .dashicons {
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-resource p {
+	font-size: 12px;
+	color: var(--bplock-admin-text-3);
+	line-height: 1.5;
+	margin: 0 0 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ accordion (Support tab)
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-faq {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.bplock-faq__item {
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius-sm);
+	overflow: hidden;
+}
+
+.bplock-faq__q {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	gap: 12px;
+	padding: 12px 14px;
+	background: var(--bplock-admin-surface-1);
+	border: 0;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bplock-admin-text);
+	text-align: left;
+	min-height: 44px;
+}
+
+.bplock-faq__q:hover {
+	background: var(--bplock-admin-surface-2);
+}
+
+.bplock-faq__q:focus-visible {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: -2px;
+}
+
+.bplock-faq__chevron {
+	transition: transform 0.15s;
+	color: var(--bplock-admin-text-muted);
+}
+
+.bplock-faq__q--open .bplock-faq__chevron {
+	transform: rotate(180deg);
+}
+
+.bplock-faq__a {
+	padding: 14px;
+	font-size: 13px;
+	color: var(--bplock-admin-text-2);
+	line-height: 1.6;
+	border-top: 1px solid var(--bplock-admin-border);
+}
+
+.bplock-faq__a ul,
+.bplock-faq__a ol {
+	margin: 6px 0 6px 18px;
+}
+
+.bplock-faq__a code {
+	background: var(--bplock-admin-surface-2);
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Toast + confirm modal (JS-driven)
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-toast-host {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	pointer-events: none;
+}
+
+.bplock-toast {
+	background: var(--bplock-admin-text, #1e293b);
+	color: #fff;
+	padding: 12px 16px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+	min-width: 240px;
+	max-width: 360px;
+	pointer-events: auto;
+	transform: translateY(8px);
+	opacity: 0;
+	transition: opacity 0.2s, transform 0.2s;
+}
+
+.bplock-toast--visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.bplock-toast--success {
+	background: var(--bplock-admin-success, #16a34a);
+}
+
+.bplock-toast--error {
+	background: var(--bplock-admin-danger, #dc2626);
+}
+
+.bplock-confirm-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.5);
+	z-index: 100001;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.bplock-confirm {
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+	max-width: 420px;
+	width: 100%;
+	padding: 24px;
+}
+
+.bplock-confirm__title {
+	font-size: 16px;
+	font-weight: 700;
+	margin: 0 0 8px;
+	color: #1e293b;
+}
+
+.bplock-confirm__desc {
+	font-size: 13px;
+	color: #64748b;
+	margin: 0 0 18px;
+	line-height: 1.5;
+}
+
+.bplock-confirm__actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Settings notices ("Settings saved.") styled into the card UI
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-admin .notice {
+	border-radius: var(--bplock-admin-radius);
+	box-shadow: var(--bplock-admin-shadow);
+	padding: 12px 16px;
+	margin: 0 0 18px;
+	font-size: 14px;
+	line-height: 1.5;
+	border-width: 0 0 0 4px;
+	border-style: solid;
+}
+
+.bplock-admin .notice p {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.bplock-admin .notice.is-dismissible {
+	padding-right: 38px;
+}
+
+.bplock-admin .notice .notice-dismiss {
+	top: 8px;
+	right: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   WB Plugins hub landing dashboard
+   ═══════════════════════════════════════════════════════════ */
+
+.bplock-hub-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: var(--bplock-admin-gap-md);
+	margin: 0 0 var(--bplock-admin-gap-lg);
+}
+
+.bplock-hub-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 20px;
+	background: var(--bplock-admin-white);
+	border: 1px solid var(--bplock-admin-border);
+	border-radius: var(--bplock-admin-radius);
+	box-shadow: var(--bplock-admin-shadow);
+	text-decoration: none;
+	color: var(--bplock-admin-text);
+	transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+
+.bplock-hub-card:hover,
+.bplock-hub-card:focus {
+	border-color: var(--bplock-admin-accent);
+	box-shadow: var(--bplock-admin-shadow-hover);
+	transform: translateY(-1px);
+	color: var(--bplock-admin-text);
+	text-decoration: none;
+}
+
+.bplock-hub-card:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.bplock-hub-card:focus-visible {
+	outline: 2px solid var(--bplock-admin-accent);
+	outline-offset: 2px;
+}
+
+.bplock-hub-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: var(--bplock-admin-accent-light);
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-hub-card__icon .dashicons {
+	width: 22px;
+	height: 22px;
+	font-size: 22px;
+	color: inherit;
+}
+
+.bplock-hub-card__title {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--bplock-admin-text);
+	line-height: 1.2;
+}
+
+.bplock-hub-card__subtitle {
+	font-size: 12px;
+	color: var(--bplock-admin-text-3);
+	line-height: 1.4;
+}
+
+.bplock-hub-card__cta {
+	margin-top: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-top: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bplock-admin-accent);
+}
+
+.bplock-hub-card__cta .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	transition: transform 0.12s;
+}
+
+.bplock-hub-card:hover .bplock-hub-card__cta .dashicons {
+	transform: translateX(2px);
+}
+
+.bplock-hub-about__lead {
+	margin: 0 0 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Responsive — exactly two media blocks per skill Part 7.5
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+	.bplock-settings-layout {
+		flex-direction: column;
+	}
+
+	.bplock-settings-sidebar {
+		width: 100%;
+		position: static;
+		top: auto;
+	}
+
+	.bplock-settings-sidebar-nav {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 8px;
+	}
+
+	.bplock-snav-link {
+		flex: 1 1 auto;
+		justify-content: center;
+	}
+
+	.bplock-snav-link__ext {
+		display: none;
+	}
+
+	.bplock-snav-divider,
+	.bplock-snav-section-label {
+		display: none;
+	}
+
+	.bplock-settings-main {
+		margin-left: 0;
+		margin-top: var(--bplock-admin-gap-md);
+	}
+}
+
+@media (max-width: 640px) {
+	.bplock-admin {
+		margin-right: 0;
+	}
+
+	.bplock-page-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.bplock-field-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.bplock-choice-grid,
+	.bplock-resource-grid {
+		grid-template-columns: 1fr;
+	}
+}

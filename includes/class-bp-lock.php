@@ -130,8 +130,12 @@ class Bp_Lock {
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'public/class-bp-lock-public.php';
 
-		/* Enqueue wbcom plugin folder file. */
-		require_once plugin_dir_path( __DIR__ ) . 'admin/wbcom/wbcom-admin-settings.php';
+		/**
+		 * The card-panel admin controller (menu, settings, enqueue, render).
+		 * Replaces the legacy admin/wbcom/ wrapper as of 2.3.0. See
+		 * references/wbcom-wrapper-migration.md.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/admin/class-bp-lock-admin-panel.php';
 
 		/* Include bp-lock feedback class. */
 		require_once plugin_dir_path( __DIR__ ) . 'admin/class-bp-lock-feedback.php';
@@ -164,20 +168,22 @@ class Bp_Lock {
 	 */
 	private function define_admin_hooks() {
 
+		// Legacy admin service class — retained ONLY for its non-UI
+		// helpers that stay wired: the settings sanitizer
+		// (bplock_sanitize_settings, called by Bp_Lock_Admin_Panel) and
+		// the two AJAX handlers below. Its menu, enqueue, settings-section,
+		// nav-tab page render, and notice-hide methods are NO LONGER
+		// hooked — Bp_Lock_Admin_Panel owns that surface as of 2.3.0.
 		$plugin_admin = new Bp_Lock_Admin( $this->get_plugin_name(), $this->get_version() );
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'bplock_enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'bplock_enqueue_scripts' );
-
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_register_settings_function' );
-
-		$this->loader->add_action( 'admin_menu', $plugin_admin, 'bplock_add_options_page' );
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'bplock_general_settings' );
-		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'wbcom_hide_all_admin_notices_from_setting_page' );
-
-		// AJAX handlers.
+		// AJAX handlers (still used by the card-panel Full Protection tab
+		// "Add All Pages" button + the legacy tab-save endpoint).
 		$this->loader->add_action( 'wp_ajax_bplock_get_all_pages', $plugin_admin, 'bplock_get_all_pages_ajax' );
 		$this->loader->add_action( 'wp_ajax_bplock_save_tab_settings', $plugin_admin, 'bplock_save_tab_settings_ajax' );
+
+		// New card-panel admin: menu + settings + enqueue + render + hub.
+		$admin_panel = new Bp_Lock_Admin_Panel();
+		$admin_panel->register();
 	}
 
 	/**

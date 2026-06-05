@@ -71,7 +71,7 @@ class Bp_Lock_Public {
 			$path      = is_rtl() ? '/rtl' : '/min';
 		}
 
-		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'admin/css/vendor/font-awesome.min.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'public/css/vendor/font-awesome.min.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css' . $path . '/bp-lock-public' . $extension, array(), $this->version, 'all' );
 	}
 

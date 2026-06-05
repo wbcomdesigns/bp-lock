@@ -10,10 +10,14 @@
  */
 
 /**
- * The admin-specific functionality of the plugin.
+ * Legacy admin service class — retained post-migration ONLY for:
+ *   - bplock_sanitize_settings()   (called by Bp_Lock_Admin_Panel)
+ *   - bplock_get_all_pages_ajax()  (wp_ajax_bplock_get_all_pages)
+ *   - bplock_save_tab_settings_ajax() (wp_ajax_bplock_save_tab_settings)
  *
- * Defines the plugin name, version, and two examples hooks for how to
- * enqueue the admin-specific stylesheet and JavaScript.
+ * The menu, enqueue, nav-tab settings page, settings-section, per-tab
+ * content, and notice-suppression methods were removed in 2.3.0 when the
+ * card-panel admin (Bp_Lock_Admin_Panel) took over the UI surface.
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/admin
@@ -41,15 +45,6 @@ class Bp_Lock_Admin {
 	private $version;
 
 	/**
-	 * Plugin settings tabs.
-	 *
-	 * @since    1.0.0
-	 * @access   public
-	 * @var      array    $plugin_settings_tabs    Tabs of the plugin.
-	 */
-	public $plugin_settings_tabs;
-
-	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
@@ -59,267 +54,6 @@ class Bp_Lock_Admin {
 	public function __construct( $plugin_name, $version ) {
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
-	}
-
-	/**
-	 * Register the stylesheets for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_enqueue_styles() {
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$extension = is_rtl() ? '.rtl.css' : '.css';
-			$path      = is_rtl() ? '/rtl' : '';
-		} else {
-			$extension = is_rtl() ? '.rtl.css' : '.min.css';
-			$path      = is_rtl() ? '/rtl' : '/min';
-		}
-
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if (
-			( isset( $_SERVER['REQUEST_URI'] ) && false !== stripos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $this->plugin_name ) ) ||
-			( isset( $_GET['page'] ) && 'wbcomplugins' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) )
-		) {
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
-			wp_enqueue_style( $this->plugin_name . '-font-awesome', plugin_dir_url( __FILE__ ) . 'css/vendor/font-awesome.min.css', array(), $this->version, 'all' );
-			// Selectize CSS removed - no longer needed.
-			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css' . $path . '/bp-lock-admin' . $extension, array(), $this->version, 'all' );
-			// Enqueue AJAX styles with proper minification/RTL support.
-			wp_enqueue_style( $this->plugin_name . '-ajax', plugin_dir_url( __FILE__ ) . 'css' . $path . '/bp-lock-admin-ajax' . $extension, array(), $this->version, 'all' );
-		}
-	}
-
-	/**
-	 * Register the JavaScript for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_enqueue_scripts() {
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$extension = '.js';
-			$path      = '';
-		} else {
-			$extension = '.min.js';
-			$path      = '/min';
-		}
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if (
-			( isset( $_SERVER['REQUEST_URI'] ) && false !== stripos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $this->plugin_name ) ) ||
-			( isset( $_GET['page'] ) && 'wbcomplugins' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) )
-		) {
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
-			// Selectize JS removed - no longer needed.
-
-			wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js' . $path . '/bp-lock-admin' . $extension, array( 'jquery' ), $this->version, true );
-			wp_enqueue_script( $this->plugin_name );
-
-			// Enqueue the AJAX handler script with proper minification support.
-			wp_enqueue_script( $this->plugin_name . '-ajax', plugin_dir_url( __FILE__ ) . 'js' . $path . '/bp-lock-admin-ajax' . $extension, array( 'jquery' ), $this->version, true );
-
-			wp_localize_script(
-				$this->plugin_name,
-				'bplock_admin_js_object',
-				array(
-					'ajaxurl'    => admin_url( 'admin-ajax.php' ),
-					'nonce'      => wp_create_nonce( 'bplock_admin_nonce' ),
-					'save_nonce' => wp_create_nonce( 'bplock_admin_nonce' ),
-				)
-			);
-
-			wp_set_script_translations( $this->plugin_name, 'bp-lock' );
-			wp_set_script_translations( $this->plugin_name . '-ajax', 'bp-lock' );
-		}
-	}
-
-	/**
-	 * Add an admin options page.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_add_options_page() {
-		if ( empty( $GLOBALS['admin_page_hooks']['wbcomplugins'] ) ) {
-			add_menu_page( esc_html__( 'WB Plugins', 'bp-lock' ), esc_html__( 'WB Plugins', 'bp-lock' ), 'manage_options', 'wbcomplugins', array( $this, 'bplock_options_page_content' ), 'dashicons-lightbulb', 59 );
-			add_submenu_page( 'wbcomplugins', esc_html__( 'General', 'bp-lock' ), esc_html__( 'General', 'bp-lock' ), 'manage_options', 'wbcomplugins' );
-		}
-		add_submenu_page( 'wbcomplugins', esc_html__( 'Private Community Settings', 'bp-lock' ), esc_html__( 'Private Community', 'bp-lock' ), 'manage_options', 'bp-lock', array( $this, 'bplock_options_page_content' ) );
-	}
-
-	/**
-	 * Hide all notices from the settings page.
-	 *
-	 * @since    1.0.0
-	 */
-	public function wbcom_hide_all_admin_notices_from_setting_page() {
-		$wbcom_pages_array  = array( 'wbcomplugins', 'wbcom-plugins-page', 'wbcom-support-page', 'bp-lock' );
-		$wbcom_setting_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_SPECIAL_CHARS ) ? filter_input( INPUT_GET, 'page', FILTER_SANITIZE_SPECIAL_CHARS ) : '';
-
-		if ( in_array( $wbcom_setting_page, $wbcom_pages_array, true ) ) {
-			remove_all_actions( 'admin_notices' );
-			remove_all_actions( 'all_admin_notices' );
-		}
-	}
-
-	/**
-	 * Create options page content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_options_page_content() {
-		$tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS ) ? filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS ) : 'welcome';
-		?>
-		<div class="wrap">
-			<div class="wbcom-bb-plugins-offer-wrapper">
-				<div id="wb_admin_logo">
-				</div>
-			</div>
-			<div class="wbcom-wrap">
-				<div class="blpro-header">
-					<div class="wbcom_admin_header-wrapper">
-						<div id="wb_admin_plugin_name">
-							<?php esc_html_e( 'Private Community', 'bp-lock' ); ?>
-							<span>
-								<?php
-								/* translators: %s: Plugin version number. */
-								printf( esc_html__( 'Version %s', 'bp-lock' ), esc_attr( $this->version ) );
-								?>
-							</span>
-						</div>
-						<?php echo do_shortcode( '[wbcom_admin_setting_header]' ); ?>
-					</div>
-				</div>
-				<div class="wbcom-admin-settings-page">
-					<?php
-					$this->bplock_plugin_settings_tabs();
-					do_settings_sections( $tab );
-					?>
-				</div>
-			</div>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Create tabs on the options page.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_plugin_settings_tabs() {
-		$current_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS ) ? filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_SPECIAL_CHARS ) : 'welcome';
-
-		echo '<div class="wbcom-tabs-section"><div class="nav-tab-wrapper"><div class="wb-responsive-menu"><span>' . esc_html__( 'Menu', 'bp-lock' ) . '</span><input class="wb-toggle-btn" type="checkbox" id="wb-toggle-btn"><label class="wb-toggle-icon" for="wb-toggle-btn"><span class="wb-icon-bars"></span></label></div><ul>';
-		foreach ( $this->plugin_settings_tabs as $tab_key => $tab_caption ) {
-			$active = $current_tab === $tab_key ? 'nav-tab-active' : '';
-			echo '<li class=' . esc_attr( $tab_key ) . '><a class="nav-tab ' . esc_attr( $active ) . '" href="?page=' . esc_attr( $this->plugin_name ) . '&tab=' . esc_attr( $tab_key ) . '">' . wp_kses( $tab_caption, array( 'span' => array( 'class' => array() ) ) ) . '</a></li>';
-		}
-		echo '</ul></div></div>';
-	}
-
-	/**
-	 * Register General Settings.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_general_settings() {
-		// Welcome tab.
-		$this->plugin_settings_tabs['welcome'] = '<span class="dashicons dashicons-admin-home"></span> ' . esc_html__( 'Welcome', 'bp-lock' );
-		add_settings_section( 'bplock_welcome_settings', ' ', array( $this, 'bplock_welcome_page_content' ), 'welcome' );
-
-		// Partial Protection tab.
-		$this->plugin_settings_tabs['partial-protection'] = '<span class="dashicons dashicons-unlock"></span> ' . esc_html__( 'Partial Protection', 'bp-lock' );
-		add_settings_section( 'bplock_partial_protection', ' ', array( $this, 'bplock_partial_protection_content' ), 'partial-protection' );
-
-		// Full Protection tab.
-		$this->plugin_settings_tabs['full-protection'] = '<span class="dashicons dashicons-lock"></span> ' . esc_html__( 'Full Protection', 'bp-lock' );
-		add_settings_section( 'bplock_full_protection', ' ', array( $this, 'bplock_full_protection_content' ), 'full-protection' );
-
-		// Protection Rules tab.
-		$this->plugin_settings_tabs['protection-rules'] = '<span class="dashicons dashicons-admin-settings"></span> ' . esc_html__( 'Protection Rules', 'bp-lock' );
-		add_settings_section( 'bplock_protection_rules', ' ', array( $this, 'bplock_protection_rules_content' ), 'protection-rules' );
-
-		// Support tab.
-		$this->plugin_settings_tabs['support'] = '<span class="dashicons dashicons-sos"></span> ' . esc_html__( 'Support', 'bp-lock' );
-		add_settings_section( 'bplock_support', ' ', array( $this, 'bplock_support_content' ), 'support' );
-	}
-
-	/**
-	 * Welcome Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_welcome_page_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-welcome-page.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-welcome-page.php';
-		}
-	}
-
-	/**
-	 * General Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_general_settings_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-general-settings.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/includes/bplock-general-settings.php';
-		}
-	}
-
-	/**
-	 * Partial Protection Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_partial_protection_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-partial-protection.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-partial-protection.php';
-		}
-	}
-
-	/**
-	 * Full Protection Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_full_protection_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-full-protection.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-full-protection.php';
-		}
-	}
-
-	/**
-	 * Protection Rules Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_protection_rules_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-protection-rules.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-protection-rules.php';
-		}
-	}
-
-	/**
-	 * Support Tab Content.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_support_content() {
-		if ( file_exists( BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-support.php' ) ) {
-			require_once BPLOCK_PLUGIN_PATH . 'admin/templates/bplock-support.php';
-		}
-	}
-
-	/**
-	 * Register General tab settings.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_register_settings_function() {
-		register_setting(
-			'bplock_general_settings',
-			'bplock_general_settings',
-			array(
-				'sanitize_callback' => array( $this, 'bplock_sanitize_settings' ),
-			)
-		);
 	}
 
 	/**
@@ -412,6 +146,11 @@ class Bp_Lock_Admin {
 	 * @since    1.0.0
 	 */
 	public function bplock_get_all_pages_ajax() {
+		// Capability check (admin-only utility) — added in 2.3.0.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( 'You do not have permission to perform this action.' );
+		}
+
 		// Verify nonce.
 		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bplock_admin_nonce' ) ) {
 			wp_send_json_error( 'Invalid nonce' );

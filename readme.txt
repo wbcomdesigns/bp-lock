@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
 Tested up to: 6.9
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,14 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.3.0 =
+* UX: Rebuilt the admin settings screen with the modern Wbcom card-panel interface (sidebar navigation, cards, accessible toggles).
+* UX: Replaced all native browser confirm() dialogs with an accessible in-page confirmation modal and toast notifications.
+* UX: Joined the shared "WB Plugins" hub dashboard so all Wbcom plugins share one clean entry point.
+* Fix: Corrected the default-locked-message filter name from `bploc_default_locked_message` to `bplock_default_locked_message`.
+* Security: Added a capability check to the "get all pages" admin AJAX handler.
+* Housekeeping: Removed the legacy shared admin wrapper and unused admin assets.
+
 = 2.2.0 =
 * Code Quality: Fixed all WordPress Coding Standards (WPCS) violations across 28 PHP files
 * Code Quality: Applied strict comparisons, Yoda conditions, and proper type casting throughout

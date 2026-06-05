@@ -4,6 +4,22 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-06-05
+
+### Changed
+- Rebuilt the admin settings screen with the modern Wbcom card-panel UI (sidebar navigation, cards, accessible toggle switches, FAQ accordion).
+- Joined the shared "WB Plugins" hub dashboard, with a priority-999 hub-landing takeover so mixed installs render the clean card grid.
+- Replaced all five native `confirm()` calls with an in-page accessible confirmation modal; AJAX feedback now uses toast notifications.
+
+### Fixed
+- Corrected the default-locked-message filter name typo `bploc_default_locked_message` -> `bplock_default_locked_message`.
+
+### Security
+- Added a `current_user_can( 'manage_options' )` check to the `bplock_get_all_pages` admin AJAX handler (previously nonce-only).
+
+### Removed
+- Removed the legacy shared admin wrapper (`admin/wbcom/`) and the unused `admin/css/`, `admin/js/`, `admin/templates/`, `admin/includes/`, and `admin/fonts/` trees. Font Awesome (used by the public login form) was relocated to `public/css/vendor/` + `public/css/fonts/`.
+
 ## [2.1.1] - 2025-01-12
 
 ### Fixed

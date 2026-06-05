@@ -263,7 +263,7 @@ if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 				<div class="notice updated bp-lock-notice">
 					<div class="bp-lock-notice-inner">
 						<div class="bp-lock-notice-icon">
-							<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL ) . 'admin/wbcom/assets/imgs/bp_lock.png'; ?>" alt="<?php echo esc_attr__( 'Private Community for BuddyPress', 'bp-lock' ); ?>" />
+							<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL . 'assets/images/bp_lock.png' ); ?>" alt="<?php echo esc_attr__( 'Private Community for BuddyPress', 'bp-lock' ); ?>" />
 						</div>
 						<div class="bp-lock-notice-content">
 							<h3><?php echo esc_html__( 'Are you enjoying Private Community for BuddyPress?', 'bp-lock' ); ?></h3>
