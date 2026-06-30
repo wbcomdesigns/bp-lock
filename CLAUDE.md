@@ -84,4 +84,5 @@ callback `bplock_sanitize_settings`). Sub-keys: `bplock-complete-site`, `bplock-
 ## Recent changes
 | Date | Type | Description | Files |
 |---|---|---|---|
+| 2026-06-30 | bug-fix | Protected page rendered unstyled when the gitignored min build is absent (enqueue 404). Added `bplock_asset_url()` fallback to committed unminified source; added theme-aware dark-mode tokens (`[data-bx-mode="dark"]`/`.buddyx-dark-theme`) so the Members-Only card/form are readable in BuddyX/BuddyX Pro/Reign dark mode. | public/class-bp-lock-public.php, public/css/bp-lock-public.css |
 | 2026-06-05 | onboard | Generated audit/manifest.json + feature reports + graph + wppqa baseline + this CLAUDE.md. No functional changes. | audit/*, CLAUDE.md |
