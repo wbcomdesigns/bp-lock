@@ -63,16 +63,42 @@ class Bp_Lock_Public {
 			return;
 		}
 
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$extension = is_rtl() ? '.rtl.css' : '.css';
-			$path      = is_rtl() ? '/rtl' : '';
+		$use_min = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG );
+		if ( is_rtl() ) {
+			$min_rel = 'css/rtl/bp-lock-public.rtl.css';
+			$src_rel = 'css/rtl/bp-lock-public.rtl.css';
 		} else {
-			$extension = is_rtl() ? '.rtl.css' : '.min.css';
-			$path      = is_rtl() ? '/rtl' : '/min';
+			$min_rel = 'css/min/bp-lock-public.min.css';
+			$src_rel = 'css/bp-lock-public.css';
 		}
 
 		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'public/css/vendor/font-awesome.min.css', array(), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css' . $path . '/bp-lock-public' . $extension, array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, $this->bplock_asset_url( $min_rel, $src_rel, $use_min ), array(), $this->version, 'all' );
+	}
+
+	/**
+	 * Resolve a public asset URL, falling back to the committed unminified
+	 * source when the Grunt-built minified file is absent (dev checkout or an
+	 * incomplete build). Without this, a missing `min/` build drops the entire
+	 * front-end stylesheet/script and the protected page renders unstyled.
+	 *
+	 * @since 2.3.0
+	 * @param string $min_rel Minified asset path, relative to `public/`.
+	 * @param string $src_rel Unminified source path, relative to `public/`.
+	 * @param bool   $use_min Whether to prefer the minified build.
+	 * @return string Resolved asset URL.
+	 */
+	private function bplock_asset_url( $min_rel, $src_rel, $use_min = true ) {
+		$base_dir = plugin_dir_path( __FILE__ );
+		$relative = ( $use_min && file_exists( $base_dir . $min_rel ) ) ? $min_rel : $src_rel;
+
+		// Final guard: if neither variant exists (e.g. missing RTL build), fall
+		// back to the always-present unminified base stylesheet/script.
+		if ( ! file_exists( $base_dir . $relative ) ) {
+			$relative = ( false !== strpos( $src_rel, '.css' ) ) ? 'css/bp-lock-public.css' : 'js/bp-lock-public.js';
+		}
+
+		return plugin_dir_url( __FILE__ ) . $relative;
 	}
 
 	/**
@@ -86,14 +112,9 @@ class Bp_Lock_Public {
 			return;
 		}
 
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$extension = '.js';
-			$path      = '';
-		} else {
-			$extension = '.min.js';
-			$path      = '/min';
-		}
-		wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js' . $path . '/bp-lock-public' . $extension, array( 'jquery' ), $this->version, false );
+		$use_min = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG );
+		$js_url  = $this->bplock_asset_url( 'js/min/bp-lock-public.min.js', 'js/bp-lock-public.js', $use_min );
+		wp_register_script( $this->plugin_name, $js_url, array( 'jquery' ), $this->version, false );
 		wp_enqueue_script( $this->plugin_name );
 		wp_localize_script(
 			$this->plugin_name,
