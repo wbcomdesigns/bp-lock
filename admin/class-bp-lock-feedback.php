@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Plugin review class.
  * Prompts users to give a review of the plugin on WordPress.org after a period of usage.
@@ -10,13 +9,17 @@
  * @package Bp_Lock
  */
 
-if (!class_exists('BP_Lock_Feedback')) :
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+if ( ! class_exists( 'BP_Lock_Feedback' ) ) :
 
 	/**
 	 * The feedback class.
 	 */
-	class BP_Lock_Feedback
-	{
+	class BP_Lock_Feedback {
+
 
 		/**
 		 * Plugin slug.
@@ -58,19 +61,18 @@ if (!class_exists('BP_Lock_Feedback')) :
 		 *
 		 * @param array $args Arguments to initialize the class.
 		 */
-		public function __construct($args)
-		{
+		public function __construct( $args ) {
 			$this->slug = $args['slug'];
 			$this->name = $args['name'];
 
 			$this->date_option  = $this->slug . '_activation_date';
 			$this->nobug_option = $this->slug . '_no_bug';
 
-			$this->time_limit = isset($args['time_limit']) ? $args['time_limit'] : WEEK_IN_SECONDS;
+			$this->time_limit = isset( $args['time_limit'] ) ? $args['time_limit'] : WEEK_IN_SECONDS;
 
 			// Add actions.
-			add_action('admin_init', array($this, 'check_installation_date'));
-			add_action('admin_init', array($this, 'set_no_bug'), 5);
+			add_action( 'admin_init', array( $this, 'check_installation_date' ) );
+			add_action( 'admin_init', array( $this, 'set_no_bug' ), 5 );
 		}
 
 		/**
@@ -79,71 +81,69 @@ if (!class_exists('BP_Lock_Feedback')) :
 		 * @param int $seconds Seconds in time.
 		 * @return string Human-readable time format.
 		 */
-		public function seconds_to_words($seconds)
-		{
-			$years = floor(intval($seconds) / YEAR_IN_SECONDS) % 100;
-			if ($years > 1) {
+		public function seconds_to_words( $seconds ) {
+			$years = floor( intval( $seconds ) / YEAR_IN_SECONDS ) % 100;
+			if ( $years > 1 ) {
 				/* translators: Number of years */
-				return sprintf(__('%s years', 'bp-lock'), $years);
-			} elseif ($years > 0) {
-				return __('a year', 'bp-lock');
+				return sprintf( __( '%s years', 'bp-lock' ), $years );
+			} elseif ( $years > 0 ) {
+				return __( 'a year', 'bp-lock' );
 			}
 
-			$weeks = floor(intval($seconds) / WEEK_IN_SECONDS) % 52;
-			if ($weeks > 1) {
+			$weeks = floor( intval( $seconds ) / WEEK_IN_SECONDS ) % 52;
+			if ( $weeks > 1 ) {
 				/* translators: Number of weeks */
-				return sprintf(__('%s weeks', 'bp-lock'), $weeks);
-			} elseif ($weeks > 0) {
-				return __('a week', 'bp-lock');
+				return sprintf( __( '%s weeks', 'bp-lock' ), $weeks );
+			} elseif ( $weeks > 0 ) {
+				return __( 'a week', 'bp-lock' );
 			}
 
-			$days = floor(intval($seconds) / DAY_IN_SECONDS) % 7;
-			if ($days > 1) {
+			$days = floor( intval( $seconds ) / DAY_IN_SECONDS ) % 7;
+			if ( $days > 1 ) {
 				/* translators: Number of days */
-				return sprintf(__('%s days', 'bp-lock'), $days);
-			} elseif ($days > 0) {
-				return __('a day', 'bp-lock');
+				return sprintf( __( '%s days', 'bp-lock' ), $days );
+			} elseif ( $days > 0 ) {
+				return __( 'a day', 'bp-lock' );
 			}
 
-			$hours = floor(intval($seconds) / HOUR_IN_SECONDS) % 24;
-			if ($hours > 1) {
+			$hours = floor( intval( $seconds ) / HOUR_IN_SECONDS ) % 24;
+			if ( $hours > 1 ) {
 				/* translators: Number of hours */
-				return sprintf(__('%s hours', 'bp-lock'), $hours);
-			} elseif ($hours > 0) {
-				return __('an hour', 'bp-lock');
+				return sprintf( __( '%s hours', 'bp-lock' ), $hours );
+			} elseif ( $hours > 0 ) {
+				return __( 'an hour', 'bp-lock' );
 			}
 
-			$minutes = floor(intval($seconds) / MINUTE_IN_SECONDS) % 60;
-			if ($minutes > 1) {
+			$minutes = floor( intval( $seconds ) / MINUTE_IN_SECONDS ) % 60;
+			if ( $minutes > 1 ) {
 				/* translators: Number of minutes */
-				return sprintf(__('%s minutes', 'bp-lock'), $minutes);
-			} elseif ($minutes > 0) {
-				return __('a minute', 'bp-lock');
+				return sprintf( __( '%s minutes', 'bp-lock' ), $minutes );
+			} elseif ( $minutes > 0 ) {
+				return __( 'a minute', 'bp-lock' );
 			}
 
-			$seconds = intval($seconds) % 60;
-			if ($seconds > 1) {
+			$seconds = intval( $seconds ) % 60;
+			if ( $seconds > 1 ) {
 				/* translators: Number of seconds */
-				return sprintf(__('%s seconds', 'bp-lock'), $seconds);
-			} elseif ($seconds > 0) {
-				return __('a second', 'bp-lock');
+				return sprintf( __( '%s seconds', 'bp-lock' ), $seconds );
+			} elseif ( $seconds > 0 ) {
+				return __( 'a second', 'bp-lock' );
 			}
 
-			return __('zero seconds', 'bp-lock');
+			return __( 'zero seconds', 'bp-lock' );
 		}
 
 		/**
 		 * Check the installation date and add admin notice if it exceeds the time limit.
 		 */
-		public function check_installation_date()
-		{
-			if (!get_site_option($this->nobug_option) || false === get_site_option($this->nobug_option)) {
-				add_site_option($this->date_option, time());
+		public function check_installation_date() {
+			if ( ! get_site_option( $this->nobug_option ) || false === get_site_option( $this->nobug_option ) ) {
+				add_site_option( $this->date_option, time() );
 
-				$install_date = get_site_option($this->date_option);
+				$install_date = get_site_option( $this->date_option );
 
-				if ((time() - $install_date) > $this->time_limit) {
-					add_action('admin_notices', array($this, 'display_admin_notice'));
+				if ( ( time() - $install_date ) > $this->time_limit ) {
+					add_action( 'admin_notices', array( $this, 'display_admin_notice' ) );
 				}
 			}
 		}
@@ -151,14 +151,13 @@ if (!class_exists('BP_Lock_Feedback')) :
 		/**
 		 * Display the admin notice.
 		 */
-		public function display_admin_notice()
-		{
+		public function display_admin_notice() {
 			$screen = get_current_screen();
 
-			if (isset($screen->base) && 'plugins' === $screen->base) {
-				$no_bug_url = wp_nonce_url(admin_url('?' . $this->nobug_option . '=true'), 'bp-lock-feedback-nonce');
-				$time       = $this->seconds_to_words(time() - get_site_option($this->date_option));
-?>
+			if ( isset( $screen->base ) && 'plugins' === $screen->base ) {
+				$no_bug_url = wp_nonce_url( admin_url( '?' . $this->nobug_option . '=true' ), 'bp-lock-feedback-nonce' );
+				$time       = $this->seconds_to_words( time() - get_site_option( $this->date_option ) );
+				?>
 
 				<style>
 					.notice.bp-lock-notice {
@@ -264,35 +263,34 @@ if (!class_exists('BP_Lock_Feedback')) :
 				<div class="notice updated bp-lock-notice">
 					<div class="bp-lock-notice-inner">
 						<div class="bp-lock-notice-icon">
-							<img src="<?php echo esc_url(BPLOCK_PLUGIN_URL) . 'admin/wbcom/assets/imgs/bp_lock.png'; ?>" alt="<?php echo esc_attr__('Private Community for BuddyPress', 'bp-lock'); ?>" />
+							<img src="<?php echo esc_url( BPLOCK_PLUGIN_URL . 'assets/images/bp_lock.png' ); ?>" alt="<?php echo esc_attr__( 'Private Community for BuddyPress', 'bp-lock' ); ?>" />
 						</div>
 						<div class="bp-lock-notice-content">
-							<h3><?php echo esc_html__('Are you enjoying Private Community for BuddyPress?', 'bp-lock'); ?></h3>
+							<h3><?php echo esc_html__( 'Are you enjoying Private Community for BuddyPress?', 'bp-lock' ); ?></h3>
 							<p>
 								<?php /* translators: %1$s is replaced with the plugin name */ ?>
-								<?php printf(esc_html__('We hope you\'re enjoying %1$s! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'bp-lock'), esc_html($this->name)); ?>
+								<?php printf( esc_html__( 'We hope you\'re enjoying %1$s! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'bp-lock' ), esc_html( $this->name ) ); ?>
 							</p>
 						</div>
 						<div class="bp-lock-install-now">
-							<?php printf('<a href="%1$s" class="button button-primary bp-lock-install-button" target="_blank">%2$s</a>', esc_url('https://wordpress.org/support/plugin/lock-my-bp/reviews#new-post'), esc_html__('Leave a Review', 'bp-lock')); ?>
-							<a href="<?php echo esc_url($no_bug_url); ?>" class="no-thanks"><?php echo esc_html__('No thanks / I already have', 'bp-lock'); ?></a>
+							<?php printf( '<a href="%1$s" class="button button-primary bp-lock-install-button" target="_blank">%2$s</a>', esc_url( 'https://wordpress.org/support/plugin/lock-my-bp/reviews#new-post' ), esc_html__( 'Leave a Review', 'bp-lock' ) ); ?>
+							<a href="<?php echo esc_url( $no_bug_url ); ?>" class="no-thanks"><?php echo esc_html__( 'No thanks / I already have', 'bp-lock' ); ?></a>
 						</div>
 					</div>
 				</div>
-<?php
+				<?php
 			}
 		}
 
 		/**
 		 * Set the plugin to no longer prompt for a review.
 		 */
-		public function set_no_bug()
-		{
-			if (!isset($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'bp-lock-feedback-nonce') || !is_admin() || !isset($_GET[$this->nobug_option]) || !current_user_can('manage_options')) {
+		public function set_no_bug() {
+			if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'bp-lock-feedback-nonce' ) || ! is_admin() || ! isset( $_GET[ $this->nobug_option ] ) || ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
-			add_site_option($this->nobug_option, true);
+			add_site_option( $this->nobug_option, true );
 		}
 	}
 endif;
@@ -300,12 +298,15 @@ endif;
 /*
  * Instantiate the BP_Lock_Feedback class.
  */
-add_action('init',function(){
-	new BP_Lock_Feedback(
-		array(
-			'slug'       => 'bp_lock',
-			'name'       => __('Private Community', 'bp-lock'),
-			'time_limit' => WEEK_IN_SECONDS,
-		)
-	);
-});
+add_action(
+	'init',
+	function () {
+		new BP_Lock_Feedback(
+			array(
+				'slug'       => 'bp_lock',
+				'name'       => __( 'Private Community', 'bp-lock' ),
+				'time_limit' => WEEK_IN_SECONDS,
+			)
+		);
+	}
+);

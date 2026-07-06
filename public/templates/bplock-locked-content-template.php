@@ -1,5 +1,4 @@
 <?php
-
 /**
  * BuddyPress Locked Template Content.
  *
@@ -26,12 +25,16 @@ if ( empty( $locked_content ) ) {
 	$site_name  = get_bloginfo( 'name' );
 	$page_title = $post ? get_the_title( $post->ID ) : '';
 
-	// Create a more engaging default message with dynamic content
+	// Create a more engaging default message with dynamic content.
 	$default_message = sprintf(
-		/* translators: 1: site name, 2: page title */
+		/* translators: 1: site name, 2: page title, 3: login URL, 4: registration URL. */
 		__( '<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. %2$s Please <a href="%3$s">sign in</a> to your account or <a href="%4$s">create one</a> to unlock full access to our community features, resources, and discussions.', 'bp-lock' ),
 		esc_html( $site_name ),
-		$page_title ? sprintf( __( 'You\'re trying to access: <em>%s</em>.', 'bp-lock' ), esc_html( $page_title ) ) : '',
+		$page_title ? sprintf(
+		/* translators: %s: page title. */
+			__( 'You\'re trying to access: <em>%s</em>.', 'bp-lock' ),
+			esc_html( $page_title )
+		) : '',
 		wp_login_url( get_permalink() ),
 		wp_registration_url()
 	);
@@ -58,9 +61,9 @@ if ( empty( $locked_content ) ) {
 							</div><!-- .bplock-content -->
 							<?php
 						elseif ( 'custom_form' === $lr_form ) :
-							// Check if the shortcode exists in the custom content
+							// Check if the shortcode exists in the custom content.
 							$has_shortcode = has_shortcode( $custom_form_content, 'bplock_login_form' );
-							// Remove the shortcode from content if it exists
+							// Remove the shortcode from content if it exists.
 							$custom_message = $has_shortcode ? preg_replace( '/\[bplock_login_form\]/i', '', $custom_form_content ) : $custom_form_content;
 							?>
 							<div class="bplock-content">

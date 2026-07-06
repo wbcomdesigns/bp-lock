@@ -1,0 +1,199 @@
+{
+  "$schema": "https://wpmediaverse.com/schemas/wp-plugin-manifest-v2.json",
+  "plugin": {
+    "slug": "bp-lock",
+    "name": "Wbcom Designs - Private Community for BuddyPress",
+    "version": "2.2.0",
+    "namespace": "(global; class-prefix Bp_Lock_)",
+    "main_file": "bp-lock.php",
+    "text_domain": "bp-lock",
+    "extends": null,
+    "extension_hook_consumed": null,
+    "extension_hook_fired": null,
+    "requires": "BuddyPress (class_exists Buddypress gate on plugins_loaded)",
+    "architecture": "WordPress Plugin Boilerplate (Bp_Lock core + Bp_Lock_Loader hook registry)"
+  },
+  "rest": { "namespace": null, "endpoints": [] },
+  "ajax": [
+    { "action": "bplock_get_all_pages", "handler": "admin/class-bp-lock-admin.php::bplock_get_all_pages_ajax", "nonce": "bplock_admin_nonce", "capability": "(none - nonce only; admin-only context)", "purpose": "Return all published page URLs for whitelist UI (cached page-id query)." },
+    { "action": "nopriv_bplock_login", "handler": "public/class-bp-lock-public.php::bplock_login", "nonce": "bp_lock_nonce", "capability": "(public - nopriv; rate-limited 5/15min)", "purpose": "Log in a logged-out visitor from the plugin login form via wp_signon." },
+    { "action": "nopriv_bplock_register", "handler": "public/class-bp-lock-public.php::bplock_register", "nonce": "bp_lock_nonce", "capability": "(public - nopriv; gated on users_can_register)", "purpose": "Register a new user from the plugin register form via wp_create_user + auto-login." },
+    { "action": "wbcom_addons_cards", "handler": "admin/wbcom/wbcom-admin-settings.php::wbcom_addons_cards_links", "nonce": "wbcom_admin_setting_nonce", "capability": "(none - nonce only; wrapper boilerplate)", "purpose": "Echo extension card HTML for the Wbcom admin wrapper Our Plugins/Themes pages." }
+  ],
+  "admin_pages": [
+    { "title": "WB Plugins", "slug": "wbcomplugins", "parent": "(top-level menu, position 59)", "capability": "manage_options", "source": "admin/class-bp-lock-admin.php:141 (Bp_Lock_Admin::bplock_add_options_page)", "menu_hook": "admin_menu", "note": "Registered only if $GLOBALS['admin_page_hooks']['wbcomplugins'] is empty (shared Wbcom parent)." },
+    { "title": "General", "slug": "wbcomplugins", "parent": "wbcomplugins", "capability": "manage_options", "source": "admin/class-bp-lock-admin.php:142" },
+    { "title": "Private Community", "slug": "bp-lock", "parent": "wbcomplugins", "capability": "manage_options", "source": "admin/class-bp-lock-admin.php:144", "note": "Primary plugin settings page (tabbed). Callback bplock_options_page_content." },
+    { "title": "Our Plugins", "slug": "wbcom-plugins-page", "parent": "wbcomplugins", "capability": "manage_options", "source": "admin/wbcom/wbcom-admin-settings.php:209 (Wbcom_Admin_Settings, admin_menu prio 999)" },
+    { "title": "Our Themes", "slug": "wbcom-themes-page", "parent": "wbcomplugins", "capability": "manage_options", "source": "admin/wbcom/wbcom-admin-settings.php:217", "note": "Callback includes templates/wbcom-themes-page.php which DOES NOT EXIST in this plugin (missing file)." },
+    { "title": "Support", "slug": "wbcom-support-page", "parent": "wbcomplugins", "capability": "manage_options", "source": "admin/wbcom/wbcom-admin-settings.php:225" }
+  ],
+  "admin_tabs": [
+    { "tab": "welcome", "label": "Welcome", "section": "bplock_welcome_settings", "template": "admin/templates/bplock-welcome-page.php" },
+    { "tab": "partial-protection", "label": "Partial Protection", "section": "bplock_partial_protection", "template": "admin/templates/bplock-partial-protection.php" },
+    { "tab": "full-protection", "label": "Full Protection", "section": "bplock_full_protection", "template": "admin/templates/bplock-full-protection.php" },
+    { "tab": "protection-rules", "label": "Protection Rules", "section": "bplock_protection_rules", "template": "admin/templates/bplock-protection-rules.php" },
+    { "tab": "support", "label": "Support", "section": "bplock_support", "template": "admin/templates/bplock-support.php" }
+  ],
+  "settings": [
+    { "key": "bplock_general_settings", "group": "bplock_general_settings", "type": "array (serialized option)", "default": "array()", "registered_at": "admin/class-bp-lock-admin.php:316 (register_setting)", "sanitize_callback": "Bp_Lock_Admin::bplock_sanitize_settings", "controls": "Master settings array. Sub-keys below." },
+    { "key": "bplock_general_settings[bplock-complete-site]", "type": "checkbox ('on')", "controls": "Full-site lockdown for logged-out users (overrides all other locks)." },
+    { "key": "bplock_general_settings[bplock-whitelist-urls]", "type": "textarea (newline-separated)", "controls": "URLs that stay public when complete-site lock is on (supports #comments, * wildcards, slugs, IDs)." },
+    { "key": "bplock_general_settings[locked-urls]", "type": "textarea (newline-separated)", "controls": "URLs to protect in partial-protection mode (supports * wildcards)." },
+    { "key": "bplock_general_settings[bp-components]", "type": "array of slugs", "controls": "BuddyPress components to restrict for logged-out users." },
+    { "key": "bplock_general_settings[bplock-bp-components]", "type": "checkbox ('on')", "controls": "Toggle BuddyPress component restriction." },
+    { "key": "bplock_general_settings[bplock-pages]", "type": "checkbox ('on')", "controls": "Toggle WordPress page restriction (legacy page-based)." },
+    { "key": "bplock_general_settings[lr-form]", "type": "radio (plugin_form|custom_form|page_redirect)", "default": "plugin_form", "controls": "Which gate to show protected visitors: plugin login form, 3rd-party shortcode, or page redirect." },
+    { "key": "bplock_general_settings[custom_form_content]", "type": "text (shortcode)", "controls": "3rd-party login/register shortcode rendered when lr-form=custom_form." },
+    { "key": "bplock_general_settings[locked_content]", "type": "rich text (wp_kses_post)", "controls": "Custom restriction message shown on the locked-content template." },
+    { "key": "bplock_general_settings[logout_redirect_page]", "type": "int (page ID)", "controls": "Page to redirect protected visitors to when lr-form=page_redirect." },
+    { "key": "bp-components", "type": "array (standalone option)", "registered_at": "includes/class-bp-lock-globals.php:234,258 (update_option)", "controls": "Legacy locked BuddyPress component list; default seeded with members/groups/activity on first run." },
+    { "key": "bplock-pages", "type": "array/mixed (standalone option)", "controls": "Legacy locked page-ID list (read in bplock_lock_pages / bplock_exclude_search)." },
+    { "key": "custom-post-types", "type": "array (standalone option)", "controls": "Legacy locked CPT list (written by globals migration; CPT protection feature deprecated/removed)." },
+    { "key": "bplock_gen_globals_copied", "type": "string ('copied')", "controls": "One-time migration flag for legacy globals -> bplock_general_settings copy." },
+    { "key": "bplock-default-set", "type": "string ('bplock-default')", "controls": "One-time flag marking that default BP component locks were seeded." },
+    { "key": "users_can_register", "type": "WP core option (read-only here)", "controls": "Gates whether bplock_register / register tab is allowed." },
+    { "key": "bp_lock_activation_date", "type": "site option (int)", "controls": "Feedback/review prompt activation timestamp (BP_Lock_Feedback)." },
+    { "key": "bp_lock_no_bug", "type": "site option (bool)", "controls": "Feedback/review prompt dismissal flag (BP_Lock_Feedback)." }
+  ],
+  "shortcodes": [
+    { "tag": "bplock_login_form", "handler": "public/class-bp-lock-public.php::bplock_login_form_template", "registered_via": "Bp_Lock_Loader::add_shortcode (includes/class-bp-lock.php:198)", "attrs": [], "purpose": "Render the plugin's tabbed login/register form anywhere via shortcode." },
+    { "tag": "wbcom_admin_setting_header", "handler": "admin/wbcom/wbcom-admin-settings.php::wbcom_admin_setting_header_html", "registered_via": "add_shortcode (wrapper constructor)", "attrs": [], "purpose": "Render the Wbcom admin wrapper header nav (Settings/Themes & Extension/Support)." }
+  ],
+  "blocks": [],
+  "post_types": [],
+  "taxonomies": [],
+  "tables": [],
+  "capabilities": [
+    { "cap": "manage_options", "default_roles": ["administrator"], "registered_at": "(WP core)", "enforced_at": ["admin/class-bp-lock-feedback.php:289 (set_no_bug)", "all add_menu_page/add_submenu_page calls"], "enforcement_count": 2, "meta": false, "requires_context": "none" }
+  ],
+  "services": [
+    { "key": "Bp_Lock", "class": "Bp_Lock", "added": "1.0.0", "purpose": "Core orchestrator; wires admin/public hooks via loader." },
+    { "key": "Bp_Lock_Loader", "class": "Bp_Lock_Loader", "added": "1.0.0", "purpose": "Action/filter/shortcode registry executed on run()." },
+    { "key": "$bplock (global)", "class": "Bp_Lock_Globals", "added": "1.0.0", "purpose": "Global settings snapshot + legacy->new option migration + locked_content_template path." },
+    { "key": "Bp_Lock_Admin", "class": "Bp_Lock_Admin", "added": "1.0.0", "purpose": "Admin menu/tabs/settings + 2 AJAX handlers." },
+    { "key": "Bp_Lock_Public", "class": "Bp_Lock_Public", "added": "1.0.0", "purpose": "Front-end protection (template_include, bp_located_template, pre_get_posts) + login/register AJAX." },
+    { "key": "Wbcom_Admin_Settings", "class": "Wbcom_Admin_Settings", "added": "1.1.0", "purpose": "OLD shared Wbcom admin wrapper (header shortcode, Our Plugins/Themes/Support pages)." },
+    { "key": "BP_Lock_Feedback", "class": "BP_Lock_Feedback", "added": "(boilerplate)", "purpose": "WP.org review-request admin notice after a week." }
+  ],
+  "hooks_fired": [
+    { "name": "bplock_before_apply_protection", "type": "action", "args_count": 2, "args_signature": ["string $lr_form", "array $general_settings"], "where": "public/class-bp-lock-public.php:296", "consumed_by": [] },
+    { "name": "bplock_protecting_page", "type": "action", "args_count": 2, "args_signature": ["string $current_url", "array $general_settings"], "where": "public/class-bp-lock-public.php:518", "consumed_by": [] },
+    { "name": "bplock_before_login_form", "type": "action", "args_count": 0, "args_signature": [], "where": "public/templates/bplock-login-form.php", "consumed_by": [] },
+    { "name": "bplock_after_login_form", "type": "action", "args_count": 0, "args_signature": [], "where": "public/templates/bplock-login-form.php", "consumed_by": [] },
+    { "name": "bp_lock_after_login_form", "type": "action", "args_count": 0, "args_signature": [], "where": "public/templates/bplock-login-form.php", "consumed_by": [] },
+    { "name": "bp_lock_after_register_form", "type": "action", "args_count": 0, "args_signature": [], "where": "public/templates/bplock-register-form.php", "consumed_by": [] },
+    { "name": "wbcom_add_header_menu", "type": "action", "args_count": 0, "args_signature": [], "where": "admin/wbcom/wbcom-admin-settings.php:311", "consumed_by": [] },
+    { "name": "wbcom_add_plugin_license_code", "type": "action", "args_count": 0, "args_signature": [], "where": "admin/wbcom/templates/*", "consumed_by": [] },
+    { "name": "bplock_protection_method", "type": "filter", "args_count": 2, "args_signature": ["string $lr_form", "array $general_settings"], "where": "public/class-bp-lock-public.php:283", "consumed_by": [] },
+    { "name": "bplock_redirect_url", "type": "filter", "args_count": 2, "args_signature": ["string $redirepage_url", "int $redirepage"], "where": "public/class-bp-lock-public.php:309", "consumed_by": [] },
+    { "name": "bplock_protected_template", "type": "filter", "args_count": 3, "args_signature": ["string $template", "string $lr_form", "array $general_settings"], "where": "public/class-bp-lock-public.php:328", "consumed_by": [] },
+    { "name": "bplock_is_page_protected", "type": "filter", "args_count": 3, "args_signature": ["bool $protected", "string $current_url", "array $general_settings"], "where": "public/class-bp-lock-public.php:394", "consumed_by": [] },
+    { "name": "bplock_locked_urls", "type": "filter", "args_count": 2, "args_signature": ["array $locked_urls", "string $current_url"], "where": "public/class-bp-lock-public.php:406", "consumed_by": [] },
+    { "name": "bplock_page_template", "type": "filter", "args_count": 3, "args_signature": ["string $template", "bool $protected", "array $general_settings"], "where": "public/class-bp-lock-public.php:531", "consumed_by": [] },
+    { "name": "bplock_whitelist_urls", "type": "filter", "args_count": 2, "args_signature": ["array $urls", "string $current_url"], "where": "public/class-bp-lock-public.php:164", "consumed_by": [] },
+    { "name": "bplock_login_success_message", "type": "filter", "args_count": 1, "args_signature": ["string $msg"], "where": "public/class-bp-lock-public.php:932", "consumed_by": [] },
+    { "name": "bplock_register_success_message", "type": "filter", "args_count": 1, "args_signature": ["string $msg"], "where": "public/class-bp-lock-public.php:1066", "consumed_by": [] },
+    { "name": "bplock_locate_template", "type": "filter", "args_count": 4, "args_signature": ["string $template", "string $template_name", "string $template_path", "string $default_path"], "where": "public/class-bp-lock-public.php:1115", "consumed_by": [] },
+    { "name": "bplock_locked_content_template", "type": "filter", "args_count": 1, "args_signature": ["string $locked_content_file_path"], "where": "includes/class-bp-lock-globals.php:211", "consumed_by": [] },
+    { "name": "bploc_default_locked_message", "type": "filter", "args_count": 1, "args_signature": ["string $message"], "where": "admin/includes/bplock-general-settings.php:255", "consumed_by": [], "note": "TYPO: 'bploc_' not 'bplock_'; inconsistent with bplock_default_locked_message used elsewhere." },
+    { "name": "bplock_default_locked_message", "type": "filter", "args_count": 1, "args_signature": ["string $message"], "where": "admin/templates/* / public templates", "consumed_by": [] },
+    { "name": "bplock_locked_template_pg_title", "type": "filter", "args_count": 1, "args_signature": ["string $title"], "where": "public/templates/bplock-locked-content-template.php", "consumed_by": [] }
+  ],
+  "interactivity": [],
+  "ui_activation": [
+    { "selector": "#bplock-whitelist-section", "default_hidden_by": "admin/includes/bplock-general-settings.php:84 (inline style display:none unless complete-site on)", "active_modifier": "jQuery slideDown/slideUp", "php_fallback": true },
+    { "selector": ".custom_form / #logout_redirect_page / #wp-bplock-locked-content-wrap-view", "default_hidden_by": "inline style based on lr-form value (PHP-computed)", "active_modifier": "JS toggle on radio change", "php_fallback": true }
+  ],
+  "static_analysis": {
+    "dead_listeners": [],
+    "cap_context_mismatches": [],
+    "extensibility_gaps": [],
+    "js_only_activation": [],
+    "rest_hang_risks": [],
+    "visual_required_no_enforcement": [
+      { "template": "public/templates/bplock-login-form.php", "field_name": "username/password", "missing_signals": ["server-side empty checks exist; client 'required' attr should be verified in template"] }
+    ],
+    "grid_track_overflow_risks": [],
+    "hook_signature_drift": [],
+    "adapter_undefined_calls": [],
+    "registry_bypasses": [],
+    "suppressed_baseline_inventory": { "phpcs_excludes": { "count": 8, "action": "Multiple // phpcs:ignore for DirectDatabaseQuery + InputNotSanitized (password). Triage individually; password non-sanitization is intentional/correct." } },
+    "registry_strategy": [],
+    "confirm_usage": [
+      { "where": "admin/js/bp-lock-admin-ajax.js:167", "context": "unsaved-changes warning on tab switch", "rule": "wp-plugin-development Rule 10 (no native confirm())" },
+      { "where": "admin/includes/bplock-general-settings.php:302", "context": "reset whitelist to defaults", "rule": "Rule 10 (inline-script confirm, missed by wppqa .js-only scan)" },
+      { "where": "admin/includes/bplock-general-settings.php:310", "context": "clear all whitelist URLs", "rule": "Rule 10 (inline-script confirm)" },
+      { "where": "admin/templates/bplock-full-protection.php:171", "context": "reset whitelist to defaults", "rule": "Rule 10 (inline-script confirm)" },
+      { "where": "admin/templates/bplock-full-protection.php:179", "context": "clear all whitelist URLs", "rule": "Rule 10 (inline-script confirm)" }
+    ]
+  },
+  "buddypress_integration": {
+    "enabled_when": "class_exists('Buddypress') on plugins_loaded (bp-lock.php:118); admin_init deactivates plugin if BP absent",
+    "manager": "Bp_Lock_Public",
+    "sub_classes": [],
+    "hooks": ["bp_located_template (filter, prio 999, 2 args) -> bplock_lock_bp_components"],
+    "bp_functions_used": ["bp_is_activation_page", "bp_is_register_page", "buddypress()->buddyboss", "$bp->current_component"]
+  },
+  "frontend_assets": {
+    "js": [
+      { "handle": "bp-lock", "src": "public/js/bp-lock-public(.min).js", "deps": ["jquery"], "localize": "bplock_public_js_object (ajaxurl, nonce=bp_lock_nonce, is_recaptcha_active)", "condition": "logged-out users only" }
+    ],
+    "css": [
+      { "handle": "bp-lock-font-awesome", "src": "admin/css/vendor/font-awesome.min.css" },
+      { "handle": "bp-lock", "src": "public/css/bp-lock-public(.min).css", "condition": "logged-out users only" }
+    ]
+  },
+  "admin_assets": {
+    "js": [
+      { "handle": "bp-lock", "src": "admin/js/bp-lock-admin(.min).js", "deps": ["jquery"], "localize": "bplock_admin_js_object (ajaxurl, nonce, save_nonce=bplock_admin_nonce)" },
+      { "handle": "bp-lock-ajax", "src": "admin/js/bp-lock-admin-ajax(.min).js", "deps": ["jquery"] },
+      { "handle": "wbcom_admin_setting_js", "src": "admin/wbcom/assets/js/wbcom-admin-setting(.min).js", "deps": ["jquery"], "localize": "wbcom_plugin_installer_params (nonce=wbcom_admin_setting_nonce)" }
+    ],
+    "css": [
+      { "handle": "bp-lock-font-awesome", "src": "admin/css/vendor/font-awesome.min.css" },
+      { "handle": "bp-lock", "src": "admin/css/bp-lock-admin(.min).css" },
+      { "handle": "bp-lock-ajax", "src": "admin/css/bp-lock-admin-ajax(.min).css" },
+      { "handle": "wbcom-admin-setting-css", "src": "admin/wbcom/assets/css/wbcom-admin-setting(.min).css" }
+    ],
+    "enqueue_gate": "REQUEST_URI contains 'bp-lock' OR ?page=wbcomplugins"
+  },
+  "cron": [],
+  "wp_cli": [],
+  "storage_drivers": [],
+  "security": {
+    "uploads_gate": "n/a",
+    "signing_entry_points": [],
+    "always_sign_filter": null,
+    "rate_limit_middleware": "public/class-bp-lock-public.php bplock_is_rate_limited (5 attempts / 15 min per username|IP via transient)",
+    "nonces": ["bplock_admin_nonce", "bp_lock_nonce", "wbcom_admin_setting_nonce", "bp-lock-feedback-nonce"],
+    "notes": "Two nopriv login/register endpoints (intentionally public). bplock_get_all_pages and wbcom_addons_cards verify nonce but have no explicit cap check."
+  },
+  "ci_guards": { "script": null, "url_emission_regex": null, "storage_internal_marker": null, "phpstan_level": null },
+  "coding_rules": [
+    "WordPress Plugin Boilerplate structure (Bp_Lock core + Bp_Lock_Loader).",
+    "All UI through OLD Wbcom admin wrapper (admin/wbcom/wbcom-admin-settings.php). See wp-plugin-development Part 6 for the NEW pattern target.",
+    "Password fields intentionally NOT sanitized (preserve special chars) - documented phpcs:ignore."
+  ],
+  "build_commands": { "release": "grunt (see gruntfile.js / BUILD.md)", "ci_local": null },
+  "category_sources": {
+    "ajax": ["admin/**/*.php", "public/**/*.php"],
+    "admin_pages": ["admin/class-bp-lock-admin.php", "admin/wbcom/wbcom-admin-settings.php"],
+    "settings": ["admin/**/*.php", "includes/class-bp-lock-globals.php", "public/class-bp-lock-public.php"],
+    "shortcodes": ["public/class-bp-lock-public.php", "admin/wbcom/wbcom-admin-settings.php", "includes/class-bp-lock.php"],
+    "hooks_fired": ["**/*.php"],
+    "capabilities": ["**/*.php"],
+    "frontend_assets": ["public/class-bp-lock-public.php"]
+  },
+  "generated": {
+    "at": "2026-06-05T00:00:00Z",
+    "from": "wp-plugin-onboard skill",
+    "branch": "2.2.0",
+    "scan_scope": "fallback_defaults",
+    "scan_path": ".",
+    "php_file_count": 28,
+    "size_class": "small",
+    "schema_version": "v2.2",
+    "onboard_mode": "onboarding-only (no CI/journey/cleanup scaffold, no commit, per task scope)"
+  }
+}

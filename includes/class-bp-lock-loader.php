@@ -9,6 +9,10 @@
  * @subpackage Bp_Lock/includes
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Register all actions and filters for the plugin.
  *
@@ -59,7 +63,6 @@ class Bp_Lock_Loader {
 		$this->actions    = array();
 		$this->filters    = array();
 		$this->shortcodes = array();
-
 	}
 
 	/**
@@ -99,7 +102,7 @@ class Bp_Lock_Loader {
 	 * @param    string $callback         The name of the function definition on the $component.
 	 */
 	public function add_shortcode( $hook, $component, $callback ) {
-		$this->shortcodes = $this->addShortcode( $this->shortcodes, $hook, $component, $callback );
+		$this->shortcodes = $this->add_shortcode_entry( $this->shortcodes, $hook, $component, $callback );
 	}
 
 	/**
@@ -127,7 +130,6 @@ class Bp_Lock_Loader {
 		);
 
 		return $hooks;
-
 	}
 
 	/**
@@ -141,7 +143,7 @@ class Bp_Lock_Loader {
 	 * @param    object $component        A reference to the instance of the object on which the filter is defined.
 	 * @param    string $callback         The name of the function definition on the $component.
 	 */
-	private function addShortcode( $hooks, $hook, $component, $callback ) {
+	private function add_shortcode_entry( $hooks, $hook, $component, $callback ) {
 		$hooks[] = array(
 			'hook'      => $hook,
 			'component' => $component,
@@ -168,7 +170,5 @@ class Bp_Lock_Loader {
 		foreach ( $this->shortcodes as $hook ) {
 			add_shortcode( $hook['hook'], array( $hook['component'], $hook['callback'] ) );
 		}
-
 	}
-
 }

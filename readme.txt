@@ -3,8 +3,8 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
-Tested up to: 6.8
-Stable tag: 2.1.2
+Tested up to: 6.9
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,26 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.3.0 - July 2026 =
+
+* New      - Joined the shared WB Plugins hub dashboard so all Wbcom plugins share one clean entry point.
+* Improve  - Rebuilt the admin settings screen with the modern Wbcom card-panel interface (sidebar navigation, cards, accessible toggles).
+* Improve  - Replaced native browser confirm() dialogs with an accessible in-page confirmation modal and toast notifications.
+* Improve  - Added theme-aware dark-mode styling so the members-only card and login/register form stay readable in dark themes.
+* Fix      - Fixed protected pages rendering unstyled by falling back to the committed source assets when the minified build is absent.
+* Fix      - Corrected the Font Awesome font path that returned a 404 on the login and register forms.
+* Fix      - Corrected the default-locked-message filter name from bploc_default_locked_message to bplock_default_locked_message.
+* Security - Added a capability check to the get-all-pages admin AJAX handler.
+* Dev      - Removed the legacy shared admin wrapper, the unused tab-save AJAX handler, and unused admin assets.
+
+= 2.2.0 =
+* Code Quality: Fixed all WordPress Coding Standards (WPCS) violations across 28 PHP files
+* Code Quality: Applied strict comparisons, Yoda conditions, and proper type casting throughout
+* Code Quality: Added ABSPATH direct access protection to all PHP files
+* Code Quality: Replaced deprecated functions (parse_url, serialize) with WordPress equivalents
+* Code Quality: Fixed all Plugin Check errors (0 errors)
+* Compatibility: Updated "Tested up to" to WordPress 6.9
+
 = 2.1.2 =
 * Security: Fixed critical registration bypass vulnerability that allowed user registration without proper nonce verification
 * Security: Hardened nonce verification with separate checks for presence and validity
@@ -272,6 +292,9 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 * first version.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Rebuilt admin settings screen, accessible confirmation modals, dark-mode support, and a security hardening on the get-all-pages AJAX handler. Your settings carry over automatically.
 
 = 2.0.0 =
 Major update with new features and improvements. Your settings will be automatically migrated. Backup recommended before upgrading.

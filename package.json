@@ -1,6 +1,6 @@
 {
   "name": "bp-lock",
-  "version": "2.1.2",
+  "version": "2.3.0",
   "description": "Private Community plugin for WordPress",
   "main": "gruntfile.js",
   "scripts": {

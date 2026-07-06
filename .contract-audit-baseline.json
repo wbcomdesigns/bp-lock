@@ -1,0 +1,16 @@
+{
+  "generated": "2026-07-06T00:00:00+00:00",
+  "note": "Verified false positives. Both handlers ARE posted from public/js/bp-lock-public.js; the auditor only scans admin/template scopes for AJAX callers and does not credit the public front-end script, so it reports the logged-in (wp_ajax_) variant as unreferenced.",
+  "suppressions": [
+    {
+      "id": "ajax-handler-unreferenced:bplock_login",
+      "reason": "Posted by public/js/bp-lock-public.js:49 (data.action = 'bplock_login'); handler public/class-bp-lock-public.php::bplock_login is registered on both wp_ajax_ and wp_ajax_nopriv_ so a logged-in visitor hitting a protected page also uses it. Live caller, not dead code.",
+      "severity": "warning"
+    },
+    {
+      "id": "ajax-handler-unreferenced:bplock_register",
+      "reason": "Posted by public/js/bp-lock-public.js:96 (data.action = 'bplock_register'); handler public/class-bp-lock-public.php::bplock_register is registered on both wp_ajax_ and wp_ajax_nopriv_. Live caller, not dead code.",
+      "severity": "warning"
+    }
+  ]
+}
