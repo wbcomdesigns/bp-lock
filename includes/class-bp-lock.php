@@ -176,10 +176,8 @@ class Bp_Lock {
 		// hooked — Bp_Lock_Admin_Panel owns that surface as of 2.3.0.
 		$plugin_admin = new Bp_Lock_Admin( $this->get_plugin_name(), $this->get_version() );
 
-		// AJAX handlers (still used by the card-panel Full Protection tab
-		// "Add All Pages" button + the legacy tab-save endpoint).
+		// AJAX handler for the card-panel Full Protection tab "Add All Pages" button.
 		$this->loader->add_action( 'wp_ajax_bplock_get_all_pages', $plugin_admin, 'bplock_get_all_pages_ajax' );
-		$this->loader->add_action( 'wp_ajax_bplock_save_tab_settings', $plugin_admin, 'bplock_save_tab_settings_ajax' );
 
 		// New card-panel admin: menu + settings + enqueue + render + hub.
 		$admin_panel = new Bp_Lock_Admin_Panel();

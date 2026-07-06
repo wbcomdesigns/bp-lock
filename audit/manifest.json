@@ -16,7 +16,6 @@
   "rest": { "namespace": null, "endpoints": [] },
   "ajax": [
     { "action": "bplock_get_all_pages", "handler": "admin/class-bp-lock-admin.php::bplock_get_all_pages_ajax", "nonce": "bplock_admin_nonce", "capability": "(none - nonce only; admin-only context)", "purpose": "Return all published page URLs for whitelist UI (cached page-id query)." },
-    { "action": "bplock_save_tab_settings", "handler": "admin/class-bp-lock-admin.php::bplock_save_tab_settings_ajax", "nonce": "bplock_admin_nonce", "capability": "manage_options", "purpose": "Save per-tab settings while preserving other tabs' values in bplock_general_settings." },
     { "action": "nopriv_bplock_login", "handler": "public/class-bp-lock-public.php::bplock_login", "nonce": "bp_lock_nonce", "capability": "(public - nopriv; rate-limited 5/15min)", "purpose": "Log in a logged-out visitor from the plugin login form via wp_signon." },
     { "action": "nopriv_bplock_register", "handler": "public/class-bp-lock-public.php::bplock_register", "nonce": "bp_lock_nonce", "capability": "(public - nopriv; gated on users_can_register)", "purpose": "Register a new user from the plugin register form via wp_create_user + auto-login." },
     { "action": "wbcom_addons_cards", "handler": "admin/wbcom/wbcom-admin-settings.php::wbcom_addons_cards_links", "nonce": "wbcom_admin_setting_nonce", "capability": "(none - nonce only; wrapper boilerplate)", "purpose": "Echo extension card HTML for the Wbcom admin wrapper Our Plugins/Themes pages." }
@@ -66,7 +65,7 @@
   "taxonomies": [],
   "tables": [],
   "capabilities": [
-    { "cap": "manage_options", "default_roles": ["administrator"], "registered_at": "(WP core)", "enforced_at": ["admin/class-bp-lock-admin.php:452 (bplock_save_tab_settings_ajax)", "admin/class-bp-lock-feedback.php:289 (set_no_bug)", "all add_menu_page/add_submenu_page calls"], "enforcement_count": 3, "meta": false, "requires_context": "none" }
+    { "cap": "manage_options", "default_roles": ["administrator"], "registered_at": "(WP core)", "enforced_at": ["admin/class-bp-lock-feedback.php:289 (set_no_bug)", "all add_menu_page/add_submenu_page calls"], "enforcement_count": 2, "meta": false, "requires_context": "none" }
   ],
   "services": [
     { "key": "Bp_Lock", "class": "Bp_Lock", "added": "1.0.0", "purpose": "Core orchestrator; wires admin/public hooks via loader." },
@@ -168,7 +167,7 @@
     "always_sign_filter": null,
     "rate_limit_middleware": "public/class-bp-lock-public.php bplock_is_rate_limited (5 attempts / 15 min per username|IP via transient)",
     "nonces": ["bplock_admin_nonce", "bp_lock_nonce", "wbcom_admin_setting_nonce", "bp-lock-feedback-nonce"],
-    "notes": "Two nopriv login/register endpoints (intentionally public). bplock_save_tab_settings pairs nonce + manage_options. bplock_get_all_pages and wbcom_addons_cards verify nonce but have no explicit cap check."
+    "notes": "Two nopriv login/register endpoints (intentionally public). bplock_get_all_pages and wbcom_addons_cards verify nonce but have no explicit cap check."
   },
   "ci_guards": { "script": null, "url_emission_regex": null, "storage_internal_marker": null, "phpstan_level": null },
   "coding_rules": [
