@@ -130,12 +130,12 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 
 == Screenshots ==
 
-1. Welcome tab - Quick setup and overview of the plugin features
-2. Partial Protection tab - Select specific BuddyPress components and URLs to protect
-3. Full Protection tab - Enable site-wide protection with whitelist configuration
-4. Protection Rules tab - Configure how protected content is displayed (forms vs redirect)
-5. Frontend view - Login form displayed on protected pages
-6. Admin dashboard - Modern tabbed interface with clear navigation
+1. Welcome tab - Setup overview, current protection status, and how-to-protect options.
+2. Partial Protection tab - Lock specific BuddyPress components and add protected URLs with wildcard support.
+3. Full Protection tab - Enable site-wide lock and whitelist the pages that stay public.
+4. Protection Rules tab - Choose login form, custom content, or redirect for logged-out visitors.
+5. Frontend members-only login form shown to logged-out visitors on protected pages.
+6. Discover tab - More free community tools from Wbcom Designs.
 
 == Changelog ==
 = 2.3.1 - July 2026 =
