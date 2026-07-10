@@ -203,6 +203,12 @@ class Bp_Lock {
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_register', $plugin_public, 'bplock_register' );
 		$this->loader->add_filter( 'pre_get_posts', $plugin_public, 'bplock_exclude_search' );
+		// Close the non-template request surfaces the template hooks above never
+		// reach for logged-out visitors: the REST API, feeds, and XML sitemaps.
+		// Without these, a "private" site still leaks all content over /wp-json/,
+		// /feed/, and wp-sitemap.xml. See 2.3.1 changelog.
+		$this->loader->add_filter( 'rest_authentication_errors', $plugin_public, 'bplock_restrict_rest_api', 999, 1 );
+		$this->loader->add_action( 'template_redirect', $plugin_public, 'bplock_restrict_feeds_and_sitemaps', 0 );
 	}
 
 	/**

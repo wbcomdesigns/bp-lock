@@ -284,6 +284,236 @@ class Bp_Lock_Public {
 	}
 
 	/**
+	 * Whether the lock is active in any mode (Full Protection, or Partial with
+	 * at least one locked BuddyPress component / URL). Used by the REST and
+	 * feed/sitemap guards to decide when to enforce.
+	 *
+	 * @since 2.3.1
+	 * @param array $general_settings Plugin settings.
+	 * @return bool
+	 */
+	private function bplock_is_lock_active( $general_settings ) {
+		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] ) {
+			return true;
+		}
+		if ( ! empty( $general_settings['bp-components'] ) && is_array( $general_settings['bp-components'] ) ) {
+			return true;
+		}
+		if ( ! empty( $general_settings['locked-urls'] ) ) {
+			return true;
+		}
+		$legacy_pages = get_option( 'bplock-pages', array() );
+		if ( ! empty( $legacy_pages ) && is_array( $legacy_pages ) ) {
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Resolve the current REST route (relative to the REST prefix), without a
+	 * leading/trailing slash or query string. Runs during
+	 * `rest_authentication_errors`, i.e. after the request is parsed.
+	 *
+	 * @since 2.3.1
+	 * @return string
+	 */
+	private function bplock_current_rest_route() {
+		$route = '';
+		if ( ! empty( $GLOBALS['wp']->query_vars['rest_route'] ) ) {
+			$route = $GLOBALS['wp']->query_vars['rest_route'];
+		} else {
+			$uri    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+			$prefix = trailingslashit( rest_get_url_prefix() );
+			$pos    = strpos( $uri, $prefix );
+			if ( false !== $pos ) {
+				$route = substr( $uri, $pos + strlen( $prefix ) );
+			}
+		}
+		$route = (string) $route;
+		$query = strpos( $route, '?' );
+		if ( false !== $query ) {
+			$route = substr( $route, 0, $query );
+		}
+		return trim( $route, '/' );
+	}
+
+	/**
+	 * Whether a REST route stays reachable for logged-out visitors even while
+	 * the lock is active - the authentication/registration allowlist. Filterable
+	 * so JWT/OAuth or custom auth plugins can extend it.
+	 *
+	 * @since 2.3.1
+	 * @param string $route            Current REST route.
+	 * @param array  $general_settings Plugin settings.
+	 * @return bool
+	 */
+	private function bplock_is_rest_route_allowed( $route, $general_settings ) {
+		$allowed = array(
+			'jwt-auth/v1/token',
+			'jwt-auth/v1/token/validate',
+		);
+
+		/**
+		 * Filter the REST routes that remain accessible to logged-out visitors
+		 * while the lock is active (login, token, registration, etc.). Each entry
+		 * is matched as an exact route or a route prefix.
+		 *
+		 * @since 2.3.1
+		 * @param array  $allowed          Allowed route prefixes.
+		 * @param string $route            Current REST route.
+		 * @param array  $general_settings Plugin settings.
+		 */
+		$allowed = apply_filters( 'bplock_rest_allowed_routes', $allowed, $route, $general_settings );
+
+		foreach ( (array) $allowed as $prefix ) {
+			$prefix = trim( (string) $prefix, '/' );
+			if ( '' === $prefix ) {
+				continue;
+			}
+			if ( $route === $prefix || 0 === strpos( $route, $prefix . '/' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Block REST API access for logged-out visitors while the lock is active.
+	 *
+	 * The template-level hooks (`template_include`/`bp_located_template`) never
+	 * fire for REST requests, so without this a "private community" leaks every
+	 * member, group, activity, page and post over `/wp-json/`. Full Protection
+	 * blocks the whole API (minus an auth allowlist); Partial Protection blocks
+	 * the BuddyPress namespace and user enumeration when any component is locked,
+	 * leaving intentionally-public content reachable.
+	 *
+	 * @since 2.3.1
+	 * @param WP_Error|null|true $errors Existing authentication errors.
+	 * @return WP_Error|null|true
+	 */
+	public function bplock_restrict_rest_api( $errors ) {
+		// Respect an explicit auth failure another plugin already set. A `true`
+		// value only means "anonymous access was permitted" for this request -
+		// on a private site we still enforce the lock, so we must NOT bail on
+		// true (only on a real WP_Error).
+		if ( is_wp_error( $errors ) ) {
+			return $errors;
+		}
+		// Logged-in users are never restricted.
+		if ( is_user_logged_in() ) {
+			return $errors;
+		}
+
+		$general_settings = get_option( 'bplock_general_settings', array() );
+		if ( ! is_array( $general_settings ) ) {
+			$general_settings = array();
+		}
+
+		if ( ! $this->bplock_is_lock_active( $general_settings ) ) {
+			return $errors;
+		}
+
+		$route = $this->bplock_current_rest_route();
+
+		// Always keep the authentication/registration allowlist open.
+		if ( $this->bplock_is_rest_route_allowed( $route, $general_settings ) ) {
+			return $errors;
+		}
+
+		$complete_site = isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'];
+
+		if ( $complete_site ) {
+			$should_block = true;
+		} else {
+			// Partial mode: lock the BuddyPress REST namespace and core user
+			// enumeration when any BP component is locked; leave the rest public.
+			$should_block = false;
+			if ( ! empty( $general_settings['bp-components'] ) && is_array( $general_settings['bp-components'] ) ) {
+				if ( 0 === strpos( $route, 'buddypress/' ) || 'wp/v2/users' === $route || 0 === strpos( $route, 'wp/v2/users/' ) ) {
+					$should_block = true;
+				}
+			}
+		}
+
+		/**
+		 * Filter whether the current REST route is blocked for logged-out
+		 * visitors while the lock is active.
+		 *
+		 * @since 2.3.1
+		 * @param bool   $should_block     Whether to block the route.
+		 * @param string $route            Current REST route.
+		 * @param array  $general_settings Plugin settings.
+		 */
+		$should_block = apply_filters( 'bplock_restrict_rest_route', $should_block, $route, $general_settings );
+
+		if ( $should_block ) {
+			return new WP_Error(
+				'bplock_rest_forbidden',
+				__( 'This site is private. Please log in to access the REST API.', 'bp-lock' ),
+				array( 'status' => rest_authorization_required_code() )
+			);
+		}
+
+		return $errors;
+	}
+
+	/**
+	 * Block feeds and XML sitemaps for logged-out visitors when the whole site
+	 * is locked (Full Protection). These are served before `template_include`,
+	 * so they otherwise bypass the lock and syndicate/enumerate private content.
+	 * Partial Protection intentionally keeps public content reachable, so its
+	 * feed/sitemap stay open.
+	 *
+	 * @since 2.3.1
+	 * @return void
+	 */
+	public function bplock_restrict_feeds_and_sitemaps() {
+		if ( is_user_logged_in() ) {
+			return;
+		}
+
+		$is_feed    = is_feed();
+		$is_sitemap = (bool) get_query_var( 'sitemap' ) || (bool) get_query_var( 'sitemap-stylesheet' );
+		if ( ! $is_feed && ! $is_sitemap ) {
+			return;
+		}
+
+		$general_settings = get_option( 'bplock_general_settings', array() );
+		if ( ! is_array( $general_settings ) ) {
+			$general_settings = array();
+		}
+
+		// Only guard when the entire site is private.
+		if ( ! isset( $general_settings['bplock-complete-site'] ) || 'on' !== $general_settings['bplock-complete-site'] ) {
+			return;
+		}
+
+		// Honour the whitelist (e.g. an explicitly public URL).
+		if ( $this->bplock_is_whitelisted_page() ) {
+			return;
+		}
+
+		/**
+		 * Filter whether the current feed/sitemap request is blocked for
+		 * logged-out visitors while Full Protection is active.
+		 *
+		 * @since 2.3.1
+		 * @param bool  $block            Whether to block the request.
+		 * @param array $general_settings Plugin settings.
+		 */
+		if ( ! apply_filters( 'bplock_restrict_feeds', true, $general_settings ) ) {
+			return;
+		}
+
+		nocache_headers();
+		wp_die(
+			esc_html__( 'This content is private. Please log in to view it.', 'bp-lock' ),
+			esc_html__( 'Private content', 'bp-lock' ),
+			array( 'response' => 403 )
+		);
+	}
+
+	/**
 	 * Apply protection (redirect or template) based on settings.
 	 *
 	 * @since    1.0.0
@@ -426,6 +656,18 @@ class Bp_Lock_Public {
 			 */
 			$locked_urls = apply_filters( 'bplock_locked_urls', $locked_urls, $current_url );
 
+			// Resolve the request to its real permalink path so a URL-locked page
+			// accessed via ?page_id=/?p=/?name= still matches (raw REQUEST_URI of
+			// "/?page_id=42" would never match a stored "/members" pattern).
+			$resolved_clean = '';
+			$queried_id     = get_queried_object_id();
+			if ( $queried_id ) {
+				$permalink = get_permalink( $queried_id );
+				if ( $permalink ) {
+					$resolved_clean = trim( (string) wp_parse_url( $permalink, PHP_URL_PATH ), '/' );
+				}
+			}
+
 			foreach ( $locked_urls as $url ) {
 				$url = trim( $url );
 				// Skip comments and empty lines.
@@ -461,26 +703,26 @@ class Bp_Lock_Public {
 					}
 				} else {
 					// Check if current URL matches the pattern (with or without trailing slash).
-					$url_clean     = trim( $url_path, '/' );
-					$current_clean = trim( $current_url, '/' );
+					$url_clean = trim( $url_path, '/' );
 
-					// Exact match.
-					if ( $current_clean === $url_clean ) {
-						$protected = true;
-						break;
+					// Test both the raw request path and the resolved permalink path,
+					// so /members and /?page_id=<members-page> are both caught.
+					$candidates = array( trim( $current_url, '/' ) );
+					if ( '' !== $resolved_clean ) {
+						$candidates[] = $resolved_clean;
 					}
 
-					// Check if current URL starts with the pattern followed by a URL boundary.
-					// This ensures /page matches /page/subpage but not /page-2.
-					if ( 0 === strpos( $current_clean, $url_clean . '/' ) ) {
-						$protected = true;
-						break;
-					}
-
-					// Also check for query strings or fragments.
-					if ( 0 === strpos( $current_clean, $url_clean . '?' ) || 0 === strpos( $current_clean, $url_clean . '#' ) ) {
-						$protected = true;
-						break;
+					foreach ( $candidates as $candidate ) {
+						// Exact match.
+						if ( $candidate === $url_clean
+							// Sub-path boundary: /page matches /page/subpage but not /page-2.
+							|| 0 === strpos( $candidate, $url_clean . '/' )
+							// Query string or fragment boundary.
+							|| 0 === strpos( $candidate, $url_clean . '?' )
+							|| 0 === strpos( $candidate, $url_clean . '#' ) ) {
+							$protected = true;
+							break 2;
+						}
 					}
 				}
 			}

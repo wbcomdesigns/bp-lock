@@ -70,6 +70,11 @@ class Bp_Lock_Admin_Panel {
 				'icon'  => 'dashicons-sos',
 				'group' => 'account',
 			),
+			'discover'           => array(
+				'label' => __( 'Discover', 'bp-lock' ),
+				'icon'  => 'dashicons-lightbulb',
+				'group' => 'account',
+			),
 		);
 		return apply_filters( 'bplock_admin_tabs', $tabs );
 	}
@@ -341,6 +346,7 @@ class Bp_Lock_Admin_Panel {
 			'full-protection'    => 'settings-full-protection',
 			'protection-rules'   => 'settings-protection-rules',
 			'support'            => 'support',
+			'discover'           => 'discover',
 		);
 		$view                = isset( $view_map[ $active ] ) ? $view_map[ $active ] : 'welcome';
 		$in_settings_group   = in_array( $active, self::get_settings_tabs(), true );

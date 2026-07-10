@@ -2,9 +2,11 @@
 Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
-Requires at least: 4.0
+Requires at least: 5.9
 Tested up to: 6.9
-Stable tag: 2.3.0
+Requires PHP: 7.4
+Requires Plugins: buddypress
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +138,16 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Admin dashboard - Modern tabbed interface with clear navigation
 
 == Changelog ==
+= 2.3.1 - July 2026 =
+
+Security release. The private-community lock now also covers the REST API, feeds, and XML sitemaps, which previously stayed readable to logged-out visitors.
+
+* Security - Blocked the REST API for logged-out visitors while the lock is active. Full Protection blocks every route except the login allowlist; Partial Protection blocks the BuddyPress namespace and user enumeration when a component is locked.
+* Security - Blocked feeds and XML sitemaps for logged-out visitors under Full Protection so private content is no longer syndicated or enumerated.
+* Security - Hardened partial-mode URL locking so a locked page cannot be reached through its ?page_id= or ?p= query URL.
+* Dev      - Added bplock_rest_allowed_routes, bplock_restrict_rest_route, and bplock_restrict_feeds filters to tune the new enforcement.
+* Compat   - Declared Requires PHP 7.4 and Requires Plugins: buddypress in the plugin headers.
+
 = 2.3.0 - July 2026 =
 
 * New      - Joined the shared WB Plugins hub dashboard so all Wbcom plugins share one clean entry point.
@@ -292,6 +304,9 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 * first version.
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Security fix: the lock now also covers the REST API, feeds, and XML sitemaps, which were previously readable by logged-out visitors. Recommended for every private site.
 
 = 2.3.0 =
 Rebuilt admin settings screen, accessible confirmation modals, dark-mode support, and a security hardening on the get-all-pages AJAX handler. Your settings carry over automatically.
