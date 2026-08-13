@@ -825,7 +825,7 @@ class Bp_Lock_Public {
 	 *                               by the `bp_located_template` signature.
 	 * @return string The modified template.
 	 */
-	public function bplock_lock_bp_components( $found_template, $templates ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable, Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	public function bplock_lock_bp_components( $found_template, $templates ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		global $bplock, $bp, $wp;
 
 		$general_settings = get_option( 'bplock_general_settings', true );
