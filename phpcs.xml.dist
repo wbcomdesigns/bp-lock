@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="bp-lock">
+	<description>WordPress coding standards for Private Community for BuddyPress.</description>
+
+	<file>.</file>
+
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/min/*</exclude-pattern>
+	<exclude-pattern>*/rtl/*</exclude-pattern>
+	<exclude-pattern>*/css/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Extra"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="bp-lock"/>
+		</properties>
+	</rule>
+
+	<config name="minimum_wp_version" value="5.9"/>
+	<config name="testVersion" value="7.4-"/>
+</ruleset>

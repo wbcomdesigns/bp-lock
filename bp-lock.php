@@ -15,7 +15,7 @@
  * Plugin Name:       Wbcom Designs - Private Community for BuddyPress
  * Plugin URI:        http://www.wbcomdesigns.com
  * Description:       BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
- * Version:           2.3.1
+ * Version:           2.4.0
  * Author:            Wbcom Designs
  * Author URI:        http://www.wbcomdesigns.com
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'BPLOCK_PLUGIN_VERSION', '2.3.1' );
+define( 'BPLOCK_PLUGIN_VERSION', '2.4.0' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -174,19 +174,25 @@ function bplock_required_plugin_admin_notice() {
  * @param string $plugin Path to the plugin file relative to the plugins directory.
  */
 function bplock_activation_redirect_settings( $plugin ) {
-	// phpcs:disable
-	if ( plugin_basename( __FILE__ ) === $plugin && class_exists( 'Buddypress' ) ) {
-		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] == 'activate' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { 
-			wp_safe_redirect( admin_url( 'admin.php?page=bp-lock' ) );
-			exit;
-		}
+	if ( plugin_basename( __FILE__ ) !== $plugin || ! class_exists( 'Buddypress' ) ) {
+		return;
 	}
-	if ( isset( $_REQUEST['plugin'] ) && $plugin == $_REQUEST['plugin'] && class_exists( 'Buddypress' ) ) {
-		if ( isset( $_REQUEST['action'] ) && $_REQUEST['action']  == 'activate-plugin' && isset( $_REQUEST['plugin'] ) && $_REQUEST['plugin'] == $plugin) { 		
-			set_transient( '_bplock_is_new_install', true, 30 );
-		}
+
+	// Nonce is verified by core before `activated_plugin` fires; these values
+	// are only compared, never stored or echoed.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$requested_plugin = isset( $_REQUEST['plugin'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['plugin'] ) ) : '';
+
+	if ( 'activate' === $action && $requested_plugin === $plugin ) {
+		wp_safe_redirect( admin_url( 'admin.php?page=bp-lock' ) );
+		exit;
 	}
-	// phpcs:enable
+
+	if ( 'activate-plugin' === $action && $requested_plugin === $plugin ) {
+		set_transient( '_bplock_is_new_install', true, 30 );
+	}
 }
 add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 

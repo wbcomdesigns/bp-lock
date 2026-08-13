@@ -821,10 +821,11 @@ class Bp_Lock_Public {
 	 * @since    1.0.0
 	 *
 	 * @param array  $found_template Array of templates to attempt to load.
-	 * @param string $templates Located template path.
+	 * @param string $templates      Located template path. Unused, but required
+	 *                               by the `bp_located_template` signature.
 	 * @return string The modified template.
 	 */
-	public function bplock_lock_bp_components( $found_template, $templates ) {
+	public function bplock_lock_bp_components( $found_template, $templates ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable, Generic.CodeAnalysis.UnusedFunctionParameter.Found
 		global $bplock, $bp, $wp;
 
 		$general_settings = get_option( 'bplock_general_settings', true );

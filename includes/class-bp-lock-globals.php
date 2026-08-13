@@ -229,19 +229,36 @@ class Bp_Lock_Globals {
 			$general_settings['lr-form']                  = 'plugin_form';
 			update_option( 'bplock_general_settings', $general_settings );
 
-			$locked_bp_components = get_option( 'bp-components', true );
-			$locked_bp_components = $this->locked_bp_components;
-			update_option( 'bp-components', $locked_bp_components );
+			update_option( 'bp-components', $this->locked_bp_components );
 
-			$locked_cpts = get_option( 'custom-post-types', true );
-			$locked_cpts = $this->locked_cpts;
-			update_option( 'custom-post-types', $locked_cpts );
-
-			$locked_pages = get_option( 'bplock-pages', true );
-			$locked_pages = $this->locked_pages;
-			update_option( 'custom-post-types', $locked_pages );
+			/*
+			 * Until 2.4.0 the locked-page list was written to the
+			 * 'custom-post-types' option instead of 'bplock-pages' - a
+			 * copy-paste slip that meant the migration never populated the key
+			 * the runtime actually reads, so a pre-2.0 site's locked pages were
+			 * silently dropped on upgrade. The custom-post-type feature itself
+			 * no longer exists, so nothing writes that option any more.
+			 */
+			update_option( 'bplock-pages', $this->locked_pages );
 
 			update_option( 'bplock_gen_globals_copied', 'copied' );
+		}
+
+		/*
+		 * One-time repair for installs that ran the buggy migration above:
+		 * move the page IDs back out of 'custom-post-types' if the correct key
+		 * is still empty, then drop the dead option.
+		 */
+		if ( ! get_option( 'bplock_pages_key_repaired' ) ) {
+			$misplaced = get_option( 'custom-post-types', array() );
+			$current   = get_option( 'bplock-pages', array() );
+
+			if ( is_array( $misplaced ) && ! empty( $misplaced ) && empty( $current ) ) {
+				update_option( 'bplock-pages', $misplaced );
+			}
+
+			delete_option( 'custom-post-types' );
+			update_option( 'bplock_pages_key_repaired', 1 );
 		}
 
 		$plugin_default = get_option( 'bplock-default-set' );
