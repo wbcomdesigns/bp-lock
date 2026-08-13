@@ -1,0 +1,45 @@
+{
+  "$schema": "https://wpmediaverse.com/schemas/wp-plugin-qa-config-v1.json",
+  "slug": "bp-lock",
+  "name": "Private Community for BuddyPress",
+  "version_constant": "BPLOCK_PLUGIN_VERSION",
+  "main_file": "bp-lock.php",
+  "base_url": "auto",
+  "wp_path": "auto",
+  "autologin_param": "autologin",
+  "rest_namespace": null,
+  "wporg_slug": "lock-my-bp",
+  "front_routes": [
+    "/",
+    "/members/",
+    "/groups/",
+    "/?s=smoketest"
+  ],
+  "admin_routes": [
+    "/wp-admin/admin.php?page=bp-lock",
+    "/wp-admin/admin.php?page=bp-lock&tab=partial-protection",
+    "/wp-admin/admin.php?page=bp-lock&tab=full-protection",
+    "/wp-admin/admin.php?page=bp-lock&tab=protection-rules",
+    "/wp-admin/admin.php?page=bp-lock&tab=support",
+    "/wp-admin/admin.php?page=bp-lock&tab=discover"
+  ],
+  "pair": {
+    "requires_slug": "buddypress",
+    "requires_version_constant": "BP_VERSION",
+    "pro_slug": null,
+    "lockstep": false
+  },
+  "basecamp": {
+    "project_id": 37595431,
+    "bugs_column_id": 7416135550,
+    "ready_for_testing_column_id": 7416135560
+  },
+  "modes": ["single"],
+  "report_path": "docs/qa/.last-smoke-pass.json",
+  "supplements_path": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
+  "notes": {
+    "requires_buddypress": "The plugin self-deactivates without BuddyPress. Any smoke host must have BuddyPress active or every check is vacuous.",
+    "anonymous_checks_are_the_point": "This plugin's whole job is what a LOGGED-OUT visitor cannot see. A smoke run performed while logged in proves nothing. Every front check must run with no cookies.",
+    "regression_watch": "2.4.0 fixed two content leaks that direct-visit testing could not see: locked pages appearing in site search, and whitelist entries un-protecting unrelated URLs by substring. Both are in the runbook as mandatory checks - do not drop them."
+  }
+}
