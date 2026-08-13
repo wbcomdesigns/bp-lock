@@ -80,8 +80,16 @@ class Bp_Lock_Admin {
 		// Merge with existing settings.
 		$sanitized = $existing;
 
-		// List of checkbox fields that should be removed when not present.
-		$checkbox_fields = array( 'bplock-complete-site', 'bplock-bp-components', 'bplock-pages', 'bplock-custom-post-types' );
+		/*
+		 * Checkbox fields that must be cleared when absent from the POST.
+		 *
+		 * Only 'bplock-complete-site' is still rendered by any view. The
+		 * card-panel admin stopped posting 'bplock-bp-components',
+		 * 'bplock-pages' and 'bplock-custom-post-types' in 2.3.0, so keeping
+		 * them here described a contract that no longer existed and invited
+		 * cross-tab save bugs.
+		 */
+		$checkbox_fields = array( 'bplock-complete-site' );
 
 		// Remove checkbox values if they're not in the input (unchecked).
 		foreach ( $checkbox_fields as $checkbox_field ) {
@@ -116,9 +124,6 @@ class Bp_Lock_Admin {
 					break;
 
 				case 'bplock-complete-site':
-				case 'bplock-bp-components':
-				case 'bplock-pages':
-				case 'bplock-custom-post-types':
 					// Checkbox values - only save if 'on'.
 					if ( 'on' === $value ) {
 						$sanitized[ $key ] = 'on';

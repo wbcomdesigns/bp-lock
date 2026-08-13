@@ -151,7 +151,7 @@ class Bp_Lock_Public {
 		$current_path     = wp_parse_url( $current_full_url, PHP_URL_PATH );
 
 		// Get settings.
-		$general_settings = get_option( 'bplock_general_settings', true );
+		$general_settings = get_option( 'bplock_general_settings', array() );
 
 		// Always allow access to the redirect page if set.
 		$redirect_page = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
@@ -567,7 +567,7 @@ class Bp_Lock_Public {
 	 * @return string Modified template.
 	 */
 	public function bplock_lock_complete_site( $template ) {
-		$general_settings = get_option( 'bplock_general_settings', true );
+		$general_settings = get_option( 'bplock_general_settings', array() );
 
 		// Check if complete site lock is enabled.
 		if ( ! isset( $general_settings['bplock-complete-site'] ) || 'on' !== $general_settings['bplock-complete-site'] ) {
@@ -594,7 +594,7 @@ class Bp_Lock_Public {
 	public function bplock_lock_pages( $template ) {
 		global $post, $bplock, $wp;
 
-		$general_settings = get_option( 'bplock_general_settings', true );
+		$general_settings = get_option( 'bplock_general_settings', array() );
 		$lr_form          = isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form';
 
 		// If complete site lock is enabled, handle it there instead.
@@ -760,10 +760,17 @@ class Bp_Lock_Public {
 
 		$locked_urls = Bp_Lock_Url_Matcher::split_list( isset( $general_settings['locked-urls'] ) ? $general_settings['locked-urls'] : '' );
 
-		// Locked BuddyPress components are directory slugs (members, groups...).
+		/*
+		 * Locked BuddyPress components are directory slugs (members, groups...).
+		 *
+		 * Reads the serialized option only. The standalone `bp-components`
+		 * option is migrated into it once by Bp_Lock_Globals, so falling back
+		 * to the standalone copy here would reintroduce the second source of
+		 * truth that let the admin screen and the runtime disagree.
+		 */
 		$locked_components = isset( $general_settings['bp-components'] ) && is_array( $general_settings['bp-components'] )
 			? $general_settings['bp-components']
-			: (array) get_option( 'bp-components', array() );
+			: array();
 
 		// Legacy page-ID list kept for installs that never migrated to URLs.
 		$legacy_locked_ids = array_filter( array_map( 'intval', (array) get_option( 'bplock-pages', array() ) ) );
@@ -828,7 +835,7 @@ class Bp_Lock_Public {
 	public function bplock_lock_bp_components( $found_template, $templates ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		global $bplock, $bp, $wp;
 
-		$general_settings = get_option( 'bplock_general_settings', true );
+		$general_settings = get_option( 'bplock_general_settings', array() );
 
 		// If complete site lock is enabled and user is not logged in.
 		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] && ! is_user_logged_in() ) {

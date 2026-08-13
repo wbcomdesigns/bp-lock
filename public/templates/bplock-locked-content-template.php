@@ -16,7 +16,7 @@ global $post, $bplock;
 get_header();
 
 $pg_title            = __( 'Members Only', 'bp-lock' );
-$general_settings    = get_option( 'bplock_general_settings', true );
+$general_settings    = get_option( 'bplock_general_settings', array() );
 $lr_form             = isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form';
 $custom_form_content = isset( $general_settings['custom_form_content'] ) ? $general_settings['custom_form_content'] : '';
 $locked_content      = isset( $general_settings['locked_content'] ) ? $general_settings['locked_content'] : '';

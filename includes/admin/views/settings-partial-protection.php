@@ -71,6 +71,38 @@ $bplock_plugin_label = ( class_exists( 'BuddyPress' ) && isset( buddypress()->bu
 ?>
 <input type="hidden" name="bplock_general_settings[bplock_tab_rendered_keys][]" value="bp-components">
 
+<?php
+/*
+ * Full Protection short-circuits bplock_lock_pages() before any Partial rule
+ * is evaluated, so everything on this tab is inert while it is on. Until 2.4.0
+ * the only hint was a tip line, and this tab happily showed saved components
+ * and URLs as though they were active.
+ */
+if ( isset( $settings['bplock-complete-site'] ) && 'on' === $settings['bplock-complete-site'] ) :
+	?>
+	<div class="bplock-card">
+		<div class="bplock-card__body">
+			<div class="bplock-notice bplock-notice--warn">
+				<span class="dashicons dashicons-lock" aria-hidden="true"></span>
+				<div>
+					<strong><?php esc_html_e( 'Full Protection is on, so nothing on this tab is being applied.', 'bp-lock' ); ?></strong>
+					<p>
+						<?php
+						printf(
+							/* translators: %s: link to the Full Protection tab. */
+							esc_html__( 'Your whole site is locked and these rules are ignored until you turn it off on the %s tab. Your settings here are saved and will apply again.', 'bp-lock' ),
+							'<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock&tab=full-protection' ) ) . '">' . esc_html__( 'Full Protection', 'bp-lock' ) . '</a>'
+						);
+						?>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php
+endif;
+?>
+
 <div class="bplock-card">
 	<div class="bplock-card__head">
 		<p class="bplock-card__title"><?php esc_html_e( 'Partial Protection', 'bp-lock' ); ?></p>

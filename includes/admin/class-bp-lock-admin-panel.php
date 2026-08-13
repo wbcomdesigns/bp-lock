@@ -187,7 +187,9 @@ class Bp_Lock_Admin_Panel {
 		}
 
 		// Checkbox + array keys that can be "rendered but cleared".
-		$checkbox_keys = array( 'bplock-complete-site', 'bplock-bp-components', 'bplock-pages' );
+		// Only Full Protection renders a checkbox; the other two keys were
+		// dropped from the UI in 2.3.0 and are no longer posted by any tab.
+		$checkbox_keys = array( 'bplock-complete-site' );
 		$array_keys    = array( 'bp-components' );
 
 		$rendered_keys = array();

@@ -53,7 +53,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      string    $lock_bp_components
 	 */
-	public $lock_bp_components;
+	public $lock_bp_components = 'no';
 
 	/**
 	 * The variable holds whether to lock wp pages or not.
@@ -62,7 +62,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      string    $lock_wp_pages
 	 */
-	public $lock_wp_pages;
+	public $lock_wp_pages = 'no';
 
 	/**
 	 * The variable holds whether to lock cpt or not.
@@ -71,7 +71,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      string    $lock_cpt
 	 */
-	public $lock_cpt;
+	public $lock_cpt = 'no';
 
 	/**
 	 * The variable holds the locked page content.
@@ -89,7 +89,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      array    $locked_cpts
 	 */
-	public $locked_cpts;
+	public $locked_cpts = array();
 
 	/**
 	 * The variable holds the array of locked WordPress pages.
@@ -98,7 +98,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      array    $locked_pages
 	 */
-	public $locked_pages;
+	public $locked_pages = array();
 
 	/**
 	 * The variable holds the array of locked BuddyPress components.
@@ -107,7 +107,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      array    $locked_bp_components
 	 */
-	public $locked_bp_components;
+	public $locked_bp_components = array();
 
 	/**
 	 * The variable holds the path of the locked content template.
@@ -125,7 +125,7 @@ class Bp_Lock_Globals {
 	 * @access   public
 	 * @var      array     $lr_form
 	 */
-	public $lr_form;
+	public $lr_form = array();
 
 
 	/**
@@ -163,43 +163,24 @@ class Bp_Lock_Globals {
 		global $bplock;
 		$bplock_general_settings = get_option( 'bplock_general_settings' );
 
-		$this->lock_bp_components = 'no';
-		if ( ! empty( $bplock_general_settings['lock_bp_components'] ) && BPLOCK_IS_BP_ACTIVE ) {
-			$this->lock_bp_components = $bplock_general_settings['lock_bp_components'];
-		}
-		$this->lock_wp_pages = 'no';
-		if ( ! empty( $bplock_general_settings['lock_wp_pages'] ) ) {
-			$this->lock_wp_pages = $bplock_general_settings['lock_wp_pages'];
-		}
-
-		$this->lock_cpt = 'no';
-		if ( ! empty( $bplock_general_settings['lock_cpt'] ) ) {
-			$this->lock_cpt = $bplock_general_settings['lock_cpt'];
-		}
-
+		/*
+		 * Only three of these keys are ever written by the admin UI.
+		 *
+		 * Until 2.4.0 this method also populated $bplock from
+		 * `lock_bp_components`, `lock_wp_pages`, `lock_cpt`, `locked_cpts`,
+		 * `locked_pages`, `locked_bp_components` and `lr_form` - underscore
+		 * keys that no version of the settings screen has written since 1.x
+		 * (the UI writes `bp-components`, `locked-urls`, `lr-form` and so on).
+		 * Every one of those properties therefore sat at its default forever,
+		 * which made the global look like a mirror of the settings when it was
+		 * not. Protection reads `bplock_general_settings` directly.
+		 *
+		 * The properties are still declared, and still default, so any third
+		 * party touching $bplock keeps working.
+		 */
 		$this->locked_content = '';
 		if ( ! empty( $bplock_general_settings['locked_content'] ) ) {
 			$this->locked_content = $bplock_general_settings['locked_content'];
-		}
-
-		$this->locked_cpts = array();
-		if ( ! empty( $bplock_general_settings['locked_cpts'] ) ) {
-			$this->locked_cpts = $bplock_general_settings['locked_cpts'];
-		}
-
-		$this->locked_pages = array();
-		if ( ! empty( $bplock_general_settings['locked_pages'] ) ) {
-			$this->locked_pages = $bplock_general_settings['locked_pages'];
-		}
-
-		$this->locked_bp_components = array();
-		if ( ! empty( $bplock_general_settings['locked_bp_components'] ) ) {
-			$this->locked_bp_components = $bplock_general_settings['locked_bp_components'];
-		}
-
-		$this->lr_form = array();
-		if ( ! empty( $bplock_general_settings['lr_form'] ) ) {
-			$this->lr_form = $bplock_general_settings['lr_form'];
 		}
 
 		$this->custom_form_content = array();
@@ -263,16 +244,42 @@ class Bp_Lock_Globals {
 
 		$plugin_default = get_option( 'bplock-default-set' );
 		if ( ! $plugin_default && 'bplock-default' !== $plugin_default ) {
-				$general_settings['bplock-bp-components'] = 'on';
-				update_option( 'bplock_general_settings', $general_settings );
-				update_option( 'bplock-default-set', 'bplock-default' );
+			$default_components = array( 'members', 'groups', 'activity' );
 
-				$locked_bp_components = array(
-					'0' => 'members',
-					'1' => 'groups',
-					'2' => 'activity',
-				);
-				update_option( 'bp-components', $locked_bp_components );
+			/*
+			 * Write the key the admin UI actually reads.
+			 *
+			 * Until 2.4.0 this seeded only the standalone `bp-components`
+			 * option while the Partial Protection tab read
+			 * `bplock_general_settings['bp-components']`. On a fresh install
+			 * that left the UI showing nothing ticked while the runtime
+			 * fallback still locked members, groups and activity - the site was
+			 * locked in a way the admin screen flatly denied.
+			 */
+			$general_settings['bplock-bp-components'] = 'on';
+			$general_settings['bp-components']        = $default_components;
+			update_option( 'bplock_general_settings', $general_settings );
+			update_option( 'bplock-default-set', 'bplock-default' );
+
+			update_option( 'bp-components', $default_components );
+		}
+
+		/*
+		 * One-shot migration for installs seeded before 2.4.0: lift the
+		 * standalone option into the serialized settings so there is a single
+		 * source of truth, then stop depending on the standalone copy. It is
+		 * left in place rather than deleted so a downgrade still works.
+		 */
+		if ( ! get_option( 'bplock_components_migrated' ) ) {
+			$settings_now = get_option( 'bplock_general_settings', array() );
+			$standalone   = get_option( 'bp-components', array() );
+
+			if ( is_array( $settings_now ) && empty( $settings_now['bp-components'] ) && ! empty( $standalone ) && is_array( $standalone ) ) {
+				$settings_now['bp-components'] = array_values( $standalone );
+				update_option( 'bplock_general_settings', $settings_now );
+			}
+
+			update_option( 'bplock_components_migrated', 1 );
 		}
 	}
 }
