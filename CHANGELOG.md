@@ -4,6 +4,33 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-08-13
+
+### Security
+- Locked pages are no longer exposed through site search. `bplock_exclude_search()` resolved locked URLs with `WHERE post_name = <path>`, comparing a full path against a bare slug, so no nested page ever resolved, and wildcard rules were skipped outright. A locked page kept its title, URL and excerpt in anonymous search results while direct access was correctly blocked, so the site owner saw protection working.
+- Whitelist entries now match on path boundaries instead of substrings. With Full Protection on, whitelisting `secret` also served `/secret-area/payroll/` to logged-out visitors; a one-character entry exposed the entire site. The locked-URL list gained boundary matching in 2.3.1 and the whitelist never did.
+- Legacy page-ID locking no longer matches by slug substring, so locking a page slugged `about` no longer locks `/about-us-blog/`.
+- Added `ABSPATH` guards to `admin/class-bp-lock-admin.php`, `includes/class-bp-lock-activator.php`, `includes/class-bp-lock-deactivator.php`, `includes/class-bp-lock-i18n.php` and `public/class-bp-lock-public.php`.
+
+### Added
+- `Bp_Lock_Url_Matcher`, the single matching engine now used for every allow and deny decision, so the whitelist and locked list cannot diverge again. Covered by 16 semantic cases.
+- Filters `bplock_filter_search_results`, `bplock_get_all_pages_limit`, `bplock_redirect_page_limit`.
+
+### Changed
+- Search filtering moved from `pre_get_posts` to `the_posts`. The old hook ran on every query on the site and discarded the work unless the query happened to be a search, and built a `post__not_in` containing every non-whitelisted page ID.
+- The redirect-page picker and the add-all-pages AJAX handler use bounded `get_posts()` with primed caches instead of unbounded `SELECT`s. The add-all-pages response is now `{ urls, truncated, limit }`; the bundled script accepts the old bare array too.
+- CI runs on every branch with no failure suppression, backed by committed `composer.json`, `phpcs.xml.dist` and `phpstan.neon.dist`.
+
+### Fixed
+- Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the `custom-post-types` option instead of `bplock-pages`, so the runtime read a key that was never populated. A one-time repair recovers misplaced lists and drops the dead option.
+- Removed the silent 1,000-page cap that disabled slug matching on large sites, contradicting the readme's "no limits".
+- Duplicate detection in the add-all-pages tool compares URLs exactly instead of by substring.
+
+### Removed
+- The plugin no longer defines BuddyPress's `BP_ENABLE_MULTIBLOG` and `BP_ROOT_BLOG` constants. Loading before BuddyPress alphabetically, it was pinning multisite installs to root blog 1 with multiblog disabled.
+- Six hand-rolled `wp_cache_set()` calls that had no invalidation path anywhere, so new or renamed pages went stale for an hour on any site with a persistent object cache.
+- `docs/USER_GUIDE.md`, `docs/DEVELOPER_GUIDE.md`, `docs/TESTING_GUIDE.md` and `docs/TAB_ICONS_IMPLEMENTATION.md`, which documented the admin UI removed in 2.3.0. Replaced by `docs/website/`.
+
 ## [2.3.0] - 2026-06-05
 
 ### Changed

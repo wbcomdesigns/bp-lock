@@ -10,11 +10,11 @@
 
 > **Development skill:** all work on this plugin follows **`wp-plugin-development`**
 > (the 16 admin rules, Part 6 Admin UI, design tokens, dev hygiene — em-dash/inline-SVG/Lucide,
-> escaping, security). The admin UI here predates the modern pattern; see "Admin wrapper" below.
+> escaping, security). The admin UI follows the modern card-panel pattern; see "Admin wrapper" below.
 
 ## Quick reference
 - **Main file**: `bp-lock.php`
-- **Version**: `2.3.1` (branch `2.3.1`)
+- **Version**: `2.4.0` (branch `2.4.0`)
 - **Namespace**: global, class prefix `Bp_Lock_`
 - **Text domain**: `bp-lock`
 - **Constants**: `BPLOCK_PLUGIN_VERSION/PATH/URL`, `BPLOCK_TEXT_DOMAIN`, `BPLOCK_IS_BP_ACTIVE`
@@ -27,22 +27,23 @@
 - Core orchestrator: `includes/class-bp-lock.php`
 - Hook registry: `includes/class-bp-lock-loader.php`
 - Globals + legacy-option migration: `includes/class-bp-lock-globals.php`
-- Admin (menu/tabs/settings/AJAX): `admin/class-bp-lock-admin.php`
+- Admin controller (menu/views/enqueue): `includes/admin/class-bp-lock-admin-panel.php`
+- Admin sanitising + AJAX: `admin/class-bp-lock-admin.php`
 - Front protection + login/register AJAX: `public/class-bp-lock-public.php`
-- Settings form: `admin/includes/bplock-general-settings.php`
-- Tab templates: `admin/templates/bplock-*.php`
+- URL matching (allow + deny): `includes/class-bp-lock-url-matcher.php`
+- Admin views: `includes/admin/views/*.php`
 
-## Admin wrapper — classification: OLD
-This plugin uses the **OLD** Wbcom admin wrapper:
-`admin/wbcom/wbcom-admin-settings.php` (class `Wbcom_Admin_Settings`, the
-`[wbcom_admin_setting_header]` shortcode, `admin_menu` prio 999 for Our Plugins/Themes/Support).
-Settings are tab-driven via `do_settings_sections($tab)`.
-- It is NOT the INTERMEDIATE pattern (`includes/shared-admin/class-wbcom-shared-dashboard.php` — absent).
-- It is NOT the NEW pattern (`includes/admin/views/shell.php` — absent).
-- Menu parent slug: `wbcomplugins` (top-level, pos 59). Primary settings page slug: `bp-lock`
-  (callback `Bp_Lock_Admin::bplock_options_page_content`), registered on `admin_menu` via
-  `bplock_add_options_page`.
-- Target for modernization: `wp-plugin-development` Part 6 (card-based admin shell).
+## Admin wrapper — classification: NEW (card-panel)
+This plugin uses the **NEW** Wbcom admin pattern since 2.3.0:
+`includes/admin/class-bp-lock-admin-panel.php` renders `includes/admin/views/shell.php`
+with a sidebar + cards. Views live in `includes/admin/views/` (welcome, settings-partial-protection,
+settings-full-protection, settings-protection-rules, support, discover, hub).
+- The legacy `admin/wbcom/` wrapper, its `[wbcom_admin_setting_header]` shortcode and the
+  `admin/templates/bplock-*.php` tab templates were **deleted** in 2.3.0. Do not look for them.
+- `admin/class-bp-lock-admin.php` survives as a thin shell: settings sanitising plus the single
+  `bplock_get_all_pages` AJAX handler.
+- Menu: top-level `wbcomplugins` ("WB Plugins", pos 59) → submenu slug `bp-lock`.
+  It is **not** under Settings — the readme said so until 2.4.0 and sent users to the wrong screen.
 
 ## Settings (Options API only — no custom tables)
 Single serialized option `bplock_general_settings` (Settings API group of same name, sanitize
@@ -59,32 +60,36 @@ callback `bplock_sanitize_settings`). Sub-keys: `bplock-complete-site`, `bplock-
 - Login is rate-limited (5 attempts / 15 min, transient keyed username|IP).
 - Passwords are intentionally NOT sanitized (preserve special chars) — documented `phpcs:ignore`.
 - Two `wp_ajax_nopriv_` endpoints (login/register) are public BY DESIGN.
-- Extensive filter surface for protection logic (`bplock_is_page_protected`,
-  `bplock_protection_method`, `bplock_protected_template`, `bplock_whitelist_urls`,
-  `bplock_locked_urls`, `bplock_locate_template`).
+- Every allow/deny decision goes through `Bp_Lock_Url_Matcher` (2.4.0). Never add a
+  second matcher: the whitelist and locked list diverging is what caused the 2.4.0
+  privacy bugs. Boundary semantics, not substring.
+- Filter surface for protection logic: `bplock_is_page_protected`, `bplock_protection_method`, `bplock_protected_template`,
+  `bplock_whitelist_urls`, `bplock_locked_urls`, `bplock_locate_template`,
+  `bplock_filter_search_results`, `bplock_rest_allowed_routes`, `bplock_restrict_rest_route`,
+  `bplock_restrict_feeds`. Full list: `audit/manifest.json#/hooks_fired`.
 
-## Known issues surfaced by onboarding (NOT fixed in this pass)
-1. **5x native `confirm()`** (Rule 10 of wp-plugin-development) — `admin/js/bp-lock-admin-ajax.js:167`
-   plus 4 inline-script calls in `admin/includes/bplock-general-settings.php:302,310` and
-   `admin/templates/bplock-full-protection.php:171,179`. Migrate to a modal.
-2. **Filter-name typo** — `bploc_default_locked_message` (missing `k`) at
-   `admin/includes/bplock-general-settings.php:255` vs `bplock_default_locked_message` elsewhere.
-3. **Missing template file** — `Our Themes` submenu callback includes
-   `admin/wbcom/templates/wbcom-themes-page.php`, which does not exist in the repo.
-4. (Triaged false positives) wppqa flags `bplock_login`/`bplock_register` as nonce-no-cap;
-   they are public nopriv endpoints by design. `wbcom_addons_cards` / `bplock_get_all_pages`
-   are nonce-only and could optionally add `current_user_can('manage_options')`.
+## Known issues
+None outstanding from the 2.4.0 audit. For history: the three issues listed here
+until 2.4.0 (five native `confirm()` calls, the `bploc_default_locked_message`
+typo, and a missing `wbcom-themes-page.php`) were all resolved in 2.3.0 — the
+entry stayed stale for two releases and actively misled. Verify against source
+before trusting any list like this.
+
+Still open, deliberately deferred to 2.5.0 (see `audit/REORG-AUDIT-2026-08-13.md`):
+- `Bp_Lock_Public` is a ~1.3k LOC god class covering enqueue, protection, REST,
+  feeds, search, login and templates.
+- Admin IA presents three settings tabs for what is one mode plus one gate.
+- Standalone legacy options (`bp-components`, `bplock-pages`) still shadow the
+  serialized option; one-shot migration then removal is the plan.
+- Font Awesome ships ~1MB of webfonts for a handful of icons.
 
 ## CSS selectors (for testing/dev)
-- Admin: `.wbcom-tabs-section`, `.nav-tab`, `.wbcom-settings-section-wrap`, `.wb-switch`,
-  `#bplock-complete-site`, `#bplock-whitelist-section`, `.lr-form`, `#blpro-page-list`.
+- Admin: `.bplock-admin`, `.bplock-card`, `.bplock-btn`, `.bplock-check`, `.bplock-radio`,
+  `#bplock-complete-site`, `#bplock-whitelist-urls`, `#bplock-add-current-pages`, `.lr-form`.
+  (The old `.wbcom-tabs-section` / `.nav-tab` selectors died with the 2.3.0 admin.)
 - Front: `.bplock-login-form-container`, `.bplock-login-shortcode-tabs`, `.tab-link`,
   `#tab-login`, `#tab-register`.
 
-## Recent changes
-| Date | Type | Description | Files |
-|---|---|---|---|
-| 2026-07-10 | security | 2.3.1 - Closed the content-leak class the template-only lock never covered. Enforcement was ONLY on `template_include`/`bp_located_template`, which never fire for REST/feeds/sitemaps, so a "private" site served every member/group/activity/page over `/wp-json/`, `/feed/`, and `wp-sitemap.xml` to logged-out visitors (runtime-confirmed 200). Added `rest_authentication_errors` guard (`bplock_restrict_rest_api`): Full Protection blocks ALL routes minus an auth allowlist; Partial blocks the `buddypress/*` namespace + `wp/v2/users` when any component is locked; logged-in bypass preserved. CRITICAL guard detail: bail only on `is_wp_error($errors)`, NOT `! empty()` - a prior filter returns `true` ("anonymous allowed") for logged-out REST, which `! empty()` wrongly treated as "already authenticated" and let through. Added `template_redirect@0` guard (`bplock_restrict_feeds_and_sitemaps`): 403 for feeds+sitemaps under Full Protection (Partial leaves the public blog feed open). Hardened partial-mode URL match to resolve `?page_id=`/`?p=` via `get_queried_object_id()`/permalink so a URL-locked page can't be reached by its query URL. New filters: `bplock_rest_allowed_routes`, `bplock_restrict_rest_route`, `bplock_restrict_feeds`. Headers: Requires PHP 7.4 + Requires Plugins: buddypress. Verified via curl A/B (anon 401/403, auth 200, partial scoping). | includes/class-bp-lock.php, public/class-bp-lock-public.php, bp-lock.php, readme.txt |
-| 2026-07-10 | feature | Added a "Discover" tab (curated More-Free-Tools promo, 9 products with brand logos + CTAs) to the card-panel admin, matching the Todo plugin's Discover. New `includes/admin/views/discover.php` + `assets/images/ecosystem/*` (copied from Todo) + `.bplock-discover-*` CSS in admin.css; registered in `Bp_Lock_Admin_Panel::get_tabs()` (group `account`) + view_map. Fixed the em-dash inside a translated msgid (support.php:19). Verified in-browser: desktop 3-col grid + 390px single-col, logos load. | includes/admin/class-bp-lock-admin-panel.php, includes/admin/views/discover.php, assets/css/admin.css, includes/admin/views/support.php, assets/images/ecosystem/* |
-| 2026-06-30 | bug-fix | Protected page rendered unstyled when the gitignored min build is absent (enqueue 404). Added `bplock_asset_url()` fallback to committed unminified source; added theme-aware dark-mode tokens (`[data-bx-mode="dark"]`/`.buddyx-dark-theme`) so the Members-Only card/form are readable in BuddyX/BuddyX Pro/Reign dark mode. | public/class-bp-lock-public.php, public/css/bp-lock-public.css |
-| 2026-06-05 | onboard | Generated audit/manifest.json + feature reports + graph + wppqa baseline + this CLAUDE.md. No functional changes. | audit/*, CLAUDE.md |
+## History
+Do not keep a changelog here. `readme.txt` and `CHANGELOG.md` own version
+history; a stale table in this file has misled work before.
