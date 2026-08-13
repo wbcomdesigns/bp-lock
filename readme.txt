@@ -25,9 +25,6 @@ Private Community 2.0 helps you create members-only areas on your WordPress site
 • Educational course platforms
 • Exclusive member networks
 
-**✨ What's New in Version 2.0:**
-We've completely rebuilt the plugin from the ground up with a focus on simplicity and performance. The new tabbed interface makes setup a breeze, while powerful features work behind the scenes to keep your site secure.
-
 **🔒 Two Simple Protection Modes:**
 
 **1. Partial Protection** - Keep some areas public
@@ -48,7 +45,8 @@ We've completely rebuilt the plugin from the ground up with a focus on simplicit
 **💪 Why Choose Private Community?**
 • **Set up in 2 minutes** - No complicated configurations
 • **Works with any theme** - Tested with popular BuddyPress themes
-• **Lightning fast** - Optimized for sites with thousands of pages
+• **Locks every surface** - Pages, BuddyPress components, the REST API, feeds, XML sitemaps and site search, so protected content stays out of search results and syndication
+• **Built for large sites** - No unbounded page queries, so protection costs the same on 50 pages or 5,000
 • **Secure by default** - Blocks brute force attacks automatically
 • **Always compatible** - Regular updates for latest WordPress versions
 
@@ -58,9 +56,10 @@ We've completely rebuilt the plugin from the ground up with a focus on simplicit
 
 📚 **Comprehensive Documentation Available:**
 
-• [User Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/USER_GUIDE.md) - Complete setup and configuration guide
-• [Developer Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/DEVELOPER_GUIDE.md) - Hooks, filters, and API reference
-• [Testing Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/TESTING_GUIDE.md) - Quality assurance and testing procedures
+• [Documentation home](https://docs.wbcomdesigns.com/doc_category/buddypress-lock/) - Guides, screenshots and troubleshooting
+• [Getting started](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/getting-started/README.md) - Install, choose a mode, go private in two minutes
+• [Settings reference](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/settings/README.md) - Every option on every tab, and how URL rules match
+• [Developer guide](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/developer-guide/README.md) - Hooks, filters and template overrides
 
 === THEME - WORDPRESS THEME WITH OUTSTANDING BUDDYPRESS SUPPORT ===
 * [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options, giving you a whole new way to visualize BuddyPress.
@@ -97,7 +96,7 @@ We are ready to provide incredible support. Ask your questions at [contact us di
 
 1. Upload the plugin to your `/wp-content/plugins/` directory
 2. Activate 'Private Community for BuddyPress' in your Plugins menu
-3. Go to **Settings → Private Community**
+3. Go to **WB Plugins → Private Community** in the WordPress admin sidebar
 4. Choose your protection mode and save
 
 That's it! Your private community is ready.
@@ -114,7 +113,13 @@ Most users have their private community running in under 2 minutes. Just choose 
 Absolutely! Use Partial Protection mode to choose exactly which pages to protect, or use Full Protection with a whitelist for public pages.
 
 = Will this slow down my site? =
-No. Version 2.0 is optimized for performance and can handle sites with thousands of pages without any speed issues.
+No. Protection is decided by matching the requested URL against your rules, so the cost does not grow with the size of your site. The plugin runs no unbounded page queries.
+
+= Does protected content stay out of search results, feeds and the REST API? =
+Yes. As of 2.4.0 a page you have locked is removed from site search results, and Full Protection also blocks the REST API, RSS feeds and XML sitemaps for logged-out visitors. If a visitor cannot open a page, they cannot find its title or excerpt either.
+
+= How exactly do URL rules match? =
+A rule matches the exact path or anything directly beneath it: `/about` covers `/about` and `/about/team`, but not `/about-us`. Use `*` for a whole section, for example `/premium/*`. The same rules apply to both the locked list and the public whitelist.
 
 = Can members still register if my site is locked? =
 Yes! The registration page can be whitelisted so new members can still sign up while the rest of your site remains private.
@@ -126,7 +131,7 @@ Private Community works with any properly coded WordPress theme. It's been teste
 You choose! Show them a login form, redirect to a specific page, or display a custom message using any shortcode.
 
 = Is there a limit to how many pages I can protect? =
-No limits! Protect one page or your entire site - the plugin handles both equally well.
+No. Protect one page or your entire site. Before 2.4.0 slug matching quietly stopped working above 1,000 locked pages; that cap is gone.
 
 == Screenshots ==
 
@@ -138,6 +143,24 @@ No limits! Protect one page or your entire site - the plugin handles both equall
 6. Discover tab - More free community tools from Wbcom Designs.
 
 == Changelog ==
+= 2.4.0 - August 2026 =
+
+Security release. Locked content no longer leaks through site search, and a whitelist entry no longer un-protects unrelated pages. Everyone on 2.3.x or earlier should update.
+
+* Security - Locked pages are now removed from site search results. Locked URLs were resolved by comparing a full path against a page slug, so no nested page ever matched and wildcard rules were skipped entirely. A locked page kept its title, URL and excerpt in search results for logged-out visitors even though opening it was correctly blocked.
+* Security - Whitelist entries now match on path boundaries instead of substrings. Whitelisting "secret" also made "/secret-area/payroll/" public, and a one-letter entry exposed the whole site.
+* Security - Locking a page by ID no longer also locks unrelated pages whose URL happens to contain its slug, so locking "about" no longer locks "/about-us-blog/".
+* Security - Added the missing direct-access guards to five PHP files.
+* Improve - Removed the silent 1,000-page cap that stopped slug matching on large sites.
+* Improve - The redirect-page picker and the add-all-pages tool no longer query every published page, and no longer issue one query per page. Both limits are filterable.
+* Improve - Search filtering runs only on search queries. It previously ran on every query on the site and discarded the result.
+* Fix - Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the wrong option, and the runtime read a key that was never populated. Misplaced lists are recovered automatically.
+* Fix - Stopped defining BuddyPress's BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG constants, which pinned multisite installs to root blog 1 with multiblog disabled.
+* Fix - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404.
+* Dev - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
+* Dev - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
+* Dev - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.
+
 = 2.3.1 - July 2026 =
 
 Security release. The private-community lock now also covers the REST API, feeds, and XML sitemaps, which previously stayed readable to logged-out visitors.

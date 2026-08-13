@@ -1,0 +1,15 @@
+{
+  "product": "bp-lock",
+  "short_id": "bplock",
+  "title": "Private Community for BuddyPress",
+  "type": "plugin",
+  "wporg_slug": "lock-my-bp",
+  "repository": "https://github.com/wbcomdesigns/bp-lock",
+  "default_branch": "master",
+  "version": "2.4.0",
+  "sections": [
+    { "slug": "getting-started", "title": "Getting started", "order": 1 },
+    { "slug": "settings", "title": "Settings reference", "order": 2 },
+    { "slug": "developer-guide", "title": "Developer guide", "order": 3 }
+  ]
+}
