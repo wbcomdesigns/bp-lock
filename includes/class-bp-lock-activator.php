@@ -9,6 +9,10 @@
  * @subpackage Bp_Lock/includes
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Fired during plugin activation.
  *

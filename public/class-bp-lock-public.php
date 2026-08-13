@@ -9,6 +9,10 @@
  * @subpackage Bp_Lock/public
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * The public-facing functionality of the plugin.
  *
@@ -172,8 +176,7 @@ class Bp_Lock_Public {
 		// Check custom whitelisted URLs from textarea.
 		$whitelist_urls = isset( $general_settings['bplock-whitelist-urls'] ) ? $general_settings['bplock-whitelist-urls'] : '';
 		if ( ! empty( $whitelist_urls ) ) {
-			// Split URLs by newline.
-			$urls = explode( "\n", $whitelist_urls );
+			$urls = Bp_Lock_Url_Matcher::split_list( $whitelist_urls );
 
 			/**
 			 * Filter the whitelist URLs.
@@ -183,6 +186,8 @@ class Bp_Lock_Public {
 			 * @param string $current_url Current request URI.
 			 */
 			$urls = apply_filters( 'bplock_whitelist_urls', $urls, $current_url );
+
+			$candidates = Bp_Lock_Url_Matcher::candidates_for_request();
 
 			foreach ( $urls as $url ) {
 				$url = trim( $url );
@@ -197,24 +202,10 @@ class Bp_Lock_Public {
 					return true;
 				}
 
-				// Handle wildcards (e.g., /docs/* to match all docs pages).
-				$has_wildcard = false !== strpos( $url, '*' );
-				if ( $has_wildcard ) {
-					// Convert wildcard to regex pattern (fix: replace * before preg_quote to avoid escaping).
-					$pattern = str_replace( '*', '___WILDCARD___', $url );
-					$pattern = preg_quote( $pattern, '/' );
-					$pattern = str_replace( '___WILDCARD___', '.*', $pattern );
-					if ( preg_match( '/^' . $pattern . '$/i', $current_url ) ) {
-						return true;
-					}
-					continue;
-				}
-
-				// Check for WordPress login page variations.
-				if ( false !== strpos( $url, 'wp-login.php' ) ) {
-					if ( false !== strpos( $current_url, $url ) ) {
-						return true;
-					}
+				// Check for WordPress login page variations. wp-login.php is not
+				// a permalink, so it is matched against the raw request.
+				if ( false !== strpos( $url, 'wp-login.php' ) && false !== strpos( $current_url, 'wp-login.php' ) ) {
+					return true;
 				}
 
 				// Check for BuddyPress register page.
@@ -227,37 +218,26 @@ class Bp_Lock_Public {
 					if ( isset( $bp->current_component ) && 'register' === $bp->current_component ) {
 						return true;
 					}
-					if ( false !== strpos( $current_url, '/register' ) ) {
-						return true;
-					}
 				}
 
-				// Remove leading/trailing slashes for comparison.
-				$url_clean     = trim( $url, '/' );
-				$current_check = trim( $current_url, '/' );
-
-				// Check if URL matches current page.
-				if ( ! empty( $url_clean ) ) {
-					// Check for exact match or partial match.
-					if ( $current_check === $url_clean || false !== strpos( $current_check, $url_clean ) ) {
-						return true;
-					}
-
-					// Check against full URL.
-					if ( false !== strpos( $current_full_url, $url ) ) {
-						return true;
-					}
-
-					// Check if it's a page slug.
+				// Numeric entries are page IDs.
+				if ( is_numeric( $url ) ) {
 					global $post;
-					if ( $post && $post->post_name === $url_clean ) {
+					if ( $post && (int) $url === (int) $post->ID ) {
 						return true;
 					}
+					continue;
+				}
 
-					// Check if it's a page ID.
-					if ( $post && is_numeric( $url ) && (int) $url === $post->ID ) {
-						return true;
-					}
+				/*
+				 * Everything else goes through the shared matcher, which uses
+				 * path-boundary semantics. Before 2.4.0 this was a substring
+				 * test, so whitelisting "secret" also exposed
+				 * "/secret-area/payroll/" - a whitelist entry silently
+				 * un-protected every URL that merely contained it.
+				 */
+				if ( Bp_Lock_Url_Matcher::matches( $url, $candidates ) ) {
+					return true;
 				}
 			}
 		}
@@ -645,7 +625,7 @@ class Bp_Lock_Public {
 		$protected = apply_filters( 'bplock_is_page_protected', $protected, $current_url, $general_settings );
 
 		if ( ! $protected && isset( $general_settings['locked-urls'] ) && ! empty( $general_settings['locked-urls'] ) ) {
-			$locked_urls = explode( "\n", $general_settings['locked-urls'] );
+			$locked_urls = Bp_Lock_Url_Matcher::split_list( $general_settings['locked-urls'] );
 
 			/**
 			 * Filter the list of locked URLs.
@@ -656,115 +636,36 @@ class Bp_Lock_Public {
 			 */
 			$locked_urls = apply_filters( 'bplock_locked_urls', $locked_urls, $current_url );
 
-			// Resolve the request to its real permalink path so a URL-locked page
-			// accessed via ?page_id=/?p=/?name= still matches (raw REQUEST_URI of
-			// "/?page_id=42" would never match a stored "/members" pattern).
-			$resolved_clean = '';
-			$queried_id     = get_queried_object_id();
-			if ( $queried_id ) {
-				$permalink = get_permalink( $queried_id );
-				if ( $permalink ) {
-					$resolved_clean = trim( (string) wp_parse_url( $permalink, PHP_URL_PATH ), '/' );
-				}
-			}
-
-			foreach ( $locked_urls as $url ) {
-				$url = trim( $url );
-				// Skip comments and empty lines.
-				if ( empty( $url ) || 0 === strpos( $url, '#' ) ) {
-					continue;
-				}
-
-				// Normalize URLs: if locked URL is full URL, extract path; otherwise use as-is.
-				$url_path = $url;
-				if ( 0 === strpos( $url, 'http://' ) || 0 === strpos( $url, 'https://' ) ) {
-					// Extract path from full URL.
-					$parsed   = wp_parse_url( $url );
-					$url_path = isset( $parsed['path'] ) ? $parsed['path'] : '/';
-					// Add query string if present.
-					if ( isset( $parsed['query'] ) ) {
-						$url_path .= '?' . $parsed['query'];
-					}
-					// Add fragment if present.
-					if ( isset( $parsed['fragment'] ) ) {
-						$url_path .= '#' . $parsed['fragment'];
-					}
-				}
-
-				// Check for wildcard patterns.
-				if ( false !== strpos( $url_path, '*' ) ) {
-					// Replace * with placeholder, quote, then replace placeholder with .*.
-					$pattern = str_replace( '*', '___WILDCARD___', $url_path );
-					$pattern = preg_quote( $pattern, '/' );
-					$pattern = str_replace( '___WILDCARD___', '.*', $pattern );
-					if ( preg_match( '/^' . $pattern . '$/i', $current_url ) ) {
-						$protected = true;
-						break;
-					}
-				} else {
-					// Check if current URL matches the pattern (with or without trailing slash).
-					$url_clean = trim( $url_path, '/' );
-
-					// Test both the raw request path and the resolved permalink path,
-					// so /members and /?page_id=<members-page> are both caught.
-					$candidates = array( trim( $current_url, '/' ) );
-					if ( '' !== $resolved_clean ) {
-						$candidates[] = $resolved_clean;
-					}
-
-					foreach ( $candidates as $candidate ) {
-						// Exact match.
-						if ( $candidate === $url_clean
-							// Sub-path boundary: /page matches /page/subpage but not /page-2.
-							|| 0 === strpos( $candidate, $url_clean . '/' )
-							// Query string or fragment boundary.
-							|| 0 === strpos( $candidate, $url_clean . '?' )
-							|| 0 === strpos( $candidate, $url_clean . '#' ) ) {
-							$protected = true;
-							break 2;
-						}
-					}
-				}
+			/*
+			 * candidates_for_request() returns both the raw request path and the
+			 * resolved permalink path, so a URL-locked page reached through
+			 * ?page_id= / ?p= / ?name= is caught as well as its pretty URL.
+			 */
+			if ( Bp_Lock_Url_Matcher::matches_any( $locked_urls, Bp_Lock_Url_Matcher::candidates_for_request() ) ) {
+				$protected = true;
 			}
 		}
 
-		// Fallback to old page-based protection.
-		if ( ! $protected && isset( $general_settings['bplock-pages'] ) ) {
-			$locked_pages = get_option( 'bplock-pages', true );
-			$current_url  = home_url( $wp->request );
+		/*
+		 * Fallback to the legacy page-ID list, for installs that predate the
+		 * URL-based rules and never migrated.
+		 *
+		 * Before 2.4.0 this ran a slug query and then tested
+		 * `strpos( $current_url, $slug )`, so locking a page slugged "about"
+		 * also locked "/about-us-blog/" and "/contact/?ref=about". It also gave
+		 * up silently above 1000 locked pages, which contradicted the "no
+		 * limits" promise in the readme. Comparing the queried post ID needs
+		 * neither a query nor a cap.
+		 */
+		if ( ! $protected ) {
+			$locked_pages = get_option( 'bplock-pages', array() );
 
-			if ( is_array( $locked_pages ) ) {
-				// Check by page ID.
-				if ( ! empty( $post ) && in_array( (int) $post->ID, array_map( 'intval', $locked_pages ), true ) ) {
+			if ( is_array( $locked_pages ) && ! empty( $locked_pages ) ) {
+				$locked_ids = array_filter( array_map( 'intval', $locked_pages ) );
+				$queried_id = ! empty( $post ) ? (int) $post->ID : (int) get_queried_object_id();
+
+				if ( $queried_id && in_array( $queried_id, $locked_ids, true ) ) {
 					$protected = true;
-				} elseif ( ! empty( $locked_pages ) && count( $locked_pages ) < 1000 ) {
-					// Check by slug - memory efficient batch query.
-					global $wpdb;
-					$page_ids = array_filter( array_map( 'intval', $locked_pages ) );
-					if ( ! empty( $page_ids ) ) {
-						// Cache slugs lookup.
-						$cache_key = 'bplock_page_slugs_' . md5( wp_json_encode( $page_ids ) );
-						$slugs     = wp_cache_get( $cache_key );
-
-						if ( false === $slugs ) {
-							$placeholders = implode( ',', array_fill( 0, count( $page_ids ), '%d' ) );
-							$query        = $wpdb->prepare(
-								// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-								"SELECT post_name FROM {$wpdb->posts} WHERE ID IN ($placeholders) AND post_type = 'page'",
-								...$page_ids
-							);
-							// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
-							$slugs = $wpdb->get_col( $query );
-							wp_cache_set( $cache_key, $slugs, '', 3600 ); // Cache for 1 hour.
-						}
-
-						foreach ( $slugs as $slug ) {
-							if ( $slug && false !== strpos( $current_url, $slug ) ) {
-								$protected = true;
-								break;
-							}
-						}
-					}
 				}
 			}
 		}
@@ -795,157 +696,122 @@ class Bp_Lock_Public {
 	}
 
 	/**
-	 * Exclude locked content from search results.
+	 * Remove locked content from search results.
 	 *
-	 * @since 1.0.0
-	 * @param WP_Query $query The WP_Query instance (passed by reference).
-	 * @return WP_Query The modified query.
+	 * Filters the result set instead of rewriting the query. The previous
+	 * implementation ran on `pre_get_posts`, enumerated every published page to
+	 * build a `post__not_in` list, and resolved each locked URL with
+	 * `WHERE post_name = <path>` - which compares a full path against a bare
+	 * slug, so no nested page ever resolved and its title, URL and excerpt
+	 * stayed visible to logged-out visitors. Wildcard rules were skipped
+	 * outright. It also ran on every query on the site and discarded the result
+	 * unless the query happened to be a search.
+	 *
+	 * Filtering the returned posts through the same matcher the template guard
+	 * uses makes the two surfaces agree by construction: if a visitor cannot
+	 * open a page, they cannot find it in search either. It also removes the
+	 * unbounded all-pages query and the thousands-of-IDs `post__not_in`.
+	 *
+	 * Trade-off: posts are removed after the query runs, so a page of results
+	 * may hold fewer items than `posts_per_page`. Showing a short page is
+	 * strictly better than leaking the titles of locked content.
+	 *
+	 * @since 2.4.0
+	 * @param WP_Post[] $posts Posts returned for the query.
+	 * @param WP_Query  $query The query that produced them.
+	 * @return WP_Post[] Posts the current visitor is allowed to see.
 	 */
-	public function bplock_exclude_search( $query ) {
-		global $wp;
-
-		$general_settings = get_option( 'bplock_general_settings', true );
-
-		// Skip if user is logged in.
-		if ( is_user_logged_in() ) {
-			return $query;
+	public function bplock_filter_search_results( $posts, $query ) {
+		// Logged-in users see everything; the lock only applies to visitors.
+		if ( empty( $posts ) || is_user_logged_in() ) {
+			return $posts;
 		}
 
-		$match = array();
-
-		// If Full Protection is enabled, exclude ALL pages except whitelisted ones.
-		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] ) {
-			// Get whitelisted page IDs efficiently.
-			$whitelist_urls  = isset( $general_settings['bplock-whitelist-urls'] ) ? $general_settings['bplock-whitelist-urls'] : '';
-			$whitelisted_ids = array();
-
-			if ( ! empty( $whitelist_urls ) ) {
-				$urls = explode( "\n", $whitelist_urls );
-				foreach ( $urls as $url ) {
-					$url = trim( $url );
-					if ( empty( $url ) || 0 === strpos( $url, '#' ) || false !== strpos( $url, '*' ) ) {
-						continue;
-					}
-					// Try to find page by path - memory efficient.
-					$url_trimmed = trim( $url, '/' );
-					if ( ! empty( $url_trimmed ) ) {
-						$cache_key = 'bplock_page_by_path_' . md5( $url_trimmed );
-						$page_id   = wp_cache_get( $cache_key );
-
-						if ( false === $page_id ) {
-							global $wpdb;
-							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-							$page_id = $wpdb->get_var(
-								$wpdb->prepare(
-									"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-									$url_trimmed
-								)
-							);
-							wp_cache_set( $cache_key, $page_id ? $page_id : 0, '', 3600 ); // Cache for 1 hour.
-						}
-						if ( $page_id ) {
-							$whitelisted_ids[] = (int) $page_id;
-						}
-					}
-				}
-			}
-
-			// Memory-efficient approach: Get all page IDs without loading full objects.
-			$cache_key    = 'bplock_all_published_page_ids';
-			$all_page_ids = wp_cache_get( $cache_key );
-
-			if ( false === $all_page_ids ) {
-				global $wpdb;
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-				$all_page_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'" );
-				wp_cache_set( $cache_key, $all_page_ids, '', 3600 ); // Cache for 1 hour.
-			}
-
-			// Exclude all pages that are NOT whitelisted.
-			foreach ( $all_page_ids as $page_id ) {
-				if ( ! in_array( (int) $page_id, $whitelisted_ids, true ) ) {
-					$match[] = (int) $page_id;
-				}
-			}
-		} else {
-			// Partial Protection mode - only exclude specifically protected content.
-
-			// Get locked components from both old and new locations.
-			$locked_bp_components = isset( $general_settings['bp-components'] ) ? $general_settings['bp-components'] : get_option( 'bp-components', array() );
-
-			// Get locked pages from old location (new system uses URLs, harder to exclude from search).
-			$locked_pages = get_option( 'bplock-pages', array() );
-			// Exclude BuddyPress component pages.
-			if ( ! empty( $locked_bp_components ) && is_array( $locked_bp_components ) ) {
-				foreach ( $locked_bp_components as $bpc ) {
-					$cache_key = 'bplock_component_page_id_' . md5( $bpc );
-					$pid       = wp_cache_get( $cache_key );
-
-					if ( false === $pid ) {
-						global $wpdb;
-						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-						$pid = $wpdb->get_var(
-							$wpdb->prepare(
-								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-								$bpc
-							)
-						);
-						wp_cache_set( $cache_key, $pid ? $pid : 0, '', 3600 ); // Cache for 1 hour.
-					}
-					if ( $pid ) {
-						$match[] = (int) $pid;
-					}
-				}
-			}
-
-			// Exclude locked pages.
-			if ( ! empty( $locked_pages ) && is_array( $locked_pages ) ) {
-				foreach ( $locked_pages as $pid ) {
-					if ( $pid && ! in_array( (int) $pid, array_map( 'intval', $match ), true ) ) {
-						$match[] = $pid;
-					}
-				}
-			}
-
-			// For URL-based protection, try to find matching pages.
-			if ( isset( $general_settings['locked-urls'] ) && ! empty( $general_settings['locked-urls'] ) ) {
-				$locked_urls = explode( "\n", $general_settings['locked-urls'] );
-				foreach ( $locked_urls as $url ) {
-					$url = trim( $url );
-					if ( empty( $url ) || 0 === strpos( $url, '#' ) || false !== strpos( $url, '*' ) ) {
-						continue; // Skip comments and wildcards.
-					}
-					// Try to find page by path - memory efficient.
-					$url_trimmed = trim( $url, '/' );
-					if ( ! empty( $url_trimmed ) ) {
-						$cache_key = 'bplock_locked_url_page_id_' . md5( $url_trimmed );
-						$page_id   = wp_cache_get( $cache_key );
-
-						if ( false === $page_id ) {
-							global $wpdb;
-							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-							$page_id = $wpdb->get_var(
-								$wpdb->prepare(
-									"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-									$url_trimmed
-								)
-							);
-							wp_cache_set( $cache_key, $page_id ? $page_id : 0, '', 3600 ); // Cache for 1 hour.
-						}
-						if ( $page_id && ! in_array( (int) $page_id, array_map( 'intval', $match ), true ) ) {
-							$match[] = (int) $page_id;
-						}
-					}
-				}
-			}
-		}
-		if ( $query->is_search ) {
-			if ( ! empty( $match ) ) {
-				$query->set( 'post__not_in', $match );
-			}
+		if ( ! ( $query instanceof WP_Query ) || ! $query->is_search() ) {
+			return $posts;
 		}
 
-		return $query;
+		$general_settings = get_option( 'bplock_general_settings', array() );
+		if ( ! is_array( $general_settings ) ) {
+			$general_settings = array();
+		}
+
+		/**
+		 * Filter whether locked content is removed from search results.
+		 *
+		 * Returning false restores the unfiltered result set. Doing so will
+		 * expose the titles, URLs and excerpts of locked content to logged-out
+		 * visitors.
+		 *
+		 * @since 2.4.0
+		 * @param bool     $enabled          Whether to filter search results.
+		 * @param WP_Query $query            The search query.
+		 * @param array    $general_settings Plugin settings.
+		 */
+		if ( ! apply_filters( 'bplock_filter_search_results', true, $query, $general_settings ) ) {
+			return $posts;
+		}
+
+		$is_full = isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'];
+
+		$whitelist = $is_full
+			? Bp_Lock_Url_Matcher::split_list( isset( $general_settings['bplock-whitelist-urls'] ) ? $general_settings['bplock-whitelist-urls'] : '' )
+			: array();
+
+		$locked_urls = Bp_Lock_Url_Matcher::split_list( isset( $general_settings['locked-urls'] ) ? $general_settings['locked-urls'] : '' );
+
+		// Locked BuddyPress components are directory slugs (members, groups...).
+		$locked_components = isset( $general_settings['bp-components'] ) && is_array( $general_settings['bp-components'] )
+			? $general_settings['bp-components']
+			: (array) get_option( 'bp-components', array() );
+
+		// Legacy page-ID list kept for installs that never migrated to URLs.
+		$legacy_locked_ids = array_filter( array_map( 'intval', (array) get_option( 'bplock-pages', array() ) ) );
+
+		// Nothing is locked - hand the posts back untouched.
+		if ( ! $is_full && empty( $locked_urls ) && empty( $locked_components ) && empty( $legacy_locked_ids ) ) {
+			return $posts;
+		}
+
+		$allowed = array();
+
+		foreach ( $posts as $post ) {
+			$candidates = Bp_Lock_Url_Matcher::candidates_for_post( $post->ID );
+
+			// A post whose permalink cannot be resolved cannot be matched
+			// against the rules, so under Full Protection it is withheld and
+			// under Partial Protection it is kept.
+			if ( empty( $candidates ) ) {
+				if ( ! $is_full ) {
+					$allowed[] = $post;
+				}
+				continue;
+			}
+
+			if ( $is_full ) {
+				// Everything is locked except explicitly whitelisted paths.
+				if ( Bp_Lock_Url_Matcher::matches_any( $whitelist, $candidates ) ) {
+					$allowed[] = $post;
+				}
+				continue;
+			}
+
+			if ( in_array( (int) $post->ID, $legacy_locked_ids, true ) ) {
+				continue;
+			}
+
+			if ( Bp_Lock_Url_Matcher::matches_any( $locked_urls, $candidates ) ) {
+				continue;
+			}
+
+			if ( ! empty( $locked_components ) && Bp_Lock_Url_Matcher::matches_any( $locked_components, $candidates ) ) {
+				continue;
+			}
+
+			$allowed[] = $post;
+		}
+
+		return $allowed;
 	}
 
 

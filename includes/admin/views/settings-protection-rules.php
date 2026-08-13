@@ -34,18 +34,48 @@ $bplock_custom_style   = ( 'custom_form' === $bplock_lr_form ) ? '' : 'display:n
 $bplock_redirect_style = ( 'page_redirect' === $bplock_lr_form ) ? '' : 'display:none;';
 $bplock_message_style  = ( 'plugin_form' === $bplock_lr_form ) ? '' : 'display:none;';
 
-// Published pages for the redirect select (memory-efficient: ID + title).
-$bplock_wp_pages  = array();
-$bplock_cache_key = 'bplock_published_pages_rules';
-$bplock_pages     = wp_cache_get( $bplock_cache_key );
-if ( false === $bplock_pages ) {
-	global $wpdb;
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-	$bplock_pages = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC" );
-	wp_cache_set( $bplock_cache_key, $bplock_pages, '', 3600 );
-}
+/*
+ * Published pages for the redirect select.
+ *
+ * Bounded on purpose: this used to be an unbounded
+ * `SELECT ID, post_title FROM wp_posts`, which rendered one <option> per
+ * published page. On a site with thousands of pages that is both a heavy query
+ * and an unusable control. The currently saved page is always appended so a
+ * saved value can never silently vanish from the list.
+ */
+$bplock_wp_pages = array();
+
+/**
+ * Filter how many pages appear in the redirect-page picker.
+ *
+ * @since 2.4.0
+ * @param int $limit Maximum number of pages listed.
+ */
+$bplock_page_limit = max( 1, (int) apply_filters( 'bplock_redirect_page_limit', 200 ) );
+
+$bplock_pages = get_posts(
+	array(
+		'post_type'              => 'page',
+		'post_status'            => 'publish',
+		'posts_per_page'         => $bplock_page_limit,
+		'orderby'                => 'title',
+		'order'                  => 'ASC',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
+		'update_post_meta_cache' => false,
+	)
+);
+
 foreach ( $bplock_pages as $bplock_page ) {
 	$bplock_wp_pages[ $bplock_page->ID ] = $bplock_page->post_title;
+}
+
+// Keep the saved selection in the list even when it falls outside the limit.
+if ( ! empty( $bplock_redirect_page_id ) && ! isset( $bplock_wp_pages[ (int) $bplock_redirect_page_id ] ) ) {
+	$bplock_saved_page = get_post( (int) $bplock_redirect_page_id );
+	if ( $bplock_saved_page instanceof WP_Post ) {
+		$bplock_wp_pages[ $bplock_saved_page->ID ] = $bplock_saved_page->post_title;
+	}
 }
 ?>
 

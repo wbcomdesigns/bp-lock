@@ -50,12 +50,14 @@ if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
 	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ), true ) );
 }
 
-if ( ! defined( 'BP_ENABLE_MULTIBLOG' ) ) {
-	define( 'BP_ENABLE_MULTIBLOG', false );
-}
-if ( ! defined( 'BP_ROOT_BLOG' ) ) {
-	define( 'BP_ROOT_BLOG', 1 );
-}
+/*
+ * BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG are BuddyPress's own configuration
+ * constants and were defined here until 2.4.0. Because "bp-lock" loads before
+ * "buddypress" alphabetically, this plugin was silently pinning every multisite
+ * install to root blog 1 with multiblog disabled unless the site owner had
+ * already set them in wp-config.php. Deciding a host plugin's network topology
+ * is not this plugin's job - BuddyPress applies its own defaults.
+ */
 
 if ( ! defined( 'BPLOCK_IS_MULTISITE' ) ) {
 	define( 'BPLOCK_IS_MULTISITE', is_multisite() );

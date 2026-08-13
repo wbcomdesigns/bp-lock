@@ -275,6 +275,8 @@ class Bp_Lock_Admin_Panel {
 					/* translators: %d: number of pages added. */
 					'pagesAdded'      => __( 'Added %d new pages', 'bp-lock' ),
 					'allPagesAdded'   => __( 'All pages already added', 'bp-lock' ),
+					/* translators: %d: maximum number of pages returned. */
+					'pagesTruncated'  => __( 'Only the first %d pages were added. Use a wildcard rule such as /section/* to cover the rest.', 'bp-lock' ),
 					/* translators: %d: number of duplicate URLs removed. */
 					'duplicatesGone'  => __( 'Removed %d duplicates', 'bp-lock' ),
 					'noDuplicates'    => __( 'No duplicates found', 'bp-lock' ),

@@ -115,6 +115,13 @@ class Bp_Lock {
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-bp-lock-i18n.php';
 
 		/**
+		 * The single URL matching engine shared by the whitelist (allow) and the
+		 * locked-URL list (deny). Both lists must use identical semantics - see
+		 * the class docblock for why they may never diverge again.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-bp-lock-url-matcher.php';
+
+		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'admin/class-bp-lock-admin.php';
@@ -202,7 +209,10 @@ class Bp_Lock {
 		$this->loader->add_shortcode( 'bplock_login_form', $plugin_public, 'bplock_login_form_template' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_login', $plugin_public, 'bplock_login' );
 		$this->loader->add_filter( 'wp_ajax_nopriv_bplock_register', $plugin_public, 'bplock_register' );
-		$this->loader->add_filter( 'pre_get_posts', $plugin_public, 'bplock_exclude_search' );
+		// Filter the results rather than rewriting the query on pre_get_posts:
+		// the old hook ran on every query on the site and threw the work away
+		// unless it happened to be a search. See bplock_filter_search_results().
+		$this->loader->add_filter( 'the_posts', $plugin_public, 'bplock_filter_search_results', 10, 2 );
 		// Close the non-template request surfaces the template hooks above never
 		// reach for logged-out visitors: the REST API, feeds, and XML sitemaps.
 		// Without these, a "private" site still leaks all content over /wp-json/,

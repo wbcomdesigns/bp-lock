@@ -184,7 +184,12 @@
 				action: 'bplock_get_all_pages',
 				nonce: cfg.nonce
 			}, function ( response ) {
-				if ( response && response.success && response.data ) {
+				// Since 2.4.0 the handler returns { urls, truncated, limit }.
+				// Older builds returned a bare array, so accept both shapes.
+				var payload = ( response && response.data ) || null;
+				var urls    = payload && payload.urls ? payload.urls : payload;
+
+				if ( response && response.success && $.isArray( urls ) ) {
 					var $ta        = $( '#bplock-whitelist-urls' );
 					var currentVal = $ta.val();
 					var existing   = [];
@@ -197,11 +202,14 @@
 						}
 					}
 					var newUrls = [];
-					for ( i = 0; i < response.data.length; i++ ) {
-						var pageUrl = response.data[ i ];
+					for ( i = 0; i < urls.length; i++ ) {
+						var pageUrl = urls[ i ];
 						var found   = false;
 						for ( var k = 0; k < existing.length; k++ ) {
-							if ( existing[ k ] === pageUrl || existing[ k ].indexOf( pageUrl ) !== -1 ) {
+							// Exact comparison only. A substring test treated
+							// "/secret-area/" as already present whenever
+							// "/secret-area/payroll/" was in the list.
+							if ( existing[ k ] === pageUrl ) {
 								found = true;
 								break;
 							}
@@ -213,6 +221,9 @@
 						toast( format( i18n.pagesAdded, newUrls.length ), 'success' );
 					} else {
 						toast( i18n.allPagesAdded, 'info' );
+					}
+					if ( payload && payload.truncated ) {
+						toast( format( i18n.pagesTruncated, payload.limit ), 'info' );
 					}
 				} else {
 					toast( i18n.errorLoading, 'error' );

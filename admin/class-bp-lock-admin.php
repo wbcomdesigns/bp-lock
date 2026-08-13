@@ -9,6 +9,10 @@
  * @subpackage Bp_Lock/admin
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Legacy admin service class — retained post-migration ONLY for:
  *   - bplock_sanitize_settings()   (called by Bp_Lock_Admin_Panel)
@@ -155,22 +159,65 @@ class Bp_Lock_Admin {
 			wp_send_json_error( 'Invalid nonce' );
 		}
 
-		// Memory-efficient approach: Get only page IDs and generate URLs.
-		$cache_key = 'bplock_all_page_ids_ajax';
-		$page_ids  = wp_cache_get( $cache_key );
+		/**
+		 * Filter how many pages the "add all pages" helper will return.
+		 *
+		 * The list is bounded because it is pasted into a textarea: a site with
+		 * thousands of pages produced an unusable list, an unbounded
+		 * `SELECT ID FROM wp_posts`, and one `get_permalink()` query per row.
+		 *
+		 * @since 2.4.0
+		 * @param int $limit Maximum number of pages to return.
+		 */
+		$limit = (int) apply_filters( 'bplock_get_all_pages_limit', 500 );
+		$limit = max( 1, $limit );
 
-		if ( false === $page_ids ) {
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$page_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'" );
-			wp_cache_set( $cache_key, $page_ids, '', 3600 ); // Cache for 1 hour.
+		/*
+		 * get_posts() with `fields => ids` is a single indexed query, and
+		 * `update_post_term_cache => false` keeps it lean. Priming the post
+		 * cache once means the get_permalink() loop below costs no further
+		 * queries - previously it issued one per page (a classic N+1).
+		 */
+		$page_ids = get_posts(
+			array(
+				'post_type'              => 'page',
+				'post_status'            => 'publish',
+				'posts_per_page'         => $limit + 1,
+				'fields'                 => 'ids',
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+				'update_post_meta_cache' => false,
+				'suppress_filters'       => false,
+			)
+		);
+
+		$truncated = count( $page_ids ) > $limit;
+		if ( $truncated ) {
+			$page_ids = array_slice( $page_ids, 0, $limit );
 		}
+
+		if ( ! empty( $page_ids ) ) {
+			_prime_post_caches( $page_ids, false, false );
+		}
+
+		$home_url  = home_url();
 		$page_urls = array();
 
 		foreach ( $page_ids as $page_id ) {
-			$page_urls[] = str_replace( home_url(), '', get_permalink( $page_id ) );
+			$permalink = get_permalink( $page_id );
+			if ( $permalink ) {
+				$page_urls[] = str_replace( $home_url, '', $permalink );
+			}
 		}
 
-		wp_send_json_success( $page_urls );
+		wp_send_json_success(
+			array(
+				'urls'      => $page_urls,
+				'truncated' => $truncated,
+				'limit'     => $limit,
+			)
+		);
 	}
 }
