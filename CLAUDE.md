@@ -1,12 +1,19 @@
 # Plugin: Private Community for BuddyPress (bp-lock)
 
 > **READ FIRST:** [`audit/manifest.json`](audit/manifest.json) is the canonical inventory —
-> 0 REST endpoints, 5 AJAX handlers, 6 admin pages, 5 settings tabs, 2 shortcodes, 0 tables,
-> 0 cron, 0 CLI, 8 actions + 14 filters fired. Use it before grepping. Companions:
-> [`audit/FEATURE_AUDIT.md`](audit/FEATURE_AUDIT.md), [`audit/CODE_FLOWS.md`](audit/CODE_FLOWS.md),
-> [`audit/ROLE_MATRIX.md`](audit/ROLE_MATRIX.md), wppqa baseline
+> 0 REST endpoints, **3 AJAX handlers** (1 admin + 2 nopriv), **2 admin menu registrations**,
+> **6 tabs** (3 of them post settings), **1 shortcode**, 0 tables, 0 cron, 0 CLI,
+> **6 actions + 22 filters** fired. Verified against source 2026-08-14.
+> Use it before grepping.
+>
+> **Companion reports are STALE — do not trust without re-verifying:**
+> [`audit/FEATURE_AUDIT.md`](audit/FEATURE_AUDIT.md) and
+> [`audit/CODE_FLOWS.md`](audit/CODE_FLOWS.md) were generated off branch 2.2.0 and still
+> describe `admin/wbcom/`, the nav-tab templates, the five native `confirm()` calls and the
+> `bploc_` filter typo — all removed in 2.3.0/2.4.0. Same for the wppqa baseline
 > [`audit/wppqa-baseline-2026-06-05/SUMMARY.md`](audit/wppqa-baseline-2026-06-05/SUMMARY.md).
-> Refresh via `/wp-plugin-onboard --refresh` after non-trivial changes.
+> [`audit/ROLE_MATRIX.md`](audit/ROLE_MATRIX.md) is unaffected.
+> A full `/wp-plugin-onboard --refresh` is due to regenerate them.
 
 > **Development skill:** all work on this plugin follows **`wp-plugin-development`**
 > (the 16 admin rules, Part 6 Admin UI, design tokens, dev hygiene — em-dash/inline-SVG/Lucide,

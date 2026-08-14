@@ -197,9 +197,16 @@ class Bp_Lock_Public {
 					continue;
 				}
 
-				// Special check for homepage.
+				// Special check for homepage. WordPress reports is_home()/
+				// is_front_page() as true on XML sitemap (and some feed) requests,
+				// so a default whitelist entry of "/" would otherwise un-protect
+				// /wp-sitemap.xml under Full Protection. Exclude those surfaces.
 				if ( '/' === $url && ( is_home() || is_front_page() ) ) {
-					return true;
+					$is_sitemap = (bool) get_query_var( 'sitemap' ) || (bool) get_query_var( 'sitemap-stylesheet' );
+					if ( ! is_feed() && ! $is_sitemap ) {
+						return true;
+					}
+					continue;
 				}
 
 				// Check for WordPress login page variations. wp-login.php is not

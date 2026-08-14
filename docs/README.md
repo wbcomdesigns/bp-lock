@@ -1,8 +1,20 @@
 # Private Community for BuddyPress - documentation
 
-Customer-facing documentation lives in [`website/`](website/) and is the only
-place guides are maintained. Nothing is published to an external docs site from
-this repository.
+The guides in [`website/`](website/) are this repository's copy, written and
+reviewed alongside the code.
+
+**Nothing is published or synced to an external docs site *from this
+repository*.** That is deliberate: no build step, no sync tool, no upload.
+
+That is not the same as saying no public documentation exists.
+<https://docs.wbcomdesigns.com/doc_category/buddypress-lock/> is maintained
+separately and is where `readme.txt` sends customers, because this repository is
+**private** - every `github.com/wbcomdesigns/bp-lock/blob/...` link is a 404 for
+anyone outside the team, on every branch.
+
+So: edit the markdown here for the team, and treat the docs site as a separate
+surface that a human updates. If the two drift, this repository is the one that
+was reviewed with the code.
 
 | Guide | For |
 |---|---|

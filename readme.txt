@@ -16,7 +16,9 @@ Create a private BuddyPress community by restricting access to non-members. Cont
 
 **Turn your BuddyPress site into an exclusive private community in minutes!**
 
-Private Community 2.0 helps you create members-only areas on your WordPress site. Whether you're building a company intranet, paid membership site, or exclusive community, this plugin gives you complete control over who can access your content.
+Private Community turns your BuddyPress site into a members-only space. Whether you are building a company intranet, a paid membership site, or a private group, you decide exactly who can see what.
+
+Protection covers every surface a visitor can reach: pages, BuddyPress components, site search, the REST API, RSS feeds and XML sitemaps. If a logged-out visitor cannot open a page, they cannot find its title in search or pull it from an API either.
 
 **🎯 Perfect For:**
 • Company intranets and team portals
@@ -68,7 +70,6 @@ Check out free community add-ons by Wbcom Designs:
 * **[Wbcom Designs - BuddyPress Member Reviews](https://wordpress.org/plugins/bp-user-profile-reviews/)** Allow members to add ratings or feedback to other community members.
 * **[Wbcom Designs - BuddyPress Group Reviews](https://wordpress.org/plugins/review-buddypress-groups/)** Allow members to add ratings or feedback to BuddyPress groups.
 * **[Wbcom Designs - BuddyPress Activity Social Share](https://wordpress.org/plugins/bp-activity-social-share/)** Allow members to share activities on their social profiles like Facebook, Twitter, What's App, LinkedIn with OG metadata.
-* **[Wbcom Designs – Private Community with BP Lock](https://wordpress.org/plugins/lock-my-bp/)** A plugin to make your community private and only accessible to logged-in users. It also allows you to keep select pages or the component public.
 * **[Wbcom Designs - BuddyPress Job Manager](https://wordpress.org/plugins/bp-job-manager/)** Allows your to integrate WP Job Manager plugin to BuddyPress.
 * **[Wbcom Designs - Check-ins for BuddyPress Activity](https://wordpress.org/plugins/bp-check-in/)** Allow members to add their location or post their Check-ins updates to activity.
 * **[Wbcom Designs - BuddyPress Favorite Notification](https://wordpress.org/plugins/bp-favorite-notification/)** Allow members to be notified after any like or favorite on their BuddyPress activity.
@@ -147,14 +148,19 @@ Security release. Locked content no longer leaks through site search, and a whit
 
 * Security - Locked pages are now removed from site search results. Locked URLs were resolved by comparing a full path against a page slug, so no nested page ever matched and wildcard rules were skipped entirely. A locked page kept its title, URL and excerpt in search results for logged-out visitors even though opening it was correctly blocked.
 * Security - Whitelist entries now match on path boundaries instead of substrings. Whitelisting "secret" also made "/secret-area/payroll/" public, and a one-letter entry exposed the whole site.
+* Security - A whitelist entry of "/" no longer un-protects your XML sitemap or feeds. WordPress treats sitemap requests as the front page, so under Full Protection the front-page rule exposed /wp-sitemap.xml.
 * Security - Locking a page by ID no longer also locks unrelated pages whose URL happens to contain its slug, so locking "about" no longer locks "/about-us-blog/".
+* Security - On a fresh install the Partial Protection tab showed no components ticked while the site actually locked members, groups and activity. The tab and the site now read the same setting.
 * Security - Added the missing direct-access guards to five PHP files.
+* New - The Partial Protection tab now warns you when Full Protection is on and its rules are not being applied, and confirms your settings are still saved.
 * Improve - Removed the silent 1,000-page cap that stopped slug matching on large sites.
 * Improve - The redirect-page picker and the add-all-pages tool no longer query every published page, and no longer issue one query per page. Both limits are filterable.
 * Improve - Search filtering runs only on search queries. It previously ran on every query on the site and discarded the result.
 * Fix - Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the wrong option, and the runtime read a key that was never populated. Misplaced lists are recovered automatically.
 * Fix - Stopped defining BuddyPress's BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG constants, which pinned multisite installs to root blog 1 with multiblog disabled.
-* Fix - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404.
+* Fix - Settings screens no longer misread a missing settings record as a value, which could cause notices on a fresh install.
+* Fix - The review notice no longer ships an inline style block, so it cannot appear unstyled for a moment.
+* Fix - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404 for everyone.
 * Dev - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
 * Dev - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
 * Dev - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.
@@ -325,6 +331,9 @@ Security release. The private-community lock now also covers the REST API, feeds
 * first version.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Security fix. Locked pages were still appearing in site search with their title and excerpt, and a whitelist entry could un-protect unrelated pages. Update if you rely on this plugin to keep content private.
 
 = 2.3.1 =
 Security fix: the lock now also covers the REST API, feeds, and XML sitemaps, which were previously readable by logged-out visitors. Recommended for every private site.

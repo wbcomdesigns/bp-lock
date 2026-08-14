@@ -22,8 +22,8 @@
       "action": "bplock_get_all_pages",
       "handler": "admin/class-bp-lock-admin.php::bplock_get_all_pages_ajax",
       "nonce": "bplock_admin_nonce",
-      "capability": "(none - nonce only; admin-only context)",
-      "purpose": "Return all published page URLs for whitelist UI (cached page-id query)."
+      "capability": "manage_options (checked since 2.3.0) + nonce bplock_admin_nonce",
+      "purpose": "Return published page URLs for the whitelist helper. Bounded since 2.4.0 (bplock_get_all_pages_limit, default 500); returns {urls, truncated, limit}."
     },
     {
       "action": "nopriv_bplock_login",
@@ -38,13 +38,6 @@
       "nonce": "bp_lock_nonce",
       "capability": "(public - nopriv; gated on users_can_register)",
       "purpose": "Register a new user from the plugin register form via wp_create_user + auto-login."
-    },
-    {
-      "action": "wbcom_addons_cards",
-      "handler": "includes/admin/class-bp-lock-admin-panel.php::wbcom_addons_cards_links",
-      "nonce": "wbcom_admin_setting_nonce",
-      "capability": "(none - nonce only; wrapper boilerplate)",
-      "purpose": "Echo extension card HTML for the Wbcom admin wrapper Our Plugins/Themes pages."
     }
   ],
   "admin_pages": [
@@ -52,79 +45,61 @@
       "title": "WB Plugins",
       "slug": "wbcomplugins",
       "parent": "(top-level menu, position 59)",
-      "capability": "manage_options",
-      "source": "admin/class-bp-lock-admin.php:141 (Bp_Lock_Admin::bplock_add_options_page)",
-      "menu_hook": "admin_menu",
-      "note": "Registered only if $GLOBALS['admin_page_hooks']['wbcomplugins'] is empty (shared Wbcom parent)."
-    },
-    {
-      "title": "General",
-      "slug": "wbcomplugins",
-      "parent": "wbcomplugins",
-      "capability": "manage_options",
-      "source": "admin/class-bp-lock-admin.php:142"
+      "capability": "manage_options (filter: bplock_admin_menu_capability)",
+      "source": "includes/admin/class-bp-lock-admin-panel.php::add_menu",
+      "note": "Shared Wbcom hub. Registered only if no other Wbcom plugin created it first."
     },
     {
       "title": "Private Community",
       "slug": "bp-lock",
       "parent": "wbcomplugins",
-      "capability": "manage_options",
-      "source": "admin/class-bp-lock-admin.php:144",
-      "note": "Primary plugin settings page (tabbed). Callback bplock_options_page_content."
-    },
-    {
-      "title": "Our Plugins",
-      "slug": "wbcom-plugins-page",
-      "parent": "wbcomplugins",
-      "capability": "manage_options",
-      "source": "includes/admin/class-bp-lock-admin-panel.php:209 (Wbcom_Admin_Settings, admin_menu prio 999)"
-    },
-    {
-      "title": "Our Themes",
-      "slug": "wbcom-themes-page",
-      "parent": "wbcomplugins",
-      "capability": "manage_options",
-      "source": "includes/admin/class-bp-lock-admin-panel.php:217",
-      "note": "Callback includes templates/wbcom-themes-page.php which DOES NOT EXIST in this plugin (missing file)."
-    },
-    {
-      "title": "Support",
-      "slug": "wbcom-support-page",
-      "parent": "wbcomplugins",
-      "capability": "manage_options",
-      "source": "includes/admin/class-bp-lock-admin-panel.php:225"
+      "capability": "manage_options (filter: bplock_admin_menu_capability)",
+      "source": "includes/admin/class-bp-lock-admin-panel.php::add_menu",
+      "note": "The single settings page. All tabs render inside it."
     }
   ],
   "admin_tabs": [
     {
       "tab": "welcome",
       "label": "Welcome",
-      "section": "bplock_welcome_settings",
-      "template": "includes/admin/views/bplock-welcome-page.php"
+      "group": "main",
+      "template": "includes/admin/views/welcome.php",
+      "posts_settings": false
     },
     {
       "tab": "partial-protection",
       "label": "Partial Protection",
-      "section": "bplock_partial_protection",
-      "template": "includes/admin/views/bplock-partial-protection.php"
+      "group": "settings",
+      "template": "includes/admin/views/settings-partial-protection.php",
+      "posts_settings": true
     },
     {
       "tab": "full-protection",
       "label": "Full Protection",
-      "section": "bplock_full_protection",
-      "template": "includes/admin/views/settings-full-protection.php"
+      "group": "settings",
+      "template": "includes/admin/views/settings-full-protection.php",
+      "posts_settings": true
     },
     {
       "tab": "protection-rules",
       "label": "Protection Rules",
-      "section": "bplock_protection_rules",
-      "template": "includes/admin/views/bplock-protection-rules.php"
+      "group": "settings",
+      "template": "includes/admin/views/settings-protection-rules.php",
+      "posts_settings": true
     },
     {
       "tab": "support",
       "label": "Support",
-      "section": "bplock_support",
-      "template": "includes/admin/views/bplock-support.php"
+      "group": "account",
+      "template": "includes/admin/views/support.php",
+      "posts_settings": false
+    },
+    {
+      "tab": "discover",
+      "label": "Discover",
+      "group": "account",
+      "template": "includes/admin/views/discover.php",
+      "posts_settings": false
     }
   ],
   "settings": [
@@ -234,16 +209,8 @@
     {
       "tag": "bplock_login_form",
       "handler": "public/class-bp-lock-public.php::bplock_login_form_template",
-      "registered_via": "Bp_Lock_Loader::add_shortcode (includes/class-bp-lock.php:198)",
-      "attrs": [],
-      "purpose": "Render the plugin's tabbed login/register form anywhere via shortcode."
-    },
-    {
-      "tag": "wbcom_admin_setting_header",
-      "handler": "includes/admin/class-bp-lock-admin-panel.php::wbcom_admin_setting_header_html",
-      "registered_via": "add_shortcode (wrapper constructor)",
-      "attrs": [],
-      "purpose": "Render the Wbcom admin wrapper header nav (Settings/Themes & Extension/Support)."
+      "purpose": "Render the login/registration card anywhere.",
+      "note": "wbcom_admin_setting_header was the second shortcode and was deleted with the legacy wrapper in 2.3.0."
     }
   ],
   "blocks": [],
@@ -289,25 +256,31 @@
       "key": "Bp_Lock_Admin",
       "class": "Bp_Lock_Admin",
       "added": "1.0.0",
-      "purpose": "Admin menu/tabs/settings + 2 AJAX handlers."
+      "purpose": "Legacy shell retained for settings sanitising + the bplock_get_all_pages AJAX handler only. Menu/tabs/pages moved to Bp_Lock_Admin_Panel in 2.3.0."
     },
     {
       "key": "Bp_Lock_Public",
       "class": "Bp_Lock_Public",
       "added": "1.0.0",
-      "purpose": "Front-end protection (template_include, bp_located_template, pre_get_posts) + login/register AJAX."
-    },
-    {
-      "key": "Wbcom_Admin_Settings",
-      "class": "Wbcom_Admin_Settings",
-      "added": "1.1.0",
-      "purpose": "OLD shared Wbcom admin wrapper (header shortcode, Our Plugins/Themes/Support pages)."
+      "purpose": "Front-end protection (template_include, bp_located_template, rest_authentication_errors, template_redirect, the_posts) + login/register AJAX + templates."
     },
     {
       "key": "BP_Lock_Feedback",
       "class": "BP_Lock_Feedback",
       "added": "(boilerplate)",
       "purpose": "WP.org review-request admin notice after a week."
+    },
+    {
+      "key": "Bp_Lock_Admin_Panel",
+      "class": "Bp_Lock_Admin_Panel",
+      "added": "2.3.0",
+      "purpose": "Card-panel admin: menu, six tabs, enqueue, settings registration, multi-tab sentinel sanitiser."
+    },
+    {
+      "key": "Bp_Lock_Url_Matcher",
+      "class": "Bp_Lock_Url_Matcher",
+      "added": "2.4.0",
+      "purpose": "THE single allow/deny URL matcher. Both the whitelist and the locked-URL list route through it. Never add a second matcher - the two diverging is what caused the 2.4.0 privacy bugs (substring whitelist over-allow, search leak)."
     }
   ],
   "hooks_fired": [
@@ -722,7 +695,9 @@
       "wbcom_admin_setting_nonce",
       "bp-lock-feedback-nonce"
     ],
-    "notes": "Two nopriv login/register endpoints (intentionally public). bplock_get_all_pages and wbcom_addons_cards verify nonce but have no explicit cap check."
+    "notes": "Two nopriv login/register endpoints are intentionally public and rate-limited (5 attempts / 15 min, transient keyed username|IP). bplock_get_all_pages checks manage_options AND a nonce (cap added 2.3.0). wbcom_addons_cards no longer exists - it was deleted with the legacy wrapper in 2.3.0.",
+    "url_matching": "All allow/deny matching runs through Bp_Lock_Url_Matcher with path-boundary semantics (2.4.0). Before that the whitelist used substring matching, so one entry un-protected every URL containing it.",
+    "locked_surfaces": "template_include + bp_located_template (pages/components), rest_authentication_errors (REST), template_redirect@0 (feeds + XML sitemaps, Full Protection), the_posts (site search results). A bare '/' whitelist entry is front-page-only and does not un-protect sitemaps or feeds."
   },
   "ci_guards": {
     "script": null,
