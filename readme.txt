@@ -56,10 +56,8 @@ Private Community 2.0 helps you create members-only areas on your WordPress site
 
 📚 **Comprehensive Documentation Available:**
 
-• [Documentation home](https://docs.wbcomdesigns.com/doc_category/buddypress-lock/) - Guides, screenshots and troubleshooting
-• [Getting started](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/getting-started/README.md) - Install, choose a mode, go private in two minutes
-• [Settings reference](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/settings/README.md) - Every option on every tab, and how URL rules match
-• [Developer guide](https://github.com/wbcomdesigns/bp-lock/blob/master/docs/website/developer-guide/README.md) - Hooks, filters and template overrides
+• [Documentation](https://docs.wbcomdesigns.com/doc_category/buddypress-lock/) - Setup guides, settings reference, URL rule syntax and troubleshooting
+• [Support](https://wbcomdesigns.com/support/) - Ask us directly
 
 === THEME - WORDPRESS THEME WITH OUTSTANDING BUDDYPRESS SUPPORT ===
 * [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options, giving you a whole new way to visualize BuddyPress.
