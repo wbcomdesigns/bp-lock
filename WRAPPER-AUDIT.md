@@ -3,7 +3,6 @@
 **Branch:** 2.2.0 working tree / version bumped to 2.3.0
 **Audit date:** 2026-06-05
 **Wrapper type:** NEW card-panel (Jetonomy / contact-me pattern)
-**Auditor:** AutoVAP READ-ONLY pass
 
 ---
 
