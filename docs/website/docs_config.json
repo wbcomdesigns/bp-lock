@@ -1,15 +1,54 @@
 {
-  "product": "bp-lock",
-  "short_id": "bplock",
-  "title": "Private Community for BuddyPress",
-  "type": "plugin",
-  "wporg_slug": "lock-my-bp",
-  "repository": "https://github.com/wbcomdesigns/bp-lock",
-  "default_branch": "master",
-  "version": "2.4.0",
+  "product": "BuddyPress Lock - Private Community",
+  "productType": "plugin",
+  "shortId": "bplock",
   "sections": [
-    { "slug": "getting-started", "title": "Getting started", "order": 1 },
-    { "slug": "settings", "title": "Settings reference", "order": 2 },
-    { "slug": "developer-guide", "title": "Developer guide", "order": 3 }
+    {
+      "slug": "getting-started",
+      "title": "Getting Started",
+      "pages": [
+        { "slug": "installation", "title": "Installation and Requirements", "file": "getting-started/installation.md" },
+        { "slug": "quick-start", "title": "Quick Start", "file": "getting-started/quick-start.md" }
+      ]
+    },
+    {
+      "slug": "features",
+      "title": "Features",
+      "pages": [
+        { "slug": "protection-modes", "title": "Protection Modes", "file": "features/protection-modes.md" },
+        { "slug": "visitor-gate", "title": "What Logged-Out Visitors See", "file": "features/visitor-gate.md" }
+      ]
+    },
+    {
+      "slug": "usage",
+      "title": "Usage",
+      "pages": [
+        { "slug": "partial-protection", "title": "Set Up Partial Protection", "file": "usage/partial-protection.md" },
+        { "slug": "full-protection", "title": "Set Up Full Protection", "file": "usage/full-protection.md" },
+        { "slug": "protection-rules", "title": "Configure Protection Rules", "file": "usage/protection-rules.md" }
+      ]
+    },
+    {
+      "slug": "developer-guide",
+      "title": "Developer Guide",
+      "pages": [
+        { "slug": "hooks-and-filters", "title": "Hooks and Filters", "file": "developer-guide/hooks-and-filters.md" },
+        { "slug": "templates-and-shortcode", "title": "Templates and Shortcode", "file": "developer-guide/templates-and-shortcode.md" }
+      ]
+    },
+    {
+      "slug": "faq",
+      "title": "FAQ",
+      "pages": [
+        { "slug": "faq", "title": "Frequently Asked Questions", "file": "faq/faq.md" }
+      ]
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "pages": [
+        { "slug": "troubleshooting", "title": "Troubleshooting", "file": "troubleshooting/troubleshooting.md" }
+      ]
+    }
   ]
 }
