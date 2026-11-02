@@ -1,9 +1,8 @@
 === Wbcom Designs - Private Community for BuddyPress ===
 Contributors: wbcomdesigns
-Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 4.0
-Tested up to: 6.9
+Tested up to: 7.1
 Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -54,40 +53,19 @@ We've completely rebuilt the plugin from the ground up with a focus on simplicit
 
 == Documentation ==
 
-📚 **Comprehensive Documentation Available:**
-
-• [User Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/USER_GUIDE.md) - Complete setup and configuration guide
-• [Developer Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/DEVELOPER_GUIDE.md) - Hooks, filters, and API reference
-• [Testing Guide](https://github.com/wbcomdesigns/bp-lock/blob/main/docs/TESTING_GUIDE.md) - Quality assurance and testing procedures
-
-=== THEME - WORDPRESS THEME WITH OUTSTANDING BUDDYPRESS SUPPORT ===
-* [FREE BuddyPress Theme: BuddyX](https://wordpress.org/themes/buddyx/) - Offers unique layouts with clean code and easy-to-customize options, giving you a whole new way to visualize BuddyPress.
-
-#### OUR ADON PLUGINS TO FURTHER IMPROVE YOUR BUDDYPRESS OR BUDDYBOSS PLATFORM COMMUNITY
-Check out free community add-ons by Wbcom Designs:
-
-* **[Wbcom Designs - BuddyPress Member Reviews](https://wordpress.org/plugins/bp-user-profile-reviews/)** Allow members to add ratings or feedback to other community members.
-* **[Wbcom Designs - BuddyPress Group Reviews](https://wordpress.org/plugins/review-buddypress-groups/)** Allow members to add ratings or feedback to BuddyPress groups.
-* **[Wbcom Designs - BuddyPress Activity Social Share](https://wordpress.org/plugins/bp-activity-social-share/)** Allow members to share activities on their social profiles like Facebook, Twitter, What's App, LinkedIn with OG metadata.
-* **[Wbcom Designs – Private Community with BP Lock](https://wordpress.org/plugins/lock-my-bp/)** A plugin to make your community private and only accessible to logged-in users. It also allows you to keep select pages or the component public.
-* **[Wbcom Designs - BuddyPress Job Manager](https://wordpress.org/plugins/bp-job-manager/)** Allows your to integrate WP Job Manager plugin to BuddyPress.
-* **[Wbcom Designs - Check-ins for BuddyPress Activity](https://wordpress.org/plugins/bp-check-in/)** Allow members to add their location or post their Check-ins updates to activity.
-* **[Wbcom Designs - BuddyPress Favorite Notification](https://wordpress.org/plugins/bp-favorite-notification/)** Allow members to be notified after any like or favorite on their BuddyPress activity.
-* **[Wbcom Designs – Shortcodes & Elementor Widgets For BuddyPress](https://wordpress.org/plugins/shortcodes-for-buddypress/)** It offers shortcodes and elementor widgets for the activity listing, member's directory display, and the group's directory on any post/page.
-
-Check out paid community add-ons by Wbcom Designs:
-
-* **[Wbcom Designs - BuddyPress Hashtags](https://wbcomdesigns.com/downloads/buddypress-hashtags/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** Allows members to use hashtags in BuddyPress or BuddyBoss Platform activities and bbPress topics..
-* **[Wbcom Designs - BuddyPress Polls](https://wbcomdesigns.com/downloads/buddypress-polls/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)**  It allows you to extend BuddyPress or BuddyBoss Platform Activity for members to publish Polls with various options and works perfectly for individual activities and group activities.
-* **[Wbcom Designs - BuddyPress Quotes](https://wbcomdesigns.com/downloads/buddypress-quotes/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** It allows the feature to let members post their activity updates with interactive background selection such as colors and images set by the site administrator to tell a more expressive story.
-* **[Wbcom Designs – BuddyPress Status & Reaction](https://wbcomdesigns.com/downloads/buddypress-status/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** Allow your members to set a status icon and tagline on their profile and offer a big set of icons to react to published activities.
-* **[Wbcom Designs - BuddyPress Profanity](https://wbcomdesigns.com/downloads/buddypress-profanity/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** Allow you to censor content in your community! Easily Censor all the unwanted words in activities, private messages contents by specifying a list of keywords to be filtered.
-* **[Wbcom Designs - BuddyPress Sticky Post](https://wbcomdesigns.com/downloads/buddypress-sticky-post/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** Allows site administrators to prioritize certain activities over others. It lets admin pin-up site-wide and group activities to the top of the activity list.
-* **[Wbcom Designs - BuddyPress Auto Friends](https://wbcomdesigns.com/downloads/buddypress-auto-friends/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** Allow the site admin to select global friends for all his members and add bulk global friends.
-* **[Wbcom Designs – Shortcodes & Elementor Widgets For BuddyPress Pro](https://wordpress.org/plugins/shortcodes-for-buddypress/?utm_source=wp.org&utm_medium=plugins&utm_campaign=wp.org)** It offers shortcodes and elementor widgets with various argument parameters for the activity listing, member's directory display, and the group's directory on any post/page.
+* [Private Community documentation](https://docs.wbcomdesigns.com/bp-family/wordpress-lock-for-buddypress/) - Setup, protection modes, whitelists and the login form shortcode.
 
 = EXPERT SUPPORT =
 We are ready to provide incredible support. Ask your questions at [contact us directly](https://wbcomdesigns.com/support/).
+
+== More from Wbcom Designs ==
+
+Locking the doors is step one. These Wbcom Designs products help with what members find once they log in:
+
+* **[BuddyNext](https://buddynext.com/guides/private-community-platform/)** - Our standalone community engine, with privacy built in: a Private community switch that puts every community page behind a login, plus open, invite-only or admin-approval registration.
+* **[Learnomy](https://learnomy.app/for-membership-sites/)** - Courses and membership plans with trials and content drip, for when members-only should also mean paid.
+* **[MediaShield](https://wpmediashield.com/features/)** - Gate lesson videos by login, role and domain, add a viewer watermark and limit how many streams one account can run at once.
+* **[Reign](https://reigntheme.com/what-is-reign/)** - One community theme for a social network, courses, a directory, a marketplace and a job board, and the Private Community login form follows its dark mode.
 
 == Installation ==
 
@@ -103,7 +81,10 @@ That's it! Your private community is ready.
 == Frequently Asked Questions ==
 
 = Do I need BuddyPress to use this plugin? =
-Yes, this plugin is designed specifically for BuddyPress communities. It won't work without BuddyPress installed and active.
+Yes, this plugin is designed specifically for BuddyPress communities. It won't work without BuddyPress installed and active. BuddyBoss Platform works too: the Partial Protection tab detects it and lists the BuddyBoss components (Members, Groups, Activity) you can lock.
+
+= Does this work with BuddyNext? =
+No. Private Community locks BuddyPress components, and BuddyNext is a standalone engine that does not use BuddyPress. BuddyNext has its own Private community switch that puts every community page behind a login, so you would not need this plugin there. See the [private community guide](https://buddynext.com/guides/private-community-platform/).
 
 = How quickly can I set this up? =
 Most users have their private community running in under 2 minutes. Just choose your protection mode and you're done!
@@ -118,7 +99,13 @@ No. Version 2.0 is optimized for performance and can handle sites with thousands
 Yes! The registration page can be whitelisted so new members can still sign up while the rest of your site remains private.
 
 = Does it work with my theme? =
-Private Community works with any properly coded WordPress theme. It's been tested with all major BuddyPress themes.
+Private Community works with any properly coded WordPress theme. The login form also follows the dark mode of BuddyX, BuddyX Pro and Reign, so it never shows a white box on a dark page.
+
+= Can I make course pages members-only? =
+Yes. In Partial Protection, add the course URLs with a wildcard, for example `/courses/*`, and logged-out visitors get the login form instead. To charge for access or open courses by plan, use a course plugin with memberships such as [Learnomy](https://learnomy.app/for-membership-sites/).
+
+= Does locking a page also protect the videos and files on it? =
+No. Private Community decides which pages a logged-out visitor can open; a file someone already has the direct link to is served by your web server without that check. For lesson videos, [MediaShield](https://wpmediashield.com/features/) gates playback by login and role and adds a viewer watermark.
 
 = What happens when non-members try to access protected content? =
 You choose! Show them a login form, redirect to a specific page, or display a custom message using any shortcode.
