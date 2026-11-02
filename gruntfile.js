@@ -26,6 +26,7 @@ module.exports = function(grunt) {
                             '!dist/**',
                             '!.git/**',
                             '!.gitignore',
+                            '!.wordpress-org/**',
                             '!package.json',
                             '!package-lock.json',
                             '!gruntfile.js',
