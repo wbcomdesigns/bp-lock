@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 2.4.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bp-lock\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lock-my-bp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-13T14:02:07+00:00\n"
+"POT-Creation-Date: 2026-11-14T16:15:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bp-lock\n"
@@ -124,13 +124,13 @@ msgstr ""
 #: admin/class-bp-lock-feedback.php:233
 #: includes/admin/class-bp-lock-admin-panel.php:128
 #: includes/admin/class-bp-lock-admin-panel.php:129
-#: includes/admin/views/shell.php:31
-#: includes/admin/views/shell.php:60
+#: includes/admin/views/layout.php:31
+#: includes/admin/views/layout.php:60
 msgid "Private Community"
 msgstr ""
 
 #: bp-lock.php:138
-#: includes/admin/views/shell.php:68
+#: includes/admin/views/layout.php:68
 msgid "Settings"
 msgstr ""
 
@@ -370,6 +370,40 @@ msgstr ""
 msgid "Visit wbcomdesigns.com for more plugins and themes →"
 msgstr ""
 
+#: includes/admin/views/layout.php:32
+msgid "Lock your BuddyPress community for logged-out visitors — protect specific pages and components, or the entire site."
+msgstr ""
+
+#: includes/admin/views/layout.php:61
+msgid "Plugin"
+msgstr ""
+
+#: includes/admin/views/layout.php:64
+msgid "Private Community navigation"
+msgstr ""
+
+#: includes/admin/views/layout.php:69
+msgid "Help"
+msgstr ""
+
+#: includes/admin/views/layout.php:90
+msgid "Resources"
+msgstr ""
+
+#: includes/admin/views/layout.php:93
+#: includes/admin/views/support.php:104
+#: includes/admin/views/welcome.php:94
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/views/layout.php:95
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/admin/views/layout.php:112
+msgid "Save Settings"
+msgstr ""
+
 #: includes/admin/views/settings-full-protection.php:43
 msgid "Full Site Protection"
 msgstr ""
@@ -552,40 +586,6 @@ msgstr ""
 
 #: includes/admin/views/settings-protection-rules.php:151
 msgid "This message appears above the login form to explain why login is required."
-msgstr ""
-
-#: includes/admin/views/shell.php:32
-msgid "Lock your BuddyPress community for logged-out visitors — protect specific pages and components, or the entire site."
-msgstr ""
-
-#: includes/admin/views/shell.php:61
-msgid "Plugin"
-msgstr ""
-
-#: includes/admin/views/shell.php:64
-msgid "Private Community navigation"
-msgstr ""
-
-#: includes/admin/views/shell.php:69
-msgid "Help"
-msgstr ""
-
-#: includes/admin/views/shell.php:90
-msgid "Resources"
-msgstr ""
-
-#: includes/admin/views/shell.php:93
-#: includes/admin/views/support.php:104
-#: includes/admin/views/welcome.php:94
-msgid "Documentation"
-msgstr ""
-
-#: includes/admin/views/shell.php:95
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: includes/admin/views/shell.php:112
-msgid "Save Settings"
 msgstr ""
 
 #: includes/admin/views/support.php:14
@@ -831,145 +831,133 @@ msgstr ""
 msgid "Get Support"
 msgstr ""
 
-#: includes/admin/views/welcome.php:104
-msgid "Feedback"
-msgstr ""
-
-#: includes/admin/views/welcome.php:105
-msgid "Help us improve by sharing your experience and suggestions."
-msgstr ""
-
-#: includes/admin/views/welcome.php:106
-msgid "Share Feedback"
-msgstr ""
-
-#: public/class-bp-lock-public.php:432
+#: public/class-bp-lock-public.php:439
 msgid "This site is private. Please log in to access the REST API."
 msgstr ""
 
-#: public/class-bp-lock-public.php:490
+#: public/class-bp-lock-public.php:497
 msgid "This content is private. Please log in to view it."
 msgstr ""
 
-#: public/class-bp-lock-public.php:491
+#: public/class-bp-lock-public.php:498
 msgid "Private content"
 msgstr ""
 
-#: public/class-bp-lock-public.php:893
+#: public/class-bp-lock-public.php:900
 #: public/templates/bplock-login-form.php:37
 msgid "Login"
 msgstr ""
 
-#: public/class-bp-lock-public.php:896
+#: public/class-bp-lock-public.php:903
 #: public/templates/bplock-login-form.php:44
 #: public/templates/bplock-login-form.php:46
 #: public/templates/bplock-register-form.php:41
 msgid "Register"
 msgstr ""
 
-#: public/class-bp-lock-public.php:992
+#: public/class-bp-lock-public.php:999
 msgid "Please enter your username or email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1001
+#: public/class-bp-lock-public.php:1008
 msgid "Please enter your password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1015
+#: public/class-bp-lock-public.php:1022
 msgid "Too many login attempts. Please try again after 15 minutes."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1038
+#: public/class-bp-lock-public.php:1045
 msgid "Invalid username. Please check your username and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1041
+#: public/class-bp-lock-public.php:1048
 msgid "Invalid email address. Please check your email and try again."
 msgstr ""
 
 #. translators: %d: number of remaining attempts
-#: public/class-bp-lock-public.php:1047
+#: public/class-bp-lock-public.php:1054
 #, php-format
 msgid "Incorrect password. You have %d attempt(s) remaining."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1052
+#: public/class-bp-lock-public.php:1059
 msgid "Authentication failed. Please contact the site administrator."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1058
+#: public/class-bp-lock-public.php:1065
 msgid "Login failed. Please check your credentials and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1066
+#: public/class-bp-lock-public.php:1073
 msgid "Login successful! Redirecting you now..."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1085
+#: public/class-bp-lock-public.php:1092
 msgid "Security check failed: Missing nonce."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1090
+#: public/class-bp-lock-public.php:1097
 msgid "Security check failed: Invalid nonce."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1096
+#: public/class-bp-lock-public.php:1103
 msgid "Registration is currently disabled."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1110
+#: public/class-bp-lock-public.php:1117
 msgid "Please enter a username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1119
+#: public/class-bp-lock-public.php:1126
 msgid "Please enter your email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1128
+#: public/class-bp-lock-public.php:1135
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1137
+#: public/class-bp-lock-public.php:1144
 msgid "Please enter a password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1147
+#: public/class-bp-lock-public.php:1154
 msgid "Password must be at least 6 characters long."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1157
+#: public/class-bp-lock-public.php:1164
 msgid "This username is already taken. Please choose another one."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1160
+#: public/class-bp-lock-public.php:1167
 msgid "An account with this email address already exists. Please use a different email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1170
+#: public/class-bp-lock-public.php:1177
 msgid "This username already exists. Please choose a different username."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1173
+#: public/class-bp-lock-public.php:1180
 msgid "This email is already registered. Please use a different email or login."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1176
+#: public/class-bp-lock-public.php:1183
 msgid "Username cannot be empty."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1179
+#: public/class-bp-lock-public.php:1186
 msgid "Invalid username. Please use only letters, numbers, spaces, underscores, hyphens, and dots."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1184
+#: public/class-bp-lock-public.php:1191
 msgid "Registration failed. Please try again or contact support."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1200
+#: public/class-bp-lock-public.php:1207
 msgid "Registration successful! Please login with your credentials."
 msgstr ""
 
-#: public/class-bp-lock-public.php:1203
+#: public/class-bp-lock-public.php:1210
 msgid "Registration successful! Logging you in..."
 msgstr ""
 

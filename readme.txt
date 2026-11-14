@@ -142,28 +142,32 @@ No. Protect one page or your entire site. Before 2.4.0 slug matching quietly sto
 6. Discover tab - More free community tools from Wbcom Designs.
 
 == Changelog ==
-= 2.4.0 - August 2026 =
+= 2.4.0 - November 2026 =
 
 Security release. Locked content no longer leaks through site search, and a whitelist entry no longer un-protects unrelated pages. Everyone on 2.3.x or earlier should update.
 
+* New      - The Partial Protection tab now warns you when Full Protection is on and its rules are not being applied, and confirms your settings are still saved.
+* Improve  - Removed the silent 1,000-page cap that stopped slug matching on large sites.
+* Improve  - The redirect-page picker and the add-all-pages tool no longer query every published page, and no longer issue one query per page. Both limits are filterable.
+* Improve  - Search filtering runs only on search queries. It previously ran on every query on the site and discarded the result.
+* Fix      - Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the wrong option, and the runtime read a key that was never populated. Misplaced lists are recovered automatically.
+* Fix      - Stopped defining BuddyPress's BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG constants, which pinned multisite installs to root blog 1 with multiblog disabled.
+* Fix      - Settings screens no longer misread a missing settings record as a value, which could cause notices on a fresh install.
+* Fix      - The review notice no longer ships an inline style block, so it cannot appear unstyled for a moment.
+* Fix      - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404 for everyone.
+* Fix      - The members-only login screen now uses your theme's colours in light and dark mode on BuddyX, BuddyX Pro and Reign, including the active tab, buttons, links and form fields.
+* Fix      - The Register link under the login form now opens the Register tab in place instead of leaving the page for the default signup screen.
+* Fix      - Removed the Share Feedback link from the Welcome tab, because the page it pointed to no longer exists.
+* Fix      - Renamed an admin template file whose name made some hosting firewalls block the plugin upload.
 * Security - Locked pages are now removed from site search results. Locked URLs were resolved by comparing a full path against a page slug, so no nested page ever matched and wildcard rules were skipped entirely. A locked page kept its title, URL and excerpt in search results for logged-out visitors even though opening it was correctly blocked.
 * Security - Whitelist entries now match on path boundaries instead of substrings. Whitelisting "secret" also made "/secret-area/payroll/" public, and a one-letter entry exposed the whole site.
 * Security - A whitelist entry of "/" no longer un-protects your XML sitemap or feeds. WordPress treats sitemap requests as the front page, so under Full Protection the front-page rule exposed /wp-sitemap.xml.
 * Security - Locking a page by ID no longer also locks unrelated pages whose URL happens to contain its slug, so locking "about" no longer locks "/about-us-blog/".
 * Security - On a fresh install the Partial Protection tab showed no components ticked while the site actually locked members, groups and activity. The tab and the site now read the same setting.
 * Security - Added the missing direct-access guards to five PHP files.
-* New - The Partial Protection tab now warns you when Full Protection is on and its rules are not being applied, and confirms your settings are still saved.
-* Improve - Removed the silent 1,000-page cap that stopped slug matching on large sites.
-* Improve - The redirect-page picker and the add-all-pages tool no longer query every published page, and no longer issue one query per page. Both limits are filterable.
-* Improve - Search filtering runs only on search queries. It previously ran on every query on the site and discarded the result.
-* Fix - Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the wrong option, and the runtime read a key that was never populated. Misplaced lists are recovered automatically.
-* Fix - Stopped defining BuddyPress's BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG constants, which pinned multisite installs to root blog 1 with multiblog disabled.
-* Fix - Settings screens no longer misread a missing settings record as a value, which could cause notices on a fresh install.
-* Fix - The review notice no longer ships an inline style block, so it cannot appear unstyled for a moment.
-* Fix - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404 for everyone.
-* Dev - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
-* Dev - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
-* Dev - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.
+* Dev      - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
+* Dev      - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
+* Dev      - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.
 
 = 2.3.1 - July 2026 =
 
