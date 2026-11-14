@@ -357,8 +357,8 @@ class Bp_Lock_Admin_Panel {
 		$settings_form_group = self::OPTION_GROUP;
 
 		$view_path = BPLOCK_PLUGIN_PATH . 'includes/admin/views/' . $view . '.php';
-		$shell     = BPLOCK_PLUGIN_PATH . 'includes/admin/views/shell.php';
+		$layout    = BPLOCK_PLUGIN_PATH . 'includes/admin/views/layout.php';
 
-		include $shell;
+		include $layout;
 	}
 }

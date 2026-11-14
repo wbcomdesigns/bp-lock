@@ -2,7 +2,7 @@
 /**
  * Discover partial: ecosystem cross-promotion (read-only display view).
  *
- * Rendered inside shell.php. Pure presentation - product cards linking out
+ * Rendered inside layout.php. Pure presentation - product cards linking out
  * to other free Wbcom Designs tools. No forms, settings, options, or AJAX.
  *
  * @package    Bp_Lock

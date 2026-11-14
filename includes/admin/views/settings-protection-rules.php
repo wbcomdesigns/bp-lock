@@ -10,7 +10,7 @@
  *   - logout_redirect_page (int page ID)
  *   - locked_content      (rich text)
  * into the shared bplock_general_settings option. Posted inside the
- * shell's <form action="options.php">; this partial emits FIELDS ONLY.
+ * layout's <form action="options.php">; this partial emits FIELDS ONLY.
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/includes/admin/views

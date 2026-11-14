@@ -42,7 +42,7 @@
 
 ## Admin wrapper — classification: NEW (card-panel)
 This plugin uses the **NEW** Wbcom admin pattern since 2.3.0:
-`includes/admin/class-bp-lock-admin-panel.php` renders `includes/admin/views/shell.php`
+`includes/admin/class-bp-lock-admin-panel.php` renders `includes/admin/views/layout.php` (never name a file `shell.php`: host WAFs block zips that contain one)
 with a sidebar + cards. Views live in `includes/admin/views/` (welcome, settings-partial-protection,
 settings-full-protection, settings-protection-rules, support, discover, hub).
 - The legacy `admin/wbcom/` wrapper, its `[wbcom_admin_setting_header]` shortcode and the
