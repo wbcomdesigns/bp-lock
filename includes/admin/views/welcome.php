@@ -100,11 +100,6 @@ $bplock_has_partial = ! empty( $bplock_components ) || '' !== $bplock_locked_url
 				<p><?php esc_html_e( 'Get help from our support team whenever you need assistance.', 'bp-lock' ); ?></p>
 				<a href="https://wbcomdesigns.com/support/" class="bplock-btn bplock-btn-secondary" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Support', 'bp-lock' ); ?></a>
 			</div>
-			<div class="bplock-resource">
-				<h3><span class="dashicons dashicons-admin-comments" aria-hidden="true"></span><?php esc_html_e( 'Feedback', 'bp-lock' ); ?></h3>
-				<p><?php esc_html_e( 'Help us improve by sharing your experience and suggestions.', 'bp-lock' ); ?></p>
-				<a href="https://wbcomdesigns.com/submit-review/" class="bplock-btn bplock-btn-secondary" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Share Feedback', 'bp-lock' ); ?></a>
-			</div>
 		</div>
 	</div>
 </div>
