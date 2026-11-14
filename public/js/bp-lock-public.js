@@ -118,8 +118,13 @@ jQuery(document).ready(function ($) {
 		}
 	});
 
-  $(document).on("click", "#bplock-user-register", function () {
-    $("#bplock-register-tab").click();
+  // The link keeps its real signup href so it still works where the plugin
+  // form has no Register tab; when the tab exists, open it in place.
+  $(document).on("click", "#bplock-user-register", function (e) {
+    if ( $("#bplock-register-tab").length ) {
+      e.preventDefault();
+      $("#bplock-register-tab").click();
+    }
   });
   $(document).on("click", "#bplock-user-login", function () {
     $("#bplock-login-tab").click();
