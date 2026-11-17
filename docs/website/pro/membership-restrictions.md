@@ -18,7 +18,7 @@ Block this role from the Activity Stream, the Groups Directory, the Members Dire
 
 ## Feature-Specific Restrictions
 
-Turn off friend requests, sending and replying to messages, or the activity posting form for this role.
+Switch off a whole feature for this role: Friends or Messages disappear for them completely, and the activity posting form is hidden. To keep a feature but limit it, use the Friendship and Messaging sections below instead.
 
 ## Group Participation Limits
 
@@ -26,7 +26,8 @@ Rules for public, private and hidden groups, set separately for each type:
 
 - **Join** - block joining, or set a maximum number of groups of that type. A maximum of 0 blocks joining entirely. The limit also covers accepting invitations and requesting membership.
 - **Leave** - stop members leaving groups of that type once they have joined.
-- **View / Groups Directory** - hide groups of that type from the directory, or redirect members away from them.
+- **View** - redirect members away from single groups of that type (public and private only).
+- **Groups Directory** - leave groups of that type out of the groups directory (public and private only).
 
 **Groups Creation** can stop this role creating any group, or only public, private or hidden groups, and set a maximum number of groups they can create (0 means no limit). **Member Limit** stops members of this role joining a group that already has that many members.
 
