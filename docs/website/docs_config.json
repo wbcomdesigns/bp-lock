@@ -72,43 +72,6 @@
       ]
     },
     {
-      "name": "Pro",
-      "folder": "pro",
-      "description": "What BuddyPress Private Community Pro adds: profile visibility, profile progress, per-role membership rules and notice wording.",
-      "pages": [
-        {
-          "slug": "overview",
-          "title": "Private Community Pro",
-          "file": "pro/overview.md"
-        },
-        {
-          "slug": "visitor-restrictions",
-          "title": "Visitor Restrictions",
-          "file": "pro/visitor-restrictions.md"
-        },
-        {
-          "slug": "profile-visibility",
-          "title": "Profile Visibility",
-          "file": "pro/profile-visibility.md"
-        },
-        {
-          "slug": "profile-progress",
-          "title": "Profile Progress",
-          "file": "pro/profile-progress.md"
-        },
-        {
-          "slug": "membership-restrictions",
-          "title": "Membership Restrictions",
-          "file": "pro/membership-restrictions.md"
-        },
-        {
-          "slug": "notice-messages",
-          "title": "Notice Messages",
-          "file": "pro/notice-messages.md"
-        }
-      ]
-    },
-    {
       "name": "Developer Guide",
       "folder": "developer-guide",
       "description": "Hooks, filters, templates and the shortcode.",
