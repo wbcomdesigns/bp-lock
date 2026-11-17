@@ -4,50 +4,149 @@
   "shortId": "bplock",
   "sections": [
     {
-      "slug": "getting-started",
-      "title": "Getting Started",
+      "name": "Getting Started",
+      "folder": "getting-started",
+      "description": "Install the plugin, check requirements, and lock your community in a few minutes.",
       "pages": [
-        { "slug": "installation", "title": "Installation and Requirements", "file": "getting-started/installation.md" },
-        { "slug": "quick-start", "title": "Quick Start", "file": "getting-started/quick-start.md" }
+        {
+          "slug": "installation",
+          "title": "Installation and Requirements",
+          "file": "getting-started/installation.md"
+        },
+        {
+          "slug": "quick-start",
+          "title": "Quick Start",
+          "file": "getting-started/quick-start.md"
+        }
       ]
     },
     {
-      "slug": "features",
-      "title": "Features",
+      "name": "Features",
+      "folder": "features",
+      "description": "The protection modes and what logged-out visitors see.",
       "pages": [
-        { "slug": "protection-modes", "title": "Protection Modes", "file": "features/protection-modes.md" },
-        { "slug": "visitor-gate", "title": "What Logged-Out Visitors See", "file": "features/visitor-gate.md" }
+        {
+          "slug": "protection-modes",
+          "title": "Protection Modes",
+          "file": "features/protection-modes.md"
+        },
+        {
+          "slug": "visitor-gate",
+          "title": "What Logged-Out Visitors See",
+          "file": "features/visitor-gate.md"
+        }
       ]
     },
     {
-      "slug": "usage",
-      "title": "Usage",
+      "name": "Usage",
+      "folder": "usage",
+      "description": "Step-by-step setup for partial and full protection and the protection rules.",
       "pages": [
-        { "slug": "partial-protection", "title": "Set Up Partial Protection", "file": "usage/partial-protection.md" },
-        { "slug": "full-protection", "title": "Set Up Full Protection", "file": "usage/full-protection.md" },
-        { "slug": "protection-rules", "title": "Configure Protection Rules", "file": "usage/protection-rules.md" }
+        {
+          "slug": "partial-protection",
+          "title": "Set Up Partial Protection",
+          "file": "usage/partial-protection.md"
+        },
+        {
+          "slug": "full-protection",
+          "title": "Set Up Full Protection",
+          "file": "usage/full-protection.md"
+        },
+        {
+          "slug": "protection-rules",
+          "title": "Configure Protection Rules",
+          "file": "usage/protection-rules.md"
+        }
       ]
     },
     {
-      "slug": "developer-guide",
-      "title": "Developer Guide",
+      "name": "Settings",
+      "folder": "settings",
+      "description": "Every tab under WB Plugins > Private Community and what each setting does.",
       "pages": [
-        { "slug": "hooks-and-filters", "title": "Hooks and Filters", "file": "developer-guide/hooks-and-filters.md" },
-        { "slug": "templates-and-shortcode", "title": "Templates and Shortcode", "file": "developer-guide/templates-and-shortcode.md" }
+        {
+          "slug": "settings",
+          "title": "Settings Reference",
+          "file": "settings/settings.md"
+        }
       ]
     },
     {
-      "slug": "faq",
-      "title": "FAQ",
+      "name": "Pro",
+      "folder": "pro",
+      "description": "What BuddyPress Private Community Pro adds: profile visibility, profile progress, per-role membership rules and notice wording.",
       "pages": [
-        { "slug": "faq", "title": "Frequently Asked Questions", "file": "faq/faq.md" }
+        {
+          "slug": "overview",
+          "title": "Private Community Pro",
+          "file": "pro/overview.md"
+        },
+        {
+          "slug": "visitor-restrictions",
+          "title": "Visitor Restrictions",
+          "file": "pro/visitor-restrictions.md"
+        },
+        {
+          "slug": "profile-visibility",
+          "title": "Profile Visibility",
+          "file": "pro/profile-visibility.md"
+        },
+        {
+          "slug": "profile-progress",
+          "title": "Profile Progress",
+          "file": "pro/profile-progress.md"
+        },
+        {
+          "slug": "membership-restrictions",
+          "title": "Membership Restrictions",
+          "file": "pro/membership-restrictions.md"
+        },
+        {
+          "slug": "notice-messages",
+          "title": "Notice Messages",
+          "file": "pro/notice-messages.md"
+        }
       ]
     },
     {
-      "slug": "troubleshooting",
-      "title": "Troubleshooting",
+      "name": "Developer Guide",
+      "folder": "developer-guide",
+      "description": "Hooks, filters, templates and the shortcode.",
       "pages": [
-        { "slug": "troubleshooting", "title": "Troubleshooting", "file": "troubleshooting/troubleshooting.md" }
+        {
+          "slug": "hooks-and-filters",
+          "title": "Hooks and Filters",
+          "file": "developer-guide/hooks-and-filters.md"
+        },
+        {
+          "slug": "templates-and-shortcode",
+          "title": "Templates and Shortcode",
+          "file": "developer-guide/templates-and-shortcode.md"
+        }
+      ]
+    },
+    {
+      "name": "FAQ",
+      "folder": "faq",
+      "description": "Common questions about locking a community.",
+      "pages": [
+        {
+          "slug": "faq",
+          "title": "Frequently Asked Questions",
+          "file": "faq/faq.md"
+        }
+      ]
+    },
+    {
+      "name": "Troubleshooting",
+      "folder": "troubleshooting",
+      "description": "Fixing login loops, pages that stay open, and other common problems.",
+      "pages": [
+        {
+          "slug": "troubleshooting",
+          "title": "Troubleshooting",
+          "file": "troubleshooting/troubleshooting.md"
+        }
       ]
     }
   ]

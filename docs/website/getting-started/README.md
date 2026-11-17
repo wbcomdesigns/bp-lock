@@ -59,9 +59,9 @@ Do not trust the admin screen alone. Open a private browsing window, so you are 
 3. Under Full Protection, `/wp-json/`, `/feed/` and `/wp-sitemap.xml` all refuse the request.
 4. A whitelisted page still opens normally.
 
-If any locked content is still visible, see [URL rules](../settings/README.md#how-url-rules-match) - the most common cause is a rule that does not match the path you expected.
+If any locked content is still visible, see [URL rules](../settings/settings.md#how-url-rules-match) - the most common cause is a rule that does not match the path you expected.
 
 ## Next steps
 
-- [Settings reference](../settings/README.md) - every option, and exactly how URL matching works.
+- [Settings reference](../settings/settings.md) - every option, and exactly how URL matching works.
 - [Developer guide](../developer-guide/README.md) - hooks, filters and template overrides.

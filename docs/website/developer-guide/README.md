@@ -41,7 +41,7 @@ if ( Bp_Lock_Url_Matcher::matches_any( $rules, $candidates ) ) {
 | `candidates_for_post( $post_id )` | Normalized path for a post |
 | `candidates_for_request()` | Normalized paths for the current request, including the resolved permalink |
 
-Semantics are documented in [How URL rules match](../settings/README.md#how-url-rules-match).
+Semantics are documented in [How URL rules match](../settings/settings.md#how-url-rules-match).
 
 ## Filters
 
