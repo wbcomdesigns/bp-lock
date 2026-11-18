@@ -10,12 +10,6 @@ dist/
 *.cmd
 plugin-check-report.json
 
-# Generated files (created by Grunt build)
-**/min/*.min.css
-**/min/*.min.js
-**/rtl/*.rtl.css
-**/rtl/*.rtl.css.map
-
 # OS generated files
 .DS_Store
 .DS_Store?

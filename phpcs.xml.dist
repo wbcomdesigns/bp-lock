@@ -18,10 +18,12 @@
 
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="bp-lock"/>
+			<property name="text_domain" type="array">
+				<element value="bp-lock"/>
+			</property>
 		</properties>
 	</rule>
 
 	<config name="minimum_wp_version" value="5.9"/>
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.1-"/>
 </ruleset>

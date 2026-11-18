@@ -26,7 +26,7 @@ was reviewed with the code.
 
 | Document | Purpose |
 |---|---|
-| [`BUILD_PROCESS.md`](BUILD_PROCESS.md) | Grunt build and release packaging |
+| [`../BUILD.md`](../BUILD.md) | Build, local CI and release packaging |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | Version history |
 | [`../CLAUDE.md`](../CLAUDE.md) | Working notes for contributors |
 | [`../audit/`](../audit/) | Manifest and audit reports |
