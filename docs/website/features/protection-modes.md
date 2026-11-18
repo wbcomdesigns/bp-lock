@@ -6,7 +6,7 @@ The plugin protects your site for logged-out visitors in one of two modes. Logge
 
 Best for sites that keep most content public but want a few areas members-only.
 
-- Lock individual BuddyPress or BuddyBoss components: Members, Groups, Site Wide Activity, and Blogs (Sites) on network installs.
+- Lock individual BuddyPress components: Members, Groups, Site Wide Activity, and Blogs (Sites) on network installs.
 - Lock specific page URLs, one per line, with `*` wildcard support (for example `/docs/*`).
 - Everything you do not list stays public.
 
