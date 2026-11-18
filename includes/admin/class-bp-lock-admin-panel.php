@@ -7,10 +7,9 @@
  * Part 6 card-panel pattern and references/wbcom-wrapper-migration.md
  * (Parts 5, 6, 7.1, 15).
  *
- * Data contract is UNCHANGED: the single option `bplock_general_settings`
- * is registered against the same group, sanitized by the same legacy
- * callback (Bp_Lock_Admin::bplock_sanitize_settings), and the menu slug
- * stays `bp-lock` so bookmarks keep working.
+ * Data contract: the single option `bplock_general_settings`, sanitized by
+ * sanitize_settings(). The menu slug stays `bp-lock` so bookmarks keep
+ * working.
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/includes/admin
@@ -96,6 +95,7 @@ class Bp_Lock_Admin_Panel {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'in_admin_header', array( $this, 'suppress_foreign_notices' ), 1 );
+		add_action( 'wp_ajax_bplock_get_all_pages', array( $this, 'get_all_pages_ajax' ) );
 	}
 
 	/**
@@ -143,9 +143,7 @@ class Bp_Lock_Admin_Panel {
 	}
 
 	/**
-	 * Register the settings option used by the form. Sanitization stays
-	 * with the legacy admin class so the save contract is byte-identical
-	 * to the pre-2.3.0 form.
+	 * Register the settings option used by the form.
 	 */
 	public function register_settings(): void {
 		register_setting(
@@ -158,66 +156,123 @@ class Bp_Lock_Admin_Panel {
 	}
 
 	/**
-	 * Sanitizer. Delegates to the battle-tested legacy sanitizer
-	 * (Bp_Lock_Admin::bplock_sanitize_settings) so the option shape is
-	 * identical to the old UI.
+	 * Sanitize a save from any of the three settings tabs.
 	 *
-	 * Multi-tab sentinel guard (Playbook 7.1): the card-panel splits the
-	 * single bplock_general_settings option across THREE settings tabs.
-	 * Each tab posts only its own fields. The legacy sanitizer already
-	 * merges into the stored option, but it cannot tell "this tab
-	 * unchecked a checkbox" from "this tab never rendered that field" —
-	 * so a checkbox unchecked on one tab could be silently kept ON if it
-	 * is owned by another tab. We post a `bplock_tab_rendered_keys[]`
-	 * sentinel from each view listing the checkbox/array keys it owns,
-	 * then explicitly clear any rendered-but-absent key BEFORE handing
-	 * off to the legacy sanitizer.
+	 * The tabs share one option and each posts only its own fields, so the
+	 * input is merged into the stored value. A checkbox or checkbox list that
+	 * is unticked drops out of the POST entirely, so each tab posts a
+	 * `bplock_tab_rendered_keys[]` sentinel naming the keys it owns: a key the
+	 * tab rendered but did not send is cleared, a key it never rendered is
+	 * kept. Until 2.4.0 the Full Protection switch was cleared on every save,
+	 * so saving the Partial Protection tab turned Full Protection off.
 	 *
 	 * @param mixed $input Raw form input.
 	 * @return array Sanitized settings.
 	 */
 	public function sanitize_settings( $input ): array {
-		if ( ! is_array( $input ) ) {
-			$input = array();
-		}
+		$input    = is_array( $input ) ? $input : array();
+		$existing = get_option( self::OPTION_NAME, array() );
+		$clean    = is_array( $existing ) ? $existing : array();
 
-		// Checkbox + array keys that can be "rendered but cleared".
-		$checkbox_keys = array( 'bplock-complete-site', 'bplock-bp-components', 'bplock-pages' );
-		$array_keys    = array( 'bp-components' );
-
-		$rendered_keys = array();
-		if ( isset( $input['bplock_tab_rendered_keys'] ) && is_array( $input['bplock_tab_rendered_keys'] ) ) {
-			foreach ( $input['bplock_tab_rendered_keys'] as $raw_key ) {
-				$key = sanitize_text_field( wp_unslash( $raw_key ) );
-				if ( in_array( $key, $checkbox_keys, true ) || in_array( $key, $array_keys, true ) ) {
-					$rendered_keys[] = $key;
-				}
-			}
-		}
+		$rendered = isset( $input['bplock_tab_rendered_keys'] ) ? array_map( 'sanitize_text_field', (array) $input['bplock_tab_rendered_keys'] ) : array();
 		unset( $input['bplock_tab_rendered_keys'] );
 
-		// For every checkbox/array key the current tab rendered but did
-		// NOT submit, force an explicit "off"/empty so the legacy
-		// sanitizer's merge does not preserve a stale value from the
-		// stored option.
-		foreach ( $rendered_keys as $key ) {
-			if ( isset( $input[ $key ] ) ) {
-				continue;
+		foreach ( array( 'bplock-complete-site', 'bp-components' ) as $owned_key ) {
+			if ( in_array( $owned_key, $rendered, true ) && ! isset( $input[ $owned_key ] ) ) {
+				unset( $clean[ $owned_key ] );
 			}
-			if ( in_array( $key, $array_keys, true ) ) {
-				$input[ $key ] = array();
-			}
-			// Checkbox: leave absent — the legacy sanitizer unsets it from
-			// the merged option when it is not present in $input.
 		}
 
-		// Hand off to the legacy sanitizer (single source of truth).
-		if ( class_exists( 'Bp_Lock_Admin' ) ) {
-			$legacy = new Bp_Lock_Admin( 'bp-lock', defined( 'BPLOCK_PLUGIN_VERSION' ) ? BPLOCK_PLUGIN_VERSION : '1.0.0' );
-			return $legacy->bplock_sanitize_settings( $input );
+		foreach ( $input as $key => $value ) {
+			switch ( $key ) {
+				case 'bp-components':
+					$clean[ $key ] = is_array( $value ) ? array_values( array_map( 'sanitize_key', $value ) ) : array();
+					break;
+				case 'locked-urls':
+				case 'bplock-whitelist-urls':
+					$clean[ $key ] = sanitize_textarea_field( $value );
+					break;
+				case 'locked_content':
+				case 'custom_form_content':
+					$clean[ $key ] = wp_kses_post( $value );
+					break;
+				case 'logout_redirect_page':
+					$clean[ $key ] = absint( $value );
+					break;
+				case 'bplock-complete-site':
+					if ( 'on' === $value ) {
+						$clean[ $key ] = 'on';
+					} else {
+						unset( $clean[ $key ] );
+					}
+					break;
+				case 'lr-form':
+					$clean[ $key ] = in_array( $value, array( 'plugin_form', 'custom_form', 'page_redirect' ), true ) ? $value : 'plugin_form';
+					break;
+				default:
+					$clean[ sanitize_key( $key ) ] = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+			}
 		}
 
-		return $input;
+		return $clean;
+	}
+
+	/**
+	 * AJAX: published page paths for the Full Protection "Add all pages" button.
+	 *
+	 * @since 1.0.0
+	 */
+	public function get_all_pages_ajax(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'You do not have permission to do this.', 'bp-lock' ), 403 );
+		}
+		check_ajax_referer( 'bplock_admin_nonce', 'nonce' );
+
+		/**
+		 * Filter how many pages the "add all pages" helper returns.
+		 *
+		 * @since 2.4.0
+		 * @param int $limit Maximum number of pages.
+		 */
+		$limit = max( 1, (int) apply_filters( 'bplock_get_all_pages_limit', 500 ) );
+
+		$page_ids = get_posts(
+			array(
+				'post_type'              => 'page',
+				'post_status'            => 'publish',
+				'posts_per_page'         => $limit + 1,
+				'fields'                 => 'ids',
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+				'update_post_meta_cache' => false,
+				'suppress_filters'       => false,
+			)
+		);
+
+		$truncated = count( $page_ids ) > $limit;
+		$page_ids  = array_slice( $page_ids, 0, $limit );
+		if ( $page_ids ) {
+			_prime_post_caches( $page_ids, false, false );
+		}
+
+		$home_url  = home_url();
+		$page_urls = array();
+		foreach ( $page_ids as $page_id ) {
+			$permalink = get_permalink( $page_id );
+			if ( $permalink ) {
+				$page_urls[] = str_replace( $home_url, '', $permalink );
+			}
+		}
+
+		wp_send_json_success(
+			array(
+				'urls'      => $page_urls,
+				'truncated' => $truncated,
+				'limit'     => $limit,
+			)
+		);
 	}
 
 	/**
@@ -270,6 +325,8 @@ class Bp_Lock_Admin_Panel {
 					/* translators: %d: number of pages added. */
 					'pagesAdded'      => __( 'Added %d new pages', 'bp-lock' ),
 					'allPagesAdded'   => __( 'All pages already added', 'bp-lock' ),
+					/* translators: %d: maximum number of pages returned. */
+					'pagesTruncated'  => __( 'Only the first %d pages were added. Use a wildcard rule such as /section/* to cover the rest.', 'bp-lock' ),
 					/* translators: %d: number of duplicate URLs removed. */
 					'duplicatesGone'  => __( 'Removed %d duplicates', 'bp-lock' ),
 					'noDuplicates'    => __( 'No duplicates found', 'bp-lock' ),
@@ -347,8 +404,8 @@ class Bp_Lock_Admin_Panel {
 		$settings_form_group = self::OPTION_GROUP;
 
 		$view_path = BPLOCK_PLUGIN_PATH . 'includes/admin/views/' . $view . '.php';
-		$shell     = BPLOCK_PLUGIN_PATH . 'includes/admin/views/shell.php';
+		$layout    = BPLOCK_PLUGIN_PATH . 'includes/admin/views/layout.php';
 
-		include $shell;
+		include $layout;
 	}
 }

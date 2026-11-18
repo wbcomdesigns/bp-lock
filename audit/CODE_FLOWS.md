@@ -1,5 +1,12 @@
 # Code Flows — Private Community for BuddyPress (bp-lock)
 
+> **STALE — generated off branch 2.2.0, before the 2.3.0 admin rebuild and the 2.4.0 security work.**
+> This file still describes `admin/wbcom/`, the nav-tab templates, five native `confirm()` calls
+> and the `bploc_default_locked_message` typo. All of those were removed. Treat every claim here
+> as historical until `/wp-plugin-onboard --refresh` regenerates it.
+> Current inventory: [`audit/manifest.json`](manifest.json) (verified 2026-08-14).
+
+
 Version 2.2.0 · generated 2026-06-05. Derived from `manifest.json`.
 
 ## Bootstrap

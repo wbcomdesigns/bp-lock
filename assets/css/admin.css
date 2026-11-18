@@ -35,6 +35,7 @@
 	--bplock-admin-success-light: #dcfce7;
 	--bplock-admin-warn: #f59e0b;
 	--bplock-admin-warn-light: #fef9c3;
+	--bplock-admin-warn-text: #92400e;
 	--bplock-admin-danger: #dc2626;
 	--bplock-admin-danger-dark: #b91c1c;
 	--bplock-admin-danger-light: #fee2e2;
@@ -120,7 +121,7 @@
 	display: inline-block;
 	padding: 4px 10px;
 	background: var(--bplock-admin-accent);
-	color: #fff;
+	color: var(--bplock-admin-white);
 	border-radius: 999px;
 	font-size: 11px;
 	font-weight: 600;
@@ -166,12 +167,12 @@
 	height: 32px;
 	border-radius: var(--bplock-admin-radius-sm);
 	background: var(--bplock-admin-accent);
-	color: #fff;
+	color: var(--bplock-admin-white);
 	flex-shrink: 0;
 }
 
 .bplock-settings-brand-icon .dashicons {
-	color: #fff;
+	color: var(--bplock-admin-white);
 	width: 18px;
 	height: 18px;
 	font-size: 18px;
@@ -427,7 +428,7 @@
 	width: 18px;
 	left: 3px;
 	top: 3px;
-	background: #fff;
+	background: var(--bplock-admin-white);
 	border-radius: 50%;
 	transition: transform 0.15s;
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -563,7 +564,7 @@
 
 .bplock-btn-primary {
 	background: var(--bplock-admin-accent);
-	color: #fff;
+	color: var(--bplock-admin-white);
 	border-color: var(--bplock-admin-accent);
 }
 
@@ -571,7 +572,7 @@
 .bplock-btn-primary:focus {
 	background: var(--bplock-admin-accent-hover);
 	border-color: var(--bplock-admin-accent-hover);
-	color: #fff;
+	color: var(--bplock-admin-white);
 }
 
 .bplock-btn-secondary {
@@ -596,7 +597,7 @@
 .bplock-btn-danger:hover,
 .bplock-btn-danger:focus {
 	background: var(--bplock-admin-danger);
-	color: #fff;
+	color: var(--bplock-admin-white);
 	border-color: var(--bplock-admin-danger);
 }
 
@@ -651,7 +652,7 @@
 .bplock-notice--warn {
 	background: var(--bplock-admin-warn-light);
 	border-color: rgba(245, 158, 11, 0.3);
-	color: #92400e;
+	color: var(--bplock-admin-warn-text);
 }
 
 .bplock-notice--success {
@@ -865,7 +866,7 @@
 
 .bplock-toast {
 	background: var(--bplock-admin-text, #1e293b);
-	color: #fff;
+	color: var(--bplock-admin-white);
 	padding: 12px 16px;
 	border-radius: 6px;
 	font-size: 13px;
@@ -904,7 +905,7 @@
 }
 
 .bplock-confirm {
-	background: #fff;
+	background: var(--bplock-admin-white);
 	border-radius: 8px;
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 	max-width: 420px;
@@ -916,12 +917,12 @@
 	font-size: 16px;
 	font-weight: 700;
 	margin: 0 0 8px;
-	color: #1e293b;
+	color: var(--bplock-admin-text);
 }
 
 .bplock-confirm__desc {
 	font-size: 13px;
-	color: #64748b;
+	color: var(--bplock-admin-text-3);
 	margin: 0 0 18px;
 	line-height: 1.5;
 }
@@ -1127,3 +1128,4 @@
 		grid-template-columns: 1fr;
 	}
 }
+

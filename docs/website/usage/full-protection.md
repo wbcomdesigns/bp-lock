@@ -41,7 +41,7 @@ wp-login.php?action=resetpass
 Notes on whitelist matching:
 
 - Lines starting with `#` are comments.
-- `/` matches the homepage only.
+- `/` matches the homepage only. If your homepage shows your latest posts, visitors still see that list with each post's excerpt, while every single post stays locked; remove `/` to lock the homepage too.
 - `*` is a wildcard, for example `/docs/*`.
 - You can whitelist by path, by page slug, or by page ID.
 - BuddyPress account activation pages are always allowed even if you remove them from the list, so new members can activate their accounts.

@@ -1,280 +1,141 @@
 <?php
 /**
- * The public-facing functionality of the plugin.
+ * Front-end protection: templates, search, REST, feeds, sitemaps and the
+ * lock-screen login.
  *
- * @link       http://www.wbcomdesigns.com
+ * @link       https://wbcomdesigns.com
  * @since      1.0.0
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/public
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
- * The public-facing functionality of the plugin.
+ * Front-end protection.
  *
- * Defines the plugin name, version, and two examples hooks for how to
- * enqueue the public-facing stylesheet and JavaScript.
+ * Every "is this locked for this visitor" answer comes from
+ * bplock_is_locked(). The template, search, REST, feed and sitemap guards only
+ * differ in how they find the path and post they are asking about.
  *
- * @package    Bp_Lock
- * @subpackage Bp_Lock/public
- * @author     Wbcom Designs <admin@wbcomdesigns.com>
+ * @since 1.0.0
  */
 class Bp_Lock_Public {
 
+	/**
+	 * Failed attempts allowed per IP + username before the form refuses.
+	 */
+	const LOGIN_LIMIT_USER = 5;
 
 	/**
-	 * The ID of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
+	 * Failed attempts allowed per IP across all usernames.
 	 */
-	private $plugin_name;
+	const LOGIN_LIMIT_IP = 20;
 
 	/**
-	 * The version of this plugin.
+	 * Plugin settings.
 	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
+	 * @return array
 	 */
-	private $version;
-
-	/**
-	 * Initialize the class and set its properties.
-	 *
-	 * @since    1.0.0
-	 * @param      string $plugin_name The name of the plugin.
-	 * @param      string $version The version of this plugin.
-	 */
-	public function __construct( $plugin_name, $version ) {
-		$this->plugin_name = $plugin_name;
-		$this->version     = $version;
+	private function bplock_settings() {
+		$settings = get_option( 'bplock_general_settings', array() );
+		return is_array( $settings ) ? $settings : array();
 	}
 
 	/**
-	 * Register the stylesheets for the public-facing side of the site.
+	 * Whether Full Protection is on.
 	 *
-	 * @since    1.0.0
+	 * @param array $settings Plugin settings.
+	 * @return bool
 	 */
-	public function bplock_enqueue_styles() {
-		// Only load public assets for logged-out users (login/registration forms).
+	private function bplock_is_full( array $settings ) {
+		return isset( $settings['bplock-complete-site'] ) && 'on' === $settings['bplock-complete-site'];
+	}
+
+	/**
+	 * Locked BuddyPress component ids (Partial Protection).
+	 *
+	 * @param array $settings Plugin settings.
+	 * @return string[]
+	 */
+	private function bplock_locked_components( array $settings ) {
+		return isset( $settings['bp-components'] ) && is_array( $settings['bp-components'] ) ? $settings['bp-components'] : array();
+	}
+
+	/**
+	 * Whether a component's content is hidden from visitors. Under Full
+	 * Protection every component is private.
+	 *
+	 * @param string $component Component id.
+	 * @param array  $settings  Plugin settings.
+	 * @return bool
+	 */
+	private function bplock_is_component_locked( $component, array $settings ) {
+		return $this->bplock_is_full( $settings ) || in_array( $component, $this->bplock_locked_components( $settings ), true );
+	}
+
+	/**
+	 * The single lock decision for a path/post (Partial and Full).
+	 *
+	 * @since 2.4.0
+	 * @param string[] $candidates Normalized paths (Bp_Lock_Url_Matcher::normalize()).
+	 * @param int      $post_id    Post behind the path, 0 when none.
+	 * @param array    $settings   Plugin settings.
+	 * @return bool True when a logged-out visitor must not see it.
+	 */
+	private function bplock_is_locked( array $candidates, $post_id, array $settings ) {
 		if ( is_user_logged_in() ) {
-			return;
+			return false;
 		}
 
-		$use_min = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG );
-		if ( is_rtl() ) {
-			$min_rel = 'css/rtl/bp-lock-public.rtl.css';
-			$src_rel = 'css/rtl/bp-lock-public.rtl.css';
-		} else {
-			$min_rel = 'css/min/bp-lock-public.min.css';
-			$src_rel = 'css/bp-lock-public.css';
+		$post_id = (int) $post_id;
+
+		// The redirect target must stay reachable, or the redirect loops.
+		if ( $post_id && isset( $settings['logout_redirect_page'] ) && (int) $settings['logout_redirect_page'] === $post_id ) {
+			return false;
 		}
 
-		wp_enqueue_style( $this->plugin_name . '-font-awesome', BPLOCK_PLUGIN_URL . 'public/css/vendor/font-awesome.min.css', array(), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name, $this->bplock_asset_url( $min_rel, $src_rel, $use_min ), array(), $this->version, 'all' );
-	}
+		$current = '/' . ( isset( $candidates[0] ) ? $candidates[0] : '' );
 
-	/**
-	 * Resolve a public asset URL, falling back to the committed unminified
-	 * source when the Grunt-built minified file is absent (dev checkout or an
-	 * incomplete build). Without this, a missing `min/` build drops the entire
-	 * front-end stylesheet/script and the protected page renders unstyled.
-	 *
-	 * @since 2.3.0
-	 * @param string $min_rel Minified asset path, relative to `public/`.
-	 * @param string $src_rel Unminified source path, relative to `public/`.
-	 * @param bool   $use_min Whether to prefer the minified build.
-	 * @return string Resolved asset URL.
-	 */
-	private function bplock_asset_url( $min_rel, $src_rel, $use_min = true ) {
-		$base_dir = plugin_dir_path( __FILE__ );
-		$relative = ( $use_min && file_exists( $base_dir . $min_rel ) ) ? $min_rel : $src_rel;
-
-		// Final guard: if neither variant exists (e.g. missing RTL build), fall
-		// back to the always-present unminified base stylesheet/script.
-		if ( ! file_exists( $base_dir . $relative ) ) {
-			$relative = ( false !== strpos( $src_rel, '.css' ) ) ? 'css/bp-lock-public.css' : 'js/bp-lock-public.js';
-		}
-
-		return plugin_dir_url( __FILE__ ) . $relative;
-	}
-
-	/**
-	 * Register the JavaScript for the public-facing side of the site.
-	 *
-	 * @since    1.0.0
-	 */
-	public function bplock_enqueue_scripts() {
-		// Only load public assets for logged-out users (login/registration forms).
-		if ( is_user_logged_in() ) {
-			return;
-		}
-
-		$use_min = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG );
-		$js_url  = $this->bplock_asset_url( 'js/min/bp-lock-public.min.js', 'js/bp-lock-public.js', $use_min );
-		wp_register_script( $this->plugin_name, $js_url, array( 'jquery' ), $this->version, false );
-		wp_enqueue_script( $this->plugin_name );
-		wp_localize_script(
-			$this->plugin_name,
-			'bplock_public_js_object',
-			array(
-				'ajaxurl'             => admin_url( 'admin-ajax.php' ),
-				'nonce'               => wp_create_nonce( 'bp_lock_nonce' ),
-				'is_recaptcha_active' => class_exists( 'Recaptcha_For_BuddyPress' ),
-			)
-		);
-
-		wp_set_script_translations( $this->plugin_name, 'bp-lock' );
-	}
-
-	/**
-	 * Check if the current page should be whitelisted (accessible without login).
-	 *
-	 * @since    1.0.0
-	 * @return bool True if page should be accessible, false otherwise.
-	 */
-	private function bplock_is_whitelisted_page() {
-		// Always allow access for logged-in users.
-		if ( is_user_logged_in() ) {
-			return true;
-		}
-
-		// Get current URL components.
-		$current_url      = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$current_full_url = home_url( $current_url );
-		$current_path     = wp_parse_url( $current_full_url, PHP_URL_PATH );
-
-		// Get settings.
-		$general_settings = get_option( 'bplock_general_settings', true );
-
-		// Always allow access to the redirect page if set.
-		$redirect_page = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
-		if ( ! empty( $redirect_page ) ) {
-			global $post;
-			if ( $post && (int) $redirect_page === $post->ID ) {
-				return true;
-			}
-		}
-
-		// Always allow BuddyPress activation pages (critical for user registration flow).
-		// Use BP's native detection - works with custom slugs, pretty/non-pretty permalinks.
-		if ( function_exists( 'bp_is_activation_page' ) && bp_is_activation_page() ) {
-			return true;
-		}
-		// Fallback: Direct component check for edge cases.
-		global $bp;
-		if ( isset( $bp->current_component ) && 'activate' === $bp->current_component ) {
-			return true;
-		}
-
-		// Check custom whitelisted URLs from textarea.
-		$whitelist_urls = isset( $general_settings['bplock-whitelist-urls'] ) ? $general_settings['bplock-whitelist-urls'] : '';
-		if ( ! empty( $whitelist_urls ) ) {
-			// Split URLs by newline.
-			$urls = explode( "\n", $whitelist_urls );
-
+		if ( $this->bplock_is_full( $settings ) ) {
 			/**
-			 * Filter the whitelist URLs.
+			 * Filter the Full Protection whitelist.
 			 *
 			 * @since 1.0.0
-			 * @param array $urls Array of whitelisted URL patterns.
-			 * @param string $current_url Current request URI.
+			 * @param array  $urls        Whitelisted URL patterns.
+			 * @param string $current_url Path being checked.
 			 */
-			$urls = apply_filters( 'bplock_whitelist_urls', $urls, $current_url );
-
-			foreach ( $urls as $url ) {
-				$url = trim( $url );
-
-				// Skip empty lines and comments.
-				if ( empty( $url ) || 0 === strpos( $url, '#' ) ) {
-					continue;
-				}
-
-				// Special check for homepage.
-				if ( '/' === $url && ( is_home() || is_front_page() ) ) {
-					return true;
-				}
-
-				// Handle wildcards (e.g., /docs/* to match all docs pages).
-				$has_wildcard = false !== strpos( $url, '*' );
-				if ( $has_wildcard ) {
-					// Convert wildcard to regex pattern (fix: replace * before preg_quote to avoid escaping).
-					$pattern = str_replace( '*', '___WILDCARD___', $url );
-					$pattern = preg_quote( $pattern, '/' );
-					$pattern = str_replace( '___WILDCARD___', '.*', $pattern );
-					if ( preg_match( '/^' . $pattern . '$/i', $current_url ) ) {
-						return true;
-					}
-					continue;
-				}
-
-				// Check for WordPress login page variations.
-				if ( false !== strpos( $url, 'wp-login.php' ) ) {
-					if ( false !== strpos( $current_url, $url ) ) {
-						return true;
-					}
-				}
-
-				// Check for BuddyPress register page.
-				if ( 'register' === $url ) {
-					// Check multiple BuddyPress register detection methods.
-					if ( function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) {
-						return true;
-					}
-					global $bp;
-					if ( isset( $bp->current_component ) && 'register' === $bp->current_component ) {
-						return true;
-					}
-					if ( false !== strpos( $current_url, '/register' ) ) {
-						return true;
-					}
-				}
-
-				// Remove leading/trailing slashes for comparison.
-				$url_clean     = trim( $url, '/' );
-				$current_check = trim( $current_url, '/' );
-
-				// Check if URL matches current page.
-				if ( ! empty( $url_clean ) ) {
-					// Check for exact match or partial match.
-					if ( $current_check === $url_clean || false !== strpos( $current_check, $url_clean ) ) {
-						return true;
-					}
-
-					// Check against full URL.
-					if ( false !== strpos( $current_full_url, $url ) ) {
-						return true;
-					}
-
-					// Check if it's a page slug.
-					global $post;
-					if ( $post && $post->post_name === $url_clean ) {
-						return true;
-					}
-
-					// Check if it's a page ID.
-					if ( $post && is_numeric( $url ) && (int) $url === $post->ID ) {
-						return true;
-					}
+			$whitelist = apply_filters( 'bplock_whitelist_urls', Bp_Lock_Url_Matcher::split_list( isset( $settings['bplock-whitelist-urls'] ) ? $settings['bplock-whitelist-urls'] : '' ), $current );
+			foreach ( (array) $whitelist as $entry ) {
+				$entry = trim( (string) $entry );
+				// Numeric entries are post IDs.
+				if ( is_numeric( $entry ) ? ( $post_id && (int) $entry === $post_id ) : Bp_Lock_Url_Matcher::matches( $entry, $candidates ) ) {
+					return false;
 				}
 			}
-		}
-
-		// Allow AJAX requests for login/register functionality.
-		if ( wp_doing_ajax() ) {
 			return true;
 		}
 
-		// Allow REST API authentication endpoints.
-		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-			$rest_route = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-			if ( false !== strpos( $rest_route, '/wp-json/' ) ) {
-				// Allow authentication-related endpoints.
-				if ( false !== strpos( $rest_route, '/jwt-auth/' ) ||
-					false !== strpos( $rest_route, '/wp/v2/users/register' ) ||
-					false !== strpos( $rest_route, '/wp/v2/users/lostpassword' ) ) {
+		/**
+		 * Filter the Partial Protection locked URL list.
+		 *
+		 * @since 1.0.0
+		 * @param array  $locked_urls Locked URL patterns.
+		 * @param string $current_url Path being checked.
+		 */
+		$locked_urls = apply_filters( 'bplock_locked_urls', Bp_Lock_Url_Matcher::split_list( isset( $settings['locked-urls'] ) ? $settings['locked-urls'] : '' ), $current );
+		if ( Bp_Lock_Url_Matcher::matches_any( $locked_urls, $candidates ) ) {
+			return true;
+		}
+
+		// A locked component's directory page (Members, Groups, Activity...).
+		if ( $post_id ) {
+			$directory_pages = (array) bp_core_get_directory_page_ids();
+			foreach ( $this->bplock_locked_components( $settings ) as $component ) {
+				if ( isset( $directory_pages[ $component ] ) && (int) $directory_pages[ $component ] === $post_id ) {
 					return true;
 				}
 			}
@@ -284,58 +145,376 @@ class Bp_Lock_Public {
 	}
 
 	/**
-	 * Apply protection (redirect or template) based on settings.
+	 * Whether a post is locked for the current visitor.
 	 *
-	 * @since    1.0.0
-	 * @param string $template Current template.
-	 * @param array  $general_settings Plugin settings.
-	 * @return string Modified template.
+	 * @since 2.4.0
+	 * @param int $post_id Post ID.
+	 * @return bool
 	 */
-	private function bplock_apply_protection( $template, $general_settings ) {
-		global $bplock;
+	public function bplock_is_post_locked( $post_id ) {
+		if ( is_user_logged_in() ) {
+			return false;
+		}
+		$candidates = Bp_Lock_Url_Matcher::candidates_for_post( $post_id );
+		$settings   = $this->bplock_settings();
 
-		/**
-		 * Filter the protection method before applying protection.
-		 *
-		 * @since 1.0.0
-		 * @param string $lr_form Protection method (plugin_form, custom_form, page_redirect).
-		 * @param array $general_settings Plugin settings.
-		 */
-		$lr_form = apply_filters(
-			'bplock_protection_method',
-			isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form',
-			$general_settings
+		// A post whose permalink cannot be resolved cannot be matched: private under Full, public under Partial.
+		if ( empty( $candidates ) ) {
+			return $this->bplock_is_full( $settings );
+		}
+
+		return $this->bplock_is_locked( $candidates, $post_id, $settings );
+	}
+
+	/**
+	 * Whether the current BuddyPress screen belongs to a locked component.
+	 * Uses BuddyPress's own routing, so a member or group slug that merely
+	 * contains "groups" or "activity" is not caught.
+	 *
+	 * @since 2.4.0
+	 * @param array $settings Plugin settings.
+	 * @return bool
+	 */
+	private function bplock_is_bp_request_locked( array $settings ) {
+		foreach ( $this->bplock_locked_components( $settings ) as $component ) {
+			$hit = 'members' === $component
+				? ( bp_is_user() || bp_is_members_component() )
+				: bp_is_current_component( $component );
+			if ( $hit ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the current request is open under Full Protection.
+	 *
+	 * @since 1.0.0
+	 * @return bool
+	 */
+	private function bplock_is_whitelisted_page() {
+		if ( is_user_logged_in() || wp_doing_ajax() ) {
+			return true;
+		}
+
+		// Account activation must always work, or new members can never get in.
+		if ( bp_is_activation_page() ) {
+			return true;
+		}
+
+		$settings   = $this->bplock_settings();
+		$whitelist  = Bp_Lock_Url_Matcher::split_list( isset( $settings['bplock-whitelist-urls'] ) ? $settings['bplock-whitelist-urls'] : '' );
+		$is_sitemap = (bool) get_query_var( 'sitemap' ) || (bool) get_query_var( 'sitemap-stylesheet' );
+		$is_listing = is_feed() || $is_sitemap;
+
+		if ( in_array( 'register', $whitelist, true ) && bp_is_register_page() ) {
+			return true;
+		}
+
+		// "/" covers the front page (and its pagination), never its feed or sitemap.
+		if ( in_array( '/', $whitelist, true ) && is_front_page() && ! $is_listing ) {
+			return true;
+		}
+
+		$candidates = Bp_Lock_Url_Matcher::candidates_for_request();
+		if ( $is_listing || ! is_front_page() ) {
+			// /?s=, /?feed=rss2 and /?sitemap=index all normalize to the front page path.
+			$candidates = array_values( array_diff( $candidates, array( '' ) ) );
+		}
+
+		return ! $this->bplock_is_locked( $candidates, get_queried_object_id(), $settings );
+	}
+
+	/**
+	 * Whether any lock is configured.
+	 *
+	 * @since 2.3.1
+	 * @param array $settings Plugin settings.
+	 * @return bool
+	 */
+	private function bplock_is_lock_active( array $settings ) {
+		return $this->bplock_is_full( $settings )
+			|| ! empty( $this->bplock_locked_components( $settings ) )
+			|| ! empty( Bp_Lock_Url_Matcher::split_list( isset( $settings['locked-urls'] ) ? $settings['locked-urls'] : '' ) );
+	}
+
+	/**
+	 * Current REST route without slashes or query string.
+	 *
+	 * @since 2.3.1
+	 * @return string
+	 */
+	private function bplock_current_rest_route() {
+		$route = '';
+		if ( ! empty( $GLOBALS['wp']->query_vars['rest_route'] ) ) {
+			$route = $GLOBALS['wp']->query_vars['rest_route'];
+		} else {
+			$uri    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+			$prefix = trailingslashit( rest_get_url_prefix() );
+			$pos    = strpos( $uri, $prefix );
+			if ( false !== $pos ) {
+				$route = substr( $uri, $pos + strlen( $prefix ) );
+			}
+		}
+		$route = strtok( (string) $route, '?' );
+		return trim( (string) $route, '/' );
+	}
+
+	/**
+	 * The 401 every REST guard returns.
+	 *
+	 * @return WP_Error
+	 */
+	private function bplock_rest_error() {
+		return new WP_Error(
+			'bplock_rest_forbidden',
+			__( 'This site is private. Please log in to access the REST API.', 'bp-lock' ),
+			array( 'status' => rest_authorization_required_code() )
 		);
+	}
+
+	/**
+	 * Block REST namespaces for visitors while the lock is active. Full
+	 * Protection blocks the whole API minus an auth allowlist; Partial
+	 * Protection blocks the BuddyPress namespace and user enumeration. Single
+	 * locked posts are handled by bplock_restrict_rest_item(), lists by
+	 * bplock_filter_search_results().
+	 *
+	 * @since 2.3.1
+	 * @param WP_Error|null|true $errors Existing authentication errors.
+	 * @return WP_Error|null|true
+	 */
+	public function bplock_restrict_rest_api( $errors ) {
+		if ( is_wp_error( $errors ) || is_user_logged_in() ) {
+			return $errors;
+		}
+
+		$settings = $this->bplock_settings();
+		if ( ! $this->bplock_is_lock_active( $settings ) ) {
+			return $errors;
+		}
+
+		$route = $this->bplock_current_rest_route();
 
 		/**
-		 * Fires before applying protection to a page.
+		 * Filter the REST routes that stay open to visitors while the lock is
+		 * active. Each entry matches an exact route or a route prefix.
+		 *
+		 * @since 2.3.1
+		 * @param array  $allowed  Allowed route prefixes.
+		 * @param string $route    Current REST route.
+		 * @param array  $settings Plugin settings.
+		 */
+		$allowed = apply_filters( 'bplock_rest_allowed_routes', array( 'jwt-auth/v1/token', 'jwt-auth/v1/token/validate' ), $route, $settings );
+		foreach ( (array) $allowed as $prefix ) {
+			$prefix = trim( (string) $prefix, '/' );
+			if ( '' !== $prefix && ( $route === $prefix || 0 === strpos( $route, $prefix . '/' ) ) ) {
+				return $errors;
+			}
+		}
+
+		$should_block = $this->bplock_is_full( $settings )
+			|| ( ! empty( $this->bplock_locked_components( $settings ) )
+				&& ( 0 === strpos( $route, 'buddypress/' ) || 'wp/v2/users' === $route || 0 === strpos( $route, 'wp/v2/users/' ) ) );
+
+		/**
+		 * Filter whether the current REST route is blocked for visitors.
+		 *
+		 * @since 2.3.1
+		 * @param bool   $should_block Whether to block the route.
+		 * @param string $route        Current REST route.
+		 * @param array  $settings     Plugin settings.
+		 */
+		if ( apply_filters( 'bplock_restrict_rest_route', $should_block, $route, $settings ) ) {
+			return $this->bplock_rest_error();
+		}
+
+		return $errors;
+	}
+
+	/**
+	 * Refuse a single locked post over REST (wp/v2/pages/<id>, any post type,
+	 * and the oEmbed endpoint), so a page locked on the front end is not
+	 * readable through the API.
+	 *
+	 * @since 2.4.0
+	 * @param mixed           $response Response so far.
+	 * @param array           $handler  Route handler.
+	 * @param WP_REST_Request $request  Request.
+	 * @return mixed
+	 */
+	public function bplock_restrict_rest_item( $response, $handler, $request ) {
+		if ( is_wp_error( $response ) || is_user_logged_in() ) {
+			return $response;
+		}
+
+		$controller = isset( $handler['callback'] ) && is_array( $handler['callback'] ) ? $handler['callback'][0] : null;
+		$post_id    = 0;
+		if ( $controller instanceof WP_REST_Posts_Controller && isset( $request['id'] ) ) {
+			$post_id = (int) $request['id'];
+		} elseif ( '/oembed/1.0/embed' === $request->get_route() && isset( $request['url'] ) ) {
+			$post_id = url_to_postid( (string) $request['url'] );
+		}
+
+		if ( $post_id && $this->bplock_is_post_locked( $post_id ) ) {
+			return $this->bplock_rest_error();
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Stop the request with a 403 for a visitor.
+	 *
+	 * @return void
+	 */
+	private function bplock_forbidden() {
+		nocache_headers();
+		wp_die(
+			esc_html__( 'This content is private. Please log in to view it.', 'bp-lock' ),
+			esc_html__( 'Private content', 'bp-lock' ),
+			array( 'response' => 403 )
+		);
+	}
+
+	/**
+	 * Guard WordPress feeds and XML sitemaps. Under Full Protection they are
+	 * blocked unless whitelisted. Under Partial Protection locked posts are
+	 * stripped from them by bplock_filter_search_results(), and the users
+	 * sitemap closes while Members is locked.
+	 *
+	 * @since 2.3.1
+	 * @return void
+	 */
+	public function bplock_restrict_feeds_and_sitemaps() {
+		if ( is_user_logged_in() ) {
+			return;
+		}
+
+		$sitemap = (string) get_query_var( 'sitemap' );
+		if ( ! is_feed() && '' === $sitemap && ! get_query_var( 'sitemap-stylesheet' ) ) {
+			return;
+		}
+
+		$settings = $this->bplock_settings();
+		if ( $this->bplock_is_full( $settings ) ) {
+			$block = ! $this->bplock_is_whitelisted_page();
+		} else {
+			$block = 'users' === $sitemap && in_array( 'members', $this->bplock_locked_components( $settings ), true );
+		}
+
+		/**
+		 * Filter whether the current feed or sitemap request is blocked for
+		 * visitors. Also runs for BuddyPress activity feeds.
+		 *
+		 * @since 2.3.1
+		 * @param bool  $block    Whether to block the request.
+		 * @param array $settings Plugin settings.
+		 */
+		if ( apply_filters( 'bplock_restrict_feeds', $block, $settings ) ) {
+			$this->bplock_forbidden();
+		}
+	}
+
+	/**
+	 * Guard BuddyPress activity RSS feeds (sitewide, member, group, favorites,
+	 * mentions...). BuddyPress serves them from bp_actions, where is_feed() is
+	 * false, so the WordPress feed guard never sees them.
+	 *
+	 * @since 2.4.0
+	 * @return void
+	 */
+	public function bplock_restrict_bp_feed() {
+		if ( is_user_logged_in() ) {
+			return;
+		}
+
+		$settings = $this->bplock_settings();
+		if ( $this->bplock_is_full( $settings ) ) {
+			$block = ! $this->bplock_is_whitelisted_page();
+		} else {
+			// Every activity feed carries activity; it also hangs off a member or group page.
+			$block = $this->bplock_is_component_locked( 'activity', $settings ) || $this->bplock_is_bp_request_locked( $settings );
+		}
+
+		/** This filter is documented in public/class-bp-lock-public.php */
+		if ( apply_filters( 'bplock_restrict_feeds', $block, $settings ) ) {
+			$this->bplock_forbidden();
+		}
+	}
+
+	/**
+	 * Hide activity loops from visitors while Activity is locked, wherever
+	 * BuddyPress renders them (group home, profile, widgets, shortcodes).
+	 *
+	 * @since 2.4.0
+	 * @param bool $has_activities Whether the loop has items.
+	 * @return bool
+	 */
+	public function bplock_hide_locked_activity( $has_activities ) {
+		if ( ! $has_activities || is_user_logged_in() ) {
+			return $has_activities;
+		}
+		return ! $this->bplock_is_component_locked( 'activity', $this->bplock_settings() );
+	}
+
+	/**
+	 * Apply the configured protection (redirect or lock screen).
+	 *
+	 * @since 1.0.0
+	 * @param string $template Current template.
+	 * @param array  $settings Plugin settings.
+	 * @return string
+	 */
+	private function bplock_apply_protection( $template, array $settings ) {
+		/**
+		 * Filter the protection method (plugin_form, custom_form, page_redirect).
 		 *
 		 * @since 1.0.0
-		 * @param string $lr_form Protection method.
-		 * @param array $general_settings Plugin settings.
+		 * @param string $lr_form  Protection method.
+		 * @param array  $settings Plugin settings.
 		 */
-		do_action( 'bplock_before_apply_protection', $lr_form, $general_settings );
+		$lr_form = apply_filters( 'bplock_protection_method', isset( $settings['lr-form'] ) ? $settings['lr-form'] : 'plugin_form', $settings );
+
+		/**
+		 * Fires before protection is applied.
+		 *
+		 * @since 1.0.0
+		 * @param string $lr_form  Protection method.
+		 * @param array  $settings Plugin settings.
+		 */
+		do_action( 'bplock_before_apply_protection', $lr_form, $settings );
 
 		if ( 'page_redirect' === $lr_form ) {
-			$redirepage     = isset( $general_settings['logout_redirect_page'] ) ? $general_settings['logout_redirect_page'] : '';
-			$redirepage_url = get_permalink( $redirepage );
+			$redirect_page = isset( $settings['logout_redirect_page'] ) ? (int) $settings['logout_redirect_page'] : 0;
 
 			/**
 			 * Filter the redirect URL for protected pages.
 			 *
 			 * @since 1.0.0
-			 * @param string $redirepage_url Redirect URL.
-			 * @param int $redirepage Redirect page ID.
+			 * @param string $redirect_url  Redirect URL.
+			 * @param int    $redirect_page Redirect page ID.
 			 */
-			$redirepage_url = apply_filters( 'bplock_redirect_url', $redirepage_url, $redirepage );
-
-			if ( ! empty( $redirepage_url ) ) {
-				// Use PHP redirect instead of JavaScript.
-				wp_safe_redirect( $redirepage_url );
-				exit();
+			$redirect_url = apply_filters( 'bplock_redirect_url', $redirect_page ? get_permalink( $redirect_page ) : '', $redirect_page );
+			if ( ! empty( $redirect_url ) ) {
+				wp_safe_redirect( $redirect_url );
+				exit;
 			}
-		} elseif ( file_exists( $bplock->locked_content_template ) ) {
-			$template = $bplock->locked_content_template;
+		} else {
+			/**
+			 * Filter the lock-screen template path.
+			 *
+			 * @since 1.0.0
+			 * @param string $path Template path.
+			 */
+			$locked_template = apply_filters( 'bplock_locked_content_template', BPLOCK_PLUGIN_PATH . 'public/templates/bplock-locked-content-template.php' );
+			if ( file_exists( $locked_template ) ) {
+				$template = $locked_template;
+				$this->bplock_enqueue_assets();
+				// The locked view must not name the member, group or page it hides.
+				add_filter( 'pre_get_document_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
+			}
 		}
 
 		/**
@@ -343,826 +522,311 @@ class Bp_Lock_Public {
 		 *
 		 * @since 1.0.0
 		 * @param string $template Template path.
-		 * @param string $lr_form Protection method.
-		 * @param array $general_settings Plugin settings.
+		 * @param string $lr_form  Protection method.
+		 * @param array  $settings Plugin settings.
 		 */
-		return apply_filters( 'bplock_protected_template', $template, $lr_form, $general_settings );
+		return apply_filters( 'bplock_protected_template', $template, $lr_form, $settings );
 	}
 
 	/**
-	 * Lock the complete site for non-logged-in users.
+	 * Neutral <title> for the lock screen.
 	 *
-	 * @since    1.0.0
-	 * @param string $template Current template.
-	 * @return string Modified template.
+	 * @since 2.4.0
+	 * @return string
 	 */
-	public function bplock_lock_complete_site( $template ) {
-		$general_settings = get_option( 'bplock_general_settings', true );
-
-		// Check if complete site lock is enabled.
-		if ( ! isset( $general_settings['bplock-complete-site'] ) || 'on' !== $general_settings['bplock-complete-site'] ) {
-			return $template;
-		}
-
-		// Check if user is logged in or on a whitelisted page.
-		if ( $this->bplock_is_whitelisted_page() ) {
-			return $template;
-		}
-
-		// Apply the protection.
-		return $this->bplock_apply_protection( $template, $general_settings );
+	public function bplock_locked_document_title() {
+		/** This filter is documented in public/templates/bplock-locked-content-template.php */
+		$title = wp_strip_all_tags( (string) apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'bp-lock' ) ) );
+		return $title . ' &#8211; ' . get_bloginfo( 'name', 'display' );
 	}
 
 	/**
-	 * Modify the template of the locked pages.
+	 * Lock WordPress pages (Full Protection, or Partial Protected URLs).
 	 *
-	 * @since    1.0.0
-	 *
-	 * @param string $template BuddyPress Templates.
-	 * @return string The modified template.
+	 * @since 1.0.0
+	 * @param string $template Template path.
+	 * @return string
 	 */
 	public function bplock_lock_pages( $template ) {
-		global $post, $bplock, $wp;
-
-		$general_settings = get_option( 'bplock_general_settings', true );
-		$lr_form          = isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form';
-
-		// If complete site lock is enabled, handle it there instead.
-		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] ) {
-			return $this->bplock_lock_complete_site( $template );
-		}
-
-		// Check if user is logged in.
 		if ( is_user_logged_in() ) {
 			return $template;
 		}
 
-		// Check new URL-based protection first.
-		$protected   = false;
+		$settings = $this->bplock_settings();
+
+		if ( $this->bplock_is_full( $settings ) ) {
+			return $this->bplock_is_whitelisted_page() ? $template : $this->bplock_apply_protection( $template, $settings );
+		}
+
 		$current_url = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-		// Get current URL as full URL for better comparison.
-		$current_full_url = home_url( $current_url );
-
 		/**
-		 * Filter whether the current page should be protected.
+		 * Filter whether the current page is protected before the rules run.
 		 *
 		 * @since 1.0.0
-		 * @param bool $protected Whether the page is protected.
-		 * @param string $current_url Current request URI.
-		 * @param array $general_settings Plugin settings.
+		 * @param bool   $protected   Whether the page is protected.
+		 * @param string $current_url Request URI.
+		 * @param array  $settings    Plugin settings.
 		 */
-		$protected = apply_filters( 'bplock_is_page_protected', $protected, $current_url, $general_settings );
-
-		if ( ! $protected && isset( $general_settings['locked-urls'] ) && ! empty( $general_settings['locked-urls'] ) ) {
-			$locked_urls = explode( "\n", $general_settings['locked-urls'] );
-
-			/**
-			 * Filter the list of locked URLs.
-			 *
-			 * @since 1.0.0
-			 * @param array $locked_urls Array of locked URL patterns.
-			 * @param string $current_url Current request URI.
-			 */
-			$locked_urls = apply_filters( 'bplock_locked_urls', $locked_urls, $current_url );
-
-			foreach ( $locked_urls as $url ) {
-				$url = trim( $url );
-				// Skip comments and empty lines.
-				if ( empty( $url ) || 0 === strpos( $url, '#' ) ) {
-					continue;
-				}
-
-				// Normalize URLs: if locked URL is full URL, extract path; otherwise use as-is.
-				$url_path = $url;
-				if ( 0 === strpos( $url, 'http://' ) || 0 === strpos( $url, 'https://' ) ) {
-					// Extract path from full URL.
-					$parsed   = wp_parse_url( $url );
-					$url_path = isset( $parsed['path'] ) ? $parsed['path'] : '/';
-					// Add query string if present.
-					if ( isset( $parsed['query'] ) ) {
-						$url_path .= '?' . $parsed['query'];
-					}
-					// Add fragment if present.
-					if ( isset( $parsed['fragment'] ) ) {
-						$url_path .= '#' . $parsed['fragment'];
-					}
-				}
-
-				// Check for wildcard patterns.
-				if ( false !== strpos( $url_path, '*' ) ) {
-					// Replace * with placeholder, quote, then replace placeholder with .*.
-					$pattern = str_replace( '*', '___WILDCARD___', $url_path );
-					$pattern = preg_quote( $pattern, '/' );
-					$pattern = str_replace( '___WILDCARD___', '.*', $pattern );
-					if ( preg_match( '/^' . $pattern . '$/i', $current_url ) ) {
-						$protected = true;
-						break;
-					}
-				} else {
-					// Check if current URL matches the pattern (with or without trailing slash).
-					$url_clean     = trim( $url_path, '/' );
-					$current_clean = trim( $current_url, '/' );
-
-					// Exact match.
-					if ( $current_clean === $url_clean ) {
-						$protected = true;
-						break;
-					}
-
-					// Check if current URL starts with the pattern followed by a URL boundary.
-					// This ensures /page matches /page/subpage but not /page-2.
-					if ( 0 === strpos( $current_clean, $url_clean . '/' ) ) {
-						$protected = true;
-						break;
-					}
-
-					// Also check for query strings or fragments.
-					if ( 0 === strpos( $current_clean, $url_clean . '?' ) || 0 === strpos( $current_clean, $url_clean . '#' ) ) {
-						$protected = true;
-						break;
-					}
-				}
-			}
+		$protected = (bool) apply_filters( 'bplock_is_page_protected', false, $current_url, $settings );
+		if ( ! $protected ) {
+			$protected = $this->bplock_is_locked( Bp_Lock_Url_Matcher::candidates_for_request(), get_queried_object_id(), $settings );
 		}
 
-		// Fallback to old page-based protection.
-		if ( ! $protected && isset( $general_settings['bplock-pages'] ) ) {
-			$locked_pages = get_option( 'bplock-pages', true );
-			$current_url  = home_url( $wp->request );
-
-			if ( is_array( $locked_pages ) ) {
-				// Check by page ID.
-				if ( ! empty( $post ) && in_array( (int) $post->ID, array_map( 'intval', $locked_pages ), true ) ) {
-					$protected = true;
-				} elseif ( ! empty( $locked_pages ) && count( $locked_pages ) < 1000 ) {
-					// Check by slug - memory efficient batch query.
-					global $wpdb;
-					$page_ids = array_filter( array_map( 'intval', $locked_pages ) );
-					if ( ! empty( $page_ids ) ) {
-						// Cache slugs lookup.
-						$cache_key = 'bplock_page_slugs_' . md5( wp_json_encode( $page_ids ) );
-						$slugs     = wp_cache_get( $cache_key );
-
-						if ( false === $slugs ) {
-							$placeholders = implode( ',', array_fill( 0, count( $page_ids ), '%d' ) );
-							$query        = $wpdb->prepare(
-								// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-								"SELECT post_name FROM {$wpdb->posts} WHERE ID IN ($placeholders) AND post_type = 'page'",
-								...$page_ids
-							);
-							// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
-							$slugs = $wpdb->get_col( $query );
-							wp_cache_set( $cache_key, $slugs, '', 3600 ); // Cache for 1 hour.
-						}
-
-						foreach ( $slugs as $slug ) {
-							if ( $slug && false !== strpos( $current_url, $slug ) ) {
-								$protected = true;
-								break;
-							}
-						}
-					}
-				}
-			}
-		}
-
-		// Apply protection if needed.
 		if ( $protected ) {
 			/**
-			 * Fires before protecting a page.
+			 * Fires before a page is protected.
 			 *
 			 * @since 1.0.0
-			 * @param string $current_url Current request URI.
-			 * @param array $general_settings Plugin settings.
+			 * @param string $current_url Request URI.
+			 * @param array  $settings    Plugin settings.
 			 */
-			do_action( 'bplock_protecting_page', $current_url, $general_settings );
-
-			$template = $this->bplock_apply_protection( $template, $general_settings );
+			do_action( 'bplock_protecting_page', $current_url, $settings );
+			$template = $this->bplock_apply_protection( $template, $settings );
 		}
 
 		/**
 		 * Filter the final template for the page.
 		 *
 		 * @since 1.0.0
-		 * @param string $template Template path.
-		 * @param bool $protected Whether the page was protected.
-		 * @param array $general_settings Plugin settings.
+		 * @param string $template  Template path.
+		 * @param bool   $protected Whether the page was protected.
+		 * @param array  $settings  Plugin settings.
 		 */
-		return apply_filters( 'bplock_page_template', $template, $protected, $general_settings );
+		return apply_filters( 'bplock_page_template', $template, $protected, $settings );
 	}
 
 	/**
-	 * Exclude locked content from search results.
+	 * Remove locked posts from the lists a visitor can pull them from: site
+	 * search, feeds, REST collections (including wp/v2/search) and XML
+	 * sitemaps. The main query of a singular page is left alone, so the
+	 * template guard can show the lock screen instead of a 404.
+	 *
+	 * @since 2.4.0
+	 * @param WP_Post[] $posts Posts returned for the query.
+	 * @param WP_Query  $query The query.
+	 * @return WP_Post[]
+	 */
+	public function bplock_filter_search_results( $posts, $query ) {
+		if ( empty( $posts ) || is_user_logged_in() || ! ( $query instanceof WP_Query ) ) {
+			return $posts;
+		}
+
+		$is_rest = defined( 'REST_REQUEST' ) && REST_REQUEST;
+		if ( ! ( $query->is_search() || $query->is_feed() || $is_rest || get_query_var( 'sitemap' ) ) ) {
+			return $posts;
+		}
+
+		$settings = $this->bplock_settings();
+		if ( ! $this->bplock_is_lock_active( $settings ) ) {
+			return $posts;
+		}
+
+		/**
+		 * Filter whether locked posts are removed from search, feeds, REST lists
+		 * and sitemaps. Returning false exposes their titles and excerpts.
+		 *
+		 * @since 2.4.0
+		 * @param bool     $enabled  Whether to filter.
+		 * @param WP_Query $query    The query.
+		 * @param array    $settings Plugin settings.
+		 */
+		if ( ! apply_filters( 'bplock_filter_search_results', true, $query, $settings ) ) {
+			return $posts;
+		}
+
+		$allowed = array();
+		foreach ( $posts as $post ) {
+			if ( ! $this->bplock_is_post_locked( $post->ID ) ) {
+				$allowed[] = $post;
+			}
+		}
+		return $allowed;
+	}
+
+	/**
+	 * Lock BuddyPress screens (bp_located_template).
 	 *
 	 * @since 1.0.0
-	 * @param WP_Query $query The WP_Query instance (passed by reference).
-	 * @return WP_Query The modified query.
+	 * @param string $found_template Located template path.
+	 * @return string
 	 */
-	public function bplock_exclude_search( $query ) {
-		global $wp;
-
-		$general_settings = get_option( 'bplock_general_settings', true );
-
-		// Skip if user is logged in.
+	public function bplock_lock_bp_components( $found_template ) {
 		if ( is_user_logged_in() ) {
-			return $query;
-		}
-
-		$match = array();
-
-		// If Full Protection is enabled, exclude ALL pages except whitelisted ones.
-		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] ) {
-			// Get whitelisted page IDs efficiently.
-			$whitelist_urls  = isset( $general_settings['bplock-whitelist-urls'] ) ? $general_settings['bplock-whitelist-urls'] : '';
-			$whitelisted_ids = array();
-
-			if ( ! empty( $whitelist_urls ) ) {
-				$urls = explode( "\n", $whitelist_urls );
-				foreach ( $urls as $url ) {
-					$url = trim( $url );
-					if ( empty( $url ) || 0 === strpos( $url, '#' ) || false !== strpos( $url, '*' ) ) {
-						continue;
-					}
-					// Try to find page by path - memory efficient.
-					$url_trimmed = trim( $url, '/' );
-					if ( ! empty( $url_trimmed ) ) {
-						$cache_key = 'bplock_page_by_path_' . md5( $url_trimmed );
-						$page_id   = wp_cache_get( $cache_key );
-
-						if ( false === $page_id ) {
-							global $wpdb;
-							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-							$page_id = $wpdb->get_var(
-								$wpdb->prepare(
-									"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-									$url_trimmed
-								)
-							);
-							wp_cache_set( $cache_key, $page_id ? $page_id : 0, '', 3600 ); // Cache for 1 hour.
-						}
-						if ( $page_id ) {
-							$whitelisted_ids[] = (int) $page_id;
-						}
-					}
-				}
-			}
-
-			// Memory-efficient approach: Get all page IDs without loading full objects.
-			$cache_key    = 'bplock_all_published_page_ids';
-			$all_page_ids = wp_cache_get( $cache_key );
-
-			if ( false === $all_page_ids ) {
-				global $wpdb;
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-				$all_page_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'" );
-				wp_cache_set( $cache_key, $all_page_ids, '', 3600 ); // Cache for 1 hour.
-			}
-
-			// Exclude all pages that are NOT whitelisted.
-			foreach ( $all_page_ids as $page_id ) {
-				if ( ! in_array( (int) $page_id, $whitelisted_ids, true ) ) {
-					$match[] = (int) $page_id;
-				}
-			}
-		} else {
-			// Partial Protection mode - only exclude specifically protected content.
-
-			// Get locked components from both old and new locations.
-			$locked_bp_components = isset( $general_settings['bp-components'] ) ? $general_settings['bp-components'] : get_option( 'bp-components', array() );
-
-			// Get locked pages from old location (new system uses URLs, harder to exclude from search).
-			$locked_pages = get_option( 'bplock-pages', array() );
-			// Exclude BuddyPress component pages.
-			if ( ! empty( $locked_bp_components ) && is_array( $locked_bp_components ) ) {
-				foreach ( $locked_bp_components as $bpc ) {
-					$cache_key = 'bplock_component_page_id_' . md5( $bpc );
-					$pid       = wp_cache_get( $cache_key );
-
-					if ( false === $pid ) {
-						global $wpdb;
-						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-						$pid = $wpdb->get_var(
-							$wpdb->prepare(
-								"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-								$bpc
-							)
-						);
-						wp_cache_set( $cache_key, $pid ? $pid : 0, '', 3600 ); // Cache for 1 hour.
-					}
-					if ( $pid ) {
-						$match[] = (int) $pid;
-					}
-				}
-			}
-
-			// Exclude locked pages.
-			if ( ! empty( $locked_pages ) && is_array( $locked_pages ) ) {
-				foreach ( $locked_pages as $pid ) {
-					if ( $pid && ! in_array( (int) $pid, array_map( 'intval', $match ), true ) ) {
-						$match[] = $pid;
-					}
-				}
-			}
-
-			// For URL-based protection, try to find matching pages.
-			if ( isset( $general_settings['locked-urls'] ) && ! empty( $general_settings['locked-urls'] ) ) {
-				$locked_urls = explode( "\n", $general_settings['locked-urls'] );
-				foreach ( $locked_urls as $url ) {
-					$url = trim( $url );
-					if ( empty( $url ) || 0 === strpos( $url, '#' ) || false !== strpos( $url, '*' ) ) {
-						continue; // Skip comments and wildcards.
-					}
-					// Try to find page by path - memory efficient.
-					$url_trimmed = trim( $url, '/' );
-					if ( ! empty( $url_trimmed ) ) {
-						$cache_key = 'bplock_locked_url_page_id_' . md5( $url_trimmed );
-						$page_id   = wp_cache_get( $cache_key );
-
-						if ( false === $page_id ) {
-							global $wpdb;
-							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-							$page_id = $wpdb->get_var(
-								$wpdb->prepare(
-									"SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'page' AND post_status = 'publish' LIMIT 1",
-									$url_trimmed
-								)
-							);
-							wp_cache_set( $cache_key, $page_id ? $page_id : 0, '', 3600 ); // Cache for 1 hour.
-						}
-						if ( $page_id && ! in_array( (int) $page_id, array_map( 'intval', $match ), true ) ) {
-							$match[] = (int) $page_id;
-						}
-					}
-				}
-			}
-		}
-		if ( $query->is_search ) {
-			if ( ! empty( $match ) ) {
-				$query->set( 'post__not_in', $match );
-			}
-		}
-
-		return $query;
-	}
-
-
-	/**
-	 * Modify the BuddyPress components template.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @param array  $found_template Array of templates to attempt to load.
-	 * @param string $templates Located template path.
-	 * @return string The modified template.
-	 */
-	public function bplock_lock_bp_components( $found_template, $templates ) {
-		global $bplock, $bp, $wp;
-
-		$general_settings = get_option( 'bplock_general_settings', true );
-
-		// If complete site lock is enabled and user is not logged in.
-		if ( isset( $general_settings['bplock-complete-site'] ) && 'on' === $general_settings['bplock-complete-site'] && ! is_user_logged_in() ) {
-			// Check if we're on a whitelisted page.
-			if ( ! $this->bplock_is_whitelisted_page() ) {
-				return $this->bplock_apply_protection( $found_template, $general_settings );
-			}
 			return $found_template;
 		}
 
-		// Get locked components from both old and new locations.
-		$locked_bp_components = array();
+		$settings = $this->bplock_settings();
+		$locked   = $this->bplock_is_full( $settings )
+			? ! $this->bplock_is_whitelisted_page()
+			: $this->bplock_is_bp_request_locked( $settings );
 
-		// Check new location first (in general settings).
-		if ( isset( $general_settings['bp-components'] ) && is_array( $general_settings['bp-components'] ) ) {
-			$locked_bp_components = $general_settings['bp-components'];
-		}
-
-		$lr_form = isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form';
-
-		// Check if current component is protected.
-		$protected = false;
-		if ( ! is_user_logged_in() && ! empty( $locked_bp_components ) ) {
-			// Check by component name.
-			if ( isset( $bp->current_component ) && in_array( $bp->current_component, $locked_bp_components, true ) ) {
-				$protected = true;
-			} else {
-				// Check by URL match.
-				$current_url = home_url( $wp->request );
-				foreach ( $locked_bp_components as $component ) {
-					if ( false !== strpos( $current_url, $component ) ) {
-						$protected = true;
-						break;
-					}
-				}
-			}
-		}
-
-		if ( $protected ) {
-			$found_template = $this->bplock_apply_protection( $found_template, $general_settings );
-		}
-		return $found_template;
+		return $locked ? $this->bplock_apply_protection( (string) $found_template, $settings ) : $found_template;
 	}
 
 	/**
-	 * The shortcode template for user login.
+	 * Enqueue the lock-screen assets. Called only when a lock screen or the
+	 * login shortcode renders.
 	 *
-	 * @since    1.0.0
+	 * @since 2.4.0
+	 * @return void
+	 */
+	private function bplock_enqueue_assets() {
+		wp_enqueue_style( 'bp-lock', BPLOCK_PLUGIN_URL . 'public/css/bp-lock-public.css', array( 'dashicons' ), BPLOCK_PLUGIN_VERSION );
+		wp_enqueue_script( 'bp-lock', BPLOCK_PLUGIN_URL . 'public/js/bp-lock-public.js', array(), BPLOCK_PLUGIN_VERSION, true );
+		wp_localize_script(
+			'bp-lock',
+			'bplockLogin',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'bp_lock_nonce' ),
+				'i18n'    => array(
+					'loggingIn' => __( 'Logging in...', 'bp-lock' ),
+					'failed'    => __( 'Login failed. Please check your connection and try again.', 'bp-lock' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * The URL the visitor asked for, to return to after login.
+	 *
+	 * @since 2.4.0
+	 * @return string
+	 */
+	public static function bplock_current_url() {
+		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+		return '' === $host ? home_url( '/' ) : wp_validate_redirect( set_url_scheme( 'http://' . $host . $uri ), home_url( '/' ) );
+	}
+
+	/**
+	 * [bplock_login_form] shortcode.
+	 *
+	 * @since 1.0.0
+	 * @return string
 	 */
 	public function bplock_login_form_template() {
-		global $bplock;
-		?>
-		<div class="bplock-login-form-container">
-			<ul class="bplock-login-shortcode-tabs">
-				<li class="tab-link current" id="bplock-login-tab" data-tab="tab-login"><i class="fa fa-sign-in" aria-hidden="true"></i> <?php esc_html_e( 'Login', 'bp-lock' ); ?></li>
-				<?php $users_can_register = get_option( 'users_can_register' ); ?>
-				<?php if ( $users_can_register ) { ?>
-					<li class="tab-link" id="bplock-register-tab" data-tab="tab-register"><i class="fa fa-user-plus" aria-hidden="true"></i> <?php esc_html_e( 'Register', 'bp-lock' ); ?></li>
-				<?php } ?>
-			</ul>
-			<div id="tab-login" class="tab-content current">
-				<?php
-				$file = $this->bplock_get_template( 'bplock-login-form.php' );
-				if ( ! empty( $file ) && is_string( $file ) && file_exists( $file ) ) {
-					include_once $file;
-				}
-				?>
-			</div>
-			<div id="tab-register" class="tab-content">
-				<?php
-				// $file = BPLOCK_PLUGIN_PATH . 'public/templates/bplock-register-form.php';
-				$file = $this->bplock_get_template( 'bplock-register-form.php' );
-				if ( null !== $file && '' !== $file && file_exists( $file ) ) {
-					include_once $file;
-				}
-				?>
-			</div>
-		</div>
-		</div>
-		<?php
-	}
+		$this->bplock_enqueue_assets();
 
-	/**
-	 * Check if rate limit has been exceeded for login attempts.
-	 *
-	 * @since 1.0.0
-	 * @param string $identifier User identifier (username or IP).
-	 * @return bool True if rate limit exceeded, false otherwise.
-	 */
-	private function bplock_is_rate_limited( $identifier ) {
-		$transient_key = 'bplock_login_attempts_' . md5( $identifier );
-		$attempts      = get_transient( $transient_key );
+		$bplock_redirect_to = self::bplock_current_url();
+		$default_path       = BPLOCK_PLUGIN_PATH . 'public/templates/';
+		$template           = locate_template( array( 'bp-lock/bplock-login-form.php', 'bplock-login-form.php' ) );
 
-		if ( false === $attempts ) {
-			$attempts = 0;
+		/**
+		 * Filter the login form template path. Themes can also override it
+		 * with bp-lock/bplock-login-form.php.
+		 *
+		 * @since 1.0.0
+		 * @param string $template      Template path.
+		 * @param string $template_name Template file name.
+		 * @param string $template_path Theme sub-folder.
+		 * @param string $default_path  Plugin template folder.
+		 */
+		$template = apply_filters( 'bplock_locate_template', $template ? $template : $default_path . 'bplock-login-form.php', 'bplock-login-form.php', 'bp-lock/', $default_path );
+
+		ob_start();
+		if ( is_string( $template ) && file_exists( $template ) ) {
+			include $template;
 		}
-
-		// Allow 5 attempts per 15 minutes.
-		if ( $attempts >= 5 ) {
-			return true;
-		}
-
-		return false;
+		return '<div class="bplock-login-form-container">' . ob_get_clean() . '</div>';
 	}
 
 	/**
-	 * Increment login attempts counter.
+	 * Transient key for a failed-login counter.
 	 *
-	 * @since 1.0.0
-	 * @param string $identifier User identifier (username or IP).
+	 * @param string $identifier IP or IP|username.
+	 * @return string
 	 */
-	private function bplock_increment_login_attempts( $identifier ) {
-		$transient_key = 'bplock_login_attempts_' . md5( $identifier );
-		$attempts      = get_transient( $transient_key );
-
-		if ( false === $attempts ) {
-			$attempts = 0;
-		}
-
-		++$attempts;
-		// Set transient for 15 minutes.
-		set_transient( $transient_key, $attempts, 15 * MINUTE_IN_SECONDS );
+	private function bplock_attempts_key( $identifier ) {
+		return 'bplock_login_attempts_' . md5( $identifier );
 	}
 
 	/**
-	 * Clear login attempts counter.
+	 * AJAX: log the visitor in from the lock screen.
 	 *
 	 * @since 1.0.0
-	 * @param string $identifier User identifier (username or IP).
-	 */
-	private function bplock_clear_login_attempts( $identifier ) {
-		$transient_key = 'bplock_login_attempts_' . md5( $identifier );
-		delete_transient( $transient_key );
-	}
-
-	/**
-	 * AJAX server, to login the user.
-	 *
-	 * @since 1.0.0
+	 * @return void
 	 */
 	public function bplock_login() {
-		if ( isset( $_POST['nonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bp_lock_nonce' ) ) {
-			exit();
+		if ( ! check_ajax_referer( 'bp_lock_nonce', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Your session expired. Please refresh the page and try again.', 'bp-lock' ) ), 403 );
 		}
-		if ( isset( $_POST['action'] ) && 'bplock_login' === $_POST['action'] ) {
-			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
-			// Don't sanitize password to preserve special characters.
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$password = isset( $_POST['password'] ) ? wp_unslash( $_POST['password'] ) : '';
 
-			// Validate input fields.
-			if ( empty( $username ) ) {
-				$response = array(
-					'message'       => esc_html__( 'Please enter your username or email address.', 'bp-lock' ),
-					'login_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
+		// Field names match wp-login.php, so the form also works without JavaScript.
+		$username = isset( $_POST['log'] ) ? sanitize_text_field( wp_unslash( $_POST['log'] ) ) : '';
+		// Passwords are not sanitized: that would change special characters.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$password = isset( $_POST['pwd'] ) ? (string) wp_unslash( $_POST['pwd'] ) : '';
 
-			if ( empty( $password ) ) {
-				$response = array(
-					'message'       => esc_html__( 'Please enter your password.', 'bp-lock' ),
-					'login_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
+		if ( '' === $username || '' === $password ) {
+			wp_send_json_error( array( 'message' => __( 'Please enter your username and password.', 'bp-lock' ) ) );
+		}
 
-			// Get user IP for rate limiting.
-			$user_ip               = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-			$rate_limit_identifier = $username ? $username : $user_ip;
+		// Count per IP + username (nobody can lock a member out from elsewhere) and per IP (one client cannot try every username).
+		$ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$user_key = $this->bplock_attempts_key( $ip . '|' . strtolower( $username ) );
+		$ip_key   = $this->bplock_attempts_key( $ip );
+		$user_try = (int) get_transient( $user_key );
+		$ip_try   = (int) get_transient( $ip_key );
 
-			// Check rate limiting.
-			if ( $this->bplock_is_rate_limited( $rate_limit_identifier ) ) {
-				$response = array(
-					'message'       => esc_html__( 'Too many login attempts. Please try again after 15 minutes.', 'bp-lock' ),
-					'login_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
+		if ( $user_try >= self::LOGIN_LIMIT_USER || $ip_try >= self::LOGIN_LIMIT_IP ) {
+			wp_send_json_error( array( 'message' => __( 'Too many login attempts. Please try again after 15 minutes.', 'bp-lock' ) ) );
+		}
 
-			$credentials   = array(
+		$user = wp_signon(
+			array(
 				'user_login'    => $username,
 				'user_password' => $password,
 				'remember'      => true,
-			);
-			$secure_cookie = true;
-			$user          = wp_signon( $credentials, $secure_cookie );
-			if ( is_wp_error( $user ) ) {
-				// Increment failed login attempts.
-				$this->bplock_increment_login_attempts( $rate_limit_identifier );
-				$login_success = 'no';
-
-				// Provide more specific error messages.
-				$error_code = $user->get_error_code();
-				switch ( $error_code ) {
-					case 'invalid_username':
-						$msg = esc_html__( 'Invalid username. Please check your username and try again.', 'bp-lock' );
-						break;
-					case 'invalid_email':
-						$msg = esc_html__( 'Invalid email address. Please check your email and try again.', 'bp-lock' );
-						break;
-					case 'incorrect_password':
-						$attempts_left = 5 - (int) get_transient( 'bplock_login_attempts_' . md5( $rate_limit_identifier ) );
-						$msg           = sprintf(
-							/* translators: %d: number of remaining attempts */
-							esc_html__( 'Incorrect password. You have %d attempt(s) remaining.', 'bp-lock' ),
-							max( 0, $attempts_left )
-						);
-						break;
-					case 'authentication_failed':
-						$msg = esc_html__( 'Authentication failed. Please contact the site administrator.', 'bp-lock' );
-						break;
-					default:
-						// Fall back to original error message.
-						$msg = $user->get_error_message();
-						if ( empty( $msg ) ) {
-							$msg = esc_html__( 'Login failed. Please check your credentials and try again.', 'bp-lock' );
-						}
-						break;
-				}
-			} else {
-				// Clear login attempts on successful login.
-				$this->bplock_clear_login_attempts( $rate_limit_identifier );
-				$login_success = 'yes';
-				$msg           = esc_html__( 'Login successful! Redirecting you now...', 'bp-lock' );
-			}
-			$response = array(
-				'message'       => apply_filters( 'bplock_login_success_message', $msg ),
-				'login_success' => $login_success,
-			);
-			wp_send_json_success( $response );
-			die;
-		}
-	}
-
-	/**
-	 * AJAX server, to register the user.
-	 *
-	 * @since 1.0.0
-	 */
-	public function bplock_register() {
-		// Security: Nonce must be present and valid.
-		if ( ! isset( $_POST['nonce'] ) ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Security check failed: Missing nonce.', 'bp-lock' ) ) );
-			die;
-		}
-
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bp_lock_nonce' ) ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Security check failed: Invalid nonce.', 'bp-lock' ) ) );
-			die;
-		}
-
-		// Security: Check if WordPress registration is enabled.
-		if ( ! get_option( 'users_can_register' ) ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Registration is currently disabled.', 'bp-lock' ) ) );
-			die;
-		}
-
-		if ( isset( $_POST['action'] ) && 'bplock_register' === $_POST['action'] ) {
-			$email    = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-			$username = isset( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ) : '';
-			// Don't sanitize password to preserve special characters.
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$password = isset( $_POST['password'] ) ? wp_unslash( $_POST['password'] ) : '';
-
-			// Validate required fields.
-			if ( empty( $username ) ) {
-				$response = array(
-					'message'          => esc_html__( 'Please enter a username.', 'bp-lock' ),
-					'register_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
-
-			if ( empty( $email ) ) {
-				$response = array(
-					'message'          => esc_html__( 'Please enter your email address.', 'bp-lock' ),
-					'register_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
-
-			if ( ! is_email( $email ) ) {
-				$response = array(
-					'message'          => esc_html__( 'Please enter a valid email address.', 'bp-lock' ),
-					'register_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
-
-			if ( empty( $password ) ) {
-				$response = array(
-					'message'          => esc_html__( 'Please enter a password.', 'bp-lock' ),
-					'register_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
-
-			// Check password strength.
-			if ( strlen( $password ) < 6 ) {
-				$response = array(
-					'message'          => esc_html__( 'Password must be at least 6 characters long.', 'bp-lock' ),
-					'register_success' => 'no',
-				);
-				wp_send_json_success( $response );
-				die;
-			}
-
-			// Check if username already exists.
-			if ( username_exists( $username ) ) {
-				$register_success = 'no';
-				$msg              = esc_html__( 'This username is already taken. Please choose another one.', 'bp-lock' );
-			} elseif ( email_exists( $email ) ) {
-				$register_success = 'no';
-				$msg              = esc_html__( 'An account with this email address already exists. Please use a different email or login.', 'bp-lock' );
-			} else {
-				$user_id = wp_create_user( $username, $password, $email );
-
-				if ( is_wp_error( $user_id ) ) {
-					$register_success = 'no';
-					$error_code       = $user_id->get_error_code();
-
-					switch ( $error_code ) {
-						case 'existing_user_login':
-							$msg = esc_html__( 'This username already exists. Please choose a different username.', 'bp-lock' );
-							break;
-						case 'existing_user_email':
-							$msg = esc_html__( 'This email is already registered. Please use a different email or login.', 'bp-lock' );
-							break;
-						case 'empty_user_login':
-							$msg = esc_html__( 'Username cannot be empty.', 'bp-lock' );
-							break;
-						case 'invalid_username':
-							$msg = esc_html__( 'Invalid username. Please use only letters, numbers, spaces, underscores, hyphens, and dots.', 'bp-lock' );
-							break;
-						default:
-							$msg = $user_id->get_error_message();
-							if ( empty( $msg ) ) {
-								$msg = esc_html__( 'Registration failed. Please try again or contact support.', 'bp-lock' );
-							}
-							break;
-					}
-				} else {
-					// Automatically log in the user after successful registration.
-					$credentials   = array(
-						'user_login'    => $username,
-						'user_password' => $password,
-						'remember'      => true,
-					);
-					$secure_cookie = true;
-					$loggedin_user = wp_signon( $credentials, $secure_cookie );
-
-					if ( is_wp_error( $loggedin_user ) ) {
-						$register_success = 'yes'; // Registration was successful.
-						$msg              = esc_html__( 'Registration successful! Please login with your credentials.', 'bp-lock' );
-					} else {
-						$register_success = 'yes';
-						$msg              = apply_filters( 'bplock_register_success_message', esc_html__( 'Registration successful! Logging you in...', 'bp-lock' ) );
-					}
-				}
-			}
-			$response = array(
-				'message'          => $msg,
-				'register_success' => $register_success,
-			);
-			wp_send_json_success( $response );
-			die;
-		}
-	}
-
-	/**
-	 * Locate template.
-	 *
-	 * Locate the called template.
-	 * Search Order:
-	 * 1. /themes/child-theme/bp-lock/$template_name
-	 * 2. /themes/theme/bp-lock/$template_name
-	 * 3. /plugins/bp-lock/public/templates/$template_name.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param   string $template_name Template to load.
-	 * @param   string $template_path Path to templates.
-	 * @param   string $default_path Default path to template files.
-	 * @return  string Path to the template file.
-	 */
-	public function bplock_locate_template( $template_name, $template_path = '', $default_path = '' ) {
-		if ( ! $template_path ) {
-			$template_path = 'bp-lock/';
-		}
-
-		if ( ! $default_path ) {
-			$default_path = plugin_dir_path( __FILE__ ) . 'templates/';
-		}
-
-		$template = locate_template(
-			array(
-				$template_path . $template_name,
-				$template_name,
 			)
 		);
 
-		if ( ! $template ) {
-			$template = $default_path . $template_name;
+		if ( is_wp_error( $user ) ) {
+			set_transient( $user_key, $user_try + 1, 15 * MINUTE_IN_SECONDS );
+			set_transient( $ip_key, $ip_try + 1, 15 * MINUTE_IN_SECONDS );
+
+			switch ( $user->get_error_code() ) {
+				case 'invalid_username':
+					$message = __( 'Invalid username. Please check your username and try again.', 'bp-lock' );
+					break;
+				case 'invalid_email':
+					$message = __( 'Invalid email address. Please check your email and try again.', 'bp-lock' );
+					break;
+				case 'incorrect_password':
+					/* translators: %d: number of remaining attempts */
+					$message = sprintf( __( 'Incorrect password. You have %d attempt(s) remaining.', 'bp-lock' ), max( 0, self::LOGIN_LIMIT_USER - $user_try - 1 ) );
+					break;
+				default:
+					// Captcha and security plugins report through the authenticate filter.
+					$message = wp_strip_all_tags( $user->get_error_message() );
+					if ( '' === $message ) {
+						$message = __( 'Login failed. Please check your credentials and try again.', 'bp-lock' );
+					}
+			}
+			wp_send_json_error( array( 'message' => $message ) );
 		}
 
-		return apply_filters( 'bplock_locate_template', $template, $template_name, $template_path, $default_path );
-	}
+		delete_transient( $user_key );
 
-	/**
-	 * Get template.
-	 *
-	 * Search for the template and include the file.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @see bplock_get_template()
-	 *
-	 * @param string $template_name Template to load.
-	 * @param array  $args Args passed for the template file.
-	 * @param string $template_path Path to templates.
-	 * @param string $default_path Default path to template files.
-	 */
-	public function bplock_get_template( $template_name, $args = array(), $template_path = '', $default_path = '' ) {
-		if ( is_array( $args ) && isset( $args ) ) {
-			// phpcs:ignore WordPress.PHP.DontExtract.extract_extract
-			extract( $args );
-		}
+		$requested = isset( $_POST['redirect_to'] ) ? esc_url_raw( wp_unslash( $_POST['redirect_to'] ) ) : '';
+		$redirect  = wp_validate_redirect( $requested, home_url( '/' ) );
+		/** This filter is documented in wp-login.php */
+		$redirect = wp_validate_redirect( (string) apply_filters( 'login_redirect', $redirect, $requested, $user ), home_url( '/' ) );
 
-		$template_file = $this->bplock_locate_template( $template_name, $template_path, $default_path );
+		/**
+		 * Filter the message shown after a successful lock-screen login.
+		 *
+		 * @since 1.0.0
+		 * @param string $message Message.
+		 */
+		$message = (string) apply_filters( 'bplock_login_success_message', __( 'Login successful! Redirecting you now...', 'bp-lock' ) );
 
-		if ( ! file_exists( $template_file ) ) {
-			_doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', esc_html( $template_file ) ), '1.0.0' );
-			return;
-		}
-
-		include $template_file;
+		wp_send_json_success(
+			array(
+				'message'  => wp_strip_all_tags( $message ),
+				'redirect' => $redirect,
+			)
+		);
 	}
 }

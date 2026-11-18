@@ -2,7 +2,7 @@
 
 ## Do I need BuddyPress to use this plugin?
 
-Yes. BuddyPress is required. If it is not active the plugin deactivates itself and shows a notice. BuddyBoss Platform is also detected where it provides BuddyPress functions.
+Yes. BuddyPress is required. If it is not active the plugin deactivates itself and shows a notice. BuddyBoss Platform is not supported: WordPress will not activate the plugin there.
 
 ## Can I keep some pages public while protecting others?
 
@@ -10,7 +10,7 @@ Yes. Use Partial Protection to protect only the components and URLs you choose, 
 
 ## Can members still register while my site is locked?
 
-Yes. The registration and login pages, and BuddyPress account activation pages, stay public so new members can sign up and activate. The Register tab appears on the built-in form only when WordPress registration ("Anyone can register") is enabled.
+Yes. The registration and login pages, and BuddyPress account activation pages, stay public so new members can sign up and activate. When WordPress registration ("Anyone can register") is enabled, the built-in form shows a Create an account link to the BuddyPress registration page.
 
 ## What do non-members see on protected content?
 

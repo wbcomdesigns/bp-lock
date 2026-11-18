@@ -1,158 +1,75 @@
-# Copyright (C) 2026 Wbcom Designs\nThis file is distributed under the same license as the Private Community plugin.
+# Copyright (C) 2026 Wbcom Designs
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 2.3.0\n"
-"Report-Msgid-Bugs-To: https://wbcomdesigns.com/support/\n"
-"POT-Creation-Date: 2026-07-06 05:46:39+00:00\n"
+"Project-Id-Version: Wbcom Designs - Private Community for BuddyPress 2.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bp-lock\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Wbcom Designs <admin@wbcomdesigns.com>\n"
-"Language-Team: Wbcom Designs <admin@wbcomdesigns.com>\n"
-"Language: en\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Country: United States\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
-"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
-"X-Poedit-Basepath: ../\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-Bookmarks: \n"
-"X-Textdomain-Support: yes\n"
-"X-Generator: Grunt WP i18n\n"
+"POT-Creation-Date: 2026-11-18T10:57:31+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bp-lock\n"
 
-#: admin/class-bp-lock-feedback.php:88
-#. translators: Number of years
-msgid "%s years"
+#. Plugin Name of the plugin
+#: bp-lock.php
+msgid "Wbcom Designs - Private Community for BuddyPress"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:90
-msgid "a year"
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: bp-lock.php
+msgid "https://wbcomdesigns.com"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:96
-#. translators: Number of weeks
-msgid "%s weeks"
+#. Description of the plugin
+#: bp-lock.php
+msgid "BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages."
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:98
-msgid "a week"
+#. Author of the plugin
+#: bp-lock.php
+msgid "Wbcom Designs"
 msgstr ""
 
-#: admin/class-bp-lock-feedback.php:104
-#. translators: Number of days
-msgid "%s days"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:106
-msgid "a day"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:112
-#. translators: Number of hours
-msgid "%s hours"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:114
-msgid "an hour"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:120
-#. translators: Number of minutes
-msgid "%s minutes"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:122
-msgid "a minute"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:128
-#. translators: Number of seconds
-msgid "%s seconds"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:130
-msgid "a second"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:133
-msgid "zero seconds"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:266
-msgid "Private Community for BuddyPress"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:269
-msgid "Are you enjoying Private Community for BuddyPress?"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:272
-#. translators: %1$s is replaced with the plugin name
-msgid ""
-"We hope you're enjoying %1$s! Could you please do us a BIG favor and give "
-"it a 5-star rating on WordPress to help us spread the word and boost our "
-"motivation?"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:276
-msgid "Leave a Review"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:277
-msgid "No thanks / I already have"
-msgstr ""
-
-#: admin/class-bp-lock-feedback.php:307
-#: includes/admin/class-bp-lock-admin-panel.php:123
-#: includes/admin/class-bp-lock-admin-panel.php:124
-#: includes/admin/views/shell.php:31 includes/admin/views/shell.php:60
-msgid "Private Community"
-msgstr ""
-
-#: bp-lock.php:133 includes/admin/views/shell.php:68
+#: bp-lock.php:153
+#: includes/admin/views/layout.php:68
 msgid "Settings"
 msgstr ""
 
-#: bp-lock.php:134
-msgid "Go for any custom development."
-msgstr ""
-
-#: bp-lock.php:134 includes/admin/class-bp-lock-admin-panel.php:69
+#: bp-lock.php:154
+#: includes/admin/class-bp-lock-admin-panel.php:68
 msgid "Support"
 msgstr ""
 
-#: bp-lock.php:157
-msgid "BuddyPress Lock"
-msgstr ""
-
-#: bp-lock.php:158
-msgid "BuddyPress"
-msgstr ""
-
-#: bp-lock.php:161
-#. translators: %1$s: BuddyPress Lock, %2$s: BuddyPress
+#. translators: %1$s: this plugin's name, %2$s: BuddyPress
+#: bp-lock.php:178
+#, php-format
 msgid "%1$s is ineffective now as it requires %2$s to be installed and active."
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:49
+#: includes/admin/class-bp-lock-admin-panel.php:48
 msgid "Welcome"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:54
-#: includes/admin/views/settings-partial-protection.php:76
-#: includes/admin/views/support.php:23 includes/admin/views/welcome.php:70
+#: includes/admin/class-bp-lock-admin-panel.php:53
+#: includes/admin/views/settings-partial-protection.php:88
+#: includes/admin/views/support.php:23
+#: includes/admin/views/welcome.php:70
 msgid "Partial Protection"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:59
-#: includes/admin/views/support.php:27 includes/admin/views/welcome.php:75
+#: includes/admin/class-bp-lock-admin-panel.php:58
+#: includes/admin/views/settings-partial-protection.php:74
+#: includes/admin/views/support.php:27
+#: includes/admin/views/welcome.php:75
 msgid "Full Protection"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:64
+#: includes/admin/class-bp-lock-admin-panel.php:63
 #: includes/admin/views/welcome.php:80
 msgid "Protection Rules"
 msgstr ""
@@ -163,60 +80,78 @@ msgstr ""
 msgid "WB Plugins"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:264
+#: includes/admin/class-bp-lock-admin-panel.php:123
+#: includes/admin/class-bp-lock-admin-panel.php:124
+#: includes/admin/views/layout.php:31
+#: includes/admin/views/layout.php:60
+msgid "Private Community"
+msgstr ""
+
+#: includes/admin/class-bp-lock-admin-panel.php:227
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/admin/class-bp-lock-admin-panel.php:319
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:265
+#: includes/admin/class-bp-lock-admin-panel.php:320
 msgid "Continue"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:266
+#: includes/admin/class-bp-lock-admin-panel.php:321
 msgid "Reset whitelist to default values?"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:267
-msgid ""
-"Clear all whitelisted URLs? This will lock ALL pages including homepage and "
-"login!"
+#: includes/admin/class-bp-lock-admin-panel.php:322
+msgid "Clear all whitelisted URLs? This will lock ALL pages including homepage and login!"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:268
+#: includes/admin/class-bp-lock-admin-panel.php:323
 msgid "You have unsaved changes. Leave without saving?"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:269
+#: includes/admin/class-bp-lock-admin-panel.php:324
 msgid "Loading…"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:271
 #. translators: %d: number of pages added.
+#: includes/admin/class-bp-lock-admin-panel.php:326
+#, php-format
 msgid "Added %d new pages"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:272
+#: includes/admin/class-bp-lock-admin-panel.php:327
 msgid "All pages already added"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:274
+#. translators: %d: maximum number of pages returned.
+#: includes/admin/class-bp-lock-admin-panel.php:329
+#, php-format
+msgid "Only the first %d pages were added. Use a wildcard rule such as /section/* to cover the rest."
+msgstr ""
+
 #. translators: %d: number of duplicate URLs removed.
+#: includes/admin/class-bp-lock-admin-panel.php:331
+#, php-format
 msgid "Removed %d duplicates"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:275
+#: includes/admin/class-bp-lock-admin-panel.php:332
 msgid "No duplicates found"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:276
+#: includes/admin/class-bp-lock-admin-panel.php:333
 msgid "Error loading pages"
 msgstr ""
 
-#: includes/admin/class-bp-lock-admin-panel.php:277
+#: includes/admin/class-bp-lock-admin-panel.php:334
 msgid "Connection error"
 msgstr ""
 
-#: includes/admin/views/hub.php:69
 #. translators: %d: active Wbcom plugin count
+#: includes/admin/views/hub.php:69
+#, php-format
 msgid "%d Wbcom plugin active on this site."
 msgid_plural "%d Wbcom plugins active on this site."
 msgstr[0] ""
@@ -239,14 +174,45 @@ msgid "About WB Plugins"
 msgstr ""
 
 #: includes/admin/views/hub.php:120
-msgid ""
-"This hub is the single entry point for every Wbcom Designs plugin installed "
-"on your site. Each plugin lives on its own page under this menu and keeps "
-"its own settings and data."
+msgid "This hub is the single entry point for every Wbcom Designs plugin installed on your site. Each plugin lives on its own page under this menu and keeps its own settings and data."
 msgstr ""
 
 #: includes/admin/views/hub.php:124
 msgid "Visit wbcomdesigns.com for more plugins and themes →"
+msgstr ""
+
+#: includes/admin/views/layout.php:32
+msgid "Lock your BuddyPress community for logged-out visitors — protect specific pages and components, or the entire site."
+msgstr ""
+
+#: includes/admin/views/layout.php:61
+msgid "Plugin"
+msgstr ""
+
+#: includes/admin/views/layout.php:64
+msgid "Private Community navigation"
+msgstr ""
+
+#: includes/admin/views/layout.php:69
+msgid "Help"
+msgstr ""
+
+#: includes/admin/views/layout.php:90
+msgid "Resources"
+msgstr ""
+
+#: includes/admin/views/layout.php:93
+#: includes/admin/views/support.php:104
+#: includes/admin/views/welcome.php:94
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/views/layout.php:95
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/admin/views/layout.php:112
+msgid "Save Settings"
 msgstr ""
 
 #: includes/admin/views/settings-full-protection.php:43
@@ -254,9 +220,7 @@ msgid "Full Site Protection"
 msgstr ""
 
 #: includes/admin/views/settings-full-protection.php:44
-msgid ""
-"Lock your entire website and specify which pages remain public. Perfect for "
-"membership sites."
+msgid "Lock your entire website and specify which pages remain public. Perfect for membership sites."
 msgstr ""
 
 #: includes/admin/views/settings-full-protection.php:49
@@ -264,9 +228,7 @@ msgid "Enable Full Site Lock"
 msgstr ""
 
 #: includes/admin/views/settings-full-protection.php:50
-msgid ""
-"When enabled, visitors must log in to access any page except those "
-"whitelisted below."
+msgid "When enabled, visitors must log in to access any page except those whitelisted below."
 msgstr ""
 
 #: includes/admin/views/settings-full-protection.php:64
@@ -313,160 +275,128 @@ msgstr ""
 msgid "Enable the toggle above to lock your whole site."
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:29
+#: includes/admin/views/settings-partial-protection.php:27
 msgid "Members"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:30
+#: includes/admin/views/settings-partial-protection.php:28
 msgid "Groups"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:31
+#: includes/admin/views/settings-partial-protection.php:29
 msgid "Site Wide Activity"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:35
+#: includes/admin/views/settings-partial-protection.php:32
 msgid "Blogs (Sites)"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:77
-msgid ""
-"Protect specific components and pages while keeping the rest of your site "
-"public."
+#: includes/admin/views/settings-partial-protection.php:68
+msgid "Full Protection is on, so nothing on this tab is being applied."
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:87
+#. translators: %s: link to the Full Protection tab.
+#: includes/admin/views/settings-partial-protection.php:73
+#, php-format
+msgid "Your whole site is locked and these rules are ignored until you turn it off on the %s tab. Your settings here are saved and will apply again."
+msgstr ""
+
+#: includes/admin/views/settings-partial-protection.php:89
+msgid "Protect specific components and pages while keeping the rest of your site public."
+msgstr ""
+
 #. translators: %s: Plugin name (BuddyPress or BuddyBoss).
+#: includes/admin/views/settings-partial-protection.php:98
+#, php-format
 msgid "%s Components"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:90
+#: includes/admin/views/settings-partial-protection.php:101
 msgid "Check the components that should require login to access."
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:110
+#: includes/admin/views/settings-partial-protection.php:120
 msgid "Protected URLs"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:111
+#: includes/admin/views/settings-partial-protection.php:121
 msgid "Enter URLs that should be protected. One URL per line, use * for wildcards."
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:122
+#: includes/admin/views/settings-partial-protection.php:132
 msgid "Quick tips"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:124
+#: includes/admin/views/settings-partial-protection.php:134
 msgid "Use # for comment lines"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:125
+#: includes/admin/views/settings-partial-protection.php:135
 msgid "Use * for wildcards, e.g. /docs/*"
 msgstr ""
 
-#: includes/admin/views/settings-partial-protection.php:126
+#: includes/admin/views/settings-partial-protection.php:136
 msgid "Full Protection overrides these settings"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:54
+#: includes/admin/views/settings-protection-rules.php:84
 msgid "Protection Method"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:55
+#: includes/admin/views/settings-protection-rules.php:85
 msgid "Choose how to handle logged-out visitors on protected pages."
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:61
+#: includes/admin/views/settings-protection-rules.php:91
 #: includes/admin/views/support.php:42
 msgid "Show Login Form"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:65
+#: includes/admin/views/settings-protection-rules.php:95
 #: includes/admin/views/support.php:43
 msgid "Show Custom Content"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:69
+#: includes/admin/views/settings-protection-rules.php:99
 #: includes/admin/views/support.php:44
 msgid "Redirect to Another Page"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:77
+#: includes/admin/views/settings-protection-rules.php:107
 msgid "Custom Content"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:78
+#: includes/admin/views/settings-protection-rules.php:108
 msgid "Add custom HTML or shortcodes to display instead of the login form."
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:83
-#: includes/admin/views/settings-protection-rules.php:132
-msgid ""
-"<strong>Members-Only Content</strong><br>This content is exclusively "
-"available to our registered members. Please sign in to your account or "
-"create one to unlock full access to our community features, resources, and "
-"discussions."
+#: includes/admin/views/settings-protection-rules.php:113
+#: includes/admin/views/settings-protection-rules.php:162
+msgid "<strong>Members-Only Content</strong><br>This content is exclusively available to our registered members. Please sign in to your account or create one to unlock full access to our community features, resources, and discussions."
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:95
+#: includes/admin/views/settings-protection-rules.php:125
 msgid "Examples:"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:103
+#: includes/admin/views/settings-protection-rules.php:133
 msgid "Redirect Page"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:104
-msgid ""
-"Select the page visitors are redirected to. The redirect page itself stays "
-"accessible."
+#: includes/admin/views/settings-protection-rules.php:134
+msgid "Select the page visitors are redirected to. The redirect page itself stays accessible."
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:108
+#: includes/admin/views/settings-protection-rules.php:138
 msgid "Select Page"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:120
+#: includes/admin/views/settings-protection-rules.php:150
 msgid "Restriction Message"
 msgstr ""
 
-#: includes/admin/views/settings-protection-rules.php:121
+#: includes/admin/views/settings-protection-rules.php:151
 msgid "This message appears above the login form to explain why login is required."
-msgstr ""
-
-#: includes/admin/views/shell.php:32
-msgid ""
-"Lock your BuddyPress community for logged-out visitors — protect specific "
-"pages and components, or the entire site."
-msgstr ""
-
-#: includes/admin/views/shell.php:61
-msgid "Plugin"
-msgstr ""
-
-#: includes/admin/views/shell.php:64
-msgid "Private Community navigation"
-msgstr ""
-
-#: includes/admin/views/shell.php:69
-msgid "Help"
-msgstr ""
-
-#: includes/admin/views/shell.php:90
-msgid "Resources"
-msgstr ""
-
-#: includes/admin/views/shell.php:93 includes/admin/views/support.php:104
-#: includes/admin/views/welcome.php:94
-msgid "Documentation"
-msgstr ""
-
-#: includes/admin/views/shell.php:95
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: includes/admin/views/shell.php:112
-msgid "Save Settings"
 msgstr ""
 
 #: includes/admin/views/support.php:14
@@ -478,25 +408,19 @@ msgid "Quick start:"
 msgstr ""
 
 #: includes/admin/views/support.php:16
-msgid ""
-"Choose a protection type: Partial Protection (lock specific areas) or Full "
-"Protection (lock the entire site)."
+msgid "Choose a protection type: Partial Protection (lock specific areas) or Full Protection (lock the entire site)."
 msgstr ""
 
 #: includes/admin/views/support.php:17
-msgid ""
-"Configure what to protect: select components/pages or enable the full-site "
-"lock."
+msgid "Configure what to protect: select components/pages or enable the full-site lock."
 msgstr ""
 
 #: includes/admin/views/support.php:18
-msgid ""
-"Set protection rules: choose what visitors see (login form, custom content, "
-"or redirect)."
+msgid "Set protection rules: choose what visitors see (login form, custom content, or redirect)."
 msgstr ""
 
 #: includes/admin/views/support.php:19
-msgid "Save changes — your site is now protected."
+msgid "Save changes to protect your site."
 msgstr ""
 
 #: includes/admin/views/support.php:22
@@ -552,15 +476,11 @@ msgid "Protection Methods Explained"
 msgstr ""
 
 #: includes/admin/views/support.php:42
-msgid ""
-"Displays a login/registration form on the protected page with your "
-"restriction message above it."
+msgid "Displays a login/registration form on the protected page with your restriction message above it."
 msgstr ""
 
 #: includes/admin/views/support.php:43
-msgid ""
-"Display any HTML or shortcode instead of the default form. Use "
-"[bplock_login_form] for a styled form."
+msgid "Display any HTML or shortcode instead of the default form. Use [bplock_login_form] for a styled form."
 msgstr ""
 
 #: includes/admin/views/support.php:44
@@ -628,9 +548,7 @@ msgid "Will locked content appear in search results?"
 msgstr ""
 
 #: includes/admin/views/support.php:69
-msgid ""
-"No. Content for locked components or pages will not appear in search "
-"results."
+msgid "No. Content for locked components or pages will not appear in search results."
 msgstr ""
 
 #: includes/admin/views/support.php:76
@@ -645,7 +563,8 @@ msgstr ""
 msgid "Still Need Help?"
 msgstr ""
 
-#: includes/admin/views/support.php:108 includes/admin/views/welcome.php:99
+#: includes/admin/views/support.php:108
+#: includes/admin/views/welcome.php:99
 msgid "Support Center"
 msgstr ""
 
@@ -653,18 +572,14 @@ msgstr ""
 msgid "Contact Us"
 msgstr ""
 
-#: includes/admin/views/support.php:124
 #. translators: %s: link to the Pro version.
-msgid ""
-"Need more functionality? Get the <a href=\"%s\" target=\"_blank\" "
-"rel=\"noopener noreferrer\">Pro version</a>."
+#: includes/admin/views/support.php:124
+#, php-format
+msgid "Need more functionality? Get the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Pro version</a>."
 msgstr ""
 
 #: includes/admin/views/welcome.php:32
-msgid ""
-"Create a private community by controlling access to your content. Protect "
-"specific pages and BuddyPress components, or lock your entire site for "
-"logged-out visitors."
+msgid "Create a private community by controlling access to your content. Protect specific pages and BuddyPress components, or lock your entire site for logged-out visitors."
 msgstr ""
 
 #: includes/admin/views/welcome.php:38
@@ -676,9 +591,7 @@ msgid "What is currently active on your site."
 msgstr ""
 
 #: includes/admin/views/welcome.php:45
-msgid ""
-"Full Site Protection is active — visitors must log in to access any page "
-"except your whitelist."
+msgid "Full Site Protection is active — visitors must log in to access any page except your whitelist."
 msgstr ""
 
 #: includes/admin/views/welcome.php:50
@@ -698,21 +611,15 @@ msgid "Choose How to Protect"
 msgstr ""
 
 #: includes/admin/views/welcome.php:71
-msgid ""
-"Lock specific BuddyPress components and individual pages, keeping the rest "
-"of your site public."
+msgid "Lock specific BuddyPress components and individual pages, keeping the rest of your site public."
 msgstr ""
 
 #: includes/admin/views/welcome.php:76
-msgid ""
-"Lock the entire site with one toggle and whitelist the pages that stay "
-"public. Best for membership sites."
+msgid "Lock the entire site with one toggle and whitelist the pages that stay public. Best for membership sites."
 msgstr ""
 
 #: includes/admin/views/welcome.php:81
-msgid ""
-"Decide what visitors see on a protected page: a login form, custom content, "
-"or a redirect."
+msgid "Decide what visitors see on a protected page: a login form, custom content, or a redirect."
 msgstr ""
 
 #: includes/admin/views/welcome.php:89
@@ -720,9 +627,7 @@ msgid "Get Help"
 msgstr ""
 
 #: includes/admin/views/welcome.php:95
-msgid ""
-"Step-by-step guides to configure and customize your private community "
-"settings."
+msgid "Step-by-step guides to configure and customize your private community settings."
 msgstr ""
 
 #: includes/admin/views/welcome.php:96
@@ -737,219 +642,88 @@ msgstr ""
 msgid "Get Support"
 msgstr ""
 
-#: includes/admin/views/welcome.php:104
-msgid "Feedback"
+#: public/class-bp-lock-public.php:272
+msgid "This site is private. Please log in to access the REST API."
 msgstr ""
 
-#: includes/admin/views/welcome.php:105
-msgid "Help us improve by sharing your experience and suggestions."
+#: public/class-bp-lock-public.php:375
+msgid "This content is private. Please log in to view it."
 msgstr ""
 
-#: includes/admin/views/welcome.php:106
-msgid "Share Feedback"
+#: public/class-bp-lock-public.php:376
+msgid "Private content"
 msgstr ""
 
-#: public/class-bp-lock-public.php:777
-#: public/templates/bplock-login-form.php:37
-msgid "Login"
-msgstr ""
-
-#: public/class-bp-lock-public.php:780
-#: public/templates/bplock-login-form.php:44
-#: public/templates/bplock-login-form.php:46
-#: public/templates/bplock-register-form.php:41
-msgid "Register"
-msgstr ""
-
-#: public/class-bp-lock-public.php:876
-msgid "Please enter your username or email address."
-msgstr ""
-
-#: public/class-bp-lock-public.php:885
-msgid "Please enter your password."
-msgstr ""
-
-#: public/class-bp-lock-public.php:899
-msgid "Too many login attempts. Please try again after 15 minutes."
-msgstr ""
-
-#: public/class-bp-lock-public.php:922
-msgid "Invalid username. Please check your username and try again."
-msgstr ""
-
-#: public/class-bp-lock-public.php:925
-msgid "Invalid email address. Please check your email and try again."
-msgstr ""
-
-#: public/class-bp-lock-public.php:931
-#. translators: %d: number of remaining attempts
-msgid "Incorrect password. You have %d attempt(s) remaining."
-msgstr ""
-
-#: public/class-bp-lock-public.php:936
-msgid "Authentication failed. Please contact the site administrator."
-msgstr ""
-
-#: public/class-bp-lock-public.php:942
-msgid "Login failed. Please check your credentials and try again."
-msgstr ""
-
-#: public/class-bp-lock-public.php:950
-msgid "Login successful! Redirecting you now..."
-msgstr ""
-
-#: public/class-bp-lock-public.php:969
-msgid "Security check failed: Missing nonce."
-msgstr ""
-
-#: public/class-bp-lock-public.php:974
-msgid "Security check failed: Invalid nonce."
-msgstr ""
-
-#: public/class-bp-lock-public.php:980
-msgid "Registration is currently disabled."
-msgstr ""
-
-#: public/class-bp-lock-public.php:994
-msgid "Please enter a username."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1003
-msgid "Please enter your email address."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1012
-msgid "Please enter a valid email address."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1021
-msgid "Please enter a password."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1031
-msgid "Password must be at least 6 characters long."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1041
-msgid "This username is already taken. Please choose another one."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1044
-msgid ""
-"An account with this email address already exists. Please use a different "
-"email or login."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1054
-msgid "This username already exists. Please choose a different username."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1057
-msgid "This email is already registered. Please use a different email or login."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1060
-msgid "Username cannot be empty."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1063
-msgid ""
-"Invalid username. Please use only letters, numbers, spaces, underscores, "
-"hyphens, and dots."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1068
-msgid "Registration failed. Please try again or contact support."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1084
-msgid "Registration successful! Please login with your credentials."
-msgstr ""
-
-#: public/class-bp-lock-public.php:1087
-msgid "Registration successful! Logging you in..."
-msgstr ""
-
-#: public/templates/bplock-locked-content-template.php:18
+#: public/class-bp-lock-public.php:539
+#: public/templates/bplock-locked-content-template.php:47
 msgid "Members Only"
 msgstr ""
 
-#: public/templates/bplock-locked-content-template.php:31
-#. translators: 1: site name, 2: page title, 3: login URL, 4: registration URL.
-msgid ""
-"<strong>Members-Only Content</strong><br>This content on %1$s is "
-"exclusively available to our registered members. %2$s Please <a "
-"href=\"%3$s\">sign in</a> to your account or <a href=\"%4$s\">create "
-"one</a> to unlock full access to our community features, resources, and "
-"discussions."
+#: public/class-bp-lock-public.php:684
+msgid "Logging in..."
 msgstr ""
 
-#: public/templates/bplock-locked-content-template.php:35
-#. translators: %s: page title.
-msgid "You're trying to access: <em>%s</em>."
+#: public/class-bp-lock-public.php:685
+msgid "Login failed. Please check your connection and try again."
 msgstr ""
 
-#: public/templates/bplock-login-form.php:24
-msgid "One or more required fields are empty!"
+#: public/class-bp-lock-public.php:753
+msgid "Your session expired. Please refresh the page and try again."
 msgstr ""
 
-#: public/templates/bplock-login-form.php:28
-#: public/templates/bplock-register-form.php:32
-msgid "Username"
+#: public/class-bp-lock-public.php:763
+msgid "Please enter your username and password."
+msgstr ""
+
+#: public/class-bp-lock-public.php:774
+msgid "Too many login attempts. Please try again after 15 minutes."
+msgstr ""
+
+#: public/class-bp-lock-public.php:791
+msgid "Invalid username. Please check your username and try again."
+msgstr ""
+
+#: public/class-bp-lock-public.php:794
+msgid "Invalid email address. Please check your email and try again."
+msgstr ""
+
+#. translators: %d: number of remaining attempts
+#: public/class-bp-lock-public.php:798
+#, php-format
+msgid "Incorrect password. You have %d attempt(s) remaining."
+msgstr ""
+
+#: public/class-bp-lock-public.php:804
+msgid "Login failed. Please check your credentials and try again."
+msgstr ""
+
+#: public/class-bp-lock-public.php:823
+msgid "Login successful! Redirecting you now..."
+msgstr ""
+
+#. translators: 1: site name, 2: login URL.
+#: public/templates/bplock-locked-content-template.php:27
+#, php-format
+msgid "<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. Please <a href=\"%2$s\">sign in</a> to your account to unlock full access to our community features, resources, and discussions."
+msgstr ""
+
+#: public/templates/bplock-login-form.php:25
+#: public/templates/bplock-login-form.php:43
+msgid "Log In"
 msgstr ""
 
 #: public/templates/bplock-login-form.php:29
-msgid "Enter username"
-msgstr ""
-
-#: public/templates/bplock-login-form.php:32
-#: public/templates/bplock-register-form.php:36
-msgid "Password"
+msgid "Username or Email Address"
 msgstr ""
 
 #: public/templates/bplock-login-form.php:33
-msgid "Enter password"
+msgid "Password"
 msgstr ""
 
-#: public/templates/bplock-register-form.php:28
-msgid "Email"
+#: public/templates/bplock-login-form.php:48
+msgid "Not a member yet?"
 msgstr ""
 
-#: public/templates/bplock-register-form.php:29
-msgid "Enter your email"
-msgstr ""
-
-#: public/templates/bplock-register-form.php:33
-msgid "Choose a username"
-msgstr ""
-
-#: public/templates/bplock-register-form.php:37
-msgid "Choose a password"
-msgstr ""
-
-#: public/templates/bplock-register-form.php:43
-msgid "Already a member?"
-msgstr ""
-
-#: public/templates/bplock-register-form.php:43
-msgid "Login here"
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Wbcom Designs - Private Community for BuddyPress"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "http://www.wbcomdesigns.com"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"BuddyPress Private Community allows the site owner to lock the different "
-"BuddyPress components on the site for non-logged-in users. It also gives "
-"options to lockdown pages."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Wbcom Designs"
+#: public/templates/bplock-login-form.php:49
+msgid "Create an account"
 msgstr ""

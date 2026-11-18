@@ -11,7 +11,6 @@ Every hook below is fired by the plugin in its current code. There are no REST A
 | `bplock_before_login_form` | none | Top of the locked-content template, before the form block. |
 | `bplock_after_login_form` | none | Bottom of the locked-content template, after the form block. |
 | `bp_lock_after_login_form` | none | Inside the login form template, before the login button. |
-| `bp_lock_after_register_form` | none | Inside the register form template, after the fields. |
 
 Example:
 
@@ -30,10 +29,11 @@ add_action( 'bplock_protecting_page', function ( $current_url, $settings ) {
 | `bplock_protected_template` | `$template`, `$lr_form`, `$general_settings` | Override the template used for protected content. |
 | `bplock_is_page_protected` | `$protected`, `$current_url`, `$general_settings` | Force a page protected or public in partial mode. |
 | `bplock_locked_urls` | `$locked_urls`, `$current_url` | Modify the list of protected URLs (partial mode). |
-| `bplock_whitelist_urls` | `$urls`, `$current_url` | Modify the whitelist (full mode). |
+| `bplock_whitelist_urls` | `$urls`, `$current_url` | Modify the whitelist (full mode). Also runs when posts are checked for search, feeds, REST and sitemaps. |
+| `bplock_restrict_feeds` | `$block`, `$general_settings` | Whether a feed or sitemap request is blocked for visitors, including BuddyPress activity feeds. |
+| `bplock_filter_search_results` | `$enabled`, `$query`, `$general_settings` | Return false to stop removing locked posts from search, feeds, REST lists and sitemaps. |
 | `bplock_page_template` | `$template`, `$protected`, `$general_settings` | Final filter on the resolved template for a page. |
 | `bplock_login_success_message` | `$msg` | Change the login success message. |
-| `bplock_register_success_message` | `$msg` | Change the registration success message. |
 | `bplock_locate_template` | `$template`, `$template_name`, `$template_path`, `$default_path` | Change which template file is located. |
 | `bplock_locked_content_template` | `$path` | Change the locked-content template file path. |
 | `bplock_default_locked_message` | `$message` | Change the default members-only message. |

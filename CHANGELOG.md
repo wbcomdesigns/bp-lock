@@ -4,6 +4,67 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-11-18
+
+### Security (fix batch, 2026-11-18)
+- One lock decision (`Bp_Lock_Public::bplock_is_locked()`) now backs the template, search, REST, feed and sitemap guards. Single locked posts are refused over REST (`rest_request_before_callbacks`, any `WP_REST_Posts_Controller` route plus oEmbed); REST lists, feeds and sitemaps drop locked posts through `the_posts`.
+- BuddyPress activity feeds are guarded on `bp_activity_feed_prefetch` (they run from `bp_actions`, where `is_feed()` is false). `bp_has_activities` returns false for visitors while Activity is locked.
+- Component locks use `bp_is_user()`, `bp_is_members_component()` and `bp_is_current_component()` instead of `strpos()` on the URL.
+- Lock-screen login: nonce required, rate limit keyed on IP + username (5) and IP (20), real `<form>` with wp-login field names and `redirect_to`, `login_redirect` applied. The Register tab and `bplock_register` are removed; the link goes to `bp_get_signup_page()`.
+
+- `bplock_upgrade()` runs once per version on `init` (priority 1), not `plugins_loaded`: its legacy `bplock-pages` to `locked-urls` conversion calls `get_permalink()`, which fatals before `$wp_rewrite` exists.
+### Removed (fix batch, 2026-11-18)
+- Grunt, `package.json`, `Bp_Lock`, `Bp_Lock_Loader`, `Bp_Lock_I18n`, `Bp_Lock_Globals` (+ `$bplock`), `Bp_Lock_Admin` (sanitizer and AJAX moved into `Bp_Lock_Admin_Panel`), `BP_Lock_Feedback`, activator/deactivator stubs, `uninstall.php`, the Discover tab, Font Awesome, constants `BPLOCK_TEXT_DOMAIN`, `BPLOCK_IS_BP_ACTIVE`, `BPLOCK_IS_MULTISITE`, `BPLOCK_IS_BP_NETWORK_ACTIVE`.
+
+### Security
+- Locked pages are no longer exposed through site search. `bplock_exclude_search()` resolved locked URLs with `WHERE post_name = <path>`, comparing a full path against a bare slug, so no nested page ever resolved, and wildcard rules were skipped outright. A locked page kept its title, URL and excerpt in anonymous search results while direct access was correctly blocked, so the site owner saw protection working.
+- Whitelist entries now match on path boundaries instead of substrings. With Full Protection on, whitelisting `secret` also served `/secret-area/payroll/` to logged-out visitors; a one-character entry exposed the entire site. The locked-URL list gained boundary matching in 2.3.1 and the whitelist never did.
+- Legacy page-ID locking no longer matches by slug substring, so locking a page slugged `about` no longer locks `/about-us-blog/`.
+- Added `ABSPATH` guards to `admin/class-bp-lock-admin.php`, `includes/class-bp-lock-activator.php`, `includes/class-bp-lock-deactivator.php`, `includes/class-bp-lock-i18n.php` and `public/class-bp-lock-public.php`.
+- A bare `/` whitelist entry no longer un-protects XML sitemaps or feeds. WordPress reports `is_home()`/`is_front_page()` as true on sitemap requests, so under Full Protection the front-page whitelist rule leaked `/wp-sitemap.xml`. The homepage branch now excludes feed and sitemap requests. Verified: with Full Protection on and the whitelist set to `/`, the front page returns 200 while `/wp-sitemap.xml` and `/feed/` return 403.
+- On a fresh install the Partial Protection tab showed no components ticked while the runtime locked members, groups and activity. The defaults block seeded only the standalone `bp-components` option; the tab reads `bplock_general_settings['bp-components']`. The seed now writes the key the UI reads, a one-shot migration (`bplock_components_migrated`) lifts pre-2.4.0 standalone values into it, and only then is the runtime fallback removed, leaving one source of truth.
+
+### Added
+- `Bp_Lock_Url_Matcher`, the single matching engine now used for every allow and deny decision, so the whitelist and locked list cannot diverge again. Covered by 16 semantic cases.
+- Filters `bplock_filter_search_results`, `bplock_get_all_pages_limit`, `bplock_redirect_page_limit`.
+- Warning on the Partial Protection tab when Full Protection is on, stating that nothing on the tab is being applied, linking to the Full Protection tab, and confirming the settings are preserved. Full Protection short-circuits before any Partial rule is evaluated, and until now only a tip line hinted at it.
+
+### Changed
+- Search filtering moved from `pre_get_posts` to `the_posts`. The old hook ran on every query on the site and discarded the work unless the query happened to be a search, and built a `post__not_in` containing every non-whitelisted page ID.
+- The redirect-page picker and the add-all-pages AJAX handler use bounded `get_posts()` with primed caches instead of unbounded `SELECT`s. The add-all-pages response is now `{ urls, truncated, limit }`; the bundled script accepts the old bare array too.
+- CI runs on every branch with no failure suppression, backed by committed `composer.json`, `phpcs.xml.dist` and `phpstan.neon.dist`.
+
+### Fixed
+- Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the `custom-post-types` option instead of `bplock-pages`, so the runtime read a key that was never populated. A one-time repair recovers misplaced lists and drops the dead option.
+- Removed the silent 1,000-page cap that disabled slug matching on large sites, contradicting the readme's "no limits".
+- Duplicate detection in the add-all-pages tool compares URLs exactly instead of by substring.
+- Five `get_option( 'bplock_general_settings', true )` call sites passed a boolean as the *default*, so a missing option returned `true` and callers then indexed a bool as an array. All now pass `array()`.
+- The WP.org review notice no longer embeds a raw `<style>` block. Moved to `admin/css/bp-lock-feedback.css` and enqueued on `admin_enqueue_scripts` rather than at render time, so it cannot paint unstyled.
+- The settings sanitiser and the panel's multi-tab sentinel no longer treat `bplock-bp-components`, `bplock-pages` and `bplock-custom-post-types` as live checkboxes. No view has posted them since 2.3.0, so the list described a contract that no longer existed.
+- `readme.txt` documentation links pointed into a private GitHub repository and returned 404 for every customer regardless of branch. They now point at the public documentation site.
+
+### Removed
+- Dead reads in `Bp_Lock_Globals::setup_plugin_global()` for seven underscore keys (`lock_bp_components`, `lock_wp_pages`, `lock_cpt`, `locked_cpts`, `locked_pages`, `locked_bp_components`, `lr_form`) that no settings screen has written since 1.x. The properties keep their previous default values at declaration, because the one-shot migration still writes several of them into options.
+- The plugin no longer defines BuddyPress's `BP_ENABLE_MULTIBLOG` and `BP_ROOT_BLOG` constants. Loading before BuddyPress alphabetically, it was pinning multisite installs to root blog 1 with multiblog disabled.
+- Six hand-rolled `wp_cache_set()` calls that had no invalidation path anywhere, so new or renamed pages went stale for an hour on any site with a persistent object cache.
+- `docs/USER_GUIDE.md`, `docs/DEVELOPER_GUIDE.md`, `docs/TESTING_GUIDE.md` and `docs/TAB_ICONS_IMPLEMENTATION.md`, which documented the admin UI removed in 2.3.0. Replaced by `docs/website/`.
+
+## [2.3.1] - 2026-07-10
+
+### Security
+- Blocked the REST API for logged-out visitors while the lock is active. Full Protection blocks every route except the login allowlist; Partial Protection blocks the BuddyPress namespace and user enumeration when a component is locked. Enforcement had only ever run on `template_include`/`bp_located_template`, which never fire for REST, so a "private" site served every member, group, activity and page over `/wp-json/` to anyone.
+- Blocked feeds and XML sitemaps for logged-out visitors under Full Protection, so private content is no longer syndicated or enumerated.
+- Hardened partial-mode URL locking so a locked page cannot be reached through its `?page_id=` or `?p=` query URL.
+
+### Added
+- Discover tab in the card-panel admin listing other free Wbcom tools.
+- Filters `bplock_rest_allowed_routes`, `bplock_restrict_rest_route`, `bplock_restrict_feeds`.
+
+### Changed
+- Declared `Requires PHP: 7.4` and `Requires Plugins: buddypress` in the plugin headers.
+- Tested up to WordPress 7.0.
+- Refreshed the WP.org screenshots against seeded data.
+
 ## [2.3.0] - 2026-06-05
 
 ### Changed
@@ -19,6 +80,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - Removed the legacy shared admin wrapper (`admin/wbcom/`) and the unused `admin/css/`, `admin/js/`, `admin/templates/`, `admin/includes/`, and `admin/fonts/` trees. Font Awesome (used by the public login form) was relocated to `public/css/vendor/` + `public/css/fonts/`.
+
+## [2.2.0] - 2026-05-12
+
+### Changed
+- Fixed all WordPress Coding Standards violations across 28 PHP files: strict comparisons, Yoda conditions, proper type casting.
+- Replaced deprecated `parse_url()` and `serialize()` usage with WordPress equivalents.
+- Tested up to WordPress 6.9.
+
+### Security
+- Added `ABSPATH` direct-access protection to the PHP files that lacked it. (Five files were still missing it and were fixed in 2.4.0.)
+
+### Fixed
+- Cleared all Plugin Check errors.
+
+## [2.1.2] - 2025-11-28
+
+### Security
+- Fixed a critical registration bypass that allowed user registration without proper nonce verification.
+- Hardened nonce verification with separate checks for presence and validity.
+- Added WordPress registration-setting validation to prevent unauthorised registrations.
+
+### Changed
+- Front-end scripts and styles load only for logged-out visitors, preventing conflicts with other plugins.
+- Admin AJAX assets load minified builds in production.
+- Added the wbcom assets to the build process for minification and RTL support.
+
+### Fixed
+- All CSS/JS files use minified builds when `SCRIPT_DEBUG` is disabled.
 
 ## [2.1.1] - 2025-01-12
 

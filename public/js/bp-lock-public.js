@@ -1,127 +1,65 @@
-const { __ } = wp.i18n;
+/**
+ * Lock-screen login: submit the real form over AJAX so the visitor stays on
+ * the page and returns to it. Without JavaScript the same form posts to
+ * wp-login.php.
+ */
+( function () {
+	'use strict';
 
-jQuery(document).ready(function ($) {
-  "use strict";
-  addRecatchaErrorClass();
-  $("ul.bplock-login-shortcode-tabs li").click(function () {
-	addRecatchaErrorClass();
-    var tab_id = $(this).attr("data-tab");
-    $("ul.bplock-login-shortcode-tabs li").removeClass("current");
-    $(".tab-content").removeClass("current");
+	var config = window.bplockLogin || {};
 
-    $(this).addClass("current");
-    $("#" + tab_id).addClass("current");
-  });
-
-  function addRecatchaErrorClass() {
-	if ( jQuery('.bplock-login-form-container').length && jQuery('.bplock-login-form-container > .g-recaptcha').length ) {
-		if ( bplock_public_js_object.is_recaptcha_active == 1 ) {
-			jQuery('#bplock-login-btn').addClass('has-recaptcha-error');
+	function showNotice( form, type, text ) {
+		var notice = form.querySelector( '.bplock-notice' );
+		if ( ! notice ) {
+			return;
 		}
+		var box = document.createElement( 'div' );
+		var icon = document.createElement( 'span' );
+		var message = document.createElement( 'p' );
+
+		box.className = 'bp-feedback bp-messages ' + type;
+		icon.className = 'bp-icon';
+		icon.setAttribute( 'aria-hidden', 'true' );
+		message.textContent = text;
+		box.appendChild( icon );
+		box.appendChild( message );
+
+		notice.textContent = '';
+		notice.appendChild( box );
+		notice.hidden = false;
 	}
 
-	if ( jQuery('.bplock-register-form-container').length && jQuery('.bplock-register-form-container > .g-recaptcha').length ) {
-		if ( bplock_public_js_object.is_recaptcha_active == 1 ) {
-			jQuery('#bplock-register-btn').addClass('has-recaptcha-error');
+	document.addEventListener( 'submit', function ( event ) {
+		var form = event.target;
+		if ( ! form.classList || ! form.classList.contains( 'bplock-form' ) || ! window.fetch || ! config.ajaxUrl ) {
+			return;
 		}
-	}
-}
+		event.preventDefault();
 
-	/**
-	 * User Login
-	 */
-	$(document).on('click', '#bplock-login-btn', function(){
-		var btn = $(this);
-		$('.bplock-message').hide();
-		var btn_txt = btn.html();
-		var username = $('#bplock-login-username').val();
-		var password = $('#bplock-login-password').val();
-		if ( jQuery(this).hasClass('has-recaptcha-error') ) {
-			jQuery('#bplock-login-error').html(__('Recaptcha is required.', 'bp-lock'));
-			jQuery('#bplock-login-error').show();
-			return false;
-		}
-		if( username == '' || password == '' ){
-			$('#bplock-login-details-empty').show();
-		} else {
-			btn.html('<i class="fa fa-refresh fa-spin"></i> ' + __('Logging in...', 'bp-lock'));
-			var data = {
-				'action'	: 'bplock_login',
-				'username'	: username,
-				'password'	: password,
-				'nonce' : bplock_public_js_object.nonce,
-			};
-			$.ajax({
-				dataType: "JSON",
-				url: bplock_public_js_object.ajaxurl,
-				type: 'POST',
-				data: data,
-				success: function( response ) {
-					btn.html( btn_txt );
-					if( response['data']['login_success'] == 'no' ) {
-						$('#bplock-login-error').html( response['data']['message'] ).show();
-					} else {
-						$('#bplock-login-success').html( response['data']['message'] ).show();
-						location.reload();
-					}
+		var button = form.querySelector( '[type="submit"]' );
+		var data = new FormData( form );
+		data.append( 'action', 'bplock_login' );
+		data.append( 'nonce', config.nonce );
+
+		button.disabled = true;
+		showNotice( form, 'loading', config.i18n.loggingIn );
+
+		fetch( config.ajaxUrl, { method: 'POST', body: data, credentials: 'same-origin' } )
+			.then( function ( response ) {
+				return response.json();
+			} )
+			.then( function ( result ) {
+				if ( result && result.success ) {
+					showNotice( form, 'success', result.data.message );
+					window.location.assign( result.data.redirect );
+					return;
 				}
-			});
-		}
-	});
-
-	/**
-	 * User Register
-	 */
-	$(document).on('click', '#bplock-register-btn', function(){
-		var btn = $(this);
-		$('.bplock-message').hide();
-		var btn_txt = btn.html();
-		var email = $('#bplock-register-email').val();
-		var username = $('#bplock-register-username').val();
-		var password = $('#bplock-register-password').val();
-		if ( jQuery(this).hasClass('has-recaptcha-error') ) {
-			jQuery('#bplock-register-error').append(__('Recaptcha is required.', 'bp-lock'));
-			jQuery('#bplock-register-error').show();
-			return false;
-		}
-		if( email == '' || username == '' || password == '' ){
-			$('#bplock-register-details-empty').append(__('Either of the detail is empty!', 'bp-lock')).show();
-		} else {
-			var email_regex = /^([\w-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([\w-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$/;
-			if( !email_regex.test( email ) ) {
-				$('#bplock-register-details-empty').append(__('Invalid Email!', 'bp-lock')).show();
-			} else {
-				btn.html('<i class="fa fa-refresh fa-spin"></i> ' + __('Registering...', 'bp-lock'));
-				var data = {
-					'action'	: 'bplock_register',
-					'email'		: email,
-					'username'	: username,
-					'password'	: password,
-					'nonce' : bplock_public_js_object.nonce,
-				};
-				$.ajax({
-					dataType: "JSON",
-					url: bplock_public_js_object.ajaxurl,
-					type: 'POST',
-					data: data,
-					success: function( response ) {
-						btn.html( btn_txt );
-						if( response['data']['register_success'] == 'no' ) {
-							$('#bplock-register-error').append( response['data']['message'] ).show();
-						} else {
-							$('#bplock-register-success').append( response['data']['message'] ).show();
-							location.reload();
-						}
-					}
-				});
-			}
-		}
-	});
-
-  $(document).on("click", "#bplock-user-register", function () {
-    $("#bplock-register-tab").click();
-  });
-  $(document).on("click", "#bplock-user-login", function () {
-    $("#bplock-login-tab").click();
-  });
-});
+				showNotice( form, 'error', ( result && result.data && result.data.message ) || config.i18n.failed );
+				button.disabled = false;
+			} )
+			.catch( function () {
+				showNotice( form, 'error', config.i18n.failed );
+				button.disabled = false;
+			} );
+	} );
+}() );

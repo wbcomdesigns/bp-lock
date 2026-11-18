@@ -7,7 +7,7 @@
  *   - bp-components (array)
  *   - locked-urls   (textarea)
  * into the shared bplock_general_settings option. Posted inside the
- * shell's <form action="options.php">; this partial emits FIELDS ONLY.
+ * layout's <form action="options.php">; this partial emits FIELDS ONLY.
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/includes/admin/views
@@ -22,45 +22,25 @@ defined( 'ABSPATH' ) || exit;
  * @var array $settings
  */
 
-// Available BuddyPress/BuddyBoss components.
-$bplock_bp_components = array();
-if ( ( defined( 'BPLOCK_IS_BP_ACTIVE' ) && BPLOCK_IS_BP_ACTIVE ) || ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ) {
-	$bplock_bp_components = array(
-		'members'  => esc_html__( 'Members', 'bp-lock' ),
-		'groups'   => esc_html__( 'Groups', 'bp-lock' ),
-		'activity' => esc_html__( 'Site Wide Activity', 'bp-lock' ),
-	);
-
-	if ( defined( 'BPLOCK_IS_MULTISITE' ) && BPLOCK_IS_MULTISITE && defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) && BPLOCK_IS_BP_NETWORK_ACTIVE ) {
-		$bplock_bp_components['blogs'] = esc_html__( 'Blogs (Sites)', 'bp-lock' );
-	}
+// BuddyPress components the lock can switch off for visitors.
+$bplock_bp_components = array(
+	'members'  => esc_html__( 'Members', 'bp-lock' ),
+	'groups'   => esc_html__( 'Groups', 'bp-lock' ),
+	'activity' => esc_html__( 'Site Wide Activity', 'bp-lock' ),
+);
+if ( is_multisite() && bp_is_active( 'blogs' ) ) {
+	$bplock_bp_components['blogs'] = esc_html__( 'Blogs (Sites)', 'bp-lock' );
 }
 
 $bplock_locked_components = ( isset( $settings['bp-components'] ) && is_array( $settings['bp-components'] ) ) ? $settings['bp-components'] : array();
 
-// Protected URLs. Migrate from legacy page-ID option once, exactly as
-// the legacy template did, so saved data is preserved across upgrade.
+// Legacy page-ID lists are converted to these rules once, by bplock_upgrade().
 $bplock_locked_urls = isset( $settings['locked-urls'] ) ? $settings['locked-urls'] : '';
-if ( empty( $bplock_locked_urls ) ) {
-	$bplock_old_locked_pages = get_option( 'bplock-pages', array() );
-	if ( ! empty( $bplock_old_locked_pages ) && is_array( $bplock_old_locked_pages ) ) {
-		$bplock_migration_urls = array( '# Migrated from old page settings' );
-		foreach ( $bplock_old_locked_pages as $bplock_page_id ) {
-			$bplock_page_url = str_replace( home_url(), '', get_permalink( $bplock_page_id ) );
-			if ( $bplock_page_url ) {
-				$bplock_migration_urls[] = $bplock_page_url;
-			}
-		}
-		$bplock_locked_urls      = implode( "\n", $bplock_migration_urls );
-		$settings['locked-urls'] = $bplock_locked_urls;
-		update_option( 'bplock_general_settings', $settings );
-	}
-}
 if ( empty( $bplock_locked_urls ) ) {
 	$bplock_locked_urls = "# Add URLs to protect (one per line)\n# Examples:\n# /members-only\n# /private-page\n# /documents/*\n# https://example.com/specific-page";
 }
 
-$bplock_plugin_label = ( class_exists( 'BuddyPress' ) && isset( buddypress()->buddyboss ) ) ? 'BuddyBoss' : 'BuddyPress';
+$bplock_plugin_label = 'BuddyPress';
 ?>
 
 <?php
@@ -71,6 +51,38 @@ $bplock_plugin_label = ( class_exists( 'BuddyPress' ) && isset( buddypress()->bu
 ?>
 <input type="hidden" name="bplock_general_settings[bplock_tab_rendered_keys][]" value="bp-components">
 
+<?php
+/*
+ * Full Protection short-circuits bplock_lock_pages() before any Partial rule
+ * is evaluated, so everything on this tab is inert while it is on. Until 2.4.0
+ * the only hint was a tip line, and this tab happily showed saved components
+ * and URLs as though they were active.
+ */
+if ( isset( $settings['bplock-complete-site'] ) && 'on' === $settings['bplock-complete-site'] ) :
+	?>
+	<div class="bplock-card">
+		<div class="bplock-card__body">
+			<div class="bplock-notice bplock-notice--warn">
+				<span class="dashicons dashicons-lock" aria-hidden="true"></span>
+				<div>
+					<strong><?php esc_html_e( 'Full Protection is on, so nothing on this tab is being applied.', 'bp-lock' ); ?></strong>
+					<p>
+						<?php
+						printf(
+							/* translators: %s: link to the Full Protection tab. */
+							esc_html__( 'Your whole site is locked and these rules are ignored until you turn it off on the %s tab. Your settings here are saved and will apply again.', 'bp-lock' ),
+							'<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock&tab=full-protection' ) ) . '">' . esc_html__( 'Full Protection', 'bp-lock' ) . '</a>'
+						);
+						?>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php
+endif;
+?>
+
 <div class="bplock-card">
 	<div class="bplock-card__head">
 		<p class="bplock-card__title"><?php esc_html_e( 'Partial Protection', 'bp-lock' ); ?></p>
@@ -78,7 +90,6 @@ $bplock_plugin_label = ( class_exists( 'BuddyPress' ) && isset( buddypress()->bu
 	</div>
 </div>
 
-<?php if ( ! empty( $bplock_bp_components ) ) : ?>
 <div class="bplock-card">
 	<div class="bplock-card__head">
 		<p class="bplock-card__title">
@@ -103,7 +114,6 @@ $bplock_plugin_label = ( class_exists( 'BuddyPress' ) && isset( buddypress()->bu
 		</div>
 	</div>
 </div>
-<?php endif; ?>
 
 <div class="bplock-card">
 	<div class="bplock-card__head">

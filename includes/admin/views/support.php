@@ -16,7 +16,7 @@ $bplock_faqs = array(
 			. '<li>' . esc_html__( 'Choose a protection type: Partial Protection (lock specific areas) or Full Protection (lock the entire site).', 'bp-lock' ) . '</li>'
 			. '<li>' . esc_html__( 'Configure what to protect: select components/pages or enable the full-site lock.', 'bp-lock' ) . '</li>'
 			. '<li>' . esc_html__( 'Set protection rules: choose what visitors see (login form, custom content, or redirect).', 'bp-lock' ) . '</li>'
-			. '<li>' . esc_html__( 'Save changes — your site is now protected.', 'bp-lock' ) . '</li></ol>',
+			. '<li>' . esc_html__( 'Save changes to protect your site.', 'bp-lock' ) . '</li></ol>',
 	),
 	array(
 		'q' => __( 'Partial vs Full Protection', 'bp-lock' ),

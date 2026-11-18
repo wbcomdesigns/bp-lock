@@ -20,7 +20,7 @@ You can have a private community running in a couple of minutes. Pick the mode t
 
 Open the **Protection Rules** tab and pick one:
 
-- **Show Login Form** - the built-in login and register form with your restriction message above it.
+- **Show Login Form** - the built-in login form with your restriction message above it.
 - **Show Custom Content** - your own HTML or shortcodes.
 - **Redirect to Another Page** - send visitors to a page you choose.
 

@@ -1,305 +1,224 @@
-/*--------------------------------------------------------------
->>> TABLE OF CONTENTS:
-----------------------------------------------------------------
-# Global
---------------------------------------------------------------*/
-
-
-/*--------------------------------------------------------------
-# Theme-aware surface tokens
-# Light defaults; remapped for dark mode below. BuddyX, BuddyX Pro and
-# Reign all expose the dark state as html[data-bx-mode="dark"];
-# .buddyx-dark-theme covers older BuddyX/Pro builds.
---------------------------------------------------------------*/
-.bplock-login-form-container-wrapper {
-    --bplock-surface: #ffffff;
-    --bplock-surface-muted: #f5f5f5;
-    --bplock-surface-hover: #e9e9e9;
-    --bplock-text: #333333;
-    --bplock-text-muted: #666666;
-    --bplock-border: #e0e0e0;
-    --bplock-input-bg: #ffffff;
-    --bplock-input-border: #cccccc;
-    --bplock-shadow: rgba(0, 0, 0, 0.1);
-    --bplock-shadow-strong: rgba(0, 0, 0, 0.1);
+/*
+ * Lock screen.
+ *
+ * Tokens read the host theme first (BuddyX --bx-color-*, then Reign
+ * --reign-*), then a plugin fallback. Dark mode follows only the theme's
+ * explicit switch: html[data-bx-mode="dark"] or .buddyx-dark-theme.
+ */
+.bplock-login-form-container-wrapper,
+.bplock-login-form-container {
+	--bplock-surface: var(--bx-color-bg-elevated, var(--reign-site-sections-bg-color, #ffffff));
+	--bplock-text: var(--bx-color-fg, var(--reign-site-body-text-color, #333333));
+	--bplock-border: var(--bx-color-border, var(--reign-site-border-color, #e0e0e0));
+	--bplock-input-bg: var(--bx-color-input-bg, var(--reign-form-background-color, #ffffff));
+	--bplock-input-border: var(--bx-color-input-border, var(--reign-form-border-color, #cccccc));
+	--bplock-accent: var(--bx-color-accent, var(--reign-colors-theme, #0060c7));
+	--bplock-accent-fg: var(--bx-color-accent-inverse, #ffffff);
+	--bplock-shadow: rgba(0, 0, 0, 0.1);
+	--bplock-info: #1c86f2;
+	--bplock-success: #1cd991;
+	--bplock-warning: #f7ba45;
+	--bplock-error: var(--reign-color-error, #d63638);
 }
 
 [data-bx-mode="dark"] .bplock-login-form-container-wrapper,
-.buddyx-dark-theme .bplock-login-form-container-wrapper {
-    --bplock-surface: #1e1e1e;
-    --bplock-surface-muted: #272727;
-    --bplock-surface-hover: #323232;
-    --bplock-text: #e6e6e6;
-    --bplock-text-muted: #aaaaaa;
-    --bplock-border: rgba(255, 255, 255, 0.12);
-    --bplock-input-bg: #161616;
-    --bplock-input-border: rgba(255, 255, 255, 0.18);
-    --bplock-shadow: rgba(0, 0, 0, 0.45);
-    --bplock-shadow-strong: rgba(0, 0, 0, 0.55);
+[data-bx-mode="dark"] .bplock-login-form-container,
+.buddyx-dark-theme .bplock-login-form-container-wrapper,
+.buddyx-dark-theme .bplock-login-form-container {
+	--bplock-surface: var(--bx-color-bg-elevated, var(--reign-site-sections-bg-color, #1e1e1e));
+	--bplock-text: var(--bx-color-fg, var(--reign-site-body-text-color, #e6e6e6));
+	--bplock-border: var(--bx-color-border, var(--reign-site-border-color, rgba(255, 255, 255, 0.12)));
+	--bplock-input-bg: var(--bx-color-input-bg, var(--reign-form-background-color, #161616));
+	--bplock-input-border: var(--bx-color-input-border, var(--reign-form-border-color, rgba(255, 255, 255, 0.18)));
+	--bplock-accent: var(--bx-color-accent, var(--reign-colors-theme, #6cb2ff));
+	--bplock-accent-fg: var(--bx-color-accent-inverse, #111111);
+	--bplock-shadow: rgba(0, 0, 0, 0.45);
 }
 
-/*--------------------------------------------------------------
-# Global
---------------------------------------------------------------*/
 h1.entry-title.blpro-locked-title {
-    text-align: center;
-    margin-top: 40px !important;
+	text-align: center;
+	margin-block-start: 40px;
 }
 
 .bplock-login-form-container-wrapper {
-    max-width: 750px !important;
-    margin: auto;
-    padding: 0 15px !important;
+	max-width: 750px;
+	margin-inline: auto;
+	padding-inline: 15px;
 }
 
-.bplock-locked-message,
-.bplock-custom-content {
-    background: var(--bplock-surface, #fff);
-    color: var(--bplock-text, #333);
-    box-shadow: 0 0 1px 1px var(--bplock-shadow, rgba(0, 0, 0, 0.1));
-    margin: 10px 0;
-    padding: 15px !important;
-    position: relative;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    text-align: center;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    line-height: 1.6;
+.bplock-locked-message {
+	background: var(--bplock-surface);
+	color: var(--bplock-text);
+	box-shadow: 0 0 1px 1px var(--bplock-shadow);
+	margin-block: 10px;
+	padding: 15px;
+	border-radius: 10px;
+	text-align: center;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	line-height: 1.6;
+}
+
+.bplock-locked-message a,
+.bplock-switch-form a {
+	color: var(--bplock-accent);
+	font-weight: 500;
+	text-decoration: underline;
 }
 
 .bplock-login-form-container {
-    margin: 40px auto;
-    background: var(--bplock-surface, #ffffff);
-    color: var(--bplock-text, #333);
-    border-radius: 8px;
-    box-shadow: 0 10px 30px var(--bplock-shadow-strong, rgba(0, 0, 0, 0.1));
-    overflow: hidden;
+	margin-block: 40px;
+	margin-inline: auto;
+	padding: 20px;
+	background: var(--bplock-surface);
+	color: var(--bplock-text);
+	border-radius: 8px;
+	box-shadow: 0 10px 30px var(--bplock-shadow);
 }
 
-/* Tab navigation */
-.bplock-login-shortcode-tabs {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    background: var(--bplock-surface-muted, #f5f5f5);
-    border-bottom: 1px solid var(--bplock-border, #e0e0e0);
+.bplock-form__title {
+	margin: 0 0 16px;
+	font-size: 1.25rem;
+	text-align: center;
+	color: inherit;
 }
 
-.bplock-login-shortcode-tabs li {
-    flex: 1;
-    text-align: center;
-    padding: 15px;
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--bplock-text-muted, #666);
-    transition: background 0.3s, color 0.3s;
-}
-
-.bplock-login-shortcode-tabs li.current {
-    background: var(--bplock-surface, #ffffff);
-    color: var(--bplock-text, #333);
-    border-bottom: 2px solid #007BFF;
-}
-
-.bplock-login-shortcode-tabs li:hover {
-    background: var(--bplock-surface-hover, #e9e9e9);
-}
-
-/* Tab content */
-.bplock-login-form-container .tab-content {
-    padding: 20px;
-    display: none;
-}
-
-.bplock-login-form-container .tab-content.current {
-    display: block;
-}
-
-/* Form messages */
-.isa_info,
-.isa_success,
-.isa_warning,
-.isa_error {
-    margin: 5px 0px 15px;
-}
-
-.isa_info {
-    color: #00529B;
-    background-color: #BDE5F8;
-}
-
-.isa_success {
-    color: #4F8A10;
-    background-color: #DFF2BF;
-}
-
-.isa_warning {
-    color: #9F6000;
-    background-color: #FEEFB3;
-}
-
-.isa_error {
-    color: #D8000C;
-    background-color: #FFBABA;
-}
-
-.isa_info i,
-.isa_success i,
-.isa_warning i,
-.isa_error i {
-    margin: 0 8px 0px 0;
-    font-size: 1.6em;
-    vertical-align: middle;
-}
-
-.bplock-message {
-    display: none;
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    font-size: 14px;
-}
-
-#bplock-login-success,
-#bplock-register-success {
-    background: #d4edda;
-    color: #155724;
-    display: none;
-}
-
-#bplock-login-error,
-#bplock-register-error {
-    background: #f8d7da;
-    color: #721c24;
-}
-
-#bplock-login-details-empty,
-#bplock-register-details-empty {
-    background: #fff3cd;
-    color: #856404;
-    display: none;
-}
-
-/* Form groups */
 .bplock-formgroup {
-    margin-bottom: 20px;
+	margin: 0 0 20px;
 }
 
 .bplock-formgroup label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 500;
-    color: var(--bplock-text, #333);
+	display: block;
+	margin-block-end: 6px;
+	font-weight: 500;
+	color: var(--bplock-text);
 }
 
 .bplock-formgroup input {
-    width: 100%;
-    padding: 12px 14px;
-    font-size: 15px;
-    color: var(--bplock-text, #333);
-    background: var(--bplock-input-bg, #fff);
-    border: 1px solid var(--bplock-input-border, #ccc);
-    border-radius: 6px;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.bplock-login-form-container input[id],
-.bplock-login-form-container button {
-    width: 100%;
-    padding: 12px 14px;
-    font-size: 15px;
-    border: 1px solid var(--bplock-input-border, #d1d4d6);
-    border-radius: 6px;
-    transition: border-color .3s,box-shadow .3s;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 12px 14px;
+	font-size: 15px;
+	color: var(--bplock-text);
+	background: var(--bplock-input-bg);
+	border: 1px solid var(--bplock-input-border);
+	border-radius: 6px;
 }
 
 .bplock-formgroup input:focus {
-    border-color: #007BFF;
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-    outline: none;
+	border-color: var(--bplock-accent);
+	box-shadow: 0 0 0 1px var(--bplock-accent);
+	outline: none;
 }
 
-/* Buttons */
 .bplock-btn-section {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
+	display: flex;
 }
 
-.bplock-btn-section button {
-    flex: 1 1 auto;
-    background: #007BFF;
-    color: #fff;
-    border: none;
-    padding: 12px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
+.bplock-login-form-container .bplock-btn-section button {
+	flex: 1 1 auto;
+	min-height: 44px;
+	padding: 12px 20px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--bplock-accent-fg);
+	background: var(--bplock-accent);
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
 }
 
-.bplock-btn-section button:hover {
-    background: #0056b3;
-    border: none;
-    transform: translateY(-1px);
+.bplock-login-form-container .bplock-btn-section button:hover,
+.bplock-login-form-container .bplock-btn-section button:focus-visible {
+	color: var(--bplock-accent-fg);
+	background: var(--bplock-accent);
+	filter: brightness(0.9);
 }
 
-.bplock-btn-section a {
-    color: #007BFF;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s;
+.bplock-login-form-container .bplock-btn-section button:focus-visible {
+	outline: 2px solid var(--bplock-accent);
+	outline-offset: 2px;
 }
 
-.bplock-btn-section a:hover {
-    color: #0056b3;
+.bplock-login-form-container .bplock-btn-section button:disabled {
+	cursor: progress;
+	opacity: 0.7;
 }
 
-/* Switch form text */
 .bplock-switch-form {
-    margin: 0;
-    margin-top: 20px;
-    text-align: center;
-    font-size: 14px;
+	margin: 20px 0 0;
+	text-align: center;
+	font-size: 14px;
 }
 
-.bplock-switch-form a {
-    color: #007BFF;
-    text-decoration: none;
-    font-weight: 500;
+/*
+ * Notices use BuddyPress .bp-feedback markup, so Nouveau and the theme paint
+ * them like every other BuddyPress notice. These :where() rules are only a
+ * fallback for pages where neither stylesheet is loaded.
+ */
+.bplock-notice[hidden] {
+	display: none;
 }
 
-.bplock-switch-form a:hover {
-    text-decoration: underline;
+.bplock-notice {
+	margin-block-end: 16px;
 }
 
-/* Font Awesome icons alignment */
-.bplock-login-shortcode-tabs i,
-.bplock-message i {
-    margin-right: 6px;
+:where(.bplock-notice) .bp-feedback {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 15px;
+	color: inherit;
+	background: var(--bplock-surface);
+	border: 1px solid var(--bplock-border);
+	border-radius: 6px;
 }
 
-/* Responsive */
+:where(.bplock-notice) .bp-feedback p {
+	margin: 0;
+}
+
+:where(.bplock-notice) .bp-icon {
+	flex: 0 0 30px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	color: var(--bplock-accent-fg);
+	background: var(--bplock-info);
+}
+
+:where(.bplock-notice) .bp-icon::before {
+	font: normal 20px/1 dashicons;
+	content: "\f348";
+}
+
+:where(.bplock-notice) .success .bp-icon {
+	background: var(--bplock-success);
+}
+
+:where(.bplock-notice) .success .bp-icon::before {
+	content: "\f147";
+}
+
+:where(.bplock-notice) .loading .bp-icon {
+	background: var(--bplock-warning);
+}
+
+:where(.bplock-notice) .error .bp-icon {
+	background: var(--bplock-error);
+}
+
+:where(.bplock-notice) .error .bp-icon::before {
+	content: "\f534";
+}
+
 @media (max-width: 480px) {
-    .bplock-btn-section {
-        flex-direction: column;
-    }
-
-    .bplock-btn-section button {
-        width: 100%;
-    }
-
-    .bplock-btn-section a {
-        width: 100%;
-        text-align: center;
-        padding: 10px 0 0;
-    }
+	.bplock-login-form-container {
+		margin-block: 24px;
+		padding: 16px;
+	}
 }

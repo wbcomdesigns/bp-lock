@@ -11,9 +11,9 @@ Check the components that should require login:
 - Members
 - Groups
 - Site Wide Activity
-- Blogs (Sites) - shown only on multisite installs where BuddyPress is network active
+- Blogs (Sites) - shown only on multisite installs with the BuddyPress Site Tracking component active
 
-The component list appears only when BuddyPress or BuddyBoss is active. On first activation the plugin seeds Members, Groups, and Activity as protected defaults.
+Locking Site Wide Activity also hides activity on group pages, profiles and widgets, and closes the BuddyPress activity RSS feeds. On first activation the plugin seeds Members, Groups, and Activity as protected defaults.
 
 ## Protect page URLs
 
@@ -37,7 +37,7 @@ Wildcard matching is case-insensitive.
 
 ## Migration from older versions
 
-If you protected pages by ID in an older version, those page IDs are converted to URLs the first time you open this tab and are written into the Protected URLs box with a "Migrated from old page settings" comment, so your existing rules are preserved.
+If you protected pages by ID in an older version, those page IDs are converted to URLs when you update to 2.4.0 and are written into the Protected URLs box with a "Migrated from old page settings" comment, so your existing rules are preserved.
 
 ## Save
 

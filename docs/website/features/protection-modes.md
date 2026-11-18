@@ -6,7 +6,7 @@ The plugin protects your site for logged-out visitors in one of two modes. Logge
 
 Best for sites that keep most content public but want a few areas members-only.
 
-- Lock individual BuddyPress or BuddyBoss components: Members, Groups, Site Wide Activity, and Blogs (Sites) on network installs.
+- Lock individual BuddyPress components: Members, Groups, Site Wide Activity, and Blogs (Sites) on network installs.
 - Lock specific page URLs, one per line, with `*` wildcard support (for example `/docs/*`).
 - Everything you do not list stays public.
 
@@ -38,7 +38,7 @@ Regardless of mode, some requests are never blocked so that login and registrati
 
 - BuddyPress account activation pages (detected via BuddyPress natively, so custom slugs and permalink styles are handled).
 - AJAX requests (`admin-ajax.php`).
-- The authentication REST routes JWT auth, `wp/v2/users/register`, and `wp/v2/users/lostpassword`.
+- The JWT authentication REST routes (extend the list with the `bplock_rest_allowed_routes` filter).
 - The redirect page you select for the redirect protection method.
 
 The WordPress admin (`wp-admin`) is not affected by this plugin's front-end protection, so you do not need to whitelist it.

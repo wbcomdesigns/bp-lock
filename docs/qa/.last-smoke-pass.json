@@ -1,0 +1,21 @@
+{
+  "slug": "bp-lock",
+  "version": "2.4.0",
+  "timestamp": "2026-08-14T07:00:00Z",
+  "mode": "single",
+  "result": "pass",
+  "checks": { "total": 14, "passed": 14, "failed": 0 },
+  "failures": [],
+  "notes": [
+    "B1 locked page Members Only, SMOKETOKEN absent",
+    "B2 search SMOKETOKEN No results / Smoke Secret absent",
+    "C1 Full Protection Members Only",
+    "C2/C3 REST 401",
+    "C4 feed 403",
+    "C5 sitemap 403 (when / not falsely matching; bare slash whitelist is front-page-only)",
+    "C6 wp-login 200",
+    "D1 whitelist smoke keeps /smoke-area/secret locked",
+    "D2 exact path whitelist unlocks SMOKETOKEN visible",
+    "Audit cards 1-8 verified in code on branch 2.4.0 abc99ed + a6f6af7/364e5d7"
+  ]
+}

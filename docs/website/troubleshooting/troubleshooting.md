@@ -27,7 +27,7 @@
 
 ## Registration or activation is blocked
 
-- Registration requires WordPress "Anyone can register" (Settings > General > Membership) to be enabled. The Register tab is hidden otherwise.
+- Registration requires WordPress "Anyone can register" (Settings > General > Membership) to be enabled. The Create an account link is hidden otherwise.
 - BuddyPress activation pages are allowed automatically. If activation still fails, clear caches and confirm BuddyPress is active.
 
 ## Too many login attempts

@@ -1,9 +1,15 @@
 <?php
 /**
- * BuddyPress Login form template.
+ * Lock-screen login form.
  *
- * @link       http://www.wbcomdesigns.com
+ * Override in a theme with bp-lock/bplock-login-form.php. Field names match
+ * wp-login.php, so the form still logs in when JavaScript is off.
+ *
+ * @link       https://wbcomdesigns.com
  * @since      1.0.0
+ *
+ * Receives $bplock_redirect_to (URL to return to after login) from
+ * Bp_Lock_Public::bplock_login_form_template().
  *
  * @package    Bp_Lock
  * @subpackage Bp_Lock/public/templates
@@ -12,41 +18,35 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+/** @var string $bplock_redirect_to */
 ?>
-<div class="bplock-login-form-container-inner">
-	<div class="isa_success bplock-message" id="bplock-login-success">
-		<i class="fa fa-check"></i>
-	</div>
-	<div class="isa_error bplock-message" id="bplock-login-error">
-		<i class="fa fa-times-circle"></i>
-	</div>
-	<div class="isa_info bplock-message" id="bplock-login-details-empty">
-		<i class="fa fa-info-circle"></i><?php esc_html_e( 'One or more required fields are empty!', 'bp-lock' ); ?>
+<form class="bplock-form" method="post" action="<?php echo esc_url( site_url( 'wp-login.php', 'login_post' ) ); ?>">
+	<h2 class="bplock-form__title"><?php esc_html_e( 'Log In', 'bp-lock' ); ?></h2>
+	<div class="bplock-notice buddypress-wrap" role="alert" aria-live="assertive" hidden></div>
+
+	<p class="bplock-formgroup">
+		<label for="bplock-login-username"><?php esc_html_e( 'Username or Email Address', 'bp-lock' ); ?></label>
+		<input type="text" name="log" id="bplock-login-username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+	</p>
+	<p class="bplock-formgroup">
+		<label for="bplock-login-password"><?php esc_html_e( 'Password', 'bp-lock' ); ?></label>
+		<input type="password" name="pwd" id="bplock-login-password" autocomplete="current-password" required>
+	</p>
+
+	<?php do_action( 'bp_lock_after_login_form' ); ?>
+
+	<input type="hidden" name="redirect_to" value="<?php echo esc_url( $bplock_redirect_to ); ?>">
+	<input type="hidden" name="rememberme" value="forever">
+
+	<div class="bplock-btn-section">
+		<button type="submit" class="bplock-login-button"><?php esc_html_e( 'Log In', 'bp-lock' ); ?></button>
 	</div>
 
-	<div class="bplock-formgroup">
-		<label><?php esc_html_e( 'Username', 'bp-lock' ); ?></label>
-		<input type="text" placeholder="<?php esc_html_e( 'Enter username', 'bp-lock' ); ?>" id="bplock-login-username">
-	</div>
-	<div class="bplock-formgroup">
-		<label><?php esc_html_e( 'Password', 'bp-lock' ); ?></label>
-		<input type="password" placeholder="<?php esc_html_e( 'Enter password', 'bp-lock' ); ?>" id="bplock-login-password">
-	</div>
-	<div class="bplock-btn-section">
-	<?php do_action( 'bp_lock_after_login_form' ); ?>
-		<button id="bplock-login-btn"><?php esc_html_e( 'Login', 'bp-lock' ); ?></button>
-		<?php
-		$users_can_register = get_option( 'users_can_register' );
-		if ( $users_can_register ) :
-			// Check if BuddyPress is active and has a signup page.
-			if ( function_exists( 'bp_get_signup_page' ) && bp_get_signup_allowed() ) :
-				?>
-				<a href="<?php echo esc_url( bp_get_signup_page() ); ?>" id="bplock-user-register"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
-			<?php else : ?>
-				<a href="<?php echo esc_url( wp_registration_url() ); ?>" id="bplock-user-register"><?php esc_html_e( 'Register', 'bp-lock' ); ?></a>
-				<?php
-			endif;
-		endif;
-		?>
-	</div>
-</div>
+	<?php if ( bp_get_signup_allowed() ) : ?>
+		<p class="bplock-switch-form">
+			<?php esc_html_e( 'Not a member yet?', 'bp-lock' ); ?>
+			<a href="<?php echo esc_url( bp_get_signup_page() ); ?>"><?php esc_html_e( 'Create an account', 'bp-lock' ); ?></a>
+		</p>
+	<?php endif; ?>
+</form>
