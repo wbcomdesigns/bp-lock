@@ -4,7 +4,16 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.4.0] - 2026-08-14
+## [2.4.0] - 2026-11-18
+
+### Security (fix batch, 2026-11-18)
+- One lock decision (`Bp_Lock_Public::bplock_is_locked()`) now backs the template, search, REST, feed and sitemap guards. Single locked posts are refused over REST (`rest_request_before_callbacks`, any `WP_REST_Posts_Controller` route plus oEmbed); REST lists, feeds and sitemaps drop locked posts through `the_posts`.
+- BuddyPress activity feeds are guarded on `bp_activity_feed_prefetch` (they run from `bp_actions`, where `is_feed()` is false). `bp_has_activities` returns false for visitors while Activity is locked.
+- Component locks use `bp_is_user()`, `bp_is_members_component()` and `bp_is_current_component()` instead of `strpos()` on the URL.
+- Lock-screen login: nonce required, rate limit keyed on IP + username (5) and IP (20), real `<form>` with wp-login field names and `redirect_to`, `login_redirect` applied. The Register tab and `bplock_register` are removed; the link goes to `bp_get_signup_page()`.
+
+### Removed (fix batch, 2026-11-18)
+- Grunt, `package.json`, `Bp_Lock`, `Bp_Lock_Loader`, `Bp_Lock_I18n`, `Bp_Lock_Globals` (+ `$bplock`), `Bp_Lock_Admin` (sanitizer and AJAX moved into `Bp_Lock_Admin_Panel`), `BP_Lock_Feedback`, activator/deactivator stubs, `uninstall.php`, the Discover tab, Font Awesome, constants `BPLOCK_TEXT_DOMAIN`, `BPLOCK_IS_BP_ACTIVE`, `BPLOCK_IS_MULTISITE`, `BPLOCK_IS_BP_NETWORK_ACTIVE`.
 
 ### Security
 - Locked pages are no longer exposed through site search. `bplock_exclude_search()` resolved locked URLs with `WHERE post_name = <path>`, comparing a full path against a bare slug, so no nested page ever resolved, and wildcard rules were skipped outright. A locked page kept its title, URL and excerpt in anonymous search results while direct access was correctly blocked, so the site owner saw protection working.

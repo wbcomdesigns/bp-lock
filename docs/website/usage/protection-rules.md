@@ -8,13 +8,13 @@ Pick one of three options:
 
 ### Show Login Form
 
-Displays your restriction message followed by the built-in login and register form. Edit the message in the **Restriction Message** editor. It accepts formatted text and basic HTML. If you leave it empty, a default members-only message is shown.
+Displays your restriction message followed by the built-in login form. Edit the message in the **Restriction Message** editor. It accepts formatted text and basic HTML. If you leave it empty, a default members-only message is shown.
 
 ### Show Custom Content
 
 Displays your own content instead of the default message. Use the **Custom Content** editor to add HTML or shortcodes. You can include:
 
-- `[bplock_login_form]` - the plugin's built-in login and register form. If present, it is rendered below your custom text.
+- `[bplock_login_form]` - the plugin's built-in login form. If present, it is rendered below your custom text.
 - Any shortcode your site provides for a third-party login or membership form.
 
 ### Redirect to Another Page

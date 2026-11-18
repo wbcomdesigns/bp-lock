@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 5.9
 Tested up to: 7.0
-Requires PHP: 7.4
+Requires PHP: 8.1
 Requires Plugins: buddypress
 Stable tag: 2.4.0
 License: GPLv2 or later
@@ -103,7 +103,7 @@ That's it! Your private community is ready.
 == Frequently Asked Questions ==
 
 = Do I need BuddyPress to use this plugin? =
-Yes, this plugin is designed specifically for BuddyPress communities. It won't work without BuddyPress installed and active.
+Yes. This plugin works with BuddyPress only. It needs BuddyPress installed and active, and it does not run on BuddyBoss Platform, which has its own private network setting.
 
 = How quickly can I set this up? =
 Most users have their private community running in under 2 minutes. Just choose your protection mode and you're done!
@@ -115,7 +115,7 @@ Absolutely! Use Partial Protection mode to choose exactly which pages to protect
 No. Protection is decided by matching the requested URL against your rules, so the cost does not grow with the size of your site. The plugin runs no unbounded page queries.
 
 = Does protected content stay out of search results, feeds and the REST API? =
-Yes. As of 2.4.0 a page you have locked is removed from site search results, and Full Protection also blocks the REST API, RSS feeds and XML sitemaps for logged-out visitors. If a visitor cannot open a page, they cannot find its title or excerpt either.
+Yes. A page you have locked is removed from site search results, RSS feeds, XML sitemaps and REST API lists, and opening it through the REST API is refused. BuddyPress activity feeds close when Activity, or the member or group they belong to, is locked. Full Protection blocks the REST API, every RSS feed and the XML sitemaps for logged-out visitors. If a visitor cannot open a page, they cannot find its title or content anywhere else either.
 
 = How exactly do URL rules match? =
 A rule matches the exact path or anything directly beneath it: `/about` covers `/about` and `/about/team`, but not `/about-us`. Use `*` for a whole section, for example `/premium/*`. The same rules apply to both the locked list and the public whitelist.
@@ -139,32 +139,42 @@ No. Protect one page or your entire site. Before 2.4.0 slug matching quietly sto
 3. Full Protection tab - Enable site-wide lock and whitelist the pages that stay public.
 4. Protection Rules tab - Choose login form, custom content, or redirect for logged-out visitors.
 5. Frontend members-only login form shown to logged-out visitors on protected pages.
-6. Discover tab - More free community tools from Wbcom Designs.
 
 == Changelog ==
 = 2.4.0 - November 2026 =
 
-Security release. Locked content no longer leaks through site search, and a whitelist entry no longer un-protects unrelated pages. Everyone on 2.3.x or earlier should update.
+Security release. Locked content no longer leaks through search, the REST API, RSS feeds or sitemaps, and a whitelist entry no longer un-protects unrelated pages. Everyone on 2.3.x or earlier should update.
 
 * New      - The Partial Protection tab now warns you when Full Protection is on and its rules are not being applied, and confirms your settings are still saved.
 * Improve  - Removed the silent 1,000-page cap that stopped slug matching on large sites.
 * Improve  - The redirect-page picker and the add-all-pages tool no longer query every published page, and no longer issue one query per page. Both limits are filterable.
-* Improve  - Search filtering runs only on search queries. It previously ran on every query on the site and discarded the result.
+* Improve  - Locked-page filtering runs only on search, feed, REST and sitemap queries. It previously ran on every query on the site and discarded the result.
+* Improve  - Pages locked by ID in old versions are turned into Protected URL rules once, on update, and the settings migrations no longer run on every page load.
+* Improve  - The login form on the members-only screen is a real form: Enter logs you in, password managers fill it, and you return to the page you asked for, including through the sign in link.
+* Improve  - The members-only screen's Create an account link opens the BuddyPress registration page, so activation emails, required profile fields and anti-spam or captcha checks all apply. The in-place Register tab that skipped them is gone.
+* Fix      - Saving the Partial Protection tab no longer switches Full Protection off.
+* Fix      - Locking Groups or Activity no longer locks members whose username contains "groups" or "activity", and locking Members no longer locks a group's Members tab.
+* Fix      - The members-only screen no longer shows the locked member's or page's name in the browser tab title.
 * Fix      - Upgrades from pre-2.0 no longer lose the locked-page list. The migration wrote it to the wrong option, and the runtime read a key that was never populated. Misplaced lists are recovered automatically.
 * Fix      - Stopped defining BuddyPress's BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG constants, which pinned multisite installs to root blog 1 with multiblog disabled.
 * Fix      - Settings screens no longer misread a missing settings record as a value, which could cause notices on a fresh install.
-* Fix      - The review notice no longer ships an inline style block, so it cannot appear unstyled for a moment.
 * Fix      - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404 for everyone.
-* Fix      - The members-only login screen now uses your theme's colours in light and dark mode on BuddyX, BuddyX Pro and Reign, including the active tab, buttons, links and form fields.
-* Fix      - The Register link under the login form now opens the Register tab in place instead of leaving the page for the default signup screen.
+* Fix      - The members-only login screen now uses your theme's colours in light and dark mode on BuddyX, BuddyX Pro and Reign, and its messages use the standard BuddyPress notice style.
 * Fix      - Removed the Share Feedback link from the Welcome tab, because the page it pointed to no longer exists.
 * Fix      - Renamed an admin template file whose name made some hosting firewalls block the plugin upload.
+* Security - Pages locked with Protected URLs are no longer readable through the REST API, REST lists, RSS feeds or XML sitemaps.
+* Security - BuddyPress activity RSS feeds (site-wide, member, group, favorites and mentions) are now blocked for logged-out visitors when Activity, Members or Groups is locked, and always under Full Protection.
+* Security - With Site Wide Activity locked, logged-out visitors no longer see activity on group pages, profiles or widgets.
+* Security - The users sitemap is closed while Members is locked.
+* Security - Failed lock-screen logins are counted per visitor IP and username, so nobody can lock a member out from elsewhere, and the login request now always requires a valid security token.
 * Security - Locked pages are now removed from site search results. Locked URLs were resolved by comparing a full path against a page slug, so no nested page ever matched and wildcard rules were skipped entirely. A locked page kept its title, URL and excerpt in search results for logged-out visitors even though opening it was correctly blocked.
 * Security - Whitelist entries now match on path boundaries instead of substrings. Whitelisting "secret" also made "/secret-area/payroll/" public, and a one-letter entry exposed the whole site.
 * Security - A whitelist entry of "/" no longer un-protects your XML sitemap or feeds. WordPress treats sitemap requests as the front page, so under Full Protection the front-page rule exposed /wp-sitemap.xml.
 * Security - Locking a page by ID no longer also locks unrelated pages whose URL happens to contain its slug, so locking "about" no longer locks "/about-us-blog/".
 * Security - On a fresh install the Partial Protection tab showed no components ticked while the site actually locked members, groups and activity. The tab and the site now read the same setting.
 * Security - Added the missing direct-access guards to five PHP files.
+* Dev      - Requires PHP 8.1. Removed the Grunt build, the WordPress Plugin Boilerplate loader and core classes, the Bp_Lock_Globals class and the $bplock global, the review notice, the Discover tab, the uninstall stub, Font Awesome (about 1 MB) and the lock-screen Register tab with its bplock_register AJAX action, bp_lock_after_register_form action and bplock_register_success_message filter. Releases are built with bin/build-release.sh and translations with wp i18n make-pot.
+* Dev      - Lock decisions for templates, search, REST, feeds and sitemaps now share one check, and component locks follow BuddyPress routing instead of matching URL text.
 * Dev      - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
 * Dev      - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
 * Dev      - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.

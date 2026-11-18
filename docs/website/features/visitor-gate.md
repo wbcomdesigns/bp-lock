@@ -4,12 +4,9 @@ When a visitor without a login hits protected content, the plugin decides what t
 
 ## Show Login Form
 
-The default. The locked-content template renders your restriction message followed by the built-in login and register form. The form has two tabs:
+The default. The locked-content template renders your restriction message followed by the built-in login form: username or email plus password. Pressing Enter logs in, password managers can fill it, and after login the visitor lands back on the page they asked for.
 
-- **Login** - username or email plus password.
-- **Register** - shown only when WordPress registration is enabled (Settings > General > Membership: "Anyone can register").
-
-Both actions run over AJAX and log the visitor in on success. After a successful registration the new account is logged in automatically.
+When WordPress registration is enabled (Settings > General > Membership: "Anyone can register"), a **Create an account** link sends the visitor to the BuddyPress registration page, so activation emails, required profile fields and anti-spam checks all apply.
 
 ## Show Custom Content
 
@@ -21,12 +18,12 @@ Sends the visitor to a page you choose (for example a sales or login landing pag
 
 ## Brute-force protection
 
-Login attempts through the plugin form are rate limited to 5 attempts per 15 minutes, keyed by username or IP address. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
+Login attempts through the plugin form are rate limited to 5 failed attempts per username from one IP address, and 20 per IP address, over 15 minutes. A visitor elsewhere cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
 
 ## reCAPTCHA
 
-If the "reCAPTCHA for BuddyPress" plugin is active, the login and register form is aware of it and can work alongside it.
+If the "reCAPTCHA for BuddyPress" plugin is active, its challenge renders inside the login form and is checked on login. Registration uses the BuddyPress page, where the plugin's own checks apply.
 
 ## Theming
 
-The login and register form and the members-only card carry dark-mode aware styling, so they stay readable in dark themes such as BuddyX, BuddyX Pro, and Reign. If a build step has not produced the minified assets, the plugin falls back to its committed source CSS and JS so the protected page never renders unstyled.
+The login form and the members-only card follow your theme's colours in light and dark mode on BuddyX, BuddyX Pro and Reign. Login messages use the standard BuddyPress notice style.

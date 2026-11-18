@@ -10,8 +10,8 @@
     "extends": null,
     "extension_hook_consumed": null,
     "extension_hook_fired": null,
-    "requires": "BuddyPress (class_exists Buddypress gate on plugins_loaded)",
-    "architecture": "WordPress Plugin Boilerplate (Bp_Lock core + Bp_Lock_Loader hook registry)"
+    "requires": "BuddyPress (Requires Plugins: buddypress; class_exists BuddyPress gate on plugins_loaded). PHP 8.1+.",
+    "architecture": "Plain bootstrap: bplock_plugin_init() in bp-lock.php wires every hook; Bp_Lock_Public (front), Bp_Lock_Admin_Panel (admin), Bp_Lock_Url_Matcher (matching)."
   },
   "rest": {
     "namespace": null,
@@ -20,24 +20,17 @@
   "ajax": [
     {
       "action": "bplock_get_all_pages",
-      "handler": "admin/class-bp-lock-admin.php::bplock_get_all_pages_ajax",
+      "handler": "includes/admin/class-bp-lock-admin-panel.php::get_all_pages_ajax",
       "nonce": "bplock_admin_nonce",
-      "capability": "manage_options (checked since 2.3.0) + nonce bplock_admin_nonce",
+      "capability": "manage_options + nonce",
       "purpose": "Return published page URLs for the whitelist helper. Bounded since 2.4.0 (bplock_get_all_pages_limit, default 500); returns {urls, truncated, limit}."
     },
     {
       "action": "nopriv_bplock_login",
       "handler": "public/class-bp-lock-public.php::bplock_login",
-      "nonce": "bp_lock_nonce",
-      "capability": "(public - nopriv; rate-limited 5/15min)",
-      "purpose": "Log in a logged-out visitor from the plugin login form via wp_signon."
-    },
-    {
-      "action": "nopriv_bplock_register",
-      "handler": "public/class-bp-lock-public.php::bplock_register",
-      "nonce": "bp_lock_nonce",
-      "capability": "(public - nopriv; gated on users_can_register)",
-      "purpose": "Register a new user from the plugin register form via wp_create_user + auto-login."
+      "nonce": "bp_lock_nonce (mandatory since 2.4.0)",
+      "capability": "(public - nopriv; rate-limited 5 per IP+username and 20 per IP per 15 min)",
+      "purpose": "Log in a visitor from the lock-screen form via wp_signon; returns {message, redirect} (redirect_to validated, login_redirect applied)."
     }
   ],
   "admin_pages": [
@@ -93,13 +86,6 @@
       "group": "account",
       "template": "includes/admin/views/support.php",
       "posts_settings": false
-    },
-    {
-      "tab": "discover",
-      "label": "Discover",
-      "group": "account",
-      "template": "includes/admin/views/discover.php",
-      "posts_settings": false
     }
   ],
   "settings": [
@@ -108,8 +94,8 @@
       "group": "bplock_general_settings",
       "type": "array (serialized option)",
       "default": "array()",
-      "registered_at": "admin/class-bp-lock-admin.php:316 (register_setting)",
-      "sanitize_callback": "Bp_Lock_Admin::bplock_sanitize_settings",
+      "registered_at": "includes/admin/class-bp-lock-admin-panel.php (register_setting)",
+      "sanitize_callback": "Bp_Lock_Admin_Panel::sanitize_settings",
       "controls": "Master settings array. Sub-keys below."
     },
     {
@@ -172,17 +158,7 @@
     {
       "key": "bplock-pages",
       "type": "array/mixed (standalone option)",
-      "controls": "Legacy locked page-ID list (read in bplock_lock_pages / bplock_exclude_search)."
-    },
-    {
-      "key": "custom-post-types",
-      "type": "array (standalone option)",
-      "controls": "Legacy locked CPT list (written by globals migration; CPT protection feature deprecated/removed)."
-    },
-    {
-      "key": "bplock_gen_globals_copied",
-      "type": "string ('copied')",
-      "controls": "One-time migration flag for legacy globals -> bplock_general_settings copy."
+      "controls": "Legacy locked page IDs. bplock_upgrade() converts them to locked-urls rules and deletes the option (2.4.0)."
     },
     {
       "key": "bplock-default-set",
@@ -195,14 +171,10 @@
       "controls": "Gates whether bplock_register / register tab is allowed."
     },
     {
-      "key": "bp_lock_activation_date",
-      "type": "site option (int)",
-      "controls": "Feedback/review prompt activation timestamp (BP_Lock_Feedback)."
-    },
-    {
-      "key": "bp_lock_no_bug",
-      "type": "site option (bool)",
-      "controls": "Feedback/review prompt dismissal flag (BP_Lock_Feedback)."
+      "key": "bplock_db_version",
+      "type": "string",
+      "default": "(absent)",
+      "controls": "Plugin version whose one-shot migrations (bplock_upgrade) have run."
     }
   ],
   "shortcodes": [
@@ -235,46 +207,16 @@
   ],
   "services": [
     {
-      "key": "Bp_Lock",
-      "class": "Bp_Lock",
-      "added": "1.0.0",
-      "purpose": "Core orchestrator; wires admin/public hooks via loader."
-    },
-    {
-      "key": "Bp_Lock_Loader",
-      "class": "Bp_Lock_Loader",
-      "added": "1.0.0",
-      "purpose": "Action/filter/shortcode registry executed on run()."
-    },
-    {
-      "key": "$bplock (global)",
-      "class": "Bp_Lock_Globals",
-      "added": "1.0.0",
-      "purpose": "Global settings snapshot + legacy->new option migration + locked_content_template path."
-    },
-    {
-      "key": "Bp_Lock_Admin",
-      "class": "Bp_Lock_Admin",
-      "added": "1.0.0",
-      "purpose": "Legacy shell retained for settings sanitising + the bplock_get_all_pages AJAX handler only. Menu/tabs/pages moved to Bp_Lock_Admin_Panel in 2.3.0."
-    },
-    {
       "key": "Bp_Lock_Public",
       "class": "Bp_Lock_Public",
       "added": "1.0.0",
-      "purpose": "Front-end protection (template_include, bp_located_template, rest_authentication_errors, template_redirect, the_posts) + login/register AJAX + templates."
-    },
-    {
-      "key": "BP_Lock_Feedback",
-      "class": "BP_Lock_Feedback",
-      "added": "(boilerplate)",
-      "purpose": "WP.org review-request admin notice after a week."
+      "purpose": "Front-end protection. One lock decision (bplock_is_locked) used by template_include, bp_located_template, the_posts (search/feed/REST/sitemap lists), rest_authentication_errors, rest_request_before_callbacks (single posts + oEmbed), template_redirect@0 (feeds/sitemaps), bp_activity_feed_prefetch (BP feeds), bp_has_activities. Also the [bplock_login_form] shortcode and the nopriv login AJAX."
     },
     {
       "key": "Bp_Lock_Admin_Panel",
       "class": "Bp_Lock_Admin_Panel",
       "added": "2.3.0",
-      "purpose": "Card-panel admin: menu, six tabs, enqueue, settings registration, multi-tab sentinel sanitiser."
+      "purpose": "Card-panel admin: menu, five tabs, enqueue, settings registration + sanitizer (multi-tab sentinel), bplock_get_all_pages AJAX."
     },
     {
       "key": "Bp_Lock_Url_Matcher",
@@ -289,33 +231,25 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "public/templates/bplock-login-form.php:36",
-      "consumed_by": []
-    },
-    {
-      "name": "bp_lock_after_register_form",
-      "type": "action",
-      "args_count": 0,
-      "args_signature": [],
-      "where": "public/templates/bplock-register-form.php:39",
+      "where": "public/templates/bplock-login-form.php:37",
       "consumed_by": []
     },
     {
       "name": "bplock_admin_menu_capability",
       "type": "filter",
-      "where": "includes/admin/class-bp-lock-admin-panel.php:110"
+      "where": "includes/admin/class-bp-lock-admin-panel.php:105"
     },
     {
       "name": "bplock_admin_tabs",
       "type": "filter",
-      "where": "includes/admin/class-bp-lock-admin-panel.php:79"
+      "where": "includes/admin/class-bp-lock-admin-panel.php:73"
     },
     {
       "name": "bplock_after_login_form",
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "public/templates/bplock-locked-content-template.php:77",
+      "where": "public/templates/bplock-locked-content-template.php:78",
       "consumed_by": []
     },
     {
@@ -326,7 +260,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:527",
+      "where": "public/class-bp-lock-public.php:487",
       "consumed_by": []
     },
     {
@@ -334,7 +268,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "public/templates/bplock-locked-content-template.php:55",
+      "where": "public/templates/bplock-locked-content-template.php:58",
       "consumed_by": []
     },
     {
@@ -344,18 +278,18 @@
       "args_signature": [
         "string $message"
       ],
-      "where": "includes/admin/views/settings-protection-rules.php:162",
+      "where": "includes/admin/views/settings-protection-rules.php:162, public/templates/bplock-locked-content-template.php:38",
       "consumed_by": []
     },
     {
       "name": "bplock_filter_search_results",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:751"
+      "where": "public/class-bp-lock-public.php:634"
     },
     {
       "name": "bplock_get_all_pages_limit",
       "type": "filter",
-      "where": "admin/class-bp-lock-admin.php:172"
+      "where": "includes/admin/class-bp-lock-admin-panel.php:237"
     },
     {
       "name": "bplock_is_page_protected",
@@ -366,7 +300,7 @@
         "string $current_url",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:625",
+      "where": "public/class-bp-lock-public.php:571",
       "consumed_by": []
     },
     {
@@ -379,7 +313,7 @@
         "string $template_path",
         "string $default_path"
       ],
-      "where": "public/class-bp-lock-public.php:1245",
+      "where": "public/class-bp-lock-public.php:726",
       "consumed_by": []
     },
     {
@@ -389,7 +323,7 @@
       "args_signature": [
         "string $locked_content_file_path"
       ],
-      "where": "includes/class-bp-lock-globals.php:211",
+      "where": "public/class-bp-lock-public.php:511",
       "consumed_by": []
     },
     {
@@ -399,7 +333,7 @@
       "args_signature": [
         "string $title"
       ],
-      "where": "public/templates/bplock-locked-content-template.php:51",
+      "where": "public/class-bp-lock-public.php:539, public/templates/bplock-locked-content-template.php:47",
       "consumed_by": []
     },
     {
@@ -410,7 +344,7 @@
         "array $locked_urls",
         "string $current_url"
       ],
-      "where": "public/class-bp-lock-public.php:637",
+      "where": "public/class-bp-lock-public.php:129",
       "consumed_by": []
     },
     {
@@ -420,7 +354,7 @@
       "args_signature": [
         "string $msg"
       ],
-      "where": "public/class-bp-lock-public.php:1062",
+      "where": "public/class-bp-lock-public.php:823",
       "consumed_by": []
     },
     {
@@ -432,7 +366,7 @@
         "bool $protected",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:695",
+      "where": "public/class-bp-lock-public.php:596",
       "consumed_by": []
     },
     {
@@ -444,7 +378,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:559",
+      "where": "public/class-bp-lock-public.php:528",
       "consumed_by": []
     },
     {
@@ -455,7 +389,7 @@
         "string $current_url",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:682",
+      "where": "public/class-bp-lock-public.php:584",
       "consumed_by": []
     },
     {
@@ -466,7 +400,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:514",
+      "where": "public/class-bp-lock-public.php:478",
       "consumed_by": []
     },
     {
@@ -482,33 +416,23 @@
         "string $redirepage_url",
         "int $redirepage"
       ],
-      "where": "public/class-bp-lock-public.php:540",
-      "consumed_by": []
-    },
-    {
-      "name": "bplock_register_success_message",
-      "type": "filter",
-      "args_count": 1,
-      "args_signature": [
-        "string $msg"
-      ],
-      "where": "public/class-bp-lock-public.php:1196",
+      "where": "public/class-bp-lock-public.php:499",
       "consumed_by": []
     },
     {
       "name": "bplock_rest_allowed_routes",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:346"
+      "where": "public/class-bp-lock-public.php:309"
     },
     {
       "name": "bplock_restrict_feeds",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:484"
+      "where": "public/class-bp-lock-public.php:415, public/class-bp-lock-public.php:442"
     },
     {
       "name": "bplock_restrict_rest_route",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:427"
+      "where": "public/class-bp-lock-public.php:329"
     },
     {
       "name": "bplock_whitelist_urls",
@@ -518,7 +442,7 @@
         "array $urls",
         "string $current_url"
       ],
-      "where": "public/class-bp-lock-public.php:188",
+      "where": "public/class-bp-lock-public.php:111",
       "consumed_by": []
     },
     {
@@ -548,15 +472,7 @@
     "extensibility_gaps": [],
     "js_only_activation": [],
     "rest_hang_risks": [],
-    "visual_required_no_enforcement": [
-      {
-        "template": "public/templates/bplock-login-form.php",
-        "field_name": "username/password",
-        "missing_signals": [
-          "server-side empty checks exist; client 'required' attr should be verified in template"
-        ]
-      }
-    ],
+    "visual_required_no_enforcement": [],
     "grid_track_overflow_risks": [],
     "hook_signature_drift": [],
     "adapter_undefined_calls": [],
@@ -595,43 +511,47 @@
         "rule": "Rule 10 (inline-script confirm)"
       }
     ],
-    "_stale": "Findings predate 2.3.0/2.4.0. Re-verify each against source before trusting."
+    "_stale": "Refreshed 2026-11-18 for the fix batch: login fields carry required + autocomplete; PHPStan L5 clean (vendor/bin/phpstan). confirm_usage entries date from 2.2.0 and were removed in 2.3.0; full /wp-plugin-onboard --refresh still due."
   },
   "buddypress_integration": {
-    "enabled_when": "class_exists('Buddypress') on plugins_loaded (bp-lock.php:118); admin_init deactivates plugin if BP absent",
+    "enabled_when": "class_exists('BuddyPress') on plugins_loaded (bplock_plugin_init); admin_init deactivates plugin if BP absent",
     "manager": "Bp_Lock_Public",
     "sub_classes": [],
     "hooks": [
-      "bp_located_template (filter, prio 999, 2 args) -> bplock_lock_bp_components"
+      "bp_located_template (filter, prio 999) -> bplock_lock_bp_components",
+      "bp_activity_feed_prefetch (action) -> bplock_restrict_bp_feed",
+      "bp_has_activities (filter) -> bplock_hide_locked_activity"
     ],
     "bp_functions_used": [
+      "bp_is_user",
+      "bp_is_members_component",
+      "bp_is_current_component",
       "bp_is_activation_page",
       "bp_is_register_page",
-      "buddypress()->buddyboss",
-      "$bp->current_component"
+      "bp_core_get_directory_page_ids",
+      "bp_get_signup_allowed",
+      "bp_get_signup_page",
+      "bp_is_active"
     ]
   },
   "frontend_assets": {
     "js": [
       {
         "handle": "bp-lock",
-        "src": "public/js/bp-lock-public(.min).js",
-        "deps": [
-          "jquery"
-        ],
-        "localize": "bplock_public_js_object (ajaxurl, nonce=bp_lock_nonce, is_recaptcha_active)",
-        "condition": "logged-out users only"
+        "src": "public/js/bp-lock-public.js",
+        "deps": [],
+        "localize": "bplockLogin (ajaxUrl, nonce=bp_lock_nonce, i18n)",
+        "condition": "enqueued only when a lock screen or [bplock_login_form] renders"
       }
     ],
     "css": [
       {
-        "handle": "bp-lock-font-awesome",
-        "src": "admin/css/vendor/font-awesome.min.css"
-      },
-      {
         "handle": "bp-lock",
-        "src": "public/css/bp-lock-public(.min).css",
-        "condition": "logged-out users only"
+        "src": "public/css/bp-lock-public.css",
+        "deps": [
+          "dashicons"
+        ],
+        "condition": "same as JS"
       }
     ]
   },
@@ -688,22 +608,20 @@
     "uploads_gate": "n/a",
     "signing_entry_points": [],
     "always_sign_filter": null,
-    "rate_limit_middleware": "public/class-bp-lock-public.php bplock_is_rate_limited (5 attempts / 15 min per username|IP via transient)",
+    "rate_limit_middleware": "public/class-bp-lock-public.php bplock_login: transients keyed md5(IP|username) (5) and md5(IP) (20), 15 min",
     "nonces": [
       "bplock_admin_nonce",
-      "bp_lock_nonce",
-      "wbcom_admin_setting_nonce",
-      "bp-lock-feedback-nonce"
+      "bp_lock_nonce"
     ],
-    "notes": "Two nopriv login/register endpoints are intentionally public and rate-limited (5 attempts / 15 min, transient keyed username|IP). bplock_get_all_pages checks manage_options AND a nonce (cap added 2.3.0). wbcom_addons_cards no longer exists - it was deleted with the legacy wrapper in 2.3.0.",
+    "notes": "One nopriv endpoint (bplock_login), nonce mandatory, rate-limited per IP+username and per IP. bplock_get_all_pages checks manage_options and a nonce.",
     "url_matching": "All allow/deny matching runs through Bp_Lock_Url_Matcher with path-boundary semantics (2.4.0). Before that the whitelist used substring matching, so one entry un-protected every URL containing it.",
-    "locked_surfaces": "template_include + bp_located_template (pages/components), rest_authentication_errors (REST), template_redirect@0 (feeds + XML sitemaps, Full Protection), the_posts (site search results). A bare '/' whitelist entry is front-page-only and does not un-protect sitemaps or feeds."
+    "locked_surfaces": "All guards call Bp_Lock_Public::bplock_is_locked(): template_include + bp_located_template (pages/components by BP routing), the_posts (search, feeds, REST lists, sitemaps), rest_authentication_errors (Full: whole API; Partial: buddypress/* + wp/v2/users), rest_request_before_callbacks (single locked post on any WP_REST_Posts_Controller route + oEmbed), template_redirect@0 (Full: feeds/sitemaps; Partial: users sitemap when Members locked), bp_activity_feed_prefetch (BP activity feeds), bp_has_activities (activity loops while Activity locked)."
   },
   "ci_guards": {
-    "script": null,
+    "script": "bin/local-ci.sh",
     "url_emission_regex": null,
     "storage_internal_marker": null,
-    "phpstan_level": null
+    "phpstan_level": 5
   },
   "coding_rules": [
     "WordPress Plugin Boilerplate structure (Bp_Lock core + Bp_Lock_Loader).",
@@ -711,8 +629,9 @@
     "Password fields intentionally NOT sanitized (preserve special chars) - documented phpcs:ignore."
   ],
   "build_commands": {
-    "release": "grunt (see gruntfile.js / BUILD.md)",
-    "ci_local": null
+    "release": "bin/build-release.sh (git archive minus .distignore)",
+    "ci_local": "bin/local-ci.sh",
+    "pot": "wp i18n make-pot . languages/bp-lock.pot --domain=bp-lock --exclude=vendor,dist,bin,docs,audit,tests"
   },
   "category_sources": {
     "ajax": [
@@ -744,12 +663,12 @@
     ]
   },
   "generated": {
-    "at": "2026-08-13T00:00:00Z",
-    "from": "targeted delta (hooks/files/settings verified against source)",
+    "at": "2026-11-18T00:00:00Z",
+    "from": "targeted delta after the 2.4.0 fix batch (hooks diffed against source)",
     "branch": "2.4.0",
     "scan_scope": "fallback_defaults",
     "scan_path": ".",
-    "php_file_count": 28,
+    "php_file_count": 18,
     "size_class": "small",
     "schema_version": "v2.2",
     "onboard_mode": "onboarding-only (no CI/journey/cleanup scaffold, no commit, per task scope)",

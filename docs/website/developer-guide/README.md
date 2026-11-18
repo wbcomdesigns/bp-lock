@@ -93,7 +93,6 @@ add_filter( 'bplock_is_page_protected', function ( $protected, $current_url, $se
 | `bplock_locked_content_template` | `$content` | Content shown on a locked page |
 | `bplock_locked_template_pg_title` | `$title` | Title on the locked page |
 | `bplock_login_success_message` | `$message` | Shown after a successful login |
-| `bplock_register_success_message` | `$message` | Shown after a successful registration |
 | `bplock_redirect_url` | `$url` | Where visitors go after logging in |
 | `bplock_locate_template` | `$template, $template_name, $template_path, $default_path` | Template resolution |
 
@@ -106,7 +105,6 @@ add_filter( 'bplock_is_page_protected', function ( $protected, $current_url, $se
 | `bplock_before_login_form` | - | Above the login form |
 | `bplock_after_login_form` | - | Below the login form |
 | `bp_lock_after_login_form` | - | Legacy alias, kept for back compatibility |
-| `bp_lock_after_register_form` | - | Below the registration form |
 
 ## Shortcode
 

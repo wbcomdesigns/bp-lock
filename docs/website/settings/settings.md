@@ -11,7 +11,6 @@ All settings live under **WB Plugins → Private Community**. Each tab saves ind
 | Full Protection | Lock the whole site and list the URLs that stay public. |
 | Protection Rules | Choose what logged-out visitors see on a locked page. |
 | Support | Documentation, support and feedback links. |
-| Discover | Other free Wbcom tools. |
 
 ## Partial Protection
 

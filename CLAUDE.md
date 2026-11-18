@@ -1,9 +1,9 @@
 # Plugin: Private Community for BuddyPress (bp-lock)
 
 > **READ FIRST:** [`audit/manifest.json`](audit/manifest.json) is the canonical inventory —
-> 0 REST endpoints, **3 AJAX handlers** (1 admin + 2 nopriv), **2 admin menu registrations**,
-> **6 tabs** (3 of them post settings), **1 shortcode**, 0 tables, 0 cron, 0 CLI,
-> **6 actions + 22 filters** fired. Verified against source 2026-08-14.
+> 0 REST endpoints, **2 AJAX handlers** (1 admin + 1 nopriv login), **2 admin menu registrations**,
+> **5 tabs** (3 of them post settings), **1 shortcode**, 0 tables, 0 cron, 0 CLI,
+> **5 actions + 21 filters** fired. Verified against source 2026-11-18.
 > Use it before grepping.
 >
 > **Companion reports are STALE — do not trust without re-verifying:**
@@ -24,19 +24,16 @@
 - **Version**: `2.4.0` (branch `2.4.0`)
 - **Namespace**: global, class prefix `Bp_Lock_`
 - **Text domain**: `bp-lock`
-- **Constants**: `BPLOCK_PLUGIN_VERSION/PATH/URL`, `BPLOCK_TEXT_DOMAIN`, `BPLOCK_IS_BP_ACTIVE`
+- **Constants**: `BPLOCK_PLUGIN_VERSION/PATH/URL`
+- **PHP**: 8.1+ (no syntax above 8.1)
 - **Extends**: null (standalone free addon)
-- **Hard dependency**: BuddyPress (`class_exists('Buddypress')` gate; self-deactivates if absent)
-- **Architecture**: WordPress Plugin Boilerplate — `Bp_Lock` core + `Bp_Lock_Loader` hook registry
+- **Hard dependency**: BuddyPress only (`Requires Plugins: buddypress`, `class_exists('BuddyPress')` gate; not BuddyBoss)
+- **Architecture**: plain bootstrap. `bplock_plugin_init()` in `bp-lock.php` registers every hook directly; no loader class.
 
 ## Key entry points
-- Bootstrap: `bp-lock.php` (`plugins_loaded` → `bplock_plugin_init` → `run_bp_lock`)
-- Core orchestrator: `includes/class-bp-lock.php`
-- Hook registry: `includes/class-bp-lock-loader.php`
-- Globals + legacy-option migration: `includes/class-bp-lock-globals.php`
-- Admin controller (menu/views/enqueue): `includes/admin/class-bp-lock-admin-panel.php`
-- Admin sanitising + AJAX: `admin/class-bp-lock-admin.php`
-- Front protection + login/register AJAX: `public/class-bp-lock-public.php`
+- Bootstrap + hook wiring + one-shot migrations (`bplock_upgrade()`, gated on `bplock_db_version`): `bp-lock.php`
+- Admin controller (menu, views, enqueue, settings sanitizer, pages AJAX): `includes/admin/class-bp-lock-admin-panel.php`
+- Front protection + login AJAX: `public/class-bp-lock-public.php`
 - URL matching (allow + deny): `includes/class-bp-lock-url-matcher.php`
 - Admin views: `includes/admin/views/*.php`
 
@@ -44,29 +41,33 @@
 This plugin uses the **NEW** Wbcom admin pattern since 2.3.0:
 `includes/admin/class-bp-lock-admin-panel.php` renders `includes/admin/views/layout.php` (never name a file `shell.php`: host WAFs block zips that contain one)
 with a sidebar + cards. Views live in `includes/admin/views/` (welcome, settings-partial-protection,
-settings-full-protection, settings-protection-rules, support, discover, hub).
+settings-full-protection, settings-protection-rules, support, hub).
 - The legacy `admin/wbcom/` wrapper, its `[wbcom_admin_setting_header]` shortcode and the
   `admin/templates/bplock-*.php` tab templates were **deleted** in 2.3.0. Do not look for them.
-- `admin/class-bp-lock-admin.php` survives as a thin shell: settings sanitising plus the single
-  `bplock_get_all_pages` AJAX handler.
 - Menu: top-level `wbcomplugins` ("WB Plugins", pos 59) → submenu slug `bp-lock`.
   It is **not** under Settings — the readme said so until 2.4.0 and sent users to the wrong screen.
 
 ## Settings (Options API only — no custom tables)
 Single serialized option `bplock_general_settings` (Settings API group of same name, sanitize
-callback `bplock_sanitize_settings`). Sub-keys: `bplock-complete-site`, `bplock-whitelist-urls`,
-`locked-urls`, `bp-components`, `bplock-bp-components`, `bplock-pages`, `lr-form`,
-`custom_form_content`, `locked_content`, `logout_redirect_page`. Legacy standalone options:
-`bp-components`, `bplock-pages`, `custom-post-types` (vestigial), plus migration flags
-`bplock_gen_globals_copied`, `bplock-default-set`. Feedback site-options:
-`bp_lock_activation_date`, `bp_lock_no_bug`. Full list: `manifest.json#/settings`.
+callback `Bp_Lock_Admin_Panel::sanitize_settings`). Sub-keys: `bplock-complete-site`, `bplock-whitelist-urls`,
+`locked-urls`, `bp-components`, `lr-form`, `custom_form_content`, `locked_content`,
+`logout_redirect_page`. Each settings tab posts a `bplock_tab_rendered_keys[]` sentinel for the
+checkbox keys it owns; never clear a key a tab did not render. Migration flags:
+`bplock_db_version`, `bplock-default-set`, `bplock_components_migrated`. Full list: `manifest.json#/settings`.
 
 ## Important patterns
-- Front assets load for logged-out users only.
-- Admin assets gate on `REQUEST_URI contains 'bp-lock'` OR `?page=wbcomplugins`.
-- Login is rate-limited (5 attempts / 15 min, transient keyed username|IP).
+- Front assets are enqueued only when a lock screen or `[bplock_login_form]` renders.
+- Admin assets load on the plugin screen and the `wbcomplugins` hub.
+- One lock decision: `Bp_Lock_Public::bplock_is_locked( $candidates, $post_id, $settings )`. Template,
+  search, REST, feed and sitemap guards all call it; never add a guard that decides on its own.
+- BuddyPress component locks follow BP routing (`bp_is_user()`, `bp_is_members_component()`,
+  `bp_is_current_component()`), never URL substrings. BP activity feeds are guarded on
+  `bp_activity_feed_prefetch` (they bypass `is_feed()`); activity loops via `bp_has_activities`.
+- Login (`wp_ajax_nopriv_bplock_login`) is public BY DESIGN: nonce mandatory, rate limit per IP+username
+  (5) and per IP (20), 15 min. The form uses wp-login field names (`log`, `pwd`, `redirect_to`) so it
+  works without JavaScript. Registration always goes to the BuddyPress signup page.
 - Passwords are intentionally NOT sanitized (preserve special chars) — documented `phpcs:ignore`.
-- Two `wp_ajax_nopriv_` endpoints (login/register) are public BY DESIGN.
+- Lock-screen notices use BuddyPress `.bp-feedback` markup inside `.buddypress-wrap`; own CSS is a `:where()` fallback.
 - Every allow/deny decision goes through `Bp_Lock_Url_Matcher` (2.4.0). Never add a
   second matcher: the whitelist and locked list diverging is what caused the 2.4.0
   privacy bugs. Boundary semantics, not substring.
@@ -82,20 +83,19 @@ typo, and a missing `wbcom-themes-page.php`) were all resolved in 2.3.0 — the
 entry stayed stale for two releases and actively misled. Verify against source
 before trusting any list like this.
 
-Still open, deliberately deferred to 2.5.0 (see `audit/REORG-AUDIT-2026-08-13.md`):
-- `Bp_Lock_Public` is a ~1.3k LOC god class covering enqueue, protection, REST,
-  feeds, search, login and templates.
+Still open, deliberately deferred (see `audit/REORG-AUDIT-2026-08-13.md`):
 - Admin IA presents three settings tabs for what is one mode plus one gate.
-- Standalone legacy options (`bp-components`, `bplock-pages`) still shadow the
-  serialized option; one-shot migration then removal is the plan.
-- Font Awesome ships ~1MB of webfonts for a handful of icons.
 
 ## CSS selectors (for testing/dev)
 - Admin: `.bplock-admin`, `.bplock-card`, `.bplock-btn`, `.bplock-check`, `.bplock-radio`,
   `#bplock-complete-site`, `#bplock-whitelist-urls`, `#bplock-add-current-pages`, `.lr-form`.
   (The old `.wbcom-tabs-section` / `.nav-tab` selectors died with the 2.3.0 admin.)
-- Front: `.bplock-login-form-container`, `.bplock-login-shortcode-tabs`, `.tab-link`,
-  `#tab-login`, `#tab-register`.
+- Front: `.bplock-login-form-container`, `form.bplock-form`, `#bplock-login-username`,
+  `#bplock-login-password`, `.bplock-notice .bp-feedback`.
+
+## Build
+No Node. `bin/local-ci.sh` (lint, WPCS, PHPStan L5, versions, POT), `bin/build-release.sh`
+(git archive minus `.distignore`). See `BUILD.md`.
 
 ## History
 Do not keep a changelog here. `readme.txt` and `CHANGELOG.md` own version

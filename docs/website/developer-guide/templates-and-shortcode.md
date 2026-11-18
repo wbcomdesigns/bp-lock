@@ -2,7 +2,7 @@
 
 ## The login form shortcode
 
-`[bplock_login_form]` renders the plugin's tabbed login and register form. The Register tab appears only when WordPress registration is enabled. Use it anywhere a shortcode runs, including inside the Custom Content editor on the Protection Rules tab.
+`[bplock_login_form]` renders the plugin's login form, with a Create an account link to the BuddyPress registration page when registration is enabled. Use it anywhere a shortcode runs, including inside the Custom Content editor on the Protection Rules tab.
 
 ```
 [bplock_login_form]
@@ -13,8 +13,7 @@
 The plugin looks for its front-end templates in your theme before falling back to the bundled copies. Copy any of these files from `public/templates/` in the plugin into a `bp-lock/` folder in your theme (or child theme) and edit your copy:
 
 - `bplock-locked-content-template.php` - the full locked page shown to logged-out visitors.
-- `bplock-login-form.php` - the login form fields.
-- `bplock-register-form.php` - the register form fields.
+- `bplock-login-form.php` - the login form. Keep the `bplock-form` class on the `<form>`, the `log`, `pwd` and `redirect_to` field names and the `.bplock-notice` element, or the AJAX login stops working. The template receives `$bplock_redirect_to`.
 
 Search order:
 
