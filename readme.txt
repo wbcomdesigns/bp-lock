@@ -164,7 +164,7 @@ Security release. Locked content no longer leaks through search, the REST API, R
 * Fix      - Protecting a page now works even when that page is also saved as the redirect page; it stayed public under Show Login Form and Show Custom Content.
 * Fix      - Removed the Share Feedback link from the Welcome tab, because the page it pointed to no longer exists.
 * Fix      - Renamed an admin template file whose name made some hosting firewalls block the plugin upload.
-* Fix      - The members-only screen no longer shows the locked page's text in its meta description (Yoast SEO and Rank Math) or its title in a comments feed link, so search snippets and chat previews stay neutral.
+* Fix      - The members-only screen no longer shows the locked page's text in its meta description (Yoast SEO and Rank Math) or its title in a comments feed link or member and group activity RSS feed link, so search snippets and chat previews stay neutral.
 * Security - Pages locked with Protected URLs are no longer readable through the REST API, REST lists, RSS feeds or XML sitemaps.
 * Security - BuddyPress activity RSS feeds (site-wide, member, group, favorites and mentions) are now blocked for logged-out visitors when Activity, Members or Groups is locked, and always under Full Protection.
 * Security - With Site Wide Activity locked, logged-out visitors no longer see activity on group pages, profiles or widgets.
