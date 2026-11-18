@@ -558,6 +558,10 @@ class Bp_Lock_Public {
 		// No comments feed link: its title names the page.
 		remove_action( 'wp_head', 'feed_links_extra', 3 );
 
+		// No member or group activity RSS link: its title names the member or group.
+		remove_action( 'bp_head', 'bp_members_activity_feed' );
+		remove_action( 'bp_head', 'bp_groups_activity_feed' );
+
 		// Yoast SEO prints its own <title>, meta description, social tags (Slack reading-time rows included) and schema through presenters.
 		add_filter( 'wpseo_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
 		add_filter(
