@@ -2,7 +2,7 @@
 
 ## Do I need BuddyPress to use this plugin?
 
-Yes. BuddyPress is required. If it is not active the plugin deactivates itself and shows a notice. BuddyBoss Platform is also detected where it provides BuddyPress functions.
+Yes. BuddyPress is required. If it is not active the plugin deactivates itself and shows a notice. BuddyBoss Platform is not supported: WordPress will not activate the plugin there.
 
 ## Can I keep some pages public while protecting others?
 
