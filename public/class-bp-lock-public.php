@@ -93,8 +93,9 @@ class Bp_Lock_Public {
 
 		$post_id = (int) $post_id;
 
-		// The redirect target must stay reachable, or the redirect loops.
-		if ( $post_id && isset( $settings['logout_redirect_page'] ) && (int) $settings['logout_redirect_page'] === $post_id ) {
+		// Under "Redirect to a page" the target must stay reachable, or the redirect loops.
+		// Under the other methods the saved page is unused and must not open a hole.
+		if ( $post_id && isset( $settings['logout_redirect_page'] ) && 'page_redirect' === $this->bplock_protection_method( $settings ) && (int) $settings['logout_redirect_page'] === $post_id ) {
 			return false;
 		}
 
@@ -468,14 +469,7 @@ class Bp_Lock_Public {
 	 * @return string
 	 */
 	private function bplock_apply_protection( $template, array $settings ) {
-		/**
-		 * Filter the protection method (plugin_form, custom_form, page_redirect).
-		 *
-		 * @since 1.0.0
-		 * @param string $lr_form  Protection method.
-		 * @param array  $settings Plugin settings.
-		 */
-		$lr_form = apply_filters( 'bplock_protection_method', isset( $settings['lr-form'] ) ? $settings['lr-form'] : 'plugin_form', $settings );
+		$lr_form = $this->bplock_protection_method( $settings );
 
 		/**
 		 * Fires before protection is applied.
@@ -512,8 +506,7 @@ class Bp_Lock_Public {
 			if ( file_exists( $locked_template ) ) {
 				$template = $locked_template;
 				$this->bplock_enqueue_assets();
-				// The locked view must not name the member, group or page it hides.
-				add_filter( 'pre_get_document_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
+				$this->bplock_hide_locked_identity();
 			}
 		}
 
@@ -526,6 +519,81 @@ class Bp_Lock_Public {
 		 * @param array  $settings Plugin settings.
 		 */
 		return apply_filters( 'bplock_protected_template', $template, $lr_form, $settings );
+	}
+
+	/**
+	 * What a locked view shows: plugin_form, custom_form or page_redirect.
+	 *
+	 * @since 2.4.0
+	 * @param array $settings Plugin settings.
+	 * @return string
+	 */
+	private function bplock_protection_method( array $settings ) {
+		/**
+		 * Filter the protection method (plugin_form, custom_form, page_redirect).
+		 *
+		 * @since 1.0.0
+		 * @param string $lr_form  Protection method.
+		 * @param array  $settings Plugin settings.
+		 */
+		return (string) apply_filters( 'bplock_protection_method', isset( $settings['lr-form'] ) ? $settings['lr-form'] : 'plugin_form', $settings );
+	}
+
+	/**
+	 * Keep the lock screen from naming the member, group or page it hides.
+	 *
+	 * Neutral <title>, noindex, no comments feed link, and no meta description or link-preview
+	 * tags from Activity Share, Yoast SEO or Rank Math, so a shared link or search snippet shows
+	 * "Members Only" instead of the hidden content.
+	 * Called only from bplock_apply_protection(), the one place a lock screen is chosen.
+	 *
+	 * @since 2.4.0
+	 * @return void
+	 */
+	private function bplock_hide_locked_identity() {
+		add_filter( 'pre_get_document_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
+		add_filter( 'wp_robots', 'wp_robots_no_robots' );
+		add_filter( 'bpas_open_graph_enabled', '__return_false', PHP_INT_MAX );
+
+		// No comments feed link: its title names the page.
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+
+		// Yoast SEO prints its own <title>, meta description, social tags (Slack reading-time rows included) and schema through presenters.
+		add_filter( 'wpseo_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
+		add_filter(
+			'wpseo_frontend_presenters',
+			static function ( $presenters ) {
+				return array_filter(
+					(array) $presenters,
+					static function ( $presenter ) {
+						return ! preg_match( '/\\\\(Open_Graph|Twitter|Slack)\\\\|(Schema|Meta_Description)_Presenter$/', get_class( $presenter ) );
+					}
+				);
+			},
+			PHP_INT_MAX
+		);
+
+		// Rank Math: social tags (Slack's "Written by" rows included), schema, meta description (built from the body), and its own robots tag.
+		add_action(
+			'rank_math/head',
+			static function () {
+				remove_all_actions( 'rank_math/opengraph/facebook' );
+				remove_all_actions( 'rank_math/opengraph/twitter' );
+				remove_all_actions( 'rank_math/opengraph/slack' );
+			},
+			0
+		);
+		add_filter( 'rank_math/json_ld', '__return_empty_array', PHP_INT_MAX );
+		add_filter( 'rank_math/frontend/description', '__return_empty_string', PHP_INT_MAX );
+		add_filter(
+			'rank_math/frontend/robots',
+			static function ( $robots ) {
+				$robots          = (array) $robots;
+				$robots['index'] = 'noindex';
+				return $robots;
+			},
+			PHP_INT_MAX
+		);
 	}
 
 	/**

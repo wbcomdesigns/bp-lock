@@ -161,8 +161,10 @@ Security release. Locked content no longer leaks through search, the REST API, R
 * Fix      - Settings screens no longer misread a missing settings record as a value, which could cause notices on a fresh install.
 * Fix      - Corrected the installation instructions, which pointed to Settings instead of WB Plugins, and the documentation links, which returned 404 for everyone.
 * Fix      - The members-only login screen now uses your theme's colours in light and dark mode on BuddyX, BuddyX Pro and Reign, and its messages use the standard BuddyPress notice style.
+* Fix      - Protecting a page now works even when that page is also saved as the redirect page; it stayed public under Show Login Form and Show Custom Content.
 * Fix      - Removed the Share Feedback link from the Welcome tab, because the page it pointed to no longer exists.
 * Fix      - Renamed an admin template file whose name made some hosting firewalls block the plugin upload.
+* Fix      - The members-only screen no longer shows the locked page's text in its meta description (Yoast SEO and Rank Math) or its title in a comments feed link, so search snippets and chat previews stay neutral.
 * Security - Pages locked with Protected URLs are no longer readable through the REST API, REST lists, RSS feeds or XML sitemaps.
 * Security - BuddyPress activity RSS feeds (site-wide, member, group, favorites and mentions) are now blocked for logged-out visitors when Activity, Members or Groups is locked, and always under Full Protection.
 * Security - With Site Wide Activity locked, logged-out visitors no longer see activity on group pages, profiles or widgets.
@@ -173,6 +175,7 @@ Security release. Locked content no longer leaks through search, the REST API, R
 * Security - A whitelist entry of "/" no longer un-protects your XML sitemap or feeds. WordPress treats sitemap requests as the front page, so under Full Protection the front-page rule exposed /wp-sitemap.xml.
 * Security - Locking a page by ID no longer also locks unrelated pages whose URL happens to contain its slug, so locking "about" no longer locks "/about-us-blog/".
 * Security - On a fresh install the Partial Protection tab showed no components ticked while the site actually locked members, groups and activity. The tab and the site now read the same setting.
+* Security - The members-only screen no longer names the hidden member, group or page in shared link previews: Activity Share, Yoast SEO and Rank Math social tags and schema are turned off there, and the screen is marked noindex.
 * Security - Added the missing direct-access guards to five PHP files.
 * Dev      - Requires PHP 8.1. Removed the Grunt build, the WordPress Plugin Boilerplate loader and core classes, the Bp_Lock_Globals class and the $bplock global, the review notice, the Discover tab, the uninstall stub, Font Awesome (about 1 MB) and the lock-screen Register tab with its bplock_register AJAX action, bp_lock_after_register_form action and bplock_register_success_message filter. Releases are built with bin/build-release.sh and translations with wp i18n make-pot.
 * Dev      - Lock decisions for templates, search, REST, feeds and sitemaps now share one check, and component locks follow BuddyPress routing instead of matching URL text.

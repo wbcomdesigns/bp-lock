@@ -16,6 +16,10 @@ Renders your own HTML or shortcodes instead of the default message. If your cust
 
 Sends the visitor to a page you choose (for example a sales or login landing page) using a server-side redirect. The redirect page itself is always kept accessible so you do not create a redirect loop.
 
+## What a shared link shows
+
+The login form and custom content screens name nothing they hide. The browser tab reads "Members Only", search engines are told not to index the screen, and link previews (Facebook, X, LinkedIn, Slack) carry no member, group or page name: the social tags from Activity Share, Yoast SEO and Rank Math are switched off there. Members who are logged in see the normal title and previews.
+
 ## Brute-force protection
 
 Login attempts through the plugin form are rate limited to 5 failed attempts per username from one IP address, and 20 per IP address, over 15 minutes. A visitor elsewhere cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.

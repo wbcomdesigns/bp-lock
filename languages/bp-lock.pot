@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T10:57:31+00:00\n"
+"POT-Creation-Date: 2026-11-18T18:53:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bp-lock\n"
@@ -642,62 +642,62 @@ msgstr ""
 msgid "Get Support"
 msgstr ""
 
-#: public/class-bp-lock-public.php:272
+#: public/class-bp-lock-public.php:273
 msgid "This site is private. Please log in to access the REST API."
 msgstr ""
 
-#: public/class-bp-lock-public.php:375
+#: public/class-bp-lock-public.php:376
 msgid "This content is private. Please log in to view it."
 msgstr ""
 
-#: public/class-bp-lock-public.php:376
+#: public/class-bp-lock-public.php:377
 msgid "Private content"
 msgstr ""
 
-#: public/class-bp-lock-public.php:539
+#: public/class-bp-lock-public.php:602
 #: public/templates/bplock-locked-content-template.php:47
 msgid "Members Only"
 msgstr ""
 
-#: public/class-bp-lock-public.php:684
+#: public/class-bp-lock-public.php:747
 msgid "Logging in..."
 msgstr ""
 
-#: public/class-bp-lock-public.php:685
+#: public/class-bp-lock-public.php:748
 msgid "Login failed. Please check your connection and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:753
+#: public/class-bp-lock-public.php:816
 msgid "Your session expired. Please refresh the page and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:763
+#: public/class-bp-lock-public.php:826
 msgid "Please enter your username and password."
 msgstr ""
 
-#: public/class-bp-lock-public.php:774
+#: public/class-bp-lock-public.php:837
 msgid "Too many login attempts. Please try again after 15 minutes."
 msgstr ""
 
-#: public/class-bp-lock-public.php:791
+#: public/class-bp-lock-public.php:854
 msgid "Invalid username. Please check your username and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:794
+#: public/class-bp-lock-public.php:857
 msgid "Invalid email address. Please check your email and try again."
 msgstr ""
 
 #. translators: %d: number of remaining attempts
-#: public/class-bp-lock-public.php:798
+#: public/class-bp-lock-public.php:861
 #, php-format
 msgid "Incorrect password. You have %d attempt(s) remaining."
 msgstr ""
 
-#: public/class-bp-lock-public.php:804
+#: public/class-bp-lock-public.php:867
 msgid "Login failed. Please check your credentials and try again."
 msgstr ""
 
-#: public/class-bp-lock-public.php:823
+#: public/class-bp-lock-public.php:886
 msgid "Login successful! Redirecting you now..."
 msgstr ""
 

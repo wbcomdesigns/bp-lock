@@ -260,7 +260,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:487",
+      "where": "public/class-bp-lock-public.php:481",
       "consumed_by": []
     },
     {
@@ -284,7 +284,7 @@
     {
       "name": "bplock_filter_search_results",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:634"
+      "where": "public/class-bp-lock-public.php:697"
     },
     {
       "name": "bplock_get_all_pages_limit",
@@ -300,7 +300,7 @@
         "string $current_url",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:571",
+      "where": "public/class-bp-lock-public.php:634",
       "consumed_by": []
     },
     {
@@ -313,7 +313,7 @@
         "string $template_path",
         "string $default_path"
       ],
-      "where": "public/class-bp-lock-public.php:726",
+      "where": "public/class-bp-lock-public.php:789",
       "consumed_by": []
     },
     {
@@ -323,7 +323,7 @@
       "args_signature": [
         "string $locked_content_file_path"
       ],
-      "where": "public/class-bp-lock-public.php:511",
+      "where": "public/class-bp-lock-public.php:505",
       "consumed_by": []
     },
     {
@@ -333,7 +333,7 @@
       "args_signature": [
         "string $title"
       ],
-      "where": "public/class-bp-lock-public.php:539, public/templates/bplock-locked-content-template.php:47",
+      "where": "public/class-bp-lock-public.php:602, public/templates/bplock-locked-content-template.php:47",
       "consumed_by": []
     },
     {
@@ -344,7 +344,7 @@
         "array $locked_urls",
         "string $current_url"
       ],
-      "where": "public/class-bp-lock-public.php:129",
+      "where": "public/class-bp-lock-public.php:130",
       "consumed_by": []
     },
     {
@@ -354,7 +354,7 @@
       "args_signature": [
         "string $msg"
       ],
-      "where": "public/class-bp-lock-public.php:823",
+      "where": "public/class-bp-lock-public.php:886",
       "consumed_by": []
     },
     {
@@ -366,7 +366,7 @@
         "bool $protected",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:596",
+      "where": "public/class-bp-lock-public.php:659",
       "consumed_by": []
     },
     {
@@ -378,7 +378,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:528",
+      "where": "public/class-bp-lock-public.php:521",
       "consumed_by": []
     },
     {
@@ -389,7 +389,7 @@
         "string $current_url",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:584",
+      "where": "public/class-bp-lock-public.php:647",
       "consumed_by": []
     },
     {
@@ -400,7 +400,7 @@
         "string $lr_form",
         "array $general_settings"
       ],
-      "where": "public/class-bp-lock-public.php:478",
+      "where": "public/class-bp-lock-public.php:539",
       "consumed_by": []
     },
     {
@@ -416,23 +416,23 @@
         "string $redirepage_url",
         "int $redirepage"
       ],
-      "where": "public/class-bp-lock-public.php:499",
+      "where": "public/class-bp-lock-public.php:493",
       "consumed_by": []
     },
     {
       "name": "bplock_rest_allowed_routes",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:309"
+      "where": "public/class-bp-lock-public.php:310"
     },
     {
       "name": "bplock_restrict_feeds",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:415, public/class-bp-lock-public.php:442"
+      "where": "public/class-bp-lock-public.php:416, public/class-bp-lock-public.php:443"
     },
     {
       "name": "bplock_restrict_rest_route",
       "type": "filter",
-      "where": "public/class-bp-lock-public.php:329"
+      "where": "public/class-bp-lock-public.php:330"
     },
     {
       "name": "bplock_whitelist_urls",
@@ -442,7 +442,7 @@
         "array $urls",
         "string $current_url"
       ],
-      "where": "public/class-bp-lock-public.php:111",
+      "where": "public/class-bp-lock-public.php:112",
       "consumed_by": []
     },
     {
