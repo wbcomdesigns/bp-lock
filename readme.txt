@@ -3,7 +3,7 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: BuddyPress, lock, privacy, restrict access, private
 Requires at least: 5.9
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: buddypress
 Stable tag: 2.4.0
@@ -179,6 +179,7 @@ Security release. Locked content no longer leaks through search, the REST API, R
 * Dev      - Added bplock_filter_search_results, bplock_get_all_pages_limit and bplock_redirect_page_limit filters.
 * Dev      - All allow and deny matching now runs through one Bp_Lock_Url_Matcher class so the two lists cannot drift apart again.
 * Dev      - The add-all-pages AJAX response is now an object with urls, truncated and limit. The previous bare array is still accepted by the bundled script.
+* Compat   - Tested up to WordPress 7.1.
 
 = 2.3.1 - July 2026 =
 
