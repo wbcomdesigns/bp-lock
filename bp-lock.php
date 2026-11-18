@@ -1,33 +1,27 @@
 <?php
 /**
- * The plugin bootstrap file
+ * Plugin bootstrap.
  *
- * This file is read by WordPress to generate the plugin information in the plugin
- * admin area. This file also includes all of the dependencies used by the plugin,
- * registers the activation and deactivation functions, and defines a function
- * that starts the plugin.
- *
- * @link              http://www.wbcomdesigns.com
+ * @link              https://wbcomdesigns.com
  * @since             1.0.0
  * @package           Bp_Lock
  *
  * @wordpress-plugin
  * Plugin Name:       Wbcom Designs - Private Community for BuddyPress
- * Plugin URI:        http://www.wbcomdesigns.com
+ * Plugin URI:        https://wbcomdesigns.com
  * Description:       BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
  * Version:           2.4.0
  * Author:            Wbcom Designs
- * Author URI:        http://www.wbcomdesigns.com
+ * Author URI:        https://wbcomdesigns.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       bp-lock
  * Domain Path:       /languages
  * Requires at least: 5.9
- * Requires PHP:      7.4
+ * Requires PHP:      8.1
  * Requires Plugins:  buddypress
  */
 
-// If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
@@ -38,148 +32,166 @@ if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 }
 
-if ( ! defined( 'BPLOCK_TEXT_DOMAIN' ) ) {
-	define( 'BPLOCK_TEXT_DOMAIN', 'bp-lock' );
-}
-
 if ( ! defined( 'BPLOCK_PLUGIN_URL' ) ) {
 	define( 'BPLOCK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 
-if ( ! defined( 'BPLOCK_IS_BP_ACTIVE' ) ) {
-	define( 'BPLOCK_IS_BP_ACTIVE', in_array( 'buddypress/bp-loader.php', get_option( 'active_plugins' ), true ) );
-}
-
 /*
  * BP_ENABLE_MULTIBLOG and BP_ROOT_BLOG are BuddyPress's own configuration
- * constants and were defined here until 2.4.0. Because "bp-lock" loads before
- * "buddypress" alphabetically, this plugin was silently pinning every multisite
- * install to root blog 1 with multiblog disabled unless the site owner had
- * already set them in wp-config.php. Deciding a host plugin's network topology
- * is not this plugin's job - BuddyPress applies its own defaults.
+ * constants and were defined here until 2.4.0, silently pinning every
+ * multisite install to root blog 1. BuddyPress applies its own defaults.
  */
 
-if ( ! defined( 'BPLOCK_IS_MULTISITE' ) ) {
-	define( 'BPLOCK_IS_MULTISITE', is_multisite() );
-}
-
-if ( BPLOCK_IS_MULTISITE ) {
-	// Makes sure the plugin is defined before trying to use it.
-	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
-		require_once ABSPATH . '/wp-admin/includes/plugin.php';
-	}
-
-	if ( ! defined( 'BPLOCK_IS_BP_NETWORK_ACTIVE' ) ) {
-		define( 'BPLOCK_IS_BP_NETWORK_ACTIVE', is_plugin_active_for_network( 'buddypress/bp-loader.php' ) );
-	}
-}
-
 /**
- * The code that runs during plugin activation.
- * This action is documented in includes/class-bp-lock-activator.php
- */
-function activate_bp_lock() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock-activator.php';
-	Bp_Lock_Activator::activate();
-}
-
-/**
- * The code that runs during plugin deactivation.
- * This action is documented in includes/class-bp-lock-deactivator.php
- */
-function deactivate_bp_lock() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock-deactivator.php';
-	Bp_Lock_Deactivator::deactivate();
-}
-
-register_activation_hook( __FILE__, 'activate_bp_lock' );
-register_deactivation_hook( __FILE__, 'deactivate_bp_lock' );
-
-/**
- * Begins execution of the plugin.
+ * Boot the plugin once BuddyPress is loaded.
  *
- * Since everything within the plugin is registered via hooks,
- * then kicking off the plugin from this point in the file does
- * not affect the page life cycle.
- *
- * @since    1.0.0
- */
-function run_bp_lock() {
-	/**
-	 * The core plugin class that is used to define internationalization,
-	 * admin-specific hooks, and public-facing site hooks.
-	 */
-	require plugin_dir_path( __FILE__ ) . 'includes/class-bp-lock.php';
-	$plugin = new Bp_Lock();
-	$plugin->run();
-}
-
-
-
-/**
- * Actions performed on hook: plugins loaded.
+ * @since 1.0.0
  */
 function bplock_plugin_init() {
-	if ( class_exists( 'Buddypress' ) ) {
-		run_bp_lock();
-		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bplock_plugin_links' );
+	if ( ! class_exists( 'BuddyPress' ) ) {
+		return;
 	}
-}
 
+	/*
+	 * The text domain (bp-lock) differs from the WordPress.org slug
+	 * (lock-my-bp), so core will not auto-load language packs for it. Load
+	 * the bundled files explicitly.
+	 */
+	load_plugin_textdomain( 'bp-lock', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+
+	require_once BPLOCK_PLUGIN_PATH . 'includes/class-bp-lock-url-matcher.php';
+	require_once BPLOCK_PLUGIN_PATH . 'public/class-bp-lock-public.php';
+	require_once BPLOCK_PLUGIN_PATH . 'includes/admin/class-bp-lock-admin-panel.php';
+
+	if ( get_option( 'bplock_db_version' ) !== BPLOCK_PLUGIN_VERSION ) {
+		bplock_upgrade();
+	}
+
+	$public = new Bp_Lock_Public();
+	add_filter( 'template_include', array( $public, 'bplock_lock_pages' ), 999 );
+	add_filter( 'bp_located_template', array( $public, 'bplock_lock_bp_components' ), 999 );
+	add_shortcode( 'bplock_login_form', array( $public, 'bplock_login_form_template' ) );
+	add_action( 'wp_ajax_nopriv_bplock_login', array( $public, 'bplock_login' ) );
+	add_filter( 'the_posts', array( $public, 'bplock_filter_search_results' ), 10, 2 );
+	add_filter( 'rest_authentication_errors', array( $public, 'bplock_restrict_rest_api' ), 999 );
+	add_filter( 'rest_request_before_callbacks', array( $public, 'bplock_restrict_rest_item' ), 10, 3 );
+	add_action( 'template_redirect', array( $public, 'bplock_restrict_feeds_and_sitemaps' ), 0 );
+	add_action( 'bp_activity_feed_prefetch', array( $public, 'bplock_restrict_bp_feed' ) );
+	add_filter( 'bp_has_activities', array( $public, 'bplock_hide_locked_activity' ) );
+
+	( new Bp_Lock_Admin_Panel() )->register();
+
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bplock_plugin_links' );
+}
 add_action( 'plugins_loaded', 'bplock_plugin_init' );
 
 /**
- * Actions performed on hook: plugins action links.
+ * One-shot data migrations, run once per plugin version.
  *
- * @param array $links  Action Links.
+ * Replaces the per-request checks that lived in Bp_Lock_Globals until 2.4.0.
+ * Every step is idempotent, so running it again is harmless.
+ *
+ * @since 2.4.0
  */
-function bplock_plugin_links( $links ) {
-	$bplock_links = array(
-		'<a href="' . admin_url( 'admin.php?page=bp-lock' ) . '">' . esc_html__( 'Settings', 'bp-lock' ) . '</a>',
-		'<a href="https://wbcomdesigns.com/contact/" target="_blank" title="' . esc_html__( 'Go for any custom development.', 'bp-lock' ) . '">' . esc_html__( 'Support', 'bp-lock' ) . '</a>',
-	);
-	return array_merge( $links, $bplock_links );
+function bplock_upgrade() {
+	$settings = get_option( 'bplock_general_settings', array() );
+	$settings = is_array( $settings ) ? $settings : array();
+
+	// Pre-2.4.0 migrations wrote locked page IDs to the wrong option.
+	$misplaced = get_option( 'custom-post-types', array() );
+	if ( is_array( $misplaced ) && ! empty( $misplaced ) && empty( get_option( 'bplock-pages' ) ) ) {
+		update_option( 'bplock-pages', $misplaced );
+	}
+	delete_option( 'custom-post-types' );
+
+	// Fresh install: lock members, groups and activity, as the plugin always has.
+	if ( ! get_option( 'bplock-default-set' ) ) {
+		if ( ! isset( $settings['bp-components'] ) ) {
+			$settings['bp-components'] = array( 'members', 'groups', 'activity' );
+		}
+		update_option( 'bplock-default-set', 'bplock-default' );
+	}
+
+	// Lift the pre-2.4.0 standalone component list into the settings, once.
+	if ( ! get_option( 'bplock_components_migrated' ) ) {
+		$standalone = get_option( 'bp-components', array() );
+		if ( empty( $settings['bp-components'] ) && is_array( $standalone ) && ! empty( $standalone ) ) {
+			$settings['bp-components'] = array_values( $standalone );
+		}
+		update_option( 'bplock_components_migrated', 1 );
+	}
+
+	// Turn the legacy locked page-ID list into Protected URL rules, then drop it.
+	$legacy_pages = get_option( 'bplock-pages', array() );
+	if ( is_array( $legacy_pages ) && ! empty( $legacy_pages ) ) {
+		$rules = array();
+		foreach ( $legacy_pages as $page_id ) {
+			$permalink = get_permalink( (int) $page_id );
+			if ( $permalink ) {
+				$rules[] = (string) wp_parse_url( $permalink, PHP_URL_PATH );
+			}
+		}
+		if ( $rules ) {
+			$existing                = isset( $settings['locked-urls'] ) ? trim( (string) $settings['locked-urls'] ) : '';
+			$settings['locked-urls'] = trim( $existing . "\n# Migrated from old page settings\n" . implode( "\n", $rules ) );
+		}
+	}
+	delete_option( 'bplock-pages' );
+
+	update_option( 'bplock_general_settings', $settings );
+	update_option( 'bplock_db_version', BPLOCK_PLUGIN_VERSION );
 }
 
 /**
- *  Check if buddypress activate.
+ * Settings and Support links on the Plugins screen.
+ *
+ * @param array $links Action links.
+ * @return array
+ */
+function bplock_plugin_links( $links ) {
+	$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock' ) ) . '">' . esc_html__( 'Settings', 'bp-lock' ) . '</a>';
+	$links[] = '<a href="https://wbcomdesigns.com/contact/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'bp-lock' ) . '</a>';
+	return $links;
+}
+
+/**
+ * Deactivate when BuddyPress is missing (older WordPress ignores Requires Plugins).
  */
 function bplock_requires_buddypress() {
-	if ( ! class_exists( 'Buddypress' ) ) {
+	if ( ! class_exists( 'BuddyPress' ) ) {
 		deactivate_plugins( plugin_basename( __FILE__ ) );
 		add_action( 'admin_notices', 'bplock_required_plugin_admin_notice' );
 	}
 }
-
 add_action( 'admin_init', 'bplock_requires_buddypress' );
+
 /**
- * Throw an Alert to tell the Admin why it didn't activate.
+ * Tell the admin why the plugin switched itself off.
  *
- * @author wbcomdesigns
- * @since  1.3.0
+ * @since 1.3.0
  */
 function bplock_required_plugin_admin_notice() {
-	$bpquotes_plugin = esc_html__( 'BuddyPress Lock', 'bp-lock' );
-	$bp_plugin       = esc_html__( 'BuddyPress', 'bp-lock' );
-	echo '<div class="error"><p>';
-	/* translators: %1$s: BuddyPress Lock, %2$s: BuddyPress */
-	printf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ), '<strong>' . esc_html( $bpquotes_plugin ) . '</strong>', '<strong>' . esc_html( $bp_plugin ) . '</strong>' );
+	echo '<div class="notice notice-error"><p>';
+	printf(
+		/* translators: %1$s: this plugin's name, %2$s: BuddyPress */
+		esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ),
+		'<strong>Private Community for BuddyPress</strong>',
+		'<strong>BuddyPress</strong>'
+	);
 	echo '</p></div>';
 }
 
-
 /**
- * Redirect to plugin settings page after activated.
+ * Open the settings screen after a single-plugin activation.
  *
- * @param string $plugin Path to the plugin file relative to the plugins directory.
+ * @param string $plugin Plugin basename.
  */
 function bplock_activation_redirect_settings( $plugin ) {
-	if ( plugin_basename( __FILE__ ) !== $plugin || ! class_exists( 'Buddypress' ) ) {
+	if ( plugin_basename( __FILE__ ) !== $plugin || ! class_exists( 'BuddyPress' ) ) {
 		return;
 	}
 
-	// Nonce is verified by core before `activated_plugin` fires; these values
-	// are only compared, never stored or echoed.
+	// Core verified the nonce before `activated_plugin`; values are only compared.
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -196,14 +208,14 @@ function bplock_activation_redirect_settings( $plugin ) {
 }
 add_action( 'activated_plugin', 'bplock_activation_redirect_settings' );
 
-
 /**
- * Redirect to plugin settings page after activated.
+ * Finish the deferred activation redirect.
  */
 function bplock_do_activation_redirect() {
 	if ( get_transient( '_bplock_is_new_install' ) ) {
 		delete_transient( '_bplock_is_new_install' );
 		wp_safe_redirect( admin_url( 'admin.php?page=bp-lock' ) );
+		exit;
 	}
 }
 add_action( 'admin_init', 'bplock_do_activation_redirect' );

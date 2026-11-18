@@ -1,8 +1,8 @@
 <?php
 /**
- * BuddyPress Locked Template Content.
+ * Lock screen shown to logged-out visitors on a protected page.
  *
- * @link       http://www.wbcomdesigns.com
+ * @link       https://wbcomdesigns.com
  * @since      1.0.0
  *
  * @package    Bp_Lock
@@ -12,73 +12,74 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-global $post, $bplock;
+
 get_header();
 
-$pg_title            = __( 'Members Only', 'bp-lock' );
-$general_settings    = get_option( 'bplock_general_settings', array() );
-$lr_form             = isset( $general_settings['lr-form'] ) ? $general_settings['lr-form'] : 'plugin_form';
-$custom_form_content = isset( $general_settings['custom_form_content'] ) ? $general_settings['custom_form_content'] : '';
-$locked_content      = isset( $general_settings['locked_content'] ) ? $general_settings['locked_content'] : '';
+$bplock_settings       = get_option( 'bplock_general_settings', array() );
+$bplock_settings       = is_array( $bplock_settings ) ? $bplock_settings : array();
+$bplock_lr_form        = isset( $bplock_settings['lr-form'] ) ? $bplock_settings['lr-form'] : 'plugin_form';
+$bplock_custom_content = isset( $bplock_settings['custom_form_content'] ) ? $bplock_settings['custom_form_content'] : '';
+$bplock_message        = isset( $bplock_settings['locked_content'] ) ? $bplock_settings['locked_content'] : '';
 
-if ( empty( $locked_content ) ) {
-	$site_name  = get_bloginfo( 'name' );
-	$page_title = $post ? get_the_title( $post->ID ) : '';
-
-	// Create a more engaging default message with dynamic content.
-	$default_message = sprintf(
-		/* translators: 1: site name, 2: page title, 3: login URL, 4: registration URL. */
-		__( '<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. %2$s Please <a href="%3$s">sign in</a> to your account or <a href="%4$s">create one</a> to unlock full access to our community features, resources, and discussions.', 'bp-lock' ),
-		esc_html( $site_name ),
-		$page_title ? sprintf(
-		/* translators: %s: page title. */
-			__( 'You\'re trying to access: <em>%s</em>.', 'bp-lock' ),
-			esc_html( $page_title )
-		) : '',
-		wp_login_url( get_permalink() ),
-		wp_registration_url()
+if ( empty( $bplock_message ) ) {
+	$bplock_message = sprintf(
+		/* translators: 1: site name, 2: login URL. */
+		__( '<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. Please <a href="%2$s">sign in</a> to your account to unlock full access to our community features, resources, and discussions.', 'bp-lock' ),
+		esc_html( get_bloginfo( 'name' ) ),
+		esc_url( wp_login_url( Bp_Lock_Public::bplock_current_url() ) )
 	);
 
-	$locked_content = apply_filters( 'bplock_default_locked_message', $default_message );
+	/**
+	 * Filter the default lock-screen message.
+	 *
+	 * @since 1.0.0
+	 * @param string $message Message HTML.
+	 */
+	$bplock_message = apply_filters( 'bplock_default_locked_message', $bplock_message );
 }
+
+/**
+ * Filter the lock-screen heading.
+ *
+ * @since 1.0.0
+ * @param string $title Heading.
+ */
+$bplock_title = apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'bp-lock' ) );
 ?>
 
 <div class="wrap">
-	<div id="primary" class="content-area">
-		<main id="main" class="site-main" role="main">
-			<article id="post-<?php echo esc_attr( $post ? $post->ID : 0 ); ?>" <?php post_class(); ?>>
-				<header class="entry-header">
-					<h1 class="entry-title blpro-locked-title"><?php echo wp_kses_post( apply_filters( 'bplock_locked_template_pg_title', $pg_title ) ); ?></h1>
-				</header><!-- .entry-header -->
-				<div class="entry-content">
-					<div class="bplock-login-form-container-wrapper">
-						<?php do_action( 'bplock_before_login_form' ); ?>
+	<div id="primary" class="content-area bplock-locked-page">
+		<article class="bplock-locked">
+			<header class="entry-header">
+				<h1 class="entry-title blpro-locked-title"><?php echo wp_kses_post( $bplock_title ); ?></h1>
+			</header>
+			<div class="entry-content">
+				<div class="bplock-login-form-container-wrapper">
+					<?php do_action( 'bplock_before_login_form' ); ?>
 
-						<?php if ( 'plugin_form' === $lr_form ) : ?>
-							<div class="bplock-content">
-								<div class="bplock-locked-message"><?php echo wp_kses_post( $locked_content ); ?></div>
-								<?php echo do_shortcode( '[bplock_login_form]' ); ?>
-							</div><!-- .bplock-content -->
-							<?php
-						elseif ( 'custom_form' === $lr_form ) :
-							// Check if the shortcode exists in the custom content.
-							$has_shortcode = has_shortcode( $custom_form_content, 'bplock_login_form' );
-							// Remove the shortcode from content if it exists.
-							$custom_message = $has_shortcode ? preg_replace( '/\[bplock_login_form\]/i', '', $custom_form_content ) : $custom_form_content;
-							?>
-							<div class="bplock-content">
-								<div class="bplock-locked-message"><?php echo do_shortcode( $custom_message ); ?></div>
-								<?php if ( $has_shortcode ) : ?>
-									<div class="bplock-login-form"><?php echo do_shortcode( '[bplock_login_form]' ); ?></div>
-								<?php endif; ?>
-							</div><!-- .bplock-content -->
-						<?php endif; ?>
+					<?php if ( 'plugin_form' === $bplock_lr_form ) : ?>
+						<div class="bplock-content">
+							<div class="bplock-locked-message"><?php echo wp_kses_post( $bplock_message ); ?></div>
+							<?php echo do_shortcode( '[bplock_login_form]' ); ?>
+						</div>
+					<?php elseif ( 'custom_form' === $bplock_lr_form ) : ?>
+						<?php
+						$bplock_has_form = has_shortcode( $bplock_custom_content, 'bplock_login_form' );
+						$bplock_custom   = $bplock_has_form ? preg_replace( '/\[bplock_login_form\]/i', '', $bplock_custom_content ) : $bplock_custom_content;
+						?>
+						<div class="bplock-content">
+							<div class="bplock-locked-message"><?php echo do_shortcode( wp_kses_post( (string) $bplock_custom ) ); ?></div>
+							<?php if ( $bplock_has_form ) : ?>
+								<div class="bplock-login-form"><?php echo do_shortcode( '[bplock_login_form]' ); ?></div>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 
-						<?php do_action( 'bplock_after_login_form' ); ?>
-					</div><!-- .bplock-login-form-container-wrapper -->
-				</div><!-- .entry-content -->
-			</article><!-- #post-## -->
-		</main><!-- .site-main -->
-	</div><!-- .content-area -->
-</div><!-- .wrap -->
-<?php get_footer(); ?>
+					<?php do_action( 'bplock_after_login_form' ); ?>
+				</div>
+			</div>
+		</article>
+	</div>
+</div>
+<?php
+get_footer();

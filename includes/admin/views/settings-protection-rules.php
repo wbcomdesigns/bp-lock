@@ -137,7 +137,7 @@ if ( ! empty( $bplock_redirect_page_id ) && ! isset( $bplock_wp_pages[ (int) $bp
 		<select class="bplock-select" name="bplock_general_settings[logout_redirect_page]" id="bplock-logout-redirect-page">
 			<option value=""><?php esc_html_e( 'Select Page', 'bp-lock' ); ?></option>
 			<?php foreach ( $bplock_wp_pages as $bplock_page_id => $bplock_page_title ) : ?>
-				<option value="<?php echo esc_attr( $bplock_page_id ); ?>" <?php selected( (int) $bplock_page_id, (int) $bplock_redirect_page_id ); ?>>
+				<option value="<?php echo esc_attr( (string) $bplock_page_id ); ?>" <?php selected( (int) $bplock_page_id, (int) $bplock_redirect_page_id ); ?>>
 					<?php echo esc_html( $bplock_page_title ); ?>
 				</option>
 			<?php endforeach; ?>

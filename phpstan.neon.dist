@@ -6,10 +6,11 @@ parameters:
 	paths:
 		- bp-lock.php
 		- includes
-		- admin
 		- public
 	excludePaths:
 		- vendor
 		- node_modules
 	bootstrapFiles:
 		- tests/phpstan-bootstrap.php
+	scanFiles:
+		- tests/buddypress-stubs.php
