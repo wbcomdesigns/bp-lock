@@ -542,8 +542,9 @@ class Bp_Lock_Public {
 	/**
 	 * Keep the lock screen from naming the member, group or page it hides.
 	 *
-	 * Neutral <title>, noindex, and no link-preview tags from Activity Share, Yoast SEO or
-	 * Rank Math, so a shared link previews "Members Only" instead of the hidden content.
+	 * Neutral <title>, noindex, no comments feed link, and no meta description or link-preview
+	 * tags from Activity Share, Yoast SEO or Rank Math, so a shared link or search snippet shows
+	 * "Members Only" instead of the hidden content.
 	 * Called only from bplock_apply_protection(), the one place a lock screen is chosen.
 	 *
 	 * @since 2.4.0
@@ -554,7 +555,10 @@ class Bp_Lock_Public {
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		add_filter( 'bpas_open_graph_enabled', '__return_false', PHP_INT_MAX );
 
-		// Yoast SEO prints its own <title>, social tags and schema through presenters.
+		// No comments feed link: its title names the page.
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+
+		// Yoast SEO prints its own <title>, meta description, social tags (Slack reading-time rows included) and schema through presenters.
 		add_filter( 'wpseo_title', array( $this, 'bplock_locked_document_title' ), PHP_INT_MAX );
 		add_filter(
 			'wpseo_frontend_presenters',
@@ -562,14 +566,14 @@ class Bp_Lock_Public {
 				return array_filter(
 					(array) $presenters,
 					static function ( $presenter ) {
-						return ! preg_match( '/\\\\(Open_Graph|Twitter)\\\\|Schema_Presenter$/', get_class( $presenter ) );
+						return ! preg_match( '/\\\\(Open_Graph|Twitter|Slack)\\\\|(Schema|Meta_Description)_Presenter$/', get_class( $presenter ) );
 					}
 				);
 			},
 			PHP_INT_MAX
 		);
 
-		// Rank Math: social tags (Slack's "Written by" rows included), schema, and its own robots tag.
+		// Rank Math: social tags (Slack's "Written by" rows included), schema, meta description (built from the body), and its own robots tag.
 		add_action(
 			'rank_math/head',
 			static function () {
@@ -580,6 +584,7 @@ class Bp_Lock_Public {
 			0
 		);
 		add_filter( 'rank_math/json_ld', '__return_empty_array', PHP_INT_MAX );
+		add_filter( 'rank_math/frontend/description', '__return_empty_string', PHP_INT_MAX );
 		add_filter(
 			'rank_math/frontend/robots',
 			static function ( $robots ) {
