@@ -10,6 +10,7 @@ parameters:
 	excludePaths:
 		- vendor
 		- node_modules
+		- dist
 	bootstrapFiles:
 		- tests/phpstan-bootstrap.php
 	scanFiles:

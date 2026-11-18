@@ -6,6 +6,7 @@
 
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
 	<exclude-pattern>*/min/*</exclude-pattern>
 	<exclude-pattern>*/rtl/*</exclude-pattern>
 	<exclude-pattern>*/css/vendor/*</exclude-pattern>
