@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.4.0] - 2026-11-18
 
 ### Security (fix batch, 2026-11-18)
+- The lock screen hides what it protects from link previews too (`bplock_hide_locked_identity()`, hooked from `bplock_apply_protection()`): `bpas_open_graph_enabled` false, Yoast `wpseo_title` + `wpseo_frontend_presenters` without Open Graph, Twitter and Schema, Rank Math facebook/twitter/slack tags removed, `rank_math/json_ld` empty and `rank_math/frontend/robots` noindex, core `wp_robots` noindex. Same pattern as Private Community Pro 3.2.1.
+- The redirect page is exempt from locking only when the protection method is `page_redirect`. Before, a saved (hidden) redirect page stayed public under the other methods even when listed in Protected URLs.
 - One lock decision (`Bp_Lock_Public::bplock_is_locked()`) now backs the template, search, REST, feed and sitemap guards. Single locked posts are refused over REST (`rest_request_before_callbacks`, any `WP_REST_Posts_Controller` route plus oEmbed); REST lists, feeds and sitemaps drop locked posts through `the_posts`.
 - BuddyPress activity feeds are guarded on `bp_activity_feed_prefetch` (they run from `bp_actions`, where `is_feed()` is false). `bp_has_activities` returns false for visitors while Activity is locked.
 - Component locks use `bp_is_user()`, `bp_is_members_component()` and `bp_is_current_component()` instead of `strpos()` on the URL.
