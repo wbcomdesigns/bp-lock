@@ -152,6 +152,7 @@ Security release. Locked content no longer leaks through search, the REST API, R
 * Improve  - Pages locked by ID in old versions are turned into Protected URL rules once, on update, and the settings migrations no longer run on every page load.
 * Improve  - The login form on the members-only screen is a real form: Enter logs you in, password managers fill it, and you return to the page you asked for, including through the sign in link.
 * Improve  - The members-only screen's Create an account link opens the BuddyPress registration page, so activation emails, required profile fields and anti-spam or captcha checks all apply. The in-place Register tab that skipped them is gone.
+* Fix      - Pages chosen in the old Pages list (versions before 2.0) are moved to Protected URLs when you update, so they are locked again; recent versions had left them public.
 * Fix      - Saving the Partial Protection tab no longer switches Full Protection off.
 * Fix      - Locking Groups or Activity no longer locks members whose username contains "groups" or "activity", and locking Members no longer locks a group's Members tab.
 * Fix      - The members-only screen no longer shows the locked member's or page's name in the browser tab title.

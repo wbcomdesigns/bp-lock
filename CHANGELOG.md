@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component locks use `bp_is_user()`, `bp_is_members_component()` and `bp_is_current_component()` instead of `strpos()` on the URL.
 - Lock-screen login: nonce required, rate limit keyed on IP + username (5) and IP (20), real `<form>` with wp-login field names and `redirect_to`, `login_redirect` applied. The Register tab and `bplock_register` are removed; the link goes to `bp_get_signup_page()`.
 
+- `bplock_upgrade()` runs once per version on `init` (priority 1), not `plugins_loaded`: its legacy `bplock-pages` to `locked-urls` conversion calls `get_permalink()`, which fatals before `$wp_rewrite` exists.
 ### Removed (fix batch, 2026-11-18)
 - Grunt, `package.json`, `Bp_Lock`, `Bp_Lock_Loader`, `Bp_Lock_I18n`, `Bp_Lock_Globals` (+ `$bplock`), `Bp_Lock_Admin` (sanitizer and AJAX moved into `Bp_Lock_Admin_Panel`), `BP_Lock_Feedback`, activator/deactivator stubs, `uninstall.php`, the Discover tab, Font Awesome, constants `BPLOCK_TEXT_DOMAIN`, `BPLOCK_IS_BP_ACTIVE`, `BPLOCK_IS_MULTISITE`, `BPLOCK_IS_BP_NETWORK_ACTIVE`.
 

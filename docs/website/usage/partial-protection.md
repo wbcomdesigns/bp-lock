@@ -37,7 +37,7 @@ Wildcard matching is case-insensitive.
 
 ## Migration from older versions
 
-If you protected pages by ID in an older version, those page IDs are converted to URLs the first time you open this tab and are written into the Protected URLs box with a "Migrated from old page settings" comment, so your existing rules are preserved.
+If you protected pages by ID in an older version, those page IDs are converted to URLs when you update to 2.4.0 and are written into the Protected URLs box with a "Migrated from old page settings" comment, so your existing rules are preserved.
 
 ## Save
 

@@ -64,7 +64,8 @@ function bplock_plugin_init() {
 	require_once BPLOCK_PLUGIN_PATH . 'includes/admin/class-bp-lock-admin-panel.php';
 
 	if ( get_option( 'bplock_db_version' ) !== BPLOCK_PLUGIN_VERSION ) {
-		bplock_upgrade();
+		// On init, not here: the page-ID migration calls get_permalink(), which needs $wp_rewrite.
+		add_action( 'init', 'bplock_upgrade', 1 );
 	}
 
 	$public = new Bp_Lock_Public();
