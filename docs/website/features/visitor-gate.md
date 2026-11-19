@@ -14,7 +14,7 @@ Renders your own HTML or shortcodes instead of the default message. If your cust
 
 ## Redirect to Another Page
 
-Sends the visitor to a page you choose (for example a sales or login landing page) using a server-side redirect. The redirect page itself is always kept accessible so you do not create a redirect loop.
+Sends the visitor to a page you choose (for example a sales or login landing page) using a server-side redirect. While this method is selected, the redirect page itself is kept accessible so you do not create a redirect loop.
 
 ## What a shared link shows
 
@@ -22,7 +22,9 @@ The login form and custom content screens name nothing they hide. The browser ta
 
 ## Brute-force protection
 
-Login attempts through the plugin form are rate limited to 5 failed attempts per username from one IP address, and 20 per IP address, over 15 minutes. A visitor elsewhere cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
+Login attempts through the plugin form are rate limited over 15 minutes: 5 failed attempts for one username from one IP address, and 20 failed attempts in total from one IP address, whatever usernames were tried. A visitor on another address cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
+
+The 20-per-address count adds up failures from every visitor who shares that address, and a successful login does not reset it. On a network where many people share one public address (an office, a school, a mobile carrier, or a CDN or proxy that hides the real address), 20 failed attempts from anyone lock the login for everyone on that address until the 15 minutes pass. Members on other networks are not affected.
 
 ## reCAPTCHA
 

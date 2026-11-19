@@ -30,7 +30,7 @@ The plugin protects page requests, not direct file URLs. It can gate an attachme
 
 ## Will protected content show in search or search engines?
 
-Protected content is removed from your site's front-end search results for logged-out visitors. Because logged-out visitors cannot view it, protected content is effectively hidden from search engines too. Keep key pages public if you need them indexed.
+Locked content is removed from your site's search results, feeds, XML sitemaps and REST lists for logged-out visitors, and reading a single locked page through the REST API is refused. Because logged-out visitors cannot view it, locked content is effectively hidden from search engines too. Keep key pages public if you need them indexed.
 
 ## Does it work with my theme and page builders?
 

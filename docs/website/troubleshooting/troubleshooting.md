@@ -21,7 +21,7 @@
 
 ## Redirect loops
 
-- Make sure the redirect page you selected is not itself protected. The plugin keeps the selected redirect page accessible, but a custom or cached redirect elsewhere can still loop.
+- Make sure the redirect page you selected is not itself protected. While **Redirect to Another Page** is the chosen method the plugin keeps that page accessible, but a custom or cached redirect elsewhere can still loop. With any other method the saved redirect page is not exempt.
 - Ensure the login and registration pages are whitelisted under Full Protection.
 - Clear cookies and cache, then retest.
 
@@ -32,7 +32,17 @@
 
 ## Too many login attempts
 
-The plugin form allows 5 attempts per 15 minutes per username or IP. Wait 15 minutes, then try again. This is brute-force protection, not a bug.
+The plugin form allows 5 failed attempts per username and 20 failed attempts in total from one IP address, per 15 minutes. Wait 15 minutes, then try again. This is brute-force protection.
+
+If members on the same office, school or mobile network are all refused at once with the correct password, the shared address has reached the 20-attempt total, because failures from different people add up on one address and a good login does not reset the count. The same happens behind a CDN or proxy that hides visitors' real addresses. Waiting 15 minutes clears it.
+
+## A locked page is missing from search, a feed or the sitemap, or an app gets a 401
+
+Since 2.4.0, a page that is locked for visitors is also removed from site search, feeds, XML sitemaps and REST lists, and reading it through the REST API (or oEmbed) is refused with "This site is private. Please log in to access the REST API." A visitor who opens a feed or sitemap that Full Protection blocks sees a 403 "Private content" page. This is intended. To let a REST route stay open, add it with the `bplock_rest_allowed_routes` filter; to keep a page out of the lock, whitelist it (Full Protection) or remove its rule (Partial Protection).
+
+## A whitelist or locked-URL rule stopped matching after updating to 2.4.0
+
+Rules now match a whole path segment, not any text inside the path. A rule `secret` no longer matches `/secret-area/payroll/`, and `/about` no longer matches `/about-us`. Add a wildcard (`/secret*`) or list the exact paths. See [How URL rules match](../settings/settings.md#how-url-rules-match).
 
 ## Changes are not taking effect
 

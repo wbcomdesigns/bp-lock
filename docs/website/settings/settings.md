@@ -10,7 +10,7 @@ All settings live under **WB Plugins → Private Community**. Each tab saves ind
 | Partial Protection | Lock individual BuddyPress components and URL rules. |
 | Full Protection | Lock the whole site and list the URLs that stay public. |
 | Protection Rules | Choose what logged-out visitors see on a locked page. |
-| Support | Documentation, support and feedback links. |
+| Support | Documentation and support links. |
 
 ## Partial Protection
 
@@ -35,7 +35,7 @@ Some paths stay reachable automatically so people are never locked out of signin
 
 ## Protection Rules
 
-**Show Login Form** - the built-in card. A registration tab appears when WordPress or BuddyPress registration is open.
+**Show Login Form** - the built-in card with your restriction message and a login form. A **Create an account** link to the BuddyPress registration page appears when registration is open.
 
 **Show Custom Content** - your own message. Shortcodes run here, so you can embed a form from another plugin.
 
@@ -76,11 +76,17 @@ Notes:
 | Pages and posts | Only those matching your rules | Everything except the whitelist |
 | BuddyPress components | Only those you tick | All |
 | Site search results | Locked pages are removed | Everything except the whitelist is removed |
-| REST API | BuddyPress routes and user listings when a component is locked | All routes except the login allowlist |
-| RSS feeds | Left open | Blocked |
-| XML sitemaps | Left open | Blocked |
+| A single locked page or post read through the REST API (and oEmbed) | Refused for a locked page | Refused unless whitelisted |
+| Other REST routes | BuddyPress routes (`buddypress/`) and user listings (`wp/v2/users`) while any component is locked | All routes except the login allowlist |
+| Lists, feeds and sitemaps | Locked pages are removed from them | Blocked unless whitelisted |
+| BuddyPress activity RSS feeds | Blocked while Activity is locked, or when the feed belongs to a locked member or group page | Blocked unless whitelisted |
+| Users sitemap | Closed while Members is locked | Blocked unless whitelisted |
+| Activity lists on group pages, profiles, widgets and shortcodes | Hidden while Activity is locked | Hidden |
+| Other WordPress feeds and sitemaps | Stay open | Blocked unless whitelisted |
 
 Logged-in users are never affected by any of this.
+
+The plugin covers WordPress pages, posts and search, the REST API, WordPress feeds and sitemaps, and the BuddyPress screens, feeds and activity lists named above. Content and endpoints that another plugin adds are not covered under Partial Protection; under Full Protection every REST route is blocked except the allowlist, which you can extend with the `bplock_rest_allowed_routes` filter.
 
 ## Where settings are stored
 
@@ -97,4 +103,4 @@ Everything lives in a single option, `bplock_general_settings`.
 | `locked_content` | Restriction message |
 | `logout_redirect_page` | Redirect target page ID |
 
-Uninstalling the plugin removes its options. Deactivating it leaves them in place.
+Deactivating the plugin leaves these options in place. Deleting the plugin does not remove them either, because 2.4.0 has no uninstall routine. To remove everything, delete the options by hand: `bplock_general_settings`, `bplock_db_version`, `bplock-default-set` and `bplock_components_migrated`. Failed-login counters are temporary and expire on their own after 15 minutes.

@@ -38,6 +38,10 @@ add_action( 'bplock_protecting_page', function ( $current_url, $settings ) {
 | `bplock_locked_content_template` | `$path` | Change the locked-content template file path. |
 | `bplock_default_locked_message` | `$message` | Change the default members-only message. |
 | `bplock_locked_template_pg_title` | `$title` | Change the locked page title (default "Members Only"). |
+| `bplock_rest_allowed_routes` | `$allowed`, `$route`, `$general_settings` | REST routes (exact or prefix) that stay open to visitors while a lock is active. Default: the two `jwt-auth/v1/token` routes. |
+| `bplock_restrict_rest_route` | `$should_block`, `$route`, `$general_settings` | Override whether a REST route is blocked for a visitor. Full Protection blocks all routes; Partial Protection blocks `buddypress/` routes and `wp/v2/users`. |
+| `bplock_get_all_pages_limit` | `$limit` | Pages the Add All Pages tool adds. Default 500. |
+| `bplock_redirect_page_limit` | `$limit` | Pages listed in the redirect-page picker. Default 200. |
 | `bplock_admin_tabs` | `$tabs` | Add or change admin settings tabs. |
 | `bplock_admin_menu_capability` | `'manage_options'` | Change the capability required to see the admin menu. |
 
@@ -63,3 +67,27 @@ add_filter( 'bplock_is_page_protected', function ( $protected, $current_url, $se
     return $protected;
 }, 10, 3 );
 ```
+
+## URL matcher class
+
+Every allow and deny decision runs through `Bp_Lock_Url_Matcher`, so the whitelist and the locked list cannot disagree. Use it if you extend matching.
+
+```php
+$candidates = Bp_Lock_Url_Matcher::candidates_for_request();
+$rules      = Bp_Lock_Url_Matcher::split_list( $textarea_value );
+
+if ( Bp_Lock_Url_Matcher::matches_any( $rules, $candidates ) ) {
+    // The current request matches one of the rules.
+}
+```
+
+| Method | Purpose |
+| --- | --- |
+| `split_list( $raw )` | Textarea to array, dropping blanks and `#` comments. |
+| `normalize( $value )` | URL, path or slug to a comparable path. |
+| `matches( $pattern, $candidates )` | One rule against candidate paths. |
+| `matches_any( $patterns, $candidates )` | Any rule against candidate paths. |
+| `candidates_for_post( $post_id )` | Normalized path for a post. |
+| `candidates_for_request()` | Normalized paths for the current request, including the resolved permalink. |
+
+The matching rules are described in [How URL rules match](../settings/settings.md#how-url-rules-match).
