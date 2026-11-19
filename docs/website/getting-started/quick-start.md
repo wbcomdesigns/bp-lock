@@ -29,3 +29,11 @@ Open the **Protection Rules** tab and pick one:
 Always test as a logged-out visitor. Open the protected URL in a private or incognito browser window, because logged-in users (including you) always bypass protection.
 
 > Full Protection always overrides Partial Protection. If Full Protection is on, the Partial Protection rules are ignored.
+
+Then check these, still logged out:
+
+1. Searching your site for a word that only appears on a locked page returns nothing.
+2. Under Full Protection, `/wp-json/`, `/feed/` and `/wp-sitemap.xml` refuse the request.
+3. A whitelisted page still opens normally.
+
+If locked content is still visible, the most common cause is a rule that does not match the path you expected. See [How URL rules match](../settings/settings.md#how-url-rules-match).

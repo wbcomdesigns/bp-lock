@@ -4,7 +4,8 @@ Private Community for BuddyPress turns a BuddyPress site into a members-only com
 
 ## Requirements
 
-- WordPress 4.0 or later (tested up to WordPress 6.9).
+- WordPress 5.9 or later (tested up to WordPress 7.1).
+- PHP 8.1 or later. Older PHP versions cannot activate the plugin; check your host before updating from 2.3.x.
 - BuddyPress installed and active. BuddyPress is a hard dependency: if it is not active, the plugin deactivates itself and shows an admin notice explaining why. BuddyBoss Platform is not supported: WordPress will not activate the plugin there.
 - A logged-in administrator account (settings require the `manage_options` capability).
 

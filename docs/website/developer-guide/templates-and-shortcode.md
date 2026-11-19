@@ -13,7 +13,7 @@
 The plugin looks for its front-end templates in your theme before falling back to the bundled copies. Copy any of these files from `public/templates/` in the plugin into a `bp-lock/` folder in your theme (or child theme) and edit your copy:
 
 - `bplock-locked-content-template.php` - the full locked page shown to logged-out visitors.
-- `bplock-login-form.php` - the login form. Keep the `bplock-form` class on the `<form>`, the `log`, `pwd` and `redirect_to` field names and the `.bplock-notice` element, or the AJAX login stops working. The template receives `$bplock_redirect_to`.
+- `bplock-login-form.php` - the login form. The form posts to `wp-login.php` and the plugin adds in-page AJAX login on top. Keep the `bplock-form` class on the `<form>`, the `log`, `pwd` and `redirect_to` field names and the `.bplock-notice` element, or the in-page AJAX login stops working. The template receives `$bplock_redirect_to`.
 
 Search order:
 
