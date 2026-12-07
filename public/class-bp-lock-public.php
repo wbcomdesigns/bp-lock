@@ -31,9 +31,11 @@ class Bp_Lock_Public {
 	const LOGIN_LIMIT_USER = 5;
 
 	/**
-	 * Failed attempts allowed per IP across all usernames.
+	 * Failed attempts allowed per IP across all usernames (filter: bplock_login_ip_limit).
+	 * Kept well above the per-username limit because a school, office, mobile carrier or CDN
+	 * puts many members behind one IP.
 	 */
-	const LOGIN_LIMIT_IP = 20;
+	const LOGIN_LIMIT_IP = 50;
 
 	/**
 	 * Plugin settings.
@@ -836,13 +838,31 @@ class Bp_Lock_Public {
 		}
 
 		// Count per IP + username (nobody can lock a member out from elsewhere) and per IP (one client cannot try every username).
-		$ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		/**
+		 * Filter the visitor IP the lock-screen login limits count against.
+		 *
+		 * Behind a CDN or proxy every visitor arrives from the proxy's address; return the real
+		 * client IP from the header your proxy sets. Forwarded headers are not trusted by default
+		 * because any visitor can send them.
+		 *
+		 * @since 2.4.1
+		 * @param string $ip REMOTE_ADDR.
+		 */
+		$ip       = (string) apply_filters( 'bplock_client_ip', $ip );
+		/**
+		 * Filter how many failed lock-screen logins one IP may make across all usernames in 15 minutes.
+		 *
+		 * @since 2.4.1
+		 * @param int $limit Default 50.
+		 */
+		$ip_limit = max( self::LOGIN_LIMIT_USER, (int) apply_filters( 'bplock_login_ip_limit', self::LOGIN_LIMIT_IP ) );
 		$user_key = $this->bplock_attempts_key( $ip . '|' . strtolower( $username ) );
 		$ip_key   = $this->bplock_attempts_key( $ip );
 		$user_try = (int) get_transient( $user_key );
 		$ip_try   = (int) get_transient( $ip_key );
 
-		if ( $user_try >= self::LOGIN_LIMIT_USER || $ip_try >= self::LOGIN_LIMIT_IP ) {
+		if ( $user_try >= self::LOGIN_LIMIT_USER || $ip_try >= $ip_limit ) {
 			wp_send_json_error( array( 'message' => __( 'Too many login attempts. Please try again after 15 minutes.', 'bp-lock' ) ) );
 		}
 
@@ -880,6 +900,16 @@ class Bp_Lock_Public {
 		}
 
 		delete_transient( $user_key );
+		// A member's own typos stop counting against the shared IP once they log in. Other
+		// usernames' failures stay, so a valid account cannot clear a password-spraying run.
+		if ( $user_try > 0 && $ip_try > 0 ) {
+			$left = max( 0, $ip_try - $user_try );
+			if ( $left ) {
+				set_transient( $ip_key, $left, 15 * MINUTE_IN_SECONDS );
+			} else {
+				delete_transient( $ip_key );
+			}
+		}
 
 		$requested = isset( $_POST['redirect_to'] ) ? esc_url_raw( wp_unslash( $_POST['redirect_to'] ) ) : '';
 		$redirect  = wp_validate_redirect( $requested, home_url( '/' ) );

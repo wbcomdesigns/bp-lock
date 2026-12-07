@@ -32,7 +32,7 @@
 
 ## Too many login attempts
 
-The plugin form allows 5 failed attempts per username and 20 failed attempts in total from one IP address, per 15 minutes. Wait 15 minutes, then try again. This is brute-force protection.
+The plugin form allows 5 failed attempts per username and 50 failed attempts in total from one IP address, per 15 minutes. Wait 15 minutes, then try again. This is brute-force protection.
 
 If members on the same office, school or mobile network are all refused at once with the correct password, the shared address has reached the 20-attempt total, because failures from different people add up on one address and a good login does not reset the count. The same happens behind a CDN or proxy that hides visitors' real addresses. Waiting 15 minutes clears it.
 
