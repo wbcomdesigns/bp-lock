@@ -13,6 +13,10 @@
 - The "No duplicates found" message from **Remove Duplicates** is readable.
 - The Reset Defaults and Clear All confirmation popup has a solid background over a dimmed page.
 
+## Install folder
+
+- **The download now installs into the `lock-my-bp` folder**, the same folder WordPress.org uses. If you install the zip by hand over a copy in the old `bp-lock` folder, the second copy is skipped instead of stopping the site with an error: deactivate and delete the old copy afterwards.
+
 ## Retest after updating
 
 1. Log out, open a locked page, enter a wrong password once, then log in with the right one: you reach the page.

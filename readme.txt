@@ -148,6 +148,7 @@ No. Protect one page or your entire site. Before 2.4.0 slug matching quietly sto
 * Fix      - The "No duplicates found" message on the settings screen is readable.
 * Fix      - The Reset Defaults and Clear All confirmation popup has a solid background over a dimmed page.
 * Dev      - New `bplock_login_ip_limit` filter to change the per-address limit, and `bplock_client_ip` filter to return the visitor's real address behind a CDN or proxy.
+* Compat   - The download now installs into the same lock-my-bp folder as WordPress.org, and a second copy in another folder is skipped instead of stopping the site with an error.
 
 = 2.4.0 - November 2026 =
 
