@@ -24,7 +24,7 @@ $bplock_message        = isset( $bplock_settings['locked_content'] ) ? $bplock_s
 if ( empty( $bplock_message ) ) {
 	$bplock_message = sprintf(
 		/* translators: 1: site name, 2: login URL. */
-		__( '<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. Please <a href="%2$s">sign in</a> to your account to unlock full access to our community features, resources, and discussions.', 'bp-lock' ),
+		__( '<strong>Members-Only Content</strong><br>This content on %1$s is exclusively available to our registered members. Please <a href="%2$s">sign in</a> to your account to unlock full access to our community features, resources, and discussions.', 'lock-my-bp' ),
 		esc_html( get_bloginfo( 'name' ) ),
 		esc_url( wp_login_url( Bp_Lock_Public::bplock_current_url() ) )
 	);
@@ -44,7 +44,7 @@ if ( empty( $bplock_message ) ) {
  * @since 1.0.0
  * @param string $title Heading.
  */
-$bplock_title = apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'bp-lock' ) );
+$bplock_title = apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'lock-my-bp' ) );
 ?>
 
 <div class="wrap">

@@ -6,7 +6,7 @@
     "version": "2.4.1",
     "namespace": "(global; class-prefix Bp_Lock_)",
     "main_file": "bp-lock.php",
-    "text_domain": "bp-lock",
+    "text_domain": "lock-my-bp",
     "extends": null,
     "extension_hook_consumed": null,
     "extension_hook_fired": null,
@@ -631,7 +631,7 @@
   "build_commands": {
     "release": "bin/build-release.sh (git archive minus .distignore)",
     "ci_local": "bin/local-ci.sh",
-    "pot": "wp i18n make-pot . languages/bp-lock.pot --domain=bp-lock --exclude=vendor,dist,bin,docs,audit,tests"
+    "pot": "wp i18n make-pot . languages/lock-my-bp.pot --domain=lock-my-bp --exclude=vendor,dist,bin,docs,audit,tests"
   },
   "category_sources": {
     "ajax": [

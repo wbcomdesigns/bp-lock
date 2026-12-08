@@ -27,7 +27,7 @@ grep -rln '<script\|<style' --include='*.php' bp-lock.php includes public && bad
 
 step "i18n: POT"
 if command -v wp >/dev/null; then
-	out=$(wp i18n make-pot . languages/bp-lock.pot --domain=bp-lock --exclude=vendor,dist,bin,docs,audit,tests 2>&1)
+	out=$(wp i18n make-pot . languages/lock-my-bp.pot --domain=lock-my-bp --exclude=vendor,dist,bin,docs,audit,tests 2>&1)
 	echo "$out" | grep -qi warning && { echo "$out"; bad "make-pot warnings"; }
 else
 	echo "wp-cli not found - skipped"

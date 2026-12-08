@@ -24,12 +24,12 @@ defined( 'ABSPATH' ) || exit;
 
 // BuddyPress components the lock can switch off for visitors.
 $bplock_bp_components = array(
-	'members'  => esc_html__( 'Members', 'bp-lock' ),
-	'groups'   => esc_html__( 'Groups', 'bp-lock' ),
-	'activity' => esc_html__( 'Site Wide Activity', 'bp-lock' ),
+	'members'  => esc_html__( 'Members', 'lock-my-bp' ),
+	'groups'   => esc_html__( 'Groups', 'lock-my-bp' ),
+	'activity' => esc_html__( 'Site Wide Activity', 'lock-my-bp' ),
 );
 if ( is_multisite() && bp_is_active( 'blogs' ) ) {
-	$bplock_bp_components['blogs'] = esc_html__( 'Blogs (Sites)', 'bp-lock' );
+	$bplock_bp_components['blogs'] = esc_html__( 'Blogs (Sites)', 'lock-my-bp' );
 }
 
 $bplock_locked_components = ( isset( $settings['bp-components'] ) && is_array( $settings['bp-components'] ) ) ? $settings['bp-components'] : array();
@@ -65,13 +65,13 @@ if ( isset( $settings['bplock-complete-site'] ) && 'on' === $settings['bplock-co
 			<div class="bplock-notice bplock-notice--warn">
 				<span class="dashicons dashicons-lock" aria-hidden="true"></span>
 				<div>
-					<strong><?php esc_html_e( 'Full Protection is on, so nothing on this tab is being applied.', 'bp-lock' ); ?></strong>
+					<strong><?php esc_html_e( 'Full Protection is on, so nothing on this tab is being applied.', 'lock-my-bp' ); ?></strong>
 					<p>
 						<?php
 						printf(
 							/* translators: %s: link to the Full Protection tab. */
-							esc_html__( 'Your whole site is locked and these rules are ignored until you turn it off on the %s tab. Your settings here are saved and will apply again.', 'bp-lock' ),
-							'<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock&tab=full-protection' ) ) . '">' . esc_html__( 'Full Protection', 'bp-lock' ) . '</a>'
+							esc_html__( 'Your whole site is locked and these rules are ignored until you turn it off on the %s tab. Your settings here are saved and will apply again.', 'lock-my-bp' ),
+							'<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock&tab=full-protection' ) ) . '">' . esc_html__( 'Full Protection', 'lock-my-bp' ) . '</a>'
 						);
 						?>
 					</p>
@@ -85,8 +85,8 @@ endif;
 
 <div class="bplock-card">
 	<div class="bplock-card__head">
-		<p class="bplock-card__title"><?php esc_html_e( 'Partial Protection', 'bp-lock' ); ?></p>
-		<p class="bplock-card__desc"><?php esc_html_e( 'Protect specific components and pages while keeping the rest of your site public.', 'bp-lock' ); ?></p>
+		<p class="bplock-card__title"><?php esc_html_e( 'Partial Protection', 'lock-my-bp' ); ?></p>
+		<p class="bplock-card__desc"><?php esc_html_e( 'Protect specific components and pages while keeping the rest of your site public.', 'lock-my-bp' ); ?></p>
 	</div>
 </div>
 
@@ -95,10 +95,10 @@ endif;
 		<p class="bplock-card__title">
 			<?php
 			/* translators: %s: Plugin name (BuddyPress or BuddyBoss). */
-			printf( esc_html__( '%s Components', 'bp-lock' ), esc_html( $bplock_plugin_label ) );
+			printf( esc_html__( '%s Components', 'lock-my-bp' ), esc_html( $bplock_plugin_label ) );
 			?>
 		</p>
-		<p class="bplock-card__desc"><?php esc_html_e( 'Check the components that should require login to access.', 'bp-lock' ); ?></p>
+		<p class="bplock-card__desc"><?php esc_html_e( 'Check the components that should require login to access.', 'lock-my-bp' ); ?></p>
 	</div>
 	<div class="bplock-card__body">
 		<div class="bplock-check-list">
@@ -117,8 +117,8 @@ endif;
 
 <div class="bplock-card">
 	<div class="bplock-card__head">
-		<p class="bplock-card__title"><?php esc_html_e( 'Protected URLs', 'bp-lock' ); ?></p>
-		<p class="bplock-card__desc"><?php esc_html_e( 'Enter URLs that should be protected. One URL per line, use * for wildcards.', 'bp-lock' ); ?></p>
+		<p class="bplock-card__title"><?php esc_html_e( 'Protected URLs', 'lock-my-bp' ); ?></p>
+		<p class="bplock-card__desc"><?php esc_html_e( 'Enter URLs that should be protected. One URL per line, use * for wildcards.', 'lock-my-bp' ); ?></p>
 	</div>
 	<div class="bplock-card__body">
 		<textarea
@@ -129,11 +129,11 @@ endif;
 		<div class="bplock-notice bplock-notice--info">
 			<span class="dashicons dashicons-info" aria-hidden="true"></span>
 			<div>
-				<strong><?php esc_html_e( 'Quick tips', 'bp-lock' ); ?></strong>
+				<strong><?php esc_html_e( 'Quick tips', 'lock-my-bp' ); ?></strong>
 				<ul class="bplock-tip-list">
-					<li><?php esc_html_e( 'Use # for comment lines', 'bp-lock' ); ?></li>
-					<li><?php esc_html_e( 'Use * for wildcards, e.g. /docs/*', 'bp-lock' ); ?></li>
-					<li><?php esc_html_e( 'Full Protection overrides these settings', 'bp-lock' ); ?></li>
+					<li><?php esc_html_e( 'Use # for comment lines', 'lock-my-bp' ); ?></li>
+					<li><?php esc_html_e( 'Use * for wildcards, e.g. /docs/*', 'lock-my-bp' ); ?></li>
+					<li><?php esc_html_e( 'Full Protection overrides these settings', 'lock-my-bp' ); ?></li>
 				</ul>
 			</div>
 		</div>

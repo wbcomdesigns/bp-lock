@@ -272,7 +272,7 @@ class Bp_Lock_Public {
 	private function bplock_rest_error() {
 		return new WP_Error(
 			'bplock_rest_forbidden',
-			__( 'This site is private. Please log in to access the REST API.', 'bp-lock' ),
+			__( 'This site is private. Please log in to access the REST API.', 'lock-my-bp' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
 	}
@@ -375,8 +375,8 @@ class Bp_Lock_Public {
 	private function bplock_forbidden() {
 		nocache_headers();
 		wp_die(
-			esc_html__( 'This content is private. Please log in to view it.', 'bp-lock' ),
-			esc_html__( 'Private content', 'bp-lock' ),
+			esc_html__( 'This content is private. Please log in to view it.', 'lock-my-bp' ),
+			esc_html__( 'Private content', 'lock-my-bp' ),
 			array( 'response' => 403 )
 		);
 	}
@@ -610,7 +610,7 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_locked_document_title() {
 		/** This filter is documented in public/templates/bplock-locked-content-template.php */
-		$title = wp_strip_all_tags( (string) apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'bp-lock' ) ) );
+		$title = wp_strip_all_tags( (string) apply_filters( 'bplock_locked_template_pg_title', __( 'Members Only', 'lock-my-bp' ) ) );
 		return $title . ' &#8211; ' . get_bloginfo( 'name', 'display' );
 	}
 
@@ -755,8 +755,8 @@ class Bp_Lock_Public {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'bp_lock_nonce' ),
 				'i18n'    => array(
-					'loggingIn' => __( 'Logging in...', 'bp-lock' ),
-					'failed'    => __( 'Login failed. Please check your connection and try again.', 'bp-lock' ),
+					'loggingIn' => __( 'Logging in...', 'lock-my-bp' ),
+					'failed'    => __( 'Login failed. Please check your connection and try again.', 'lock-my-bp' ),
 				),
 			)
 		);
@@ -824,7 +824,7 @@ class Bp_Lock_Public {
 	 */
 	public function bplock_login() {
 		if ( ! check_ajax_referer( 'bp_lock_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Your session expired. Please refresh the page and try again.', 'bp-lock' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Your session expired. Please refresh the page and try again.', 'lock-my-bp' ) ), 403 );
 		}
 
 		// Field names match wp-login.php, so the form also works without JavaScript.
@@ -834,7 +834,7 @@ class Bp_Lock_Public {
 		$password = isset( $_POST['pwd'] ) ? (string) wp_unslash( $_POST['pwd'] ) : '';
 
 		if ( '' === $username || '' === $password ) {
-			wp_send_json_error( array( 'message' => __( 'Please enter your username and password.', 'bp-lock' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Please enter your username and password.', 'lock-my-bp' ) ) );
 		}
 
 		// Count per IP + username (nobody can lock a member out from elsewhere) and per IP (one client cannot try every username).
@@ -863,7 +863,7 @@ class Bp_Lock_Public {
 		$ip_try   = (int) get_transient( $ip_key );
 
 		if ( $user_try >= self::LOGIN_LIMIT_USER || $ip_try >= $ip_limit ) {
-			wp_send_json_error( array( 'message' => __( 'Too many login attempts. Please try again after 15 minutes.', 'bp-lock' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Too many login attempts. Please try again after 15 minutes.', 'lock-my-bp' ) ) );
 		}
 
 		$user = wp_signon(
@@ -880,20 +880,20 @@ class Bp_Lock_Public {
 
 			switch ( $user->get_error_code() ) {
 				case 'invalid_username':
-					$message = __( 'Invalid username. Please check your username and try again.', 'bp-lock' );
+					$message = __( 'Invalid username. Please check your username and try again.', 'lock-my-bp' );
 					break;
 				case 'invalid_email':
-					$message = __( 'Invalid email address. Please check your email and try again.', 'bp-lock' );
+					$message = __( 'Invalid email address. Please check your email and try again.', 'lock-my-bp' );
 					break;
 				case 'incorrect_password':
 					/* translators: %d: number of remaining attempts */
-					$message = sprintf( __( 'Incorrect password. You have %d attempt(s) remaining.', 'bp-lock' ), max( 0, self::LOGIN_LIMIT_USER - $user_try - 1 ) );
+					$message = sprintf( __( 'Incorrect password. You have %d attempt(s) remaining.', 'lock-my-bp' ), max( 0, self::LOGIN_LIMIT_USER - $user_try - 1 ) );
 					break;
 				default:
 					// Captcha and security plugins report through the authenticate filter.
 					$message = wp_strip_all_tags( $user->get_error_message() );
 					if ( '' === $message ) {
-						$message = __( 'Login failed. Please check your credentials and try again.', 'bp-lock' );
+						$message = __( 'Login failed. Please check your credentials and try again.', 'lock-my-bp' );
 					}
 			}
 			wp_send_json_error( array( 'message' => $message ) );
@@ -922,7 +922,7 @@ class Bp_Lock_Public {
 		 * @since 1.0.0
 		 * @param string $message Message.
 		 */
-		$message = (string) apply_filters( 'bplock_login_success_message', __( 'Login successful! Redirecting you now...', 'bp-lock' ) );
+		$message = (string) apply_filters( 'bplock_login_success_message', __( 'Login successful! Redirecting you now...', 'lock-my-bp' ) );
 
 		wp_send_json_success(
 			array(

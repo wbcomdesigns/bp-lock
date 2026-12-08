@@ -28,8 +28,8 @@ $bplock_version = defined( 'BPLOCK_PLUGIN_VERSION' ) ? BPLOCK_PLUGIN_VERSION : '
 		<div class="bplock-page-header__title">
 			<span class="dashicons dashicons-lock" aria-hidden="true"></span>
 			<div>
-				<h1><?php esc_html_e( 'Private Community', 'bp-lock' ); ?></h1>
-				<p class="bplock-page-header__subtitle"><?php esc_html_e( 'Lock your BuddyPress community for logged-out visitors — protect specific pages and components, or the entire site.', 'bp-lock' ); ?></p>
+				<h1><?php esc_html_e( 'Private Community', 'lock-my-bp' ); ?></h1>
+				<p class="bplock-page-header__subtitle"><?php esc_html_e( 'Lock your BuddyPress community for logged-out visitors — protect specific pages and components, or the entire site.', 'lock-my-bp' ); ?></p>
 			</div>
 		</div>
 		<div class="bplock-page-header__actions">
@@ -57,16 +57,16 @@ $bplock_version = defined( 'BPLOCK_PLUGIN_VERSION' ) ? BPLOCK_PLUGIN_VERSION : '
 					<span class="dashicons dashicons-lock"></span>
 				</span>
 				<div class="bplock-settings-brand-text">
-					<p class="bplock-settings-brand-name"><?php esc_html_e( 'Private Community', 'bp-lock' ); ?></p>
-					<p class="bplock-settings-brand-sub"><?php esc_html_e( 'Plugin', 'bp-lock' ); ?></p>
+					<p class="bplock-settings-brand-name"><?php esc_html_e( 'Private Community', 'lock-my-bp' ); ?></p>
+					<p class="bplock-settings-brand-sub"><?php esc_html_e( 'Plugin', 'lock-my-bp' ); ?></p>
 				</div>
 			</div>
-			<nav class="bplock-settings-sidebar-nav" aria-label="<?php esc_attr_e( 'Private Community navigation', 'bp-lock' ); ?>">
+			<nav class="bplock-settings-sidebar-nav" aria-label="<?php esc_attr_e( 'Private Community navigation', 'lock-my-bp' ); ?>">
 				<?php
 				$bplock_printed_groups = array();
 				$bplock_group_labels   = array(
-					'settings' => esc_html__( 'Settings', 'bp-lock' ),
-					'account'  => esc_html__( 'Help', 'bp-lock' ),
+					'settings' => esc_html__( 'Settings', 'lock-my-bp' ),
+					'account'  => esc_html__( 'Help', 'lock-my-bp' ),
 				);
 				foreach ( $bplock_tabs as $bplock_slug => $bplock_tab ) {
 					$bplock_group = isset( $bplock_tab['group'] ) ? $bplock_tab['group'] : 'main';
@@ -87,12 +87,12 @@ $bplock_version = defined( 'BPLOCK_PLUGIN_VERSION' ) ? BPLOCK_PLUGIN_VERSION : '
 				?>
 
 				<div class="bplock-snav-divider" role="separator"></div>
-				<p class="bplock-snav-section-label"><?php esc_html_e( 'Resources', 'bp-lock' ); ?></p>
+				<p class="bplock-snav-section-label"><?php esc_html_e( 'Resources', 'lock-my-bp' ); ?></p>
 				<a href="https://docs.wbcomdesigns.com/doc_category/buddypress-lock/" class="bplock-snav-link" target="_blank" rel="noopener noreferrer">
 					<span class="dashicons dashicons-book" aria-hidden="true"></span>
-					<?php esc_html_e( 'Documentation', 'bp-lock' ); ?>
+					<?php esc_html_e( 'Documentation', 'lock-my-bp' ); ?>
 					<span class="dashicons dashicons-external bplock-snav-link__ext" aria-hidden="true"></span>
-					<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'bp-lock' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'lock-my-bp' ); ?></span>
 				</a>
 			</nav>
 		</aside>
@@ -109,7 +109,7 @@ $bplock_version = defined( 'BPLOCK_PLUGIN_VERSION' ) ? BPLOCK_PLUGIN_VERSION : '
 					?>
 					<div class="bplock-card bplock-save-bar-card">
 						<div class="bplock-save-bar">
-							<?php submit_button( __( 'Save Settings', 'bp-lock' ), 'primary bplock-btn bplock-btn-primary', 'submit', false ); ?>
+							<?php submit_button( __( 'Save Settings', 'lock-my-bp' ), 'primary bplock-btn bplock-btn-primary', 'submit', false ); ?>
 						</div>
 					</div>
 				</form>

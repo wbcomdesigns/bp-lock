@@ -40,14 +40,14 @@ $bplock_whitelist_urls = isset( $settings['bplock-whitelist-urls'] ) ? $settings
 
 <div class="bplock-card">
 	<div class="bplock-card__head">
-		<p class="bplock-card__title"><?php esc_html_e( 'Full Site Protection', 'bp-lock' ); ?></p>
-		<p class="bplock-card__desc"><?php esc_html_e( 'Lock your entire website and specify which pages remain public. Perfect for membership sites.', 'bp-lock' ); ?></p>
+		<p class="bplock-card__title"><?php esc_html_e( 'Full Site Protection', 'lock-my-bp' ); ?></p>
+		<p class="bplock-card__desc"><?php esc_html_e( 'Lock your entire website and specify which pages remain public. Perfect for membership sites.', 'lock-my-bp' ); ?></p>
 	</div>
 	<div class="bplock-card__body">
 		<div class="bplock-field-row">
 			<div class="bplock-field-row__text">
-				<label for="bplock-complete-site" class="bplock-field-row__label"><?php esc_html_e( 'Enable Full Site Lock', 'bp-lock' ); ?></label>
-				<p class="description"><?php esc_html_e( 'When enabled, visitors must log in to access any page except those whitelisted below.', 'bp-lock' ); ?></p>
+				<label for="bplock-complete-site" class="bplock-field-row__label"><?php esc_html_e( 'Enable Full Site Lock', 'lock-my-bp' ); ?></label>
+				<p class="description"><?php esc_html_e( 'When enabled, visitors must log in to access any page except those whitelisted below.', 'lock-my-bp' ); ?></p>
 			</div>
 			<div class="bplock-field-row__control">
 				<label class="bplock-switch">
@@ -61,8 +61,8 @@ $bplock_whitelist_urls = isset( $settings['bplock-whitelist-urls'] ) ? $settings
 
 <div class="bplock-card" id="bplock-whitelist-section" style="<?php echo $bplock_complete_on ? '' : 'display:none;'; ?>">
 	<div class="bplock-card__head">
-		<p class="bplock-card__title"><?php esc_html_e( 'Public Pages (Whitelist)', 'bp-lock' ); ?></p>
-		<p class="bplock-card__desc"><?php esc_html_e( 'These pages remain accessible without login. One URL per line.', 'bp-lock' ); ?></p>
+		<p class="bplock-card__title"><?php esc_html_e( 'Public Pages (Whitelist)', 'lock-my-bp' ); ?></p>
+		<p class="bplock-card__desc"><?php esc_html_e( 'These pages remain accessible without login. One URL per line.', 'lock-my-bp' ); ?></p>
 	</div>
 	<div class="bplock-card__body">
 		<textarea
@@ -73,23 +73,23 @@ $bplock_whitelist_urls = isset( $settings['bplock-whitelist-urls'] ) ? $settings
 
 		<div class="bplock-toolbar">
 			<button type="button" class="bplock-btn bplock-btn-secondary bplock-btn-sm" id="bplock-reset-whitelist" data-bplock-confirm="reset-whitelist">
-				<?php esc_html_e( 'Reset Defaults', 'bp-lock' ); ?>
+				<?php esc_html_e( 'Reset Defaults', 'lock-my-bp' ); ?>
 			</button>
 			<button type="button" class="bplock-btn bplock-btn-secondary bplock-btn-sm" id="bplock-clear-whitelist" data-bplock-confirm="clear-whitelist">
-				<?php esc_html_e( 'Clear All', 'bp-lock' ); ?>
+				<?php esc_html_e( 'Clear All', 'lock-my-bp' ); ?>
 			</button>
 			<button type="button" class="bplock-btn bplock-btn-secondary bplock-btn-sm" id="bplock-add-current-pages">
 				<span class="dashicons dashicons-plus" aria-hidden="true"></span>
-				<?php esc_html_e( 'Add All Pages', 'bp-lock' ); ?>
+				<?php esc_html_e( 'Add All Pages', 'lock-my-bp' ); ?>
 			</button>
 			<button type="button" class="bplock-btn bplock-btn-secondary bplock-btn-sm" id="bplock-remove-duplicates">
 				<span class="dashicons dashicons-filter" aria-hidden="true"></span>
-				<?php esc_html_e( 'Remove Duplicates', 'bp-lock' ); ?>
+				<?php esc_html_e( 'Remove Duplicates', 'lock-my-bp' ); ?>
 			</button>
 		</div>
 		<p class="description">
 			<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
-			<?php esc_html_e( '"Add All Pages" skips pages that are already in your whitelist.', 'bp-lock' ); ?>
+			<?php esc_html_e( '"Add All Pages" skips pages that are already in your whitelist.', 'lock-my-bp' ); ?>
 		</p>
 	</div>
 </div>
@@ -98,11 +98,11 @@ $bplock_whitelist_urls = isset( $settings['bplock-whitelist-urls'] ) ? $settings
 	<span class="dashicons <?php echo $bplock_complete_on ? 'dashicons-shield-alt' : 'dashicons-shield'; ?>" aria-hidden="true"></span>
 	<div>
 		<?php if ( $bplock_complete_on ) : ?>
-			<strong><?php esc_html_e( 'Protection Active', 'bp-lock' ); ?></strong>
-			<?php esc_html_e( 'Your site is locked for logged-out visitors.', 'bp-lock' ); ?>
+			<strong><?php esc_html_e( 'Protection Active', 'lock-my-bp' ); ?></strong>
+			<?php esc_html_e( 'Your site is locked for logged-out visitors.', 'lock-my-bp' ); ?>
 		<?php else : ?>
-			<strong><?php esc_html_e( 'Protection Inactive', 'bp-lock' ); ?></strong>
-			<?php esc_html_e( 'Enable the toggle above to lock your whole site.', 'bp-lock' ); ?>
+			<strong><?php esc_html_e( 'Protection Inactive', 'lock-my-bp' ); ?></strong>
+			<?php esc_html_e( 'Enable the toggle above to lock your whole site.', 'lock-my-bp' ); ?>
 		<?php endif; ?>
 	</div>
 </div>
