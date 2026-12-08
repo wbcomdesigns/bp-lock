@@ -3,7 +3,7 @@
   "plugin": {
     "slug": "bp-lock",
     "name": "Wbcom Designs - Private Community for BuddyPress",
-    "version": "2.4.0",
+    "version": "2.4.1",
     "namespace": "(global; class-prefix Bp_Lock_)",
     "main_file": "bp-lock.php",
     "text_domain": "bp-lock",

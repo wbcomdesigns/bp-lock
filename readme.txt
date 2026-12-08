@@ -6,7 +6,7 @@ Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: buddypress
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,14 @@ No. Protect one page or your entire site. Before 2.4.0 slug matching quietly sto
 5. Frontend members-only login form shown to logged-out visitors on protected pages.
 
 == Changelog ==
+= 2.4.1 - December 2026 =
+
+* Improve  - Members who mistype their password and then log in no longer use up the login limit shared by everyone on their network.
+* Improve  - The login limit per network address is raised from 20 to 50 failed attempts in 15 minutes; the limit per username stays at 5.
+* Fix      - The "No duplicates found" message on the settings screen is readable.
+* Fix      - The Reset Defaults and Clear All confirmation popup has a solid background over a dimmed page.
+* Dev      - New `bplock_login_ip_limit` filter to change the per-address limit, and `bplock_client_ip` filter to return the visitor's real address behind a CDN or proxy.
+
 = 2.4.0 - November 2026 =
 
 Security release. Locked content no longer leaks through search, the REST API, RSS feeds or sitemaps, and a whitelist entry no longer un-protects unrelated pages. Everyone on 2.3.x or earlier should update.

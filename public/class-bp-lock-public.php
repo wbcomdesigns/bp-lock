@@ -849,7 +849,7 @@ class Bp_Lock_Public {
 		 * @since 2.4.1
 		 * @param string $ip REMOTE_ADDR.
 		 */
-		$ip       = (string) apply_filters( 'bplock_client_ip', $ip );
+		$ip = (string) apply_filters( 'bplock_client_ip', $ip );
 		/**
 		 * Filter how many failed lock-screen logins one IP may make across all usernames in 15 minutes.
 		 *
