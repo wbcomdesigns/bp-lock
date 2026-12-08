@@ -10,7 +10,7 @@
  * Plugin Name:       Wbcom Designs - Private Community for BuddyPress
  * Plugin URI:        https://wbcomdesigns.com
  * Description:       BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
- * Version:           2.4.0
+ * Version:           2.4.1
  * Author:            Wbcom Designs
  * Author URI:        https://wbcomdesigns.com
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( defined( 'LOCK_MY_BP_LOADED' ) ) {
 }
 define( 'LOCK_MY_BP_LOADED', __FILE__ );
 
-define( 'BPLOCK_PLUGIN_VERSION', '2.4.0' );
+define( 'BPLOCK_PLUGIN_VERSION', '2.4.1' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );

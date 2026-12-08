@@ -22,9 +22,11 @@ The login form and custom content screens name nothing they hide. The browser ta
 
 ## Brute-force protection
 
-Login attempts through the plugin form are rate limited over 15 minutes: 5 failed attempts for one username from one IP address, and 20 failed attempts in total from one IP address, whatever usernames were tried. A visitor on another address cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
+Login attempts through the plugin form are rate limited over 15 minutes: 5 failed attempts for one username from one IP address, and 50 failed attempts in total from one IP address, whatever usernames were tried. A visitor on another address cannot lock a member out. After the limit is reached the form reports that the visitor must wait before trying again. Failed attempts also return how many tries remain.
 
-The 20-per-address count adds up failures from every visitor who shares that address, and a successful login does not reset it. On a network where many people share one public address (an office, a school, a mobile carrier, or a CDN or proxy that hides the real address), 20 failed attempts from anyone lock the login for everyone on that address until the 15 minutes pass. Members on other networks are not affected.
+The 50-per-address count adds up failures from everyone who shares that address. When a member logs in successfully, their own failed attempts are taken off the address count, so members who mistype and then log in do not use it up. On a network where many people share one public address (an office, a school, a mobile carrier, or a CDN or proxy that hides the real address), 50 failed attempts by people who never log in still lock the login for everyone on that address until the 15 minutes pass. Members on other networks are not affected.
+
+Developers can change the address limit with the `bplock_login_ip_limit` filter. Sites behind a CDN or proxy can return the visitor's real address with the `bplock_client_ip` filter, using the header their proxy sets.
 
 ## reCAPTCHA
 

@@ -14,7 +14,10 @@
    Design Tokens
    ═══════════════════════════════════════════════════════════ */
 
-.bplock-admin {
+/* The toast and confirm popup mount on <body>, outside .bplock-admin, so they need the tokens too. */
+.bplock-admin,
+.bplock-toast-host,
+.bplock-confirm-backdrop {
 	--bplock-admin-accent: #2563eb;
 	--bplock-admin-accent-hover: #1d4ed8;
 	--bplock-admin-accent-light: #eff6ff;

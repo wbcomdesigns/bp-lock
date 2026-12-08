@@ -118,6 +118,11 @@
       "description": "What changed in each release and what to retest after updating.",
       "pages": [
         {
+          "slug": "whats-new-in-2-4-1",
+          "title": "What's New in 2.4.1",
+          "file": "whats-new/whats-new-in-2-4-1.md"
+        },
+        {
           "slug": "whats-new-in-2-4-0",
           "title": "What's New in 2.4.0",
           "file": "whats-new/whats-new-in-2-4-0.md"

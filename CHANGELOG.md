@@ -4,6 +4,19 @@ All notable changes to BP Lock (Private Community for BuddyPress) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.1] - 2026-12-08
+
+### Changed
+- `Bp_Lock_Public::LOGIN_LIMIT_IP` raised from 20 to 50; the per IP + username limit stays at 5.
+- A successful lock-screen login subtracts that username's own failures from the IP counter. Other usernames' failures stay, so a valid account cannot clear a spraying run.
+
+### Added
+- `bplock_login_ip_limit` filter (int, default 50, never below the per-username limit).
+- `bplock_client_ip` filter (default `REMOTE_ADDR`) for sites behind a CDN or proxy.
+
+### Fixed
+- Admin tokens are scoped to `.bplock-toast-host` and `.bplock-confirm-backdrop`, which mount on `body`: the toast is readable and the confirm popup is solid over a dimmed page.
+
 ## [2.4.0] - 2026-11-18
 
 ### Security (fix batch, 2026-11-18)
