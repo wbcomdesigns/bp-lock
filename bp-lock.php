@@ -10,12 +10,12 @@
  * Plugin Name:       Wbcom Designs - Private Community for BuddyPress
  * Plugin URI:        https://wbcomdesigns.com
  * Description:       BuddyPress Private Community allows the site owner to lock the different BuddyPress components on the site for non-logged-in users. It also gives options to lockdown pages.
- * Version:           2.4.1
+ * Version:           2.4.2
  * Author:            Wbcom Designs
  * Author URI:        https://wbcomdesigns.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       bp-lock
+ * Text Domain:       lock-my-bp
  * Domain Path:       /languages
  * Requires at least: 5.9
  * Requires PHP:      8.1
@@ -32,7 +32,7 @@ if ( defined( 'LOCK_MY_BP_LOADED' ) ) {
 }
 define( 'LOCK_MY_BP_LOADED', __FILE__ );
 
-define( 'BPLOCK_PLUGIN_VERSION', '2.4.1' );
+define( 'BPLOCK_PLUGIN_VERSION', '2.4.2' );
 
 if ( ! defined( 'BPLOCK_PLUGIN_PATH' ) ) {
 	define( 'BPLOCK_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -60,11 +60,10 @@ if ( ! function_exists( 'bplock_plugin_init' ) ) {
 		}
 
 		/*
-		 * The text domain (bp-lock) differs from the WordPress.org slug
-		 * (lock-my-bp), so core will not auto-load language packs for it. Load
-		 * the bundled files explicitly.
+		 * Language packs from WordPress.org load by the slug (lock-my-bp); this
+		 * loads the bundled files in languages/ as well.
 		 */
-		load_plugin_textdomain( 'bp-lock', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+		load_plugin_textdomain( 'lock-my-bp', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
 
 		require_once BPLOCK_PLUGIN_PATH . 'includes/class-bp-lock-url-matcher.php';
 		require_once BPLOCK_PLUGIN_PATH . 'public/class-bp-lock-public.php';
@@ -161,8 +160,8 @@ if ( ! function_exists( 'bplock_plugin_links' ) ) {
 	 * @return array
 	 */
 	function bplock_plugin_links( $links ) {
-		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock' ) ) . '">' . esc_html__( 'Settings', 'bp-lock' ) . '</a>';
-		$links[] = '<a href="https://wbcomdesigns.com/contact/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'bp-lock' ) . '</a>';
+		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=bp-lock' ) ) . '">' . esc_html__( 'Settings', 'lock-my-bp' ) . '</a>';
+		$links[] = '<a href="https://wbcomdesigns.com/contact/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'lock-my-bp' ) . '</a>';
 		return $links;
 	}
 }
@@ -190,7 +189,7 @@ if ( ! function_exists( 'bplock_required_plugin_admin_notice' ) ) {
 		echo '<div class="notice notice-error"><p>';
 		printf(
 			/* translators: %1$s: this plugin's name, %2$s: BuddyPress */
-			esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-lock' ),
+			esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'lock-my-bp' ),
 			'<strong>Private Community for BuddyPress</strong>',
 			'<strong>BuddyPress</strong>'
 		);

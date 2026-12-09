@@ -5,6 +5,6 @@
  * @package Bp_Lock
  */
 
-define( 'BPLOCK_PLUGIN_VERSION', '2.4.1' );
+define( 'BPLOCK_PLUGIN_VERSION', '2.4.2' );
 define( 'BPLOCK_PLUGIN_PATH', __DIR__ . '/../' );
 define( 'BPLOCK_PLUGIN_URL', 'https://example.com/wp-content/plugins/bp-lock/' );

@@ -23,7 +23,7 @@
 - **Main file**: `bp-lock.php`
 - **Version**: `2.4.0` (branch `2.4.0`)
 - **Namespace**: global, class prefix `Bp_Lock_`
-- **Text domain**: `bp-lock`
+- **Text domain**: `lock-my-bp` (the WordPress.org slug; renamed in 2.4.2). Menu slug, handles and file names stay `bp-lock`
 - **Constants**: `BPLOCK_PLUGIN_VERSION/PATH/URL`
 - **PHP**: 8.1+ (no syntax above 8.1)
 - **Extends**: null (standalone free addon)

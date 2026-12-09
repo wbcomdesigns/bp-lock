@@ -6,7 +6,7 @@ Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: buddypress
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,10 @@ No. Protect one page or your entire site. Before 2.4.0 slug matching quietly sto
 5. Frontend members-only login form shown to logged-out visitors on protected pages.
 
 == Changelog ==
+= 2.4.2 - December 2026 =
+
+* Fix      - Translations from WordPress.org now load for the plugin, which uses lock-my-bp as its text domain.
+
 = 2.4.1 - December 2026 =
 
 * Improve  - Members who mistype their password and then log in no longer use up the login limit shared by everyone on their network.

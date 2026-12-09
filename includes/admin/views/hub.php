@@ -60,7 +60,7 @@ $bplock_plugin_count = count( $bplock_plugins );
 		<div class="bplock-page-header__title">
 			<span class="dashicons dashicons-lightbulb" aria-hidden="true"></span>
 			<div>
-				<h1><?php esc_html_e( 'WB Plugins', 'bp-lock' ); ?></h1>
+				<h1><?php esc_html_e( 'WB Plugins', 'lock-my-bp' ); ?></h1>
 				<p class="bplock-page-header__subtitle">
 					<?php
 					echo esc_html(
@@ -70,7 +70,7 @@ $bplock_plugin_count = count( $bplock_plugins );
 								'%d Wbcom plugin active on this site.',
 								'%d Wbcom plugins active on this site.',
 								$bplock_plugin_count,
-								'bp-lock'
+								'lock-my-bp'
 							),
 							$bplock_plugin_count
 						)
@@ -86,9 +86,9 @@ $bplock_plugin_count = count( $bplock_plugins );
 			<span class="bplock-empty-state__icon" aria-hidden="true">
 				<span class="dashicons dashicons-lightbulb"></span>
 			</span>
-			<p class="bplock-empty-state__title"><?php esc_html_e( 'No Wbcom plugins attached to this hub yet', 'bp-lock' ); ?></p>
+			<p class="bplock-empty-state__title"><?php esc_html_e( 'No Wbcom plugins attached to this hub yet', 'lock-my-bp' ); ?></p>
 			<p class="bplock-empty-state__desc">
-				<?php esc_html_e( 'Activate one or more Wbcom plugins and they will appear here automatically.', 'bp-lock' ); ?>
+				<?php esc_html_e( 'Activate one or more Wbcom plugins and they will appear here automatically.', 'lock-my-bp' ); ?>
 			</p>
 		</div>
 	<?php else : ?>
@@ -103,7 +103,7 @@ $bplock_plugin_count = count( $bplock_plugins );
 						<span class="bplock-hub-card__subtitle"><?php echo esc_html( $bplock_plugin['page_title'] ); ?></span>
 					<?php endif; ?>
 					<span class="bplock-hub-card__cta">
-						<?php esc_html_e( 'Open settings', 'bp-lock' ); ?>
+						<?php esc_html_e( 'Open settings', 'lock-my-bp' ); ?>
 						<span class="dashicons dashicons-arrow-right-alt" aria-hidden="true"></span>
 					</span>
 				</a>
@@ -113,15 +113,15 @@ $bplock_plugin_count = count( $bplock_plugins );
 
 	<div class="bplock-card bplock-hub-about">
 		<div class="bplock-card__head">
-			<p class="bplock-card__title"><?php esc_html_e( 'About WB Plugins', 'bp-lock' ); ?></p>
+			<p class="bplock-card__title"><?php esc_html_e( 'About WB Plugins', 'lock-my-bp' ); ?></p>
 		</div>
 		<div class="bplock-card__body">
 			<p class="bplock-hub-about__lead">
-				<?php esc_html_e( 'This hub is the single entry point for every Wbcom Designs plugin installed on your site. Each plugin lives on its own page under this menu and keeps its own settings and data.', 'bp-lock' ); ?>
+				<?php esc_html_e( 'This hub is the single entry point for every Wbcom Designs plugin installed on your site. Each plugin lives on its own page under this menu and keeps its own settings and data.', 'lock-my-bp' ); ?>
 			</p>
 			<p>
 				<a href="https://wbcomdesigns.com/" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Visit wbcomdesigns.com for more plugins and themes →', 'bp-lock' ); ?>
+					<?php esc_html_e( 'Visit wbcomdesigns.com for more plugins and themes →', 'lock-my-bp' ); ?>
 				</a>
 			</p>
 		</div>

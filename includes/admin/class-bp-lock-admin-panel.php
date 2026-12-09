@@ -45,27 +45,27 @@ class Bp_Lock_Admin_Panel {
 	public static function get_tabs() {
 		$tabs = array(
 			'welcome'            => array(
-				'label' => __( 'Welcome', 'bp-lock' ),
+				'label' => __( 'Welcome', 'lock-my-bp' ),
 				'icon'  => 'dashicons-admin-home',
 				'group' => 'main',
 			),
 			'partial-protection' => array(
-				'label' => __( 'Partial Protection', 'bp-lock' ),
+				'label' => __( 'Partial Protection', 'lock-my-bp' ),
 				'icon'  => 'dashicons-unlock',
 				'group' => 'settings',
 			),
 			'full-protection'    => array(
-				'label' => __( 'Full Protection', 'bp-lock' ),
+				'label' => __( 'Full Protection', 'lock-my-bp' ),
 				'icon'  => 'dashicons-lock',
 				'group' => 'settings',
 			),
 			'protection-rules'   => array(
-				'label' => __( 'Protection Rules', 'bp-lock' ),
+				'label' => __( 'Protection Rules', 'lock-my-bp' ),
 				'icon'  => 'dashicons-admin-settings',
 				'group' => 'settings',
 			),
 			'support'            => array(
-				'label' => __( 'Support', 'bp-lock' ),
+				'label' => __( 'Support', 'lock-my-bp' ),
 				'icon'  => 'dashicons-sos',
 				'group' => 'account',
 			),
@@ -108,8 +108,8 @@ class Bp_Lock_Admin_Panel {
 		// Peer plugins are auto-discovered via $GLOBALS['submenu']['wbcomplugins'].
 		if ( empty( $GLOBALS['admin_page_hooks']['wbcomplugins'] ) ) {
 			add_menu_page(
-				esc_html__( 'WB Plugins', 'bp-lock' ),
-				esc_html__( 'WB Plugins', 'bp-lock' ),
+				esc_html__( 'WB Plugins', 'lock-my-bp' ),
+				esc_html__( 'WB Plugins', 'lock-my-bp' ),
 				$cap,
 				'wbcomplugins',
 				array( $this, 'render_hub' ),
@@ -120,8 +120,8 @@ class Bp_Lock_Admin_Panel {
 
 		add_submenu_page(
 			'wbcomplugins',
-			esc_html__( 'Private Community', 'bp-lock' ),
-			esc_html__( 'Private Community', 'bp-lock' ),
+			esc_html__( 'Private Community', 'lock-my-bp' ),
+			esc_html__( 'Private Community', 'lock-my-bp' ),
 			$cap,
 			self::MENU_SLUG,
 			array( $this, 'render_page' )
@@ -224,7 +224,7 @@ class Bp_Lock_Admin_Panel {
 	 */
 	public function get_all_pages_ajax(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'You do not have permission to do this.', 'bp-lock' ), 403 );
+			wp_send_json_error( __( 'You do not have permission to do this.', 'lock-my-bp' ), 403 );
 		}
 		check_ajax_referer( 'bplock_admin_nonce', 'nonce' );
 
@@ -316,22 +316,22 @@ class Bp_Lock_Admin_Panel {
 				'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
 				'nonce'            => wp_create_nonce( 'bplock_admin_nonce' ),
 				'i18n'             => array(
-					'confirmCancel'   => __( 'Cancel', 'bp-lock' ),
-					'confirmContinue' => __( 'Continue', 'bp-lock' ),
-					'resetWhitelist'  => __( 'Reset whitelist to default values?', 'bp-lock' ),
-					'clearWhitelist'  => __( 'Clear all whitelisted URLs? This will lock ALL pages including homepage and login!', 'bp-lock' ),
-					'unsavedLeave'    => __( 'You have unsaved changes. Leave without saving?', 'bp-lock' ),
-					'loadingPages'    => __( 'Loading…', 'bp-lock' ),
+					'confirmCancel'   => __( 'Cancel', 'lock-my-bp' ),
+					'confirmContinue' => __( 'Continue', 'lock-my-bp' ),
+					'resetWhitelist'  => __( 'Reset whitelist to default values?', 'lock-my-bp' ),
+					'clearWhitelist'  => __( 'Clear all whitelisted URLs? This will lock ALL pages including homepage and login!', 'lock-my-bp' ),
+					'unsavedLeave'    => __( 'You have unsaved changes. Leave without saving?', 'lock-my-bp' ),
+					'loadingPages'    => __( 'Loading…', 'lock-my-bp' ),
 					/* translators: %d: number of pages added. */
-					'pagesAdded'      => __( 'Added %d new pages', 'bp-lock' ),
-					'allPagesAdded'   => __( 'All pages already added', 'bp-lock' ),
+					'pagesAdded'      => __( 'Added %d new pages', 'lock-my-bp' ),
+					'allPagesAdded'   => __( 'All pages already added', 'lock-my-bp' ),
 					/* translators: %d: maximum number of pages returned. */
-					'pagesTruncated'  => __( 'Only the first %d pages were added. Use a wildcard rule such as /section/* to cover the rest.', 'bp-lock' ),
+					'pagesTruncated'  => __( 'Only the first %d pages were added. Use a wildcard rule such as /section/* to cover the rest.', 'lock-my-bp' ),
 					/* translators: %d: number of duplicate URLs removed. */
-					'duplicatesGone'  => __( 'Removed %d duplicates', 'bp-lock' ),
-					'noDuplicates'    => __( 'No duplicates found', 'bp-lock' ),
-					'errorLoading'    => __( 'Error loading pages', 'bp-lock' ),
-					'connectionError' => __( 'Connection error', 'bp-lock' ),
+					'duplicatesGone'  => __( 'Removed %d duplicates', 'lock-my-bp' ),
+					'noDuplicates'    => __( 'No duplicates found', 'lock-my-bp' ),
+					'errorLoading'    => __( 'Error loading pages', 'lock-my-bp' ),
+					'connectionError' => __( 'Connection error', 'lock-my-bp' ),
 				),
 				'defaultWhitelist' => "# Homepage (remove this line to force login on homepage)\n/\n\n# WordPress Login Page\nwp-login.php\n\n# BuddyPress/BuddyBoss Register Page\nregister\n\n# Password Reset Pages\nwp-login.php?action=lostpassword\nwp-login.php?action=rp\nwp-login.php?action=resetpass\n\n# Add your custom URLs below (one per line)\n# Examples:\n# /contact\n# /about-us\n# /docs/*",
 			)
