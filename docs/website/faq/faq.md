@@ -40,6 +40,10 @@ It works with properly coded themes and is styled to stay readable in dark theme
 
 Yes. Activate per site or network-wide. Each site keeps its own settings. When BuddyPress is network active, a Blogs (Sites) component is available in Partial Protection.
 
+## Is the plugin translated?
+
+It loads any language pack from translate.wordpress.org for the text domain `lock-my-bp`, and ships a POT file for your own translations. Since 2.4.2 those language packs load; before 2.4.2 the plugin used a different text domain, so they were not applied.
+
 ## Where are the settings stored, and can I export them?
 
 In a single WordPress option, `bplock_general_settings`. There are no custom tables, so a standard database or options export includes them.
